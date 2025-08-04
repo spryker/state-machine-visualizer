@@ -1,13 +1,13 @@
 {{ form_start(sspAssetForm, {'attr': {'enctype': 'multipart/form-data'}}) }}
     <div class="row">
         <div class="col-xs-12 col-md-4">
-            {% set asset = sspAssetForm.children.asset_image %}
-            {% set fileInput = asset.children.file.vars %}
-            {% set deleteInput = asset.children.delete.vars %}
+            {% set assetImage = sspAssetForm.children.asset_image %}
+            {% set fileInput = assetImage.children.file.vars %}
+            {% set deleteInput = assetImage.children.delete.vars %}
 
-            {{ form_errors(asset) }}
+            {{ form_errors(assetImage) }}
 
-            {% for child in asset %}
+            {% for child in assetImage %}
                 {{ form_errors(child) }}
             {% endfor %}
 
@@ -23,7 +23,7 @@
                 }),
             } only %}
 
-            {% do asset.setRendered() %}
+            {% do assetImage.setRendered() %}
         </div>
 
         <div class="col-xs-12 col-md-8">
