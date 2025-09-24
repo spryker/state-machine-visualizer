@@ -13,9 +13,12 @@ use Spryker\Zed\Kernel\Communication\AbstractPlugin;
 use Spryker\Zed\OauthCustomerConnectorExtension\Dependency\Plugin\OauthCustomerIdentifierExpanderPluginInterface;
 
 /**
+ * @deprecated Use {@link \Spryker\Zed\OauthPermission\Communication\Plugin\OauthCustomerConnector\StoredPermissionOauthCustomerIdentifierExpanderPlugin} instead to store permissions outside of the token.
+ *
  * @method \Spryker\Zed\OauthPermission\Business\OauthPermissionFacadeInterface getFacade()
  * @method \Spryker\Zed\OauthPermission\OauthPermissionConfig getConfig()
  * @method \Spryker\Zed\OauthPermission\Communication\OauthPermissionCommunicationFactory getFactory()
+ * @method \Spryker\Zed\OauthPermission\Business\OauthPermissionBusinessFactory getBusinessFactory()
  */
 class PermissionOauthCustomerIdentifierExpanderPlugin extends AbstractPlugin implements OauthCustomerIdentifierExpanderPluginInterface
 {

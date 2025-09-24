@@ -10,6 +10,9 @@ namespace Spryker\Zed\OauthPermission\Business\Expander;
 use Generated\Shared\Transfer\CompanyUserIdentifierTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 
+/**
+ * @deprecated Use {@link \Spryker\Zed\OauthPermission\Business\Storage\CompanyUserPermissionsStorageInterface} instead.
+ */
 interface CompanyUserIdentifierExpanderInterface
 {
     /**
