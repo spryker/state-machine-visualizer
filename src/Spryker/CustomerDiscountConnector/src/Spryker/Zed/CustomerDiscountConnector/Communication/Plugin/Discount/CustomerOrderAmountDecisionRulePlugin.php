@@ -14,6 +14,8 @@ use Spryker\Zed\DiscountExtension\Dependency\Plugin\DecisionRulePluginInterface;
 use Spryker\Zed\Kernel\Communication\AbstractPlugin;
 
 /**
+ * @deprecated Use {@link \Spryker\Zed\CustomerDiscountConnector\Communication\Plugin\Discount\CustomerMaximumOrderAmountDecisionRulePlugin} instead.
+ *
  * @method \Spryker\Zed\CustomerDiscountConnector\Business\CustomerDiscountConnectorFacadeInterface getFacade()
  * @method \Spryker\Zed\CustomerDiscountConnector\Communication\CustomerDiscountConnectorCommunicationFactory getFactory()
  * @method \Spryker\Zed\CustomerDiscountConnector\CustomerDiscountConnectorConfig getConfig()
