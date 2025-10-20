@@ -1,0 +1,7 @@
+parameters:
+    level: 7
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        - '#Parameter \#1 \$message of method .+ValidationErrorTransfer::setMessage\(\) expects string\|null, object\|string given.#'
+        -
+            identifier: missingType.iterableValue

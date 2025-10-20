@@ -1,0 +1,254 @@
+"Product with id %d is not found.","Produkt mit ID %d wurde nicht gefunden."
+"Is Active","Ist Aktiv"
+Yes,Ja
+No,Nein
+"Merchant SKU","Merchant SKU"
+Stores,Stores
+"Select stores","Stores auswählen"
+"Shipment Types",Lieferart
+"Select shipment types","Lieferart auswählen"
+"Valid From","Gültig von"
+"Valid To","Gültig bis"
+"Date ""Valid from"" cannot be later than ""Valid to"".","Das ""Gültig ab""-Datum kann nicht nach dem ""Gültig bis""-Datum liegen."
+"Date ""Valid from"" is the same as ""Valid to"".","Das Datum ""Gültig von"" ist gleich wie ""Gültig bis""."
+"Date ""Valid to"" cannot be earlier than ""Valid from"".","Das ""Gültig bis""-Datum kann nicht vor dem ""Gültig ab""-Datum liegen."
+"Service Point",Servicestelle
+"Select a service point","Servicestelle auswählen"
+"Select a service","Service auswählen"
+Quantity,Menge
+"Is Never Out Of Stock","Immer auf Lager"
+Sku,SKU
+Image,Bild
+Name,Name
+"Valid From (Time in UTC)","Gültig ab (Zeit in UTC)"
+"Valid To (Time in UTC)","Gültig bis (Zeit in UTC)"
+"Create Offer","Angebot erstellen"
+Deactivated,Inaktiv
+Active,Aktiv
+"Back to Product Offer list","Zurück zu Angeboten"
+"Select product for offer creation","Produkt zur Angebotserstellung auswählen"
+"Offer %s has been created successfully.","Angebot %s wurde erfolgreich erstellt."
+"List of Services","Liste der Dienstleistungen"
+"Overview of Services","Übersicht der Dienstleistungen"
+Inactive,Inaktiv
+Attributes,Attribute
+"Approval Status",Genehmigungsstatus
+"Time and Date","Zeit und Datum"
+"Created At","Erstellt am"
+Service,Dienstleistung
+"Update time","Zeit aktualisieren"
+"Back to Order","Zurück zur Bestellung"
+"Order Item Details",Bestellpositionsdetails
+SKU,SKU
+"Product Types",Produktarten
+"Select product types","Produktarten auswählen"
+"Current State","Aktueller Status"
+"Scheduled At:","Geplant für:"
+"Service with ID ""%id%"" does not exist.","Dienstleistung mit ID ""%id%"" existiert nicht."
+N/A,N/A
+"View Service","Dienstleistung anzeigen"
+Created,Erstellt
+asset,Asset
+"Attach entity","Entität anhängen"
+"Attached To","Zugeordnet zu"
+Back,Zurück
+"Create File Attachment","Dateianhang erstellen"
+"Date Attached","Datum zugeordnet"
+Details,Einzelheiten
+"Delete File","Datei löschen"
+"File Attachments",Dateianhänge
+"File Attachment",Dateianhang
+"File Name",Dateiname
+"File with ID ""%id%"" does not exist.","Datei mit ID ""%id%"" existiert nicht."
+File,Datei
+ID,ID
+"Linked Entities","Verknüpfte Entitäten"
+"List of File Attachments","Liste der Dateianhänge"
+"Unlink all","Alle Verknüpfungen aufheben"
+"Upload date",Hochladedatum
+"View File Attachments","Dateianhänge anzeigen"
+"Business entity name","Name der Geschäftseinheit"
+company,Firmenname
+"Company User",Firmenkontonutzer
+company_user,Firmenkontonutzer
+"Company Business Unit",Geschäftseinheit
+company_business_unit,Geschäftseinheit
+ssp_asset,Asset
+ssp_model,Modell
+"Upload Files","Dateien hochladen"
+"Back to File Attachments","Zurück zu Dateianhängen"
+Upload,Hochladen
+"Please upload valid documents (PDF) or images (JPEG, PNG)","Bitte laden Sie gültige Dokumente (PDF) oder Bilder (JPEG, PNG) hoch"
+"Please select a file to upload","Bitte eine Datei auswählen"
+"The files were added successfully.","Die Dateien wurden erfolgreich hinzugefügt."
+"Upload file","Datei hochladen"
+"File was successfully removed.","Datei wurde erfolgreich entfernt."
+"File cannot be removed.","Datei kann nicht entfernt werden."
+"File attachment successfully unlinked.","Verknüpfung des Dateianhangs erfolgreich aufgehoben."
+"File attachments successfully unlinked.","Verknüpfung der Dateianhänge erfolgreich aufgehoben."
+"Confirm action","Aktion bestätigen"
+Confirm,Bestätigen
+Cancel,Abbrechen
+Save,Speichern
+"Are you sure you want to delete file?","Möchten Sie die Datei wirklich löschen?"
+"Are you sure you want to delete this file?","Möchten Sie diese Datei wirklich löschen?"
+"Date From","Datum von"
+"Date To","Datum bis"
+"Select business entity type","Geschäftsentitätstyp auswählen"
+"Select entities","Entitäten auswählen"
+"Entity Type",Entitätstyp
+"Entity ID",Entitäts-ID
+"No entities attached","Keine Entitäten angehängt"
+"File successfully attached","Datei erfolgreich angehängt"
+"File attachment failed","Beim Dateianhang ist ein Fehler aufgetreten"
+"Start typing to search...","Tippen Sie, um zu suchen..."
+"You are trying to delete file","Sie versuchen, die Datei zu löschen"
+"Deleting this file will delete all the links to the attached entities. Do you want to proceed?","Durch das Löschen dieser Datei werden alle Verknüpfungen zu den angehängten Entitäten gelöscht. Möchten Sie fortfahren?"
+pending,Ausstehend
+in_review,"In Bearbeitung"
+approved,Genehmigt
+rejected,Abgelehnt
+canceled,Storniert
+start_review,"Überprüfung starten"
+cancel,Stornieren
+approve,Genehmigen
+reject,Ablehnen
+"View Inquiry: ","Anfrage anzeigen: "
+"Back to Inquiries","Zurück zu Anfragen"
+"Inquiry reference",Referenz
+Date,Datum
+Store,Store
+"Customer Email",Kunden-E-Mail
+"Company / Business Unit","Firma / Geschätseinheit"
+"Inquiry Details",Anfragedetails
+order,Bestellreklamation
+Subject,Betreff
+Files,Dateien
+"File name",Dateiname
+Download,Herunterladen
+"Inquiry status transition is not possible.","Eine Änderung des Anfragestatus ist nicht möglich."
+"Internal Comments","Interne Anmerkungen"
+"File was not found","Datei wurde nicht gefunden"
+"No files available.","Keine Dateien verfügbar."
+"Order reference",Bestellnummer
+"Show history","Historie anzeigen"
+"Select Type","Typ auswählen"
+"Select Status","Status auswählen"
+Filter,Filter
+Inquiries,Anfragen
+"Create Reclamation",Reklamieren
+general,Allgemein
+"Product offer not found.","Produktangebot nicht gefunden."
+"Offer %s has been updated successfully.","Angebot %s wurde erfolgreich aktualisiert."
+Edit,Bearbeiten
+"Order Reference",Bestellreferenz
+Customer,Kunde
+Company,Firma
+"Service (Product name)","Service (Produktname)"
+Status,Status
+"Time a date of Service","Datum und Zeit des Service"
+"Date created","Datum erstellt"
+Actions,Aktionen
+View,Ansicht
+Services,Dienstleistungen
+Submit,Absenden
+"Confirm delete","Löschen bestätigen"
+"Add Assets","Assets hinzufügen"
+Models,Modelle
+"List of Models","Liste der Modelle"
+"Add Models","Modelle hinzufügen"
+"Model Details",Modelldetails
+Code,Code
+"Customer portal",Kundenportal
+"Asset Details",Assetdetails
+Reference,Referenz
+"Serial Number",Seriennummer
+Note,Notiz
+"Asset created date","Erstellungsdatum des Assets"
+"Services are required when a service point is selected.","Dienstleistungen sind erforderlich, wenn eine Servicestelle ausgewählt ist."
+"Note: If no image is uploaded locally, the asset will use the image from the provided URL.","Hinweis: Wenn kein Bild lokal hochgeladen wird, verwendet das Asset das Bild von der angegebenen URL."
+"Delete Model","Modell löschen"
+"Are you sure you want to delete this model?","Sind Sie sicher, dass Sie dieses Modell löschen möchten?"
+Delete,Löschen
+"View Model: ","Modell anzeigen: "
+"Back to Models","Zurück zu Modellen"
+"Back to Model View page","Zurück zur Modellansicht"
+Relations,Beziehungen
+"Model successfully deleted","Modell erfolgreich gelöscht"
+"Model cannot be deleted","Modell kann nicht gelöscht werden"
+"Attached Assets","Zugeordnete Assets"
+"Attached Product Lists","Zugeordnete Produktlisten"
+"Asset Reference",Asset-Referenz
+"Asset Name",Asset-Name
+"Asset Serial Number",Asset-Seriennummer
+Title,Titel
+Type,Typ
+"Remove All","Alle entfernen"
+Keep,Beibehalten
+Remove,Entfernen
+Selected,Ausgewählt
+"Please confirm saving the selected entities.","Bitte bestätigen Sie das Speichern der ausgewählten Entitäten."
+"Assets to be attached","Assets zu hinzufügen"
+"Assets to be detached","Assets zu entfernen"
+"Attach Business Unit","Geschäftseinheit anhängen"
+"Business Units to be attached","Geschäftseinheiten zu hinzufügen"
+"Attached Business Units","Angehängte Geschäftseinheiten"
+"Business Units to be detached","Geschäftseinheiten zu entfernen"
+"Attach Company","Firma anhängen"
+"Companies to be attached","Firmen zu hinzufügen"
+"Attached Companies","Angehängte Firmen"
+"Companies to be detached","Firmen zu entfernen"
+"Attach Company User","Firmenkontonutzer anhängen"
+"Company Users to be attached","Firmenkontonutzer zu hinzufügen"
+"Attached Company Users","Angehängte Firmenkontonutzer"
+"Company Users to be detached","Firmenkontonutzer zu entfernen"
+"Please confirm to remove all entities","Bitte bestätigen Sie, dass Sie alle Entitäten entfernen möchten"
+"Save Progress?","Fortschritt speichern?"
+Asset,Asset
+"Business Unit",Geschäftseinheit
+"Attach asset","Asset anhängen"
+"Model has been successfully updated.","Modell wurde erfolgreich aktualisiert."
+"Something went wrong, please try again.","Etwas ist schief gelaufen, bitte versuchen Sie es erneut."
+"Model not found.","Modell nicht gefunden."
+"Model name is required.","Modellname ist erforderlich."
+"Model name cannot be longer than {{ limit }} characters.","Modellname darf nicht länger als {{ limit }} Zeichen sein."
+"Model code cannot be longer than {{ limit }} characters.","Modellcode darf nicht länger als {{ limit }} Zeichen sein."
+"Please enter a valid image URL.","Bitte geben Sie eine gültige Bild-URL ein."
+"Asset not found.","Asset nicht gefunden."
+"Asset has been successfully updated.","Asset wurde erfolgreich aktualisiert."
+"Asset has been successfully created.","Asset wurde erfolgreich erstellt."
+"File attachments have been created successfully.","Dateianhänge wurden erfolgreich erstellt."
+"Invalid entity type.","Ungültiger Entitätstyp."
+"Order item scheduled successfully.","Bestellposition erfolgreich geplant."
+"Ssp Inquiry not found","SSP-Anfrage nicht gefunden"
+"CSRF token is not valid.","CSRF-Token ist nicht gültig."
+"Model Name",Modellname
+"Model Code",Modellcode
+"Image URL",Bild-URL
+"Business unit owner",Geschäftseinheitsinhaber
+"Business Units",Geschäftseinheiten
+"Allowed shipment types","Erlaubte Lieferarten"
+"Date and time","Datum und Zeit"
+Event,Ereignis
+"Business entity type",Geschäftsentitätstyp
+"Edit Model: ","Modell bearbeiten: "
+"Model reference",Modellreferenz
+"Update Model","Modell aktualisieren"
+"Import Asset File","Asset-Datei importieren"
+"Upload Asset Assignment File","Asset-Zuweisungsdatei hochladen"
+"Upload Product List Assignment File","Produktlisten-Zuweisungsdatei hochladen"
+"Download example file","Beispieldatei herunterladen"
+"Edit Relations","Beziehungen bearbeiten"
+"You are about to leave current progression! Please confirm.","Sie sind dabei, den aktuellen Fortschritt zu verlassen! Bitte bestätigen."
+Change,Ändern
+TITLE,TITEL
+"Select product lists to assign or unassign from this model using the tables below.","Wählen Sie Produktlisten aus, die diesem Modell über die unten stehenden Tabellen zugewiesen oder entfernt werden sollen."
+NAME,NAME
+"ASSET REFERENCE",ASSET-REFERENZ
+"SERIAL NUMBER",SERIENNUMMER
+STATUS,STATUS
+"Select assets to assign or unassign from this model using the tables below.","Wählen Sie Assets aus, die diesem Modell über die unten stehenden Tabellen zugewiesen oder entfernt werden sollen."
+"Manage Asset Relations","Asset-Beziehungen verwalten"
+"Manage Product List Relations","Produktlisten-Beziehungen verwalten"
+"Model attachments have been created successfully.","Modell-Anhänge wurden erfolgreich erstellt."
+"Create model for the Asset","Modell für das Asset erstellen"

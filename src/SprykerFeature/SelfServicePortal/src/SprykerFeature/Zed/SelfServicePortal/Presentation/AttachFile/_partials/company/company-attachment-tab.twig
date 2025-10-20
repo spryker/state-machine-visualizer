@@ -1,0 +1,18 @@
+{% include '@SelfServicePortal/_partials/table-file-uploader.twig' with {
+    formPart: fileAttachForm.company_file_upload,
+    urlDownloadExample: urlDownloadCompanyExample,
+} %}
+
+{{ tabs(companyTabsViewTransfer, {
+    'unattachedCompanyTable': unattachedCompanyTable,
+    'unattachedCompanyTableId': 'unattached-company-table',
+    'companiesToBeAttachedTableId': 'companies-to-be-attached-table',
+    'idFile': idFile,
+}) }}
+
+{{ tabs(attachedCompaniesTabsViewTransfer, {
+    'attachedCompanyTable': attachedCompanyTable,
+    'attachedCompaniesTableId': 'attached-companies-table',
+    'companiesToBeUnattachedTableId': 'companies-to-be-unattached-table',
+    'idFile': idFile,
+}) }}

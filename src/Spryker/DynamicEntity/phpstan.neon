@@ -1,0 +1,6 @@
+parameters:
+    level: 8
+    ignoreErrors:
+            - '#Call to an undefined method .+ActiveRecordInterface::save\(\).#'
+            - '#Call to an undefined method .+ActiveRecordInterface::isNew\(\).#'
+            - '#Call to an undefined method .+ActiveRecordInterface::setByName\(\).#'

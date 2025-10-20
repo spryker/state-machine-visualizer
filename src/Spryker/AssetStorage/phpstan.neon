@@ -1,0 +1,6 @@
+parameters:
+    level: 8
+    ignoreErrors:
+        - '#Parameter .* of method .* expects .* given\.#'
+        -
+            identifier: missingType.iterableValue

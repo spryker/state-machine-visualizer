@@ -1,0 +1,8 @@
+parameters:
+    level: 7
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        - '#Call to an undefined method .+ActiveRecordInterface::toArray\(\).#'
+        - '#Cannot access offset .+ on DOMNamedNodeMap\.#'
+        -
+            identifier: missingType.iterableValue

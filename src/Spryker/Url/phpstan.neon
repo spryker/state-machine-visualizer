@@ -1,0 +1,6 @@
+parameters:
+    level: 7
+    ignoreErrors:
+        - '#Method .+Observers\(\) should return .+SaveObserverInterface\>#'
+        -
+            identifier: missingType.iterableValue

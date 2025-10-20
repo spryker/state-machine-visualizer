@@ -1,0 +1,8 @@
+parameters:
+    level: 7
+    ignoreErrors:
+        - '#Call to an undefined method .+ActiveRecordInterface::getStore\(\).#'
+        - '#Call to an undefined method .+ActiveRecordInterface::getKey\(\).#'
+        - '#Call to an undefined method .+ActiveRecordInterface::getData\(\).#'
+        -
+            identifier: missingType.iterableValue
