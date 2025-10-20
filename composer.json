@@ -1,5 +1,5 @@
 {
-    "name": "spryker/suite-nonsplit",
+    "name": "spryker/suite",
     "description": "Spryker Suite (internal)",
     "license": "MIT",
     "require": {
