@@ -1,0 +1,40 @@
+{% extends template('page-layout-checkout', 'CheckoutPage') %}
+
+{% define data = {
+    title: required,
+    message: required
+} %}
+
+{% block pageInfo %}{% endblock %}
+
+{% block content %}
+    <div class="box">
+        <h3>
+            {% if widgetGlobalExists('UpdateOrderCheckoutSuccessTitleWidget') and data.quote is defined %}
+                {% widget 'UpdateOrderCheckoutSuccessTitleWidget' args [data.title, data.quote] only %}{% endwidget %}
+            {% else %}
+                {{ data.title }}
+            {% endif %}
+        </h3>
+        <p>{{ data.message }}</p>
+    </div>
+{% endblock %}
+
+{% block eventTracker %}
+    {% if data.quote is defined %}
+        {% set events = {
+            list: events.list,
+            data: events.data | merge({
+                page: 'CHECKOUT_SUCCESS',
+                products: ((data.quote.items | default([])) | merge(data.quote.bundleItems | default([]))) | map(item => {
+                    sku: item.sku,
+                    price: can('SeePricePermissionPlugin') ? item.sumSubtotalAggregation : null,
+                    quantity: item.quantity,
+                }),
+                total: can('SeePricePermissionPlugin') ? data.quote.totals.grandTotal | default(0) : null,
+            }),
+        } %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

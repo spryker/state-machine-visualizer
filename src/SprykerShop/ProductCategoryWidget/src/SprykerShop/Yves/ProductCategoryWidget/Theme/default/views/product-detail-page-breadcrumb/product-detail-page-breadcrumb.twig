@@ -1,0 +1,30 @@
+{# @var category \Generated\Shared\Transfer\ProductCategoryStorage #}
+
+{% extends template('widget') %}
+
+{% define data = {
+    categories: _widget.categories,
+    product: _widget.product
+} %}
+
+{% set steps = [] %}
+{% for category in data.categories %}
+    {% set steps = steps | merge([{
+        url: functionExists('generatePath') ? generatePath(category.url) : category.url,
+        label: category.name,
+        itemProp: 'category'
+    }]) %}
+{% endfor %}
+{% set steps = steps | merge([{
+    label: data.product.name,
+    itemProp: 'product',
+    withChevron: false
+}]) %}
+
+{% block body %}
+    {% include molecule('breadcrumb') with {
+        data: {
+            steps: steps
+        }
+    } only %}
+{% endblock %}

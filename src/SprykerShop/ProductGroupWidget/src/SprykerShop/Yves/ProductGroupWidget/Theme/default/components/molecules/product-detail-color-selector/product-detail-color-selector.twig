@@ -1,0 +1,30 @@
+{% extends molecule('color-selector', 'ProductGroupWidget') %}
+
+{% define config = {
+    name: 'product-detail-color-selector',
+    tag: 'product-detail-color-selector',
+} %}
+
+{% define attributes = {
+    'image-carousel-class-name': 'js-image-carousel',
+} %}
+
+{% block selection %}
+    {% set firstImage = item.images | first | default(null) %}
+    {% set queryString = app.request.query.all
+        | filter((value) => value is not iterable )
+        | map((value, key) => "#{key}=#{value}")
+        | join('&')
+    %}
+    {% set baseUrl = functionExists('generatePath') ? generatePath(item.url) : item.url %}
+    {% set dataAttributesList = {
+        'data-product-image-src': firstImage ? firstImage.externalUrlSmall,
+        href: item.url
+                ? queryString
+                    ? "#{baseUrl}?#{queryString}"
+                    : baseUrl,
+        'data-product-sku': item.sku,
+    } %}
+
+    {{ parent() }}
+{% endblock %}

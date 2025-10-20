@@ -1,0 +1,133 @@
+{# @var product \Generated\Shared\Transfer\ProductViewTransfer #}
+{# @var data.product \Generated\Shared\Transfer\ProductViewTransfer #}
+
+{% extends template('widget') %}
+
+{% define data = {
+    cart: _widget.cart,
+    promotionProducts: _widget.promotionProducts,
+    abstractSkusGroupedByIdDiscount: _widget.abstractSkusGroupedByIdDiscount,
+    uniqueDiscounts: _widget.uniqueDiscounts,
+    ajaxTriggerAttribute: data.ajaxTriggerAttribute | default,
+} %}
+
+{% set titleClassName = 'spacing spacing-top spacing-top--big' %}
+{% set promotionItemClassName = 'box box--dark spacing-bottom spacing-bottom--big' %}
+{% set promotionItemTitleClassName = 'title--h6 spacing-bottom' %}
+
+{% block body %}
+    {% if data.promotionProducts | length %}
+        {% block promotionProductTitle %}
+            <h4 class="{{ titleClassName }}">{{ 'cart.title.available_discounts' | trans }}</h4>
+        {% endblock %}
+
+        {% block discounts %}
+            {% for discount in data.uniqueDiscounts %}
+                <div class="{{ promotionItemClassName }}">
+                    {% block discountInfo %}
+                        <div class="spacing">
+                            <div class="{{ promotionItemTitleClassName }}">{{ discount.description }}</div>
+                        </div>
+                    {% endblock %}
+
+                    {% block promotionProductSlider %}
+                        {% embed molecule('simple-carousel') with {
+                            modifiers: ['inset'],
+                            data: {
+                                slides: data.abstractSkusGroupedByIdDiscount[discount.idDiscount],
+                                showDots: false,
+                            },
+                            embed: {
+                                promotionProducts: data.promotionProducts,
+                                idDiscountPromotion: discount.discountPromotion.idDiscountPromotion,
+                                ajaxTriggerAttribute: data.ajaxTriggerAttribute,
+                            },
+                            attributes: {
+                                'slides-to-show': 3,
+                            },
+                        } only %}
+                            {% block slide %}
+                                {% embed molecule('product-item') with {
+                                    data: {
+                                        product: embed.promotionProducts[slide ~ "-" ~ embed.idDiscountPromotion],
+                                    },
+                                    embed: {
+                                        ajaxTriggerAttribute: embed.ajaxTriggerAttribute,
+                                    },
+                                } only %}
+                                    {% block sku %}
+                                        <meta class="{{ config.jsName }}__abstract-sku" itemprop="abstractSku" content="{{ data.abstractSku }}">
+
+                                        <div class="text-secondary">
+                                            {{ 'cart.item.sku' | trans }}
+                                            {{ data.sku }}
+                                        </div>
+                                    {% endblock %}
+
+                                    {% block colors %}{% endblock %}
+
+                                    {% block content %}
+                                        {{ parent() }}
+
+                                        {% embed molecule('variant-configurator', 'DiscountPromotionWidget') with {
+                                            data: {
+                                                sku: data.sku,
+                                                superAttributes: data.product.attributeMap.superAttributes,
+                                                selectedAttributes: data.product.selectedAttributes,
+                                                availableAttributes: data.product.availableAttributes,
+                                                ajaxTriggerAttribute: embed.ajaxTriggerAttribute,
+                                                formAction: embed.ajaxTriggerAttribute ? path('cart/async/view'),
+                                            },
+                                        } only %}
+                                            {% block body %}
+                                                <hr>
+                                                {{ parent() }}
+                                                <hr>
+                                            {% endblock %}
+                                        {% endembed %}
+                                    {% endblock %}
+
+                                    {% block actions %}
+                                        {% set isDisabled = not data.product.idProductConcrete or not data.product.available %}
+                                        {% set buttonContent %}
+                                            {% include atom('icon') with {
+                                                data: {
+                                                    name: 'cart-plus',
+                                                },
+                                            } only %}
+                                            {{- 'page.detail.add-to-cart' | trans -}}
+                                        {% endset %}
+
+                                        {% if isDisabled %}
+                                            <button class="button button--expand" disabled>
+                                                {{- buttonContent -}}
+                                            </button>
+                                        {% else %}
+                                            {% widget 'AddToCartFormWidget' args [config, data.product, isDisabled] with {
+                                                embed: {
+                                                    buttonContent: buttonContent,
+                                                    ajaxTriggerAttribute: embed.ajaxTriggerAttribute,
+                                                },
+                                                data: {
+                                                    isAsyncMode: embed.ajaxTriggerAttribute,
+                                                },
+                                            } only %}
+                                                {% block embeddedData %}
+                                                    <input type="hidden" value="{{ productSku }}" name="groupKey">
+                                                    <input type="hidden" value="{{ data.product.promotionItem.discount.discountPromotion.idDiscountPromotion }}" name="idDiscountPromotion">
+                                                    <button {{ embed.ajaxTriggerAttribute }} class="button button--expand" data-init-single-click {{ qa('add-to-cart-button') }}>
+                                                        {{- embed.buttonContent -}}
+                                                    </button>
+                                                {% endblock %}
+                                            {% endwidget %}
+                                        {% endif %}
+                                    {% endblock %}
+                                {% endembed %}
+                            {% endblock %}
+                        {% endembed %}
+                    {% endblock %}
+                </div>
+            {% endfor %}
+        {% endblock %}
+    {% endif %}
+{% endblock %}

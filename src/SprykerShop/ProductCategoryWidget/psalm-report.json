@@ -1,0 +1,31 @@
+{
+    "error": [],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 54,
+            "line_to": 54,
+            "type": "PossiblyNullArgument",
+            "message": "Argument 1 of SprykerShop\\Yves\\ProductCategoryWidget\\Dependency\\Client\\ProductCategoryWidgetToProductCategoryStorageClientInterface::findProductAbstractCategory cannot be null, possibly null value provided",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductCategoryWidget/src/SprykerShop/Yves/ProductCategoryWidget/Widget/ProductBreadcrumbsWithCategoriesWidget.php",
+            "snippet": "                $productViewTransfer->getIdProductAbstract(),",
+            "selected_text": "$productViewTransfer->getIdProductAbstract()",
+            "error_level": 3,
+            "shortcode": 78
+        },
+        {
+            "severity": "info",
+            "line_from": 63,
+            "line_to": 63,
+            "type": "PossiblyInvalidMethodCall",
+            "message": "Cannot call method on possible array<array-key, Generated\\Shared\\Transfer\\ProductCategoryStorageTransfer> variable ",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductCategoryWidget/src/SprykerShop/Yves/ProductCategoryWidget/Widget/ProductBreadcrumbsWithCategoriesWidget.php",
+            "snippet": "        $productCategories = $productAbstractCategoryStorageTransfer->getCategories()->getArrayCopy();",
+            "selected_text": "getArrayCopy",
+            "error_level": 3,
+            "shortcode": 113
+        }
+    ],
+    "deprecation": [],
+    "count": 2
+}

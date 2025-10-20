@@ -1,0 +1,306 @@
+{% extends template('page-critical-path') %}
+
+{% define data = {
+    products: required,
+    facets: required,
+    filteredFacets: [],
+    category: null,
+    categories: [],
+    categoryId: null,
+    filterPath: null,
+    viewMode: null,
+    isEmptyCategoryFilterValueVisible: null,
+    sort: _view.sort | default,
+    prepareFilterCategoriesDefined: data.prepareFilterCategoriesDefined ?? app.twig.function('prepareFilterCategories'),
+    pagination: {
+        currentPage: required,
+        maxPage: required,
+        parameters: app.request.query.all(),
+        paginationPath: app.request.getPathInfo(),
+        showAlwaysFirstAndLast: true,
+        numFound: _view.pagination.numFound | default,
+        config: _view.pagination.config | default,
+        currentItemsPerPage: _view.pagination.currentItemsPerPage | default,
+    },
+    numberFormatConfig: _view.numberFormatConfig | default({}),
+    isAjaxHeader: _view.isMiniCartAsyncModeEnabled | default(false),
+} %}
+
+{% set numberFormatConfig = {} %}
+{% for key, value in data.numberFormatConfig %}
+    {% set numberFormatConfig = numberFormatConfig | merge ({ (key | replace({'_symbol': '', '_': '-'})): value }) %}
+{% endfor %}
+
+{% macro renderBreadcrumbSteps(categoryNode, isLastLeaf, filterPath) %}
+    {% import _self as self %}
+    {% set categoryUrl = categoryNode.url | default %}
+    {% set categoryUrl = filterPath is not empty ? url(filterPath, { categoryPath: categoryUrl | trimLocale }) : categoryUrl %}
+    {% set categoryLabel = categoryNode.name | default %}
+    {% set categoryPatrentNodes = categoryNode.parents | default %}
+
+    {% if categoryPatrentNodes is not empty %}
+        {{ self.renderBreadcrumbSteps(categoryPatrentNodes | first, false, filterPath) }}
+
+        {% include molecule('breadcrumb-step') with {
+            data: {
+                url: functionExists('generatePath') ? generatePath(categoryUrl) : categoryUrl,
+                label: categoryLabel,
+                withChevron: not isLastLeaf
+            }
+        } only %}
+    {% endif %}
+{% endmacro %}
+
+{% block headScripts %}
+    {{ parent() }}
+
+    {% widget 'AssetWidget' args ['catalog-header'] only %}
+    {% endwidget %}
+{% endblock %}
+
+{% block breadcrumbs %}
+    {% import _self as self %}
+
+    {% embed molecule('breadcrumb') with {
+        embed: {
+            breadcrumbs: self.renderBreadcrumbSteps(data.category, true, data.filterPath)
+        }
+    } only %}
+        {% block breadcrumbs %}
+            {{ embed.breadcrumbs }}
+        {% endblock %}
+    {% endembed %}
+{% endblock %}
+
+{% set catalogProductListId = 'catalog-product-list' %}
+
+{% block content %}
+    {% include molecule('skip-link') with {
+        data: {
+            href: catalogProductListId,
+            text: 'global.skip-to-products' | trans,
+        },
+    } only %}
+
+    {% set catalogJsName = 'js-catalog' %}
+
+    {% include molecule('window-location-applicator', 'CatalogPage') with {
+        attributes: {
+            'form-class-name': catalogJsName ~ '__form',
+            'trigger-class-name': catalogJsName ~ '__trigger',
+        },
+    } only %}
+
+    <form method="GET" class="grid {{ catalogJsName }}__form" data-init-default-value-form>
+        {% set formFiltersClassName = 'col col--sm-12 col--lg-4 col--xl-3' %}
+        {% set formContentWrapperClassName = 'col col--sm-12 col--lg-8 col--xl-9' %}
+
+        {% block form %}
+            {% block formFilters %}
+                <div class="{{ formFiltersClassName }}">
+                    {% block filterBar %}
+                        {% block filterBarViewMode %}
+                            {% include molecule('view-mode-switch', 'CatalogPage') with {
+                                class: 'box',
+                            } only %}
+                        {% endblock %}
+
+                        {% include molecule('toggler-checkbox') with {
+                            modifiers: ['expand'],
+                            class: 'box spacing-top spacing-top--big is-hidden-lg-xl',
+                            data: {
+                                label: 'catalog.filter.show_hide_button' | trans,
+                            },
+                            attributes: {
+                                'target-class-name': 'js-catalog__filters-toggle',
+                                'class-to-toggle': 'is-hidden-sm-md',
+                                checked: true,
+                            },
+                        } only %}
+
+                        {% block filters %}
+                            {% include organism('filter-section', 'CatalogPage') with {
+                                class: 'box spacing-top spacing-top--big js-catalog__filters-toggle',
+                                data: {
+                                    facets: data.facets,
+                                    filteredFacets: data.filteredFacets,
+                                    filterPath: data.filterPath,
+                                    categories: data.categories,
+                                    category: data.category,
+                                    isEmptyCategoryFilterValueVisible: data.isEmptyCategoryFilterValueVisible,
+                                    parentJsName: catalogJsName,
+                                    numberFormatConfig: numberFormatConfig,
+                                    prepareFilterCategoriesDefined: data.prepareFilterCategoriesDefined,
+                                },
+                            } only %}
+                        {% endblock %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+
+            {% block formContentWrapper %}
+                <div class="{{ formContentWrapperClassName }}" id="{{ catalogProductListId }}">
+                    {% block formContent %}
+                        {% block formContentSort %}
+                            {% include molecule('sort', 'CatalogPage') with {
+                                class: 'box',
+                                data: {
+                                    pagination: data.pagination,
+                                    sort: data.sort,
+                                    parentJsName: catalogJsName,
+                                },
+                            } only %}
+                        {% endblock %}
+
+                        {% block formContentActiveFilters %}
+                            {% include organism('active-filter-section', 'CatalogPage') with {
+                                class: 'spacing-top spacing-top--big',
+                                data: {
+                                    facets: data.facets,
+                                    filteredFacets: data.filteredFacets
+                                },
+                            } only %}
+                        {% endblock %}
+
+                        {% block formContentPaginationTop %}
+                            {% include molecule('pagination') with {
+                                class: 'box spacing-top spacing-top--big',
+                                data: data.pagination,
+                            } only %}
+                        {% endblock %}
+
+                        {% block formContentData %}
+                            <div class="grid grid--stretch">
+                                {% if data.products %}
+                                    {% for product in data.products %}
+                                        {% widget 'CatalogPageProductWidget' args [product, data.viewMode] with {
+                                            data: {
+                                                eventRevealer: data.isAjaxHeader ? 'CART_UPDATE_EVENT' : null,
+                                            },
+                                        } only %}
+                                        {% elsewidget 'ProductWidgetPlugin' args [product, data.viewMode] only %} {# @deprecated Use CatalogPageProductWidget instead. #}
+                                        {% endwidget %}
+                                    {% endfor %}
+                                {% else %}
+                                    {% block noResults %}
+                                        <div class="col col--sm-12 text-center">{{ 'catalog.no-results' | trans }}</div>
+                                    {% endblock %}
+                                {% endif %}
+                            </div>
+                        {% endblock %}
+
+                        {% block formContentPaginationBottom %}
+                            {% include molecule('pagination') with {
+                                class: 'box',
+                                data: data.pagination
+                            } only %}
+                        {% endblock %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        {% endblock %}
+    </form>
+{% endblock %}
+
+{% block eventTracker %}
+    {% set facets = data.filteredFacets is not empty ? data.filteredFacets : data.facets %}
+    {% set events = {
+        list: events.list | merge([{
+            event: 'FILTER_CLICK',
+            name: 'click',
+            triggers: [
+                {
+                    selector: '.filter-section .filter-rating:has(.js-rating-selector__step:focus)',
+                    groupAs: {
+                        key: 'filters',
+                        toArray: true,
+                    },
+                    data: {
+                        name: {
+                            selector: 'self',
+                        },
+                        value: {
+                            selector: '.js-rating-selector__input',
+                            attribute: 'value',
+                        },
+                    },
+                },
+                {
+                    selector: '.filter-section .filter-enumeration .checkbox__container',
+                    groupAs: {
+                        key: 'filters',
+                        toArray: true,
+                    },
+                    data: {
+                        name: {
+                            selector: '.checkbox__input',
+                            attribute: 'name',
+                        },
+                        value: {
+                            selector: '.checkbox__input',
+                            attribute: 'value',
+                        },
+                    },
+                },
+                {
+                    selector: '.filter-section .filter-enumeration .radio__container',
+                    groupAs: {
+                        key: 'filters',
+                        toArray: true,
+                    },
+                    data: {
+                        name: {
+                            selector: '.radio__input',
+                            attribute: 'name',
+                        },
+                        value: {
+                            selector: '.radio__input',
+                            attribute: 'value',
+                        },
+                    },
+                },
+                {
+                    selector: '.filter-category .js-catalog__trigger',
+                    groupAs: {
+                        key: 'filters',
+                        toArray: true,
+                    },
+                    data: {
+                        name: {
+                            value: 'category'
+                        },
+                        value: {
+                            selector: 'self',
+                            attribute: 'data-name',
+                        },
+                    },
+                },
+            ],
+        }]),
+        data: events.data | merge({
+            page: 'CATALOG',
+            products: data.products | reduce((acc, product) => product.add_to_cart_sku | default
+                    ? acc | merge([{ sku: product.add_to_cart_sku }])
+                    : acc,
+                []
+            ),
+            filters: (data.facets | default([]) | reduce((acc, filter) => filter.activeValue | default
+                    ? acc | merge([{
+                        value: filter.config.name == 'category' ? data.category.name : filter.activeValue,
+                        name: filter.config.name,
+                    }])
+                    : acc,
+                []
+            )),
+        }),
+    } %}
+
+    {{ parent() }}
+{% endblock %}
+
+{% block footerScripts %}
+    {% widget 'AssetWidget' args ['catalog-footer'] only %}
+    {% endwidget %}
+
+    {{ parent() }}
+{% endblock %}

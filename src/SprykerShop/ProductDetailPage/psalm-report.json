@@ -1,0 +1,80 @@
+{
+    "error": [],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 110,
+            "line_to": 110,
+            "type": "PossiblyNullArgument",
+            "message": "Argument 1 of SprykerShop\\Yves\\ProductDetailPage\\Dependency\\Client\\ProductDetailPageToProductStorageClientInterface::isProductAbstractRestricted cannot be null, possibly null value provided",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductDetailPage/src/SprykerShop/Yves/ProductDetailPage/Controller/ProductController.php",
+            "snippet": "            ->isProductAbstractRestricted($productViewTransfer->getIdProductAbstract());",
+            "selected_text": "$productViewTransfer->getIdProductAbstract()",
+            "error_level": 3,
+            "shortcode": 78
+        },
+        {
+            "severity": "info",
+            "line_from": 132,
+            "line_to": 132,
+            "type": "PossiblyNullArgument",
+            "message": "Argument 1 of SprykerShop\\Yves\\ProductDetailPage\\Dependency\\Client\\ProductDetailPageToProductStorageClientInterface::isProductConcreteRestricted cannot be null, possibly null value provided",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductDetailPage/src/SprykerShop/Yves/ProductDetailPage/Controller/ProductController.php",
+            "snippet": "            ->isProductConcreteRestricted($productViewTransfer->getIdProductConcrete());",
+            "selected_text": "$productViewTransfer->getIdProductConcrete()",
+            "error_level": 3,
+            "shortcode": 78
+        },
+        {
+            "severity": "info",
+            "line_from": 142,
+            "line_to": 142,
+            "type": "InvalidNullableReturnType",
+            "message": "The declared return type 'string' for SprykerShop\\Yves\\ProductDetailPage\\Controller\\ProductController::getProductUrl is not nullable, but 'null|string' contains null",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductDetailPage/src/SprykerShop/Yves/ProductDetailPage/Controller/ProductController.php",
+            "snippet": "     * @return string",
+            "selected_text": "string",
+            "error_level": 5,
+            "shortcode": 144
+        },
+        {
+            "severity": "info",
+            "line_from": 147,
+            "line_to": 147,
+            "type": "NullableReturnStatement",
+            "message": "The declared return type 'string' for SprykerShop\\Yves\\ProductDetailPage\\Controller\\ProductController::getProductUrl is not nullable, but the function returns 'null|string'",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductDetailPage/src/SprykerShop/Yves/ProductDetailPage/Controller/ProductController.php",
+            "snippet": "            return $productViewTransfer->getUrl();",
+            "selected_text": "$productViewTransfer->getUrl()",
+            "error_level": 5,
+            "shortcode": 139
+        },
+        {
+            "severity": "info",
+            "line_from": 156,
+            "line_to": 156,
+            "type": "PossiblyNullArgument",
+            "message": "Argument 2 of sprintf cannot be null, possibly null value provided",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductDetailPage/src/SprykerShop/Yves/ProductDetailPage/Controller/ProductController.php",
+            "snippet": "            $productViewTransfer->getUrl(),",
+            "selected_text": "$productViewTransfer->getUrl()",
+            "error_level": 3,
+            "shortcode": 78
+        }
+    ],
+    "deprecation": [
+        {
+            "severity": "info",
+            "line_from": 43,
+            "line_to": 43,
+            "type": "DeprecatedMethod",
+            "message": "The method SprykerShop\\Yves\\ProductDetailPage\\ProductDetailPageDependencyProvider::addApplication has been marked as deprecated",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductDetailPage/src/SprykerShop/Yves/ProductDetailPage/ProductDetailPageDependencyProvider.php",
+            "snippet": "        $container = $this->addApplication($container);",
+            "selected_text": "addApplication",
+            "error_level": 2,
+            "shortcode": 1
+        }
+    ],
+    "count": 6
+}

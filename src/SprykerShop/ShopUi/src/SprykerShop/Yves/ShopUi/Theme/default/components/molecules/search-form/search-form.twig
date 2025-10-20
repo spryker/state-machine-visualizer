@@ -1,0 +1,53 @@
+{% extends model('component') %}
+
+{% define config = {
+    name: 'search-form',
+} %}
+
+{% define data = {
+    searchUrl: path('search'),
+    searchValue: app.request.get('q'),
+    byImage: false,
+} %}
+
+{% define attributes = {
+    'data-search-id': required,
+} %}
+
+{% block body %}
+    <form action="{{ data.searchUrl }}">
+        <div class="grid">
+            <div class="col col--sm-10">
+                <div class="grid">
+                    <div class="is-position-relative col col--expand">
+                        <input name="q" type="text" class="input input--expand suggest-search__input {{ config.jsName }}__input--{{ attributes['data-search-id'] }}" placeholder="{{ 'global.search' | trans }}" aria-label="{{ 'global.search' | trans }}" value="{{ data.searchValue }}" autocomplete="off">
+                    </div>
+
+                    {% if data.byImage and widgetGlobalExists('ImageSearchAiWidget') %}
+                        <div class="col col--sm-auto-width">
+                            {% widget 'ImageSearchAiWidget' only %}{% endwidget %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col col--sm-2">
+                <button type="submit" class="{{ config.name }}__submit button button--expand">
+                    {% include atom('icon') with {
+                        data: {
+                            name: 'search',
+                        },
+                    } only %}
+                </button>
+            </div>
+        </div>
+
+        {% include molecule('suggest-search') with {
+            attributes: {
+                'parent-class-name': config.name,
+                'suggestion-url': path('search/suggestion'),
+                'input-class-name': config.jsName ~ '__input--' ~ attributes['data-search-id'],
+                'input-area-label': 'global.search.hint' | trans,
+            },
+        } only %}
+    </form>
+{% endblock %}

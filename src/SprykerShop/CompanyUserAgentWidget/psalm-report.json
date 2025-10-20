@@ -1,0 +1,19 @@
+{
+    "error": [],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 57,
+            "line_to": 57,
+            "type": "PossiblyInvalidMethodCall",
+            "message": "Cannot call method on possible array<array-key, Generated\\Shared\\Transfer\\CompanyUserTransfer> variable ",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/CompanyUserAgentWidget/src/SprykerShop/Yves/CompanyUserAgentWidget/Controller/CompanyUserAutocompleteController.php",
+            "snippet": "            ->getArrayCopy();",
+            "selected_text": "getArrayCopy",
+            "error_level": 3,
+            "shortcode": 113
+        }
+    ],
+    "deprecation": [],
+    "count": 1
+}

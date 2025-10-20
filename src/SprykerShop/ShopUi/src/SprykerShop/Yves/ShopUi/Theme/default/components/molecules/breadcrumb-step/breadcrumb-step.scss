@@ -1,0 +1,25 @@
+@mixin shop-ui-breadcrumb-step($name: '.breadcrumb-step') {
+    #{$name} {
+        display: inline-block;
+
+        &__separator {
+            margin-left: 0.25rem;
+            margin-right: 0.25rem;
+            color: $setting-color-darker;
+        }
+
+        &__form {
+            display: inline-block;
+        }
+
+        &--active {
+            @include helper-font-weight(bold);
+        }
+
+        &--disabled:not(&--active) {
+            color: $setting-color-darker;
+        }
+
+        @content;
+    }
+}

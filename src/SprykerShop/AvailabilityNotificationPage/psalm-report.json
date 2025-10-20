@@ -1,0 +1,31 @@
+{
+    "error": [],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 50,
+            "line_to": 50,
+            "type": "PossiblyNullArgument",
+            "message": "Argument 1 of SprykerShop\\Yves\\AvailabilityNotificationPage\\Controller\\AvailabilityNotificationPageController::removeAvailabilityNotificationSubscriptionFromCustomer cannot be null, possibly null value provided",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/AvailabilityNotificationPage/src/SprykerShop/Yves/AvailabilityNotificationPage/Controller/AvailabilityNotificationPageController.php",
+            "snippet": "        $this->removeAvailabilityNotificationSubscriptionFromCustomer($availabilityNotificationSubscriptionResponseTransfer->getAvailabilityNotificationSubscription()->getSku());",
+            "selected_text": "$availabilityNotificationSubscriptionResponseTransfer->getAvailabilityNotificationSubscription()->getSku()",
+            "error_level": 3,
+            "shortcode": 78
+        },
+        {
+            "severity": "info",
+            "line_from": 50,
+            "line_to": 50,
+            "type": "PossiblyNullReference",
+            "message": "Cannot call method getSku on possibly null value",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/AvailabilityNotificationPage/src/SprykerShop/Yves/AvailabilityNotificationPage/Controller/AvailabilityNotificationPageController.php",
+            "snippet": "        $this->removeAvailabilityNotificationSubscriptionFromCustomer($availabilityNotificationSubscriptionResponseTransfer->getAvailabilityNotificationSubscription()->getSku());",
+            "selected_text": "getSku",
+            "error_level": 3,
+            "shortcode": 83
+        }
+    ],
+    "deprecation": [],
+    "count": 2
+}

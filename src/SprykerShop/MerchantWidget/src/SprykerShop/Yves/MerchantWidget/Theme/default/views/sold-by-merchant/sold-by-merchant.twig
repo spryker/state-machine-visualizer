@@ -1,0 +1,24 @@
+{% extends template('widget') %}
+
+{% define data = {
+    merchant: _widget.merchant,
+    locale: app.locale,
+} %}
+
+{% block template %}
+    {% if data.merchant %}
+        {% set merchantUrl = null %}
+
+        {% for urlTransfer in data.merchant.urlCollection %}
+            {% if urlTransfer.localeName == data.locale %}
+                {% set merchantUrl = urlTransfer.url %}
+            {% endif %}
+        {% endfor %}
+
+        {% block soldBy %}
+            <p>
+                {{ 'merchant.sold_by' | trans }} <a href="{{ functionExists('generatePath') ? generatePath(merchantUrl) : merchantUrl }}" target="_blank" >{{ data.merchant.name }}</a>
+            </p>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

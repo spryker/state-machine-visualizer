@@ -1,0 +1,10 @@
+{
+    "include": {
+        "spryker/transfer": "Provides transfer objects decimal property type functionality.",
+        "spryker-shop/shop-ui": "ShopUi provides basic frontend infrastructure.",
+        "spryker/twig": "Provides `executeFilterIfExists` filter functionality."
+    },
+    "include-dev": {
+        "spryker-shop/money-widget": "MoneyWidget provides moneySymbol twig method for twig files."
+    }
+}

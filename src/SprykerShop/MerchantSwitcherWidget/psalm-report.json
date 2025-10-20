@@ -1,0 +1,57 @@
+{
+    "error": [
+        {
+            "severity": "error",
+            "line_from": 92,
+            "line_to": 92,
+            "type": "InvalidReturnType",
+            "message": "The declared return type 'ArrayObject<int, Generated\\Shared\\Transfer\\MerchantSearchTransfer>' for SprykerShop\\Yves\\MerchantSwitcherWidget\\MerchantReader\\MerchantReader::getMerchantSearchTransfers is incorrect, got 'ArrayObject|array<array-key, Generated\\Shared\\Transfer\\MerchantSearchTransfer>'",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/MerchantSwitcherWidget/src/SprykerShop/Yves/MerchantSwitcherWidget/MerchantReader/MerchantReader.php",
+            "snippet": "     * @return \\ArrayObject<int, \\Generated\\Shared\\Transfer\\MerchantSearchTransfer>",
+            "selected_text": "\\ArrayObject<int, \\Generated\\Shared\\Transfer\\MerchantSearchTransfer>",
+            "error_level": 6,
+            "shortcode": 11
+        },
+        {
+            "severity": "error",
+            "line_from": 102,
+            "line_to": 103,
+            "type": "InvalidReturnStatement",
+            "message": "The inferred type 'ArrayObject|array<array-key, Generated\\Shared\\Transfer\\MerchantSearchTransfer>' does not match the declared return type 'ArrayObject<int, Generated\\Shared\\Transfer\\MerchantSearchTransfer>' for SprykerShop\\Yves\\MerchantSwitcherWidget\\MerchantReader\\MerchantReader::getMerchantSearchTransfers",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/MerchantSwitcherWidget/src/SprykerShop/Yves/MerchantSwitcherWidget/MerchantReader/MerchantReader.php",
+            "snippet": "        return $merchantSearchCollectionTransfer\n            ->getMerchants();",
+            "selected_text": "$merchantSearchCollectionTransfer\n            ->getMerchants()",
+            "error_level": 6,
+            "shortcode": 128
+        }
+    ],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 38,
+            "line_to": 38,
+            "type": "PossiblyInvalidMethodCall",
+            "message": "Cannot call method on possible array<array-key, Generated\\Shared\\Transfer\\ItemTransfer> variable ",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/MerchantSwitcherWidget/src/SprykerShop/Yves/MerchantSwitcherWidget/Plugin/CustomerPage/MerchantSwitchCartAfterCustomerAuthenticationSuccessPlugin.php",
+            "snippet": "        if ($merchantReference && $quoteTransfer->getItems()->count()) {",
+            "selected_text": "count",
+            "error_level": 3,
+            "shortcode": 113
+        }
+    ],
+    "deprecation": [
+        {
+            "severity": "info",
+            "line_from": 78,
+            "line_to": 78,
+            "type": "DeprecatedMethod",
+            "message": "The method SprykerShop\\Yves\\MerchantSwitcherWidget\\MerchantSwitcherWidgetDependencyProvider::addApplication has been marked as deprecated",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/MerchantSwitcherWidget/src/SprykerShop/Yves/MerchantSwitcherWidget/MerchantSwitcherWidgetDependencyProvider.php",
+            "snippet": "        $container = $this->addApplication($container);",
+            "selected_text": "addApplication",
+            "error_level": 2,
+            "shortcode": 1
+        }
+    ],
+    "count": 4
+}

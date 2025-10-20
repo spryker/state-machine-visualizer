@@ -1,0 +1,55 @@
+{
+    "name": "spryker-shop/product-bundle-widget",
+    "type": "library",
+    "description": "ProductBundleWidget module",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.3",
+        "spryker-shop/cart-reorder-page-extension": "^1.0.0",
+        "spryker-shop/customer-reorder-widget-extension": "^1.3.0",
+        "spryker-shop/shop-ui": "^1.28.0",
+        "spryker/kernel": "^3.30.0",
+        "spryker/product-bundle": "^4.1.0 || ^6.0.0 || ^7.0.0",
+        "spryker/symfony": "^3.0.0",
+        "spryker/transfer": "^3.27.0",
+        "spryker/twig": "^3.18.0"
+    },
+    "require-dev": {
+        "spryker-shop/cart-page": "*",
+        "spryker-shop/multi-cart-widget": "*",
+        "spryker/code-sniffer": "*",
+        "spryker/testify": "*"
+    },
+    "suggest": {
+        "spryker-shop/cart-page": "Widget plugins are available for this module.",
+        "spryker-shop/multi-cart-page": "If you want to use ProductBundleItemCounterWidgetPlugin: ^1.0.0",
+        "spryker-shop/multi-cart-widget": "Add to use bundle product widgets"
+    },
+    "autoload": {
+        "psr-4": {
+            "SprykerShop\\": "src/SprykerShop/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SprykerShopTest\\": "tests/SprykerShopTest/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "cs-check": "phpcs -p -s --standard=vendor/spryker/code-sniffer/Spryker/ruleset.xml src/ tests/",
+        "cs-fix": "phpcbf -p --standard=vendor/spryker/code-sniffer/Spryker/ruleset.xml src/ tests/"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "1.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

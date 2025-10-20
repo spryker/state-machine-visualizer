@@ -1,0 +1,19 @@
+{
+    "error": [],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 36,
+            "line_to": 36,
+            "type": "PossiblyNullPropertyAssignmentValue",
+            "message": "$this->localeName with non-nullable declared type 'string' cannot be assigned nullable type 'null|string'",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ShopTranslator/src/SprykerShop/Yves/ShopTranslator/Model/TwigTranslator.php",
+            "snippet": "        $this->localeName = $localeName;",
+            "selected_text": "$localeName",
+            "error_level": 3,
+            "shortcode": 148
+        }
+    ],
+    "deprecation": [],
+    "count": 1
+}

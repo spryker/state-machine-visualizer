@@ -1,0 +1,31 @@
+{
+    "error": [],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 57,
+            "line_to": 57,
+            "type": "PossiblyNullArgument",
+            "message": "Argument 1 of SprykerShop\\Yves\\ProductRelationWidget\\Dependency\\Client\\ProductRelationWidgetToProductRelationStorageClientInterface::findRelatedProducts cannot be null, possibly null value provided",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductRelationWidget/src/SprykerShop/Yves/ProductRelationWidget/Widget/SimilarProductsWidget.php",
+            "snippet": "            ->findRelatedProducts($productViewTransfer->getIdProductAbstract(), $this->getLocale(), $storeName);",
+            "selected_text": "$productViewTransfer->getIdProductAbstract()",
+            "error_level": 3,
+            "shortcode": 78
+        },
+        {
+            "severity": "info",
+            "line_from": 57,
+            "line_to": 57,
+            "type": "PossiblyNullArgument",
+            "message": "Argument 3 of SprykerShop\\Yves\\ProductRelationWidget\\Dependency\\Client\\ProductRelationWidgetToProductRelationStorageClientInterface::findRelatedProducts cannot be null, possibly null value provided",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ProductRelationWidget/src/SprykerShop/Yves/ProductRelationWidget/Widget/SimilarProductsWidget.php",
+            "snippet": "            ->findRelatedProducts($productViewTransfer->getIdProductAbstract(), $this->getLocale(), $storeName);",
+            "selected_text": "$storeName",
+            "error_level": 3,
+            "shortcode": 78
+        }
+    ],
+    "deprecation": [],
+    "count": 2
+}

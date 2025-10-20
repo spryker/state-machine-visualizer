@@ -1,0 +1,19 @@
+{
+    "error": [],
+    "warning": [
+        {
+            "severity": "info",
+            "line_from": 36,
+            "line_to": 36,
+            "type": "TypeDoesNotContainType",
+            "message": "\"development\" cannot be identical to \"\"",
+            "file_name": "vendor/spryker/spryker-shop/Bundles/ShopUi/src/SprykerShop/Yves/ShopUi/ShopUiConfig.php",
+            "snippet": "        return APPLICATION_ENV === 'development';",
+            "selected_text": "APPLICATION_ENV === 'development'",
+            "error_level": 4,
+            "shortcode": 56
+        }
+    ],
+    "deprecation": [],
+    "count": 1
+}
