@@ -22,12 +22,17 @@ class SearchElasticsearchConfig extends SprykerSearchElasticsearchConfig
     {
         $directories = parent::getJsonSchemaDefinitionDirectories();
 
-        if (glob(sprintf('%s/vendor/spryker/spryker/Bundles/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR), GLOB_NOSORT | GLOB_ONLYDIR)) {
-            $directories[] = sprintf('%s/vendor/spryker/spryker/Bundles/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR);
+        if (glob(sprintf('%s/src/Spryker/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR), GLOB_NOSORT | GLOB_ONLYDIR)) {
+            $directories[] = sprintf('%s/src/Spryker/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR);
         }
 
-        if (glob(sprintf('%s/vendor/spryker/spryker/Features/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR))) {
-            $directories[] = sprintf('%s/vendor/spryker/spryker/Features/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR);
+        if (glob(sprintf('%s/src/SprykerFeature/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR))) {
+            $directories[] = sprintf('%s/src/SprykerFeature/*/src/*/Shared/*/Schema/', APPLICATION_ROOT_DIR);
+        }
+
+        $applicationTransferGlobPattern = APPLICATION_SOURCE_DIR . '/Pyz/*/src/*/Shared/*/Schema/';
+        if (glob($applicationTransferGlobPattern, GLOB_NOSORT | GLOB_ONLYDIR)) {
+            $directories[] = $applicationTransferGlobPattern;
         }
 
         return $directories;

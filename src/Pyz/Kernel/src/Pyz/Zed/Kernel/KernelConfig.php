@@ -20,10 +20,10 @@ class KernelConfig extends SprykerKernelConfig
     {
         return [
             APPLICATION_VENDOR_DIR . '/spryker/*/src/*/*/',
-            APPLICATION_VENDOR_DIR . '/spryker/spryker/Bundles/*/src/*/*/',
-            APPLICATION_VENDOR_DIR . '/spryker/spryker-shop/Bundles/*/src/*/*/',
+            APPLICATION_ROOT_DIR . '/src/Spryker/*/src/*/*/',
+            APPLICATION_ROOT_DIR . '/src/SprykerShop/*/src/*/*/',
             APPLICATION_VENDOR_DIR . '/spryker-eco/*/src/*/*/',
-            APPLICATION_VENDOR_DIR . '/spryker/spryker/Features/*/src/*/*/',
+            APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/src/*/*/',
         ];
     }
 }

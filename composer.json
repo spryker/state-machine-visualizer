@@ -3,8 +3,9 @@
     "description": "Spryker Suite (internal)",
     "license": "MIT",
     "require": {
-        "spryker/spryker": "dev-master",
-        "spryker/spryker-shop": "dev-master",
+        "spryker/spryker": "dev-main",
+        "spryker/spryker-shop": "dev-main",
+        "spryker/spryker-feature": "dev-main",
         "spryker/install": "dev-master",
         "spryker/rabbit-mq": "dev-master",
         "spryker/event-behavior": "dev-master",
@@ -15,7 +16,7 @@
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
         "spryker/decimal-object": "^1.0.0",
-        "spryker/composer-merge-plugin": "dev-master",
+        "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
         "spryker/tax-app-vertex": "dev-master",
         "php": ">=8.3",
         "ext-bcmath": "*",
@@ -121,7 +122,7 @@
         "codeception/lib-innerbrowser": "^4.0.3",
         "spryker/architecture-sniffer": "dev-master",
         "spryker/development-core": "dev-master",
-        "spryker/code-sniffer": "dev-master",
+        "spryker/code-sniffer": "dev-feature/monorepo-transformation",
         "spryker/robotframework-suite-tests": "dev-master",
         "pdepend/pdepend": "dev-master as 2.11.0",
         "phpmd/phpmd": "^2.0.0",
@@ -164,11 +165,14 @@
             "Orm\\": "src/Orm/",
             "Pyz\\": "src/Pyz/",
             "SprykerConfig\\": "src/SprykerConfig/",
-            "Propel\\": "vendor/spryker/spryker/Bundles/PropelOrm/src/Spryker/Zed/PropelOrm/Business/Polyfill/"
+            "Propel\\": "src/Spryker/PropelOrm/src/Spryker/Zed/PropelOrm/Business/Polyfill/"
         },
         "psr-0": {
-            "Pimple": "vendor/spryker/spryker/Bundles/Container/src/Spryker/"
-        }
+            "Pimple": "src/Spryker/Container/src/Spryker/"
+        },
+        "classmap": [
+            "src/Pyz/*/src/Pyz/"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -218,12 +222,31 @@
     },
     "repositories": [
         {
-            "type": "git",
-            "url": "git@github.com:spryker/spryker.git"
+            "type": "path",
+            "url": "src/Spryker/",
+            "options": {
+                "symlink": true,
+                "reference": "none"
+            },
+            "canonical": true
         },
         {
-            "type": "git",
-            "url": "git@github.com:spryker/spryker-shop.git"
+            "type": "path",
+            "url": "src/SprykerShop/",
+            "options": {
+                "symlink": true,
+                "reference": "none"
+            },
+            "canonical": true
+        },
+        {
+            "type": "path",
+            "url": "src/SprykerFeature/",
+            "options": {
+                "symlink": true,
+                "reference": "none"
+            },
+            "canonical": true
         },
         {
             "type": "git",

@@ -35,8 +35,8 @@ class GlossaryConfig extends SprykerGlossaryConfig
     {
         $paths = array_merge(
             $paths,
-            glob(APPLICATION_VENDOR_DIR . '/spryker/spryker/Bundles/*/src/Spryker/*/*/Resources/glossary.yml') ?: [],
-            glob(APPLICATION_VENDOR_DIR . '/spryker/spryker/Features/*/src/SprykerFeature/*/*/Resources/glossary.yml') ?: [],
+            glob(APPLICATION_ROOT_DIR . '/src/Spryker/*/src/Spryker/*/*/Resources/glossary.yml') ?: [],
+            glob(APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/src/SprykerFeature/*/*/Resources/glossary.yml') ?: [],
         );
 
         return $paths;

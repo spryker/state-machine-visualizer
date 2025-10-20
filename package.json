@@ -8,10 +8,10 @@
         "url": "https://spryker.com/"
     },
     "workspaces": [
-        "vendor/spryker/spryker/Bundles/*",
-        "vendor/spryker/spryker/Bundles/*/assets/Zed",
-        "vendor/spryker/spryker/Features/*",
-        "vendor/spryker/spryker/Features/*/assets/Zed"
+        "src/Spryker/*",
+        "src/Spryker/*/assets/Zed",
+        "src/SprykerFeature/*",
+        "src/SprykerFeature/*/assets/Zed"
     ],
     "scripts": {
         "yves": "node ./frontend/build development",
@@ -20,8 +20,8 @@
         "yves:help": "node ./frontend/libs/command-line-parser --help",
         "yves:stylelint": "node ./frontend/libs/stylelint.mjs",
         "yves:stylelint:fix": "node ./frontend/libs/stylelint.mjs --fix",
-        "yves:lint": "eslint --no-error-on-unmatched-pattern './src/Pyz/Yves/**/Theme/**/*.{js,ts}'",
-        "yves:lint:fix": "eslint --no-error-on-unmatched-pattern --fix './src/Pyz/Yves/**/Theme/**/*.{js,ts}'",
+        "yves:lint": "eslint --no-error-on-unmatched-pattern './src/Pyz/*/src/Pyz/Yves/**/Theme/**/*.{js,ts}'",
+        "yves:lint:fix": "eslint --no-error-on-unmatched-pattern --fix './src/Pyz/*/src/Pyz/Yves/**/Theme/**/*.{js,ts}'",
         "formatter": "prettier --check '**/*.(scss|css|less|js|ts|json|html|yml|yaml|xml)'",
         "formatter:fix": "prettier --write '**/*.(scss|css|less|js|ts|json|html|yml|yaml|xml)'",
         "zed": "node ./node_modules/@spryker/oryx-for-zed/build",
@@ -82,7 +82,7 @@
         "@spryker/frontend-config.eslint": "~0.1.0",
         "@spryker/frontend-config.prettier": "~0.0.5",
         "@spryker/frontend-config.stylelint": "~0.0.6",
-        "@spryker/oryx-for-zed": "~3.5.0",
+        "@spryker/oryx-for-zed": "git+https://github.com/spryker/oryx-for-zed#feature/monorepo-transformation",
         "@types/jest": "~29.5.12",
         "@types/node": "~18.16.9",
         "@types/webpack": "~5.28.0",

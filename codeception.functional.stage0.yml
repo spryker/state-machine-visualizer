@@ -2,7 +2,7 @@ namespace: PyzTest
 actor: Tester
 
 include:
-    - vendor/spryker/spryker/Bundles/ProductPageSearch/*
+    - src/Spryker/ProductPageSearch/*
 
 paths:
     tests: tests

@@ -7,8 +7,8 @@
         All sniffs in ./Sniffs will be auto loaded
     </description>
 
-    <rule ref="../Bundles/Development/rulesetStrict.xml"/>
-    
+    <rule ref="../Spryker/Development/rulesetStrict.xml"/>
+
     <!-- Feature related sniffs here -->
     <rule ref="SlevomatCodingStandard.Commenting.UselessFunctionDocComment"/>
 

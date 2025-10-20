@@ -21,9 +21,9 @@ class TransferConfig extends SprykerTransferConfig
     protected function getCoreSourceDirectoryGlobPatterns(): array
     {
         $directoryGlobPatterns = parent::getCoreSourceDirectoryGlobPatterns();
-        $directoryGlobPatterns[] = APPLICATION_VENDOR_DIR . '/spryker/spryker/Bundles/*/src/Spryker/Shared/*/Transfer/';
-        $directoryGlobPatterns[] = APPLICATION_VENDOR_DIR . '/spryker/spryker/Features/*/src/SprykerFeature/Shared/*/Transfer/';
-        $directoryGlobPatterns[] = APPLICATION_VENDOR_DIR . '/spryker/spryker-shop/Bundles/*/src/SprykerShop/Shared/*/Transfer/';
+        $directoryGlobPatterns[] = APPLICATION_ROOT_DIR . '/src/Spryker/*/src/Spryker/Shared/*/Transfer/';
+        $directoryGlobPatterns[] = APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/src/SprykerFeature/Shared/*/Transfer/';
+        $directoryGlobPatterns[] = APPLICATION_ROOT_DIR . '/src/SprykerShop/*/src/SprykerShop/Shared/*/Transfer/';
         $directoryGlobPatterns[] = APPLICATION_VENDOR_DIR . '/spryker/rabbit-mq/src/*/Shared/*/Transfer/';
         $directoryGlobPatterns[] = APPLICATION_VENDOR_DIR . '/spryker-eco/*/src/*/Shared/*/Transfer/';
         $directoryGlobPatterns[] = APPLICATION_VENDOR_DIR . '/spryker-sdk/*/src/*/Shared/*/Transfer/';
@@ -39,8 +39,8 @@ class TransferConfig extends SprykerTransferConfig
     public function getDataBuilderSourceDirectories(): array
     {
         $globPatterns = parent::getDataBuilderSourceDirectories();
-        $globPatterns[] = APPLICATION_VENDOR_DIR . '/spryker/spryker/Bundles/*/tests/_data/';
-        $globPatterns[] = APPLICATION_VENDOR_DIR . '/spryker/spryker/Features/*/tests/_data/';
+        $globPatterns[] = APPLICATION_ROOT_DIR . '/src/Spryker/*/tests/_data/';
+        $globPatterns[] = APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/tests/_data/';
 
         return $globPatterns;
     }

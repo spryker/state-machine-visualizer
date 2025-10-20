@@ -1,1 +1,1 @@
-Translations have been moved into `src/Pyz/Zed/Translator/data`.
+Translations have been moved into `src/Pyz/Translator/src/Pyz/Zed/Translator/data`.

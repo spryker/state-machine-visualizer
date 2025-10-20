@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "618b6f4cc74564983a570d12aa90656f",
+    "content-hash": "501dfa59ef926080a7c03aa404324fac",
     "packages": [
         {
             "name": "async-aws/core",
@@ -6845,16 +6845,16 @@
         },
         {
             "name": "spryker/composer-merge-plugin",
-            "version": "dev-master",
+            "version": "dev-feature/monorepo-transformation",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/composer-merge-plugin.git",
-                "reference": "b33cc1d82fa15b3fae2b36f17b7a0ba381bf1a38"
+                "reference": "2496b53272334d705f4a3af34165d713d1173303"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/composer-merge-plugin/zipball/b33cc1d82fa15b3fae2b36f17b7a0ba381bf1a38",
-                "reference": "b33cc1d82fa15b3fae2b36f17b7a0ba381bf1a38",
+                "url": "https://api.github.com/repos/spryker/composer-merge-plugin/zipball/2496b53272334d705f4a3af34165d713d1173303",
+                "reference": "2496b53272334d705f4a3af34165d713d1173303",
                 "shasum": ""
             },
             "require": {
@@ -6864,7 +6864,6 @@
             "require-dev": {
                 "composer/composer": "^1.1.0 || ^2.0.0"
             },
-            "default-branch": true,
             "type": "composer-plugin",
             "extra": {
                 "class": "Spryker\\Composer\\Plugin\\MergePlugin",
@@ -6890,9 +6889,9 @@
             "description": "Composer plugin to merge multiple autoload and autoload-dev from composer.json files",
             "support": {
                 "issues": "https://github.com/spryker/composer-merge-plugin/issues",
-                "source": "https://github.com/spryker/composer-merge-plugin/tree/master"
+                "source": "https://github.com/spryker/composer-merge-plugin/tree/feature/monorepo-transformation"
             },
-            "time": "2025-09-19T12:12:39+00:00"
+            "time": "2025-10-14T13:55:06+00:00"
         },
         {
             "name": "spryker/decimal-object",
@@ -7312,17 +7311,15 @@
         },
         {
             "name": "spryker/spryker",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "git@github.com:spryker/spryker.git",
-                "reference": "7fc889e50449dc0b2491aba0431cc9510051e113"
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "src/Spryker"
             },
             "require": {
                 "php": ">=8.3"
             },
             "replace": {
-                "spryker-feature/self-service-portal": "*",
                 "spryker/acl": "*",
                 "spryker/acl-data-import": "*",
                 "spryker/acl-entity": "*",
@@ -8452,12 +8449,11 @@
                 "phpstan/phpdoc-parser": "^1.33",
                 "spryker/code-sniffer": "dev-master"
             },
-            "default-branch": true,
             "bin": [
-                "Bundles/Console/bin/console",
-                "Bundles/Console/bin/yves",
-                "Bundles/Console/bin/glue",
-                "Bundles/Development/bin/phpstorm-command-line-tools.sh",
+                "Console/bin/console",
+                "Console/bin/yves",
+                "Console/bin/glue",
+                "Development/bin/phpstorm-command-line-tools.sh",
                 ".local-ci/bin/local-ci"
             ],
             "type": "library",
@@ -8470,15 +8466,49 @@
                 "proprietary"
             ],
             "description": "Spryker Framework",
-            "time": "2025-10-20T10:20:39+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "spryker/spryker-feature",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "src/SprykerFeature"
+            },
+            "require": {
+                "php": ">=8.3"
+            },
+            "replace": {
+                "spryker-feature/self-service-portal": "*"
+            },
+            "require-dev": {
+                "phpstan/phpdoc-parser": "^1.33",
+                "spryker/code-sniffer": "dev-master"
+            },
+            "type": "library",
+            "scripts": {
+                "cs-check": [
+                    "phpcs"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Spryker Framework",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "spryker/spryker-shop",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "git@github.com:spryker/spryker-shop.git",
-                "reference": "ac468bf0655cf6dc95629e3a2f55525cd0368943"
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "src/SprykerShop"
             },
             "require": {
                 "php": ">=8.3"
@@ -8675,13 +8705,15 @@
                 "spryker/code-sniffer": "dev-master",
                 "spryker/spryker": "dev-master"
             },
-            "default-branch": true,
             "type": "library",
             "license": [
                 "proprietary"
             ],
             "description": "Spryker Shop page and widget modules",
-            "time": "2025-10-20T08:45:49+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "spryker/synchronization-behavior",
@@ -19690,16 +19722,16 @@
         },
         {
             "name": "spryker/code-sniffer",
-            "version": "dev-master",
+            "version": "dev-feature/monorepo-transformation",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/code-sniffer.git",
-                "reference": "7d9301ca80f2f0bab30a86a413aebd37c26e4e08"
+                "reference": "fbe09c42d428aae3f25ca04d5f3652399c662396"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/code-sniffer/zipball/7d9301ca80f2f0bab30a86a413aebd37c26e4e08",
-                "reference": "7d9301ca80f2f0bab30a86a413aebd37c26e4e08",
+                "url": "https://api.github.com/repos/spryker/code-sniffer/zipball/fbe09c42d428aae3f25ca04d5f3652399c662396",
+                "reference": "fbe09c42d428aae3f25ca04d5f3652399c662396",
                 "shasum": ""
             },
             "require": {
@@ -19712,7 +19744,6 @@
                 "phpstan/phpstan": "^1.11.0",
                 "phpunit/phpunit": "^9.5"
             },
-            "default-branch": true,
             "bin": [
                 "bin/tokenize"
             ],
@@ -19746,7 +19777,7 @@
                 "issues": "https://github.com/spryker/code-sniffer/issues",
                 "source": "https://github.com/spryker/code-sniffer"
             },
-            "time": "2025-10-14T07:45:26+00:00"
+            "time": "2025-10-20T14:18:03+00:00"
         },
         {
             "name": "spryker/commerce-k6-performance-tests",
@@ -20473,28 +20504,28 @@
         },
         {
             "name": "webmozart/assert",
-            "version": "1.11.0",
+            "version": "1.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webmozarts/assert.git",
-                "reference": "11cb2199493b2f8a3b53e7f19068fc6aac760991"
+                "reference": "541057574806f942c94662b817a50f63f7345360"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webmozarts/assert/zipball/11cb2199493b2f8a3b53e7f19068fc6aac760991",
-                "reference": "11cb2199493b2f8a3b53e7f19068fc6aac760991",
+                "url": "https://api.github.com/repos/webmozarts/assert/zipball/541057574806f942c94662b817a50f63f7345360",
+                "reference": "541057574806f942c94662b817a50f63f7345360",
                 "shasum": ""
             },
             "require": {
                 "ext-ctype": "*",
+                "ext-date": "*",
+                "ext-filter": "*",
                 "php": "^7.2 || ^8.0"
             },
-            "conflict": {
-                "phpstan/phpstan": "<0.12.20",
-                "vimeo/psalm": "<4.6.1 || 4.6.2"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^8.5.13"
+            "suggest": {
+                "ext-intl": "",
+                "ext-simplexml": "",
+                "ext-spl": ""
             },
             "type": "library",
             "extra": {
@@ -20525,9 +20556,9 @@
             ],
             "support": {
                 "issues": "https://github.com/webmozarts/assert/issues",
-                "source": "https://github.com/webmozarts/assert/tree/1.11.0"
+                "source": "https://github.com/webmozarts/assert/tree/1.12.0"
             },
-            "time": "2022-06-03T18:03:27+00:00"
+            "time": "2025-10-20T12:43:39+00:00"
         }
     ],
     "aliases": [
@@ -20571,6 +20602,7 @@
         "spryker/robotframework-suite-tests": 20,
         "spryker/silexphp": 20,
         "spryker/spryker": 20,
+        "spryker/spryker-feature": 20,
         "spryker/spryker-shop": 20,
         "spryker/synchronization-behavior": 20,
         "spryker/tax-app-vertex": 20,

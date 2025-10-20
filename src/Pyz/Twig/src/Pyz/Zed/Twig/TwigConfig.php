@@ -24,7 +24,7 @@ class TwigConfig extends SprykerTwigConfig
     {
         $paths = parent::addCoreTemplatePaths($paths);
         $paths[] = $this->getBundlesDirectory() . '/%2$s/src/Spryker/Zed/%1$s/Presentation/';
-        $paths[] = '/data/vendor/spryker/spryker/Features/%2$s/src/SprykerFeature/Zed/%1$s/Presentation/';
+        $paths[] = '/data/src/SprykerFeature/%2$s/src/SprykerFeature/Zed/%1$s/Presentation/';
 
         return $paths;
     }
@@ -37,9 +37,9 @@ class TwigConfig extends SprykerTwigConfig
     public function getZedDirectoryPathPatterns(): array
     {
         $directories = array_merge(
-            glob('vendor/spryker/spryker/Bundles/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
-            glob('vendor/spryker/spryker/Features/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
-            glob('vendor/spryker/spryker-shop/Bundles/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
+            glob('src/Spryker/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
+            glob('src/SprykerFeature/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
+            glob('src/SprykerShop/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
         );
 
         $directories = array_merge(

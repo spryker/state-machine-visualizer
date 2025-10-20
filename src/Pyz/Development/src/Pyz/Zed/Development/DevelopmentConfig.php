@@ -21,8 +21,9 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
      * @var array<string>
      */
     protected const INTERNAL_NAMESPACES_TO_PATH_MAPPING = [
-        self::NAMESPACE_SPRYKER => APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'vendor/spryker/spryker/Bundles/',
-        self::NAMESPACE_SPRYKER_SHOP => APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'vendor/spryker/spryker-shop/Bundles/',
+        self::NAMESPACE_SPRYKER => APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'src/Spryker/',
+        self::NAMESPACE_SPRYKER_SHOP => APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'src/SprykerShop/',
+        self::NAMESPACE_SPRYKER_FEATURE => APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'src/SprykerFeature/',
     ];
 
     /**
@@ -35,8 +36,8 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
     public function getIdeAutoCompletionSourceDirectoryGlobPatterns(): array
     {
         $globPatterns = parent::getIdeAutoCompletionSourceDirectoryGlobPatterns();
-        $globPatterns[APPLICATION_VENDOR_DIR . '/spryker/spryker/Bundles/*/src/'] = 'Spryker/*/';
-        $globPatterns[APPLICATION_VENDOR_DIR . '/spryker/spryker/Features/*/src/'] = 'SprykerFeature/*/';
+        $globPatterns[APPLICATION_ROOT_DIR . '/src/Spryker/*/src/'] = 'Spryker/*/';
+        $globPatterns[APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/src/'] = 'SprykerFeature/*/';
 
         return $globPatterns;
     }
@@ -48,7 +49,7 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
      */
     public function getPathToCore(): string
     {
-        return $this->getPathToRoot() . 'vendor/spryker/spryker/Bundles/';
+        return $this->getPathToRoot() . 'src/Spryker/';
     }
 
     /**
@@ -58,7 +59,7 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
      */
     public function getPathToFeature(): string
     {
-        return $this->getPathToRoot() . 'vendor/spryker/spryker/Features/';
+        return $this->getPathToRoot() . 'src/SprykerFeature/';
     }
 
     /**
@@ -68,7 +69,7 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
      */
     public function getPathToShop(): string
     {
-        return $this->getPathToRoot() . 'vendor/spryker/spryker-shop/Bundles/';
+        return $this->getPathToRoot() . 'src/SprykerShop/';
     }
 
     /**
@@ -93,7 +94,7 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
 
         if (array_key_exists($namespace, $this->getPathsToInternalNamespace())) {
             $mergedInternalNamespacesToPathMapping = static::INTERNAL_NAMESPACES_TO_PATH_MAPPING + parent::INTERNAL_NAMESPACES_TO_PATH_MAPPING;
-            $mergedInternalNamespacesToPathMapping[self::NAMESPACE_SPRYKER_FEATURE] = APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'vendor/spryker/spryker/Features/';
+            $mergedInternalNamespacesToPathMapping[self::NAMESPACE_SPRYKER_FEATURE] = APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'src/SprykerFeature/';
 
             return $mergedInternalNamespacesToPathMapping[$namespace];
         }
@@ -110,7 +111,7 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
         $sprykerNamespacePath = $pathToSprykerRoot ? [static::NAMESPACE_SPRYKER => $pathToSprykerRoot] : [];
 
         $pathsToInternalNamespace = $sprykerNamespacePath + static::INTERNAL_NAMESPACES_TO_PATH_MAPPING + parent::INTERNAL_NAMESPACES_TO_PATH_MAPPING;
-        $pathsToInternalNamespace[self::NAMESPACE_SPRYKER_FEATURE] = APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'vendor/spryker/spryker/Features/';
+        $pathsToInternalNamespace[self::NAMESPACE_SPRYKER_FEATURE] = APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'src/SprykerFeature/';
 
         return $pathsToInternalNamespace;
     }

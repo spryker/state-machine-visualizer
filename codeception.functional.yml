@@ -3,7 +3,7 @@ actor: Tester
 
 include:
     - tests/PyzTest/Zed/*
-    - vendor/spryker/spryker/Bundles/[A-Qa-q]*/*
+    - src/Spryker/[A-Qa-q]*/*
 
 paths:
     tests: tests

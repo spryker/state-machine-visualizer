@@ -124,6 +124,9 @@ jobs:
                     echo "vendor/bin/phpmd src/ text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2" && vendor/bin/phpmd src/ text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2 # 10s
                     echo "vendor/bin/console code:sniff:style" && vendor/bin/console code:sniff:style # 35s
 
+            -   name: Check touched modules
+                run: bash ci_check_touched_modules.sh
+
             -   name: Setup Node.js
                 uses: actions/setup-node@v5
                 with:
@@ -427,7 +430,7 @@ jobs:
                     path: |
                         logs/*.log
                         tests/**/_output/**/*
-                        vendor/spryker/spryker/Bundles/**/tests/_output/*
+                        src/Spryker/**/tests/_output/*
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications

@@ -16,7 +16,7 @@ coverage:
     xdebug_session: 'PHPSTORM'
     whitelist:
         include:
-            - '../../../../vendor/spryker/spryker-shop/Bundles/CheckoutPage/src/*.php'
+            - '../../../../src/SprykerShop/CheckoutPage/src/*.php'
 
 suites:
     Controller:

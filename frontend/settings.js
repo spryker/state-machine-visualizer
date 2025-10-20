@@ -20,25 +20,25 @@ const globalSettings = {
         namespaceConfig: './config/Yves/frontend-build-config.json',
 
         // sprykerShop core folders
-        core: './vendor/spryker/spryker-shop/Bundles',
+        core: './src/SprykerShop',
 
         // spryker core folders
-        sprykerCore: './vendor/spryker/spryker/Bundles',
+        sprykerCore: './src/Spryker',
 
         // eco folders
         eco: './vendor/spryker-eco',
 
         // features folders
-        features: './vendor/spryker/spryker/Features',
+        features: './src/SprykerFeatures',
 
         // project folders
-        project: './src/Pyz/Yves',
+        project: './src/Pyz/*/src/Pyz/Yves',
 
         // paths for icon sprite
         iconSprite: {
             sources: [
-                './src/Pyz/Yves/ShopUi/Theme/default/components/atoms/icon-sprite/icon-sprite.twig',
-                './vendor/spryker/spryker-shop/Bundles/ShopUi/src/SprykerShop/Yves/ShopUi/Theme/default/components/atoms/icon-sprite/icon-sprite.twig',
+                './src/Pyz/ShopUi/src/Pyz/Yves/ShopUi/Theme/default/components/atoms/icon-sprite/icon-sprite.twig',
+                './src/SprykerShop/ShopUi/src/SprykerShop/Yves/ShopUi/Theme/default/components/atoms/icon-sprite/icon-sprite.twig',
             ],
             target: './frontend/assets/global/default/icons/sprite.svg',
         },
