@@ -74,9 +74,9 @@ class TwigConfig extends SprykerTwigConfig
     {
         $themeNameDefault = $this->getSharedConfig()->getYvesThemeNameDefault();
 
-        $bundleDirectories = glob(APPLICATION_VENDOR_DIR . '/*/*/Bundles/*/src/*/Yves/*/Theme/' . $themeNameDefault, GLOB_NOSORT | GLOB_ONLYDIR) ?: [];
-        $featuresDirectories = glob(APPLICATION_VENDOR_DIR . '/*/*/Features/*/src/*/Yves/*/Theme/' . $themeNameDefault, GLOB_NOSORT | GLOB_ONLYDIR) ?: [];
+        $sharedDirectories = glob(APPLICATION_SOURCE_DIR . '/*/*/src/*/Shared/*/Theme/' . $themeNameDefault, GLOB_NOSORT | GLOB_ONLYDIR) ?: [];
+        $yvesDirectories = glob(APPLICATION_SOURCE_DIR . '/*/*/src/*/Yves/*/Theme/' . $themeNameDefault, GLOB_NOSORT | GLOB_ONLYDIR) ?: [];
 
-        return array_merge($bundleDirectories, $featuresDirectories);
+        return array_merge($sharedDirectories, $yvesDirectories);
     }
 }
