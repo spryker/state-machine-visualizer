@@ -121,7 +121,7 @@
         "codeception/codeception": "~5.2.2",
         "codeception/lib-innerbrowser": "^4.0.3",
         "spryker/architecture-sniffer": "dev-master",
-        "spryker/development-core": "dev-master",
+        "spryker/development-core": "dev-feature/monorepo-transformation",
         "spryker/code-sniffer": "dev-feature/monorepo-transformation",
         "spryker/robotframework-suite-tests": "dev-master",
         "pdepend/pdepend": "dev-master as 2.11.0",

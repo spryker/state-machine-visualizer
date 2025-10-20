@@ -6,7 +6,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace SprykerCi;
+namespace .local-ci\src;
 
 use Generated\Shared\Transfer\ModuleTransfer;
 

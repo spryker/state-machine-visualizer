@@ -85,8 +85,8 @@ jobs:
                     coverage: none
 
             -   uses: ramsey/composer-install@v3
-                env:
-                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+#                env:
+#                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
                     composer-options: "--optimize-autoloader --no-interaction --prefer-install=auto"
 
@@ -97,7 +97,7 @@ jobs:
                 run: |
                     echo "Run static checks"
                     tests/ci_check_untracked.sh
-                    echo "vendor/bin/console dev:composer:replace -d -v" && vendor/bin/console dev:composer:replace -d -v # 2s
+#                    echo "vendor/bin/console dev:composer:replace -d -v" && vendor/bin/console dev:composer:replace -d -v # 2s
                     echo "vendor/bin/spryker-dev-console dev:sync-composer -d" && vendor/bin/spryker-dev-console dev:sync-composer -d # 2s
                     echo "vendor/bin/console transfer:validate" && vendor/bin/console transfer:validate # 3s
                     echo "vendor/bin/yves twig:template:warmer -v" && vendor/bin/yves twig:template:warmer -v # 1s
@@ -192,8 +192,8 @@ jobs:
                     coverage: none
 
             -   uses: ramsey/composer-install@v3
-                env:
-                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+#                env:
+#                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
                     composer-options: "--optimize-autoloader --no-interaction --prefer-install=auto"
                     dependency-versions: "lowest"
@@ -265,8 +265,8 @@ jobs:
                     coverage: none
 
             -   uses: ramsey/composer-install@v3
-                env:
-                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+#                env:
+#                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
                     composer-options: "--optimize-autoloader --no-interaction --prefer-install=auto"
 

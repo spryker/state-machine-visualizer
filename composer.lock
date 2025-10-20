@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "501dfa59ef926080a7c03aa404324fac",
+    "content-hash": "5331d17294cf251e5b05a961220ec114",
     "packages": [
         {
             "name": "async-aws/core",
@@ -19813,11 +19813,11 @@
         },
         {
             "name": "spryker/development-core",
-            "version": "dev-master",
+            "version": "dev-feature/monorepo-transformation",
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/development-core.git",
-                "reference": "60124f0c7dd591d6455c44b6d8b6fe7b76b29638"
+                "reference": "4e93b45064e7f6e4977224fb9ce0e11a547c3fbd"
             },
             "require": {
                 "composer/semver": "^1.0.0 || ^2.0.0 || ^3.0.0",
@@ -19841,7 +19841,6 @@
                 "spryker/code-sniffer": "dev-master",
                 "spryker/testify": "^3.56.0"
             },
-            "default-branch": true,
             "bin": [
                 "bin/spryker-dev-console"
             ],
@@ -19882,7 +19881,7 @@
                 "proprietary"
             ],
             "description": "DevelopmentCore module",
-            "time": "2025-10-02T12:19:57+00:00"
+            "time": "2025-10-20T19:16:37+00:00"
         },
         {
             "name": "spryker/docker-chromedriver",
