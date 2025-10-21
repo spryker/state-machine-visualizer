@@ -16,7 +16,7 @@ class DynamicEntityConfig extends SprykerDynamicEntityConfig
     /**
      * @var string
      */
-    protected const CONFIGURATION_FILE_PATH = '%s/src/Pyz/Zed/DynamicEntity/data/installer/configuration.json';
+    protected const CONFIGURATION_FILE_PATH = '%s/src/Pyz/DynamicEntity/src/Pyz/Zed/DynamicEntity/data/installer/configuration.json';
 
     /**
      * @return string

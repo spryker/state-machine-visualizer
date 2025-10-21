@@ -90,7 +90,7 @@ jobs:
                     path: |
                         logs/*.log
                         tests/**/_output/**/*
-                        vendor/spryker/spryker/Bundles/**/tests/_output/*
+                        src/Spryker/**/tests/_output/*
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications

@@ -20,10 +20,20 @@ class PropelConfig extends SprykerPropelConfig
      */
     public function getCorePropelSchemaPathPatterns(): array
     {
-        $nonsplitDirectories = [APPLICATION_VENDOR_DIR . '/spryker/spryker/Bundles/*/src/*/Zed/*/Persistence/Propel/Schema/'];
-        $nonsplitDirectories[] = APPLICATION_VENDOR_DIR . '/spryker/spryker/Features/*/src/*/Zed/*/Persistence/Propel/Schema/';
+        $nonsplitDirectories = [APPLICATION_ROOT_DIR . '/src/Spryker/*/src/*/Zed/*/Persistence/Propel/Schema/'];
+        $nonsplitDirectories[] = APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/src/*/Zed/*/Persistence/Propel/Schema/';
 
         return array_merge(parent::getCorePropelSchemaPathPatterns(), $nonsplitDirectories);
+    }
+
+    /**
+     * @api
+     *
+     * @return array<string>
+     */
+    public function getProjectPropelSchemaPathPatterns(): array
+    {
+        return [APPLICATION_SOURCE_DIR . '/Pyz/*/src/Pyz/Zed/*/Persistence/Propel/Schema/'];
     }
 
     /**

@@ -2,7 +2,7 @@ namespace: PyzTest
 actor: Tester
 
 include:
-    - vendor/spryker/spryker/Bundles/SalesOrderThreshold/*
+    - src/Spryker/SalesOrderThreshold/*
 
 paths:
     tests: tests

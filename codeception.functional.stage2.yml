@@ -2,9 +2,9 @@ namespace: PyzTest
 actor: Tester
 
 include:
-    - vendor/spryker/spryker/Bundles/SearchElasticsearch/tests/SprykerTest/Client/*
-    - vendor/spryker/spryker/Bundles/SearchElasticsearch/tests/SprykerTest/Zed/*
-    - vendor/spryker/spryker/Bundles/SearchElasticsearch/tests/SprykerTest/Shared/*
+    - src/Spryker/SearchElasticsearch/tests/SprykerTest/Client/*
+    - src/Spryker/SearchElasticsearch/tests/SprykerTest/Zed/*
+    - src/Spryker/SearchElasticsearch/tests/SprykerTest/Shared/*
 
 paths:
     tests: tests

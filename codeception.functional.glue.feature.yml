@@ -2,7 +2,7 @@ namespace: PyzTest
 actor: Tester
 
 include:
-    - vendor/spryker/spryker/Features/*/*/SprykerFeatureTest/Glue/
+    - src/SprykerFeature/*/*/SprykerFeatureTest/Glue/
 
 paths:
     tests: tests

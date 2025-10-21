@@ -3,60 +3,38 @@
     "compilerOptions": {
         "target": "ES2022",
         "paths": {
-            "@mp/agent-dashboard-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/AgentDashboardMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/agent-security-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/AgentSecurityMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/comment-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/CommentMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/dashboard-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/DashboardMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/data-import-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/DataImportMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/dummy-merchant-portal-gui": ["vendor/spryker/spryker/Bundles/DummyMerchantPortalGui/mp.public-api.ts"],
-            "@mp/gui-table": ["vendor/spryker/spryker/Bundles/GuiTable/mp.public-api.ts"],
-            "@mp/merchant-app-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/MerchantAppMerchantPortalGui/mp.public-api.ts"
-            ],
+            "@mp/agent-dashboard-merchant-portal-gui": ["src/Spryker/AgentDashboardMerchantPortalGui/mp.public-api.ts"],
+            "@mp/agent-security-merchant-portal-gui": ["src/Spryker/AgentSecurityMerchantPortalGui/mp.public-api.ts"],
+            "@mp/comment-merchant-portal-gui": ["src/Spryker/CommentMerchantPortalGui/mp.public-api.ts"],
+            "@mp/dashboard-merchant-portal-gui": ["src/Spryker/DashboardMerchantPortalGui/mp.public-api.ts"],
+            "@mp/data-import-merchant-portal-gui": ["src/Spryker/DataImportMerchantPortalGui/mp.public-api.ts"],
+            "@mp/dummy-merchant-portal-gui": ["src/Spryker/DummyMerchantPortalGui/mp.public-api.ts"],
+            "@mp/gui-table": ["src/Spryker/GuiTable/mp.public-api.ts"],
+            "@mp/merchant-app-merchant-portal-gui": ["src/Spryker/MerchantAppMerchantPortalGui/mp.public-api.ts"],
             "@mp/merchant-profile-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/MerchantProfileMerchantPortalGui/mp.public-api.ts"
+                "src/Spryker/MerchantProfileMerchantPortalGui/mp.public-api.ts"
             ],
             "@mp/merchant-relation-request-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/MerchantRelationRequestMerchantPortalGui/mp.public-api.ts"
+                "src/Spryker/MerchantRelationRequestMerchantPortalGui/mp.public-api.ts"
             ],
             "@mp/merchant-relationship-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/MerchantRelationshipMerchantPortalGui/mp.public-api.ts"
+                "src/Spryker/MerchantRelationshipMerchantPortalGui/mp.public-api.ts"
             ],
-            "@mp/multi-factor-auth-merchant-portal": [
-                "vendor/spryker/spryker/Bundles/MultiFactorAuthMerchantPortal/mp.public-api.ts"
-            ],
-            "@mp/product-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/ProductMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/product-offer-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/ProductOfferMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/sales-merchant-portal-gui": ["vendor/spryker/spryker/Bundles/SalesMerchantPortalGui/mp.public-api.ts"],
-            "@mp/security-merchant-portal-gui": [
-                "vendor/spryker/spryker/Bundles/SecurityMerchantPortalGui/mp.public-api.ts"
-            ],
-            "@mp/user-merchant-portal-gui": ["vendor/spryker/spryker/Bundles/UserMerchantPortalGui/mp.public-api.ts"],
-            "@mp/zed-ui": ["vendor/spryker/spryker/Bundles/ZedUi/mp.public-api.ts"],
-            "@mp/polyfills": [
-                "./vendor/spryker/spryker/Bundles/ZedUi/src/Spryker/Zed/ZedUi/Presentation/Components/mp.polyfills.ts"
-            ]
+            "@mp/multi-factor-auth-merchant-portal": ["src/Spryker/MultiFactorAuthMerchantPortal/mp.public-api.ts"],
+            "@mp/product-merchant-portal-gui": ["src/Spryker/ProductMerchantPortalGui/mp.public-api.ts"],
+            "@mp/product-offer-merchant-portal-gui": ["src/Spryker/ProductOfferMerchantPortalGui/mp.public-api.ts"],
+            "@mp/sales-merchant-portal-gui": ["src/Spryker/SalesMerchantPortalGui/mp.public-api.ts"],
+            "@mp/security-merchant-portal-gui": ["src/Spryker/SecurityMerchantPortalGui/mp.public-api.ts"],
+            "@mp/user-merchant-portal-gui": ["src/Spryker/UserMerchantPortalGui/mp.public-api.ts"],
+            "@mp/zed-ui": ["src/Spryker/ZedUi/mp.public-api.ts"],
+            "@mp/polyfills": ["./src/Spryker/ZedUi/src/Spryker/Zed/ZedUi/Presentation/Components/mp.polyfills.ts"]
         }
     },
     "include": [
-        "src/Pyz/Zed/ZedUi/Presentation/Components/main.ts",
-        "src/Pyz/Zed/ZedUi/Presentation/Components/polyfills.ts",
-        "src/Pyz/Zed/ZedUi/Presentation/Components/environments/environment.prod.ts",
-        "vendor/spryker/spryker/Bundles/*/src/Spryker/Zed/*/Presentation/Components/entry.ts",
-        "src/Pyz/Zed/*/Presentation/Components/entry.ts"
+        "src/Pyz/ZedUi/src/Pyz/Zed/ZedUi/Presentation/Components/main.ts",
+        "src/Pyz/ZedUi/src/Pyz/Zed/ZedUi/Presentation/Components/polyfills.ts",
+        "src/Pyz/ZedUi/src/Pyz/Zed/ZedUi/Presentation/Components/environments/environment.prod.ts",
+        "src/Spryker/*/src/Spryker/Zed/*/Presentation/Components/entry.ts",
+        "src/Pyz/*/src/Pyz/Zed/*/Presentation/Components/entry.ts"
     ]
 }

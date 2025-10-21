@@ -97,7 +97,7 @@ jobs:
                 run: |
                     echo "Run static checks"
                     tests/ci_check_untracked.sh
-                    echo "vendor/bin/console dev:composer:replace -d -v" && vendor/bin/console dev:composer:replace -d -v # 2s
+#                    echo "vendor/bin/console dev:composer:replace -d -v" && vendor/bin/console dev:composer:replace -d -v # 2s
                     echo "vendor/bin/spryker-dev-console dev:sync-composer -d" && vendor/bin/spryker-dev-console dev:sync-composer -d # 2s
                     echo "vendor/bin/console transfer:validate" && vendor/bin/console transfer:validate # 3s
                     echo "vendor/bin/yves twig:template:warmer -v" && vendor/bin/yves twig:template:warmer -v # 1s
@@ -123,6 +123,9 @@ jobs:
                     echo "vendor/bin/codecept build" && vendor/bin/codecept build --quiet # 4s
                     echo "vendor/bin/phpmd src/ text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2" && vendor/bin/phpmd src/ text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2 # 10s
                     echo "vendor/bin/console code:sniff:style" && vendor/bin/console code:sniff:style # 35s
+
+            -   name: Check touched modules
+                run: bash ci_check_touched_modules.sh
 
             -   name: Setup Node.js
                 uses: actions/setup-node@v5
@@ -427,7 +430,7 @@ jobs:
                     path: |
                         logs/*.log
                         tests/**/_output/**/*
-                        vendor/spryker/spryker/Bundles/**/tests/_output/*
+                        src/Spryker/**/tests/_output/*
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications

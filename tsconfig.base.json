@@ -20,15 +20,15 @@
         "rootDir": ".",
         "paths": {
             "*": ["*"],
-            "ShopUi/*": ["./vendor/spryker/spryker-shop/Bundles/ShopUi/src/SprykerShop/Yves/ShopUi/Theme/default/*"]
+            "ShopUi/*": ["./src/SprykerShop/ShopUi/src/SprykerShop/Yves/ShopUi/Theme/default/*"]
         }
     },
     "include": [
-        "./vendor/spryker/spryker/**/*",
-        "./vendor/spryker/spryker-shop/**/*",
+        "./src/Spryker/**/*",
+        "./src/SprykerShop/**/*",
         "./vendor/spryker-eco/**/*",
-        "./src/Pyz/Yves/**/*",
-        "./src/Pyz/Zed/**/*"
+        "./src/Pyz/*/src/Pyz/Yves/**/*",
+        "./src/Pyz/*/src/Pyz/Zed/**/*"
     ],
     "exclude": ["**/node_modules/**", "**/*.spec.ts", "**/*.test.ts", "public", "dist", "**/dist/**"]
 }

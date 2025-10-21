@@ -1,0 +1,28 @@
+{
+    "name": "spryker/spryker-feature",
+    "version": "dev-main",
+    "description": "Spryker Framework",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "spryker/code-sniffer": "dev-master",
+        "phpstan/phpdoc-parser": "^1.33"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "use-include-path": true,
+        "process-timeout": 1200,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "cs-check": "phpcs"
+    },
+    "replace": {
+        "spryker-feature/self-service-portal": "*"
+    }
+}
