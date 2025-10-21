@@ -1,5 +1,6 @@
 {
     "name": "spryker/spryker-shop",
+    "version": "dev-main",
     "description": "Spryker Shop page and widget modules",
     "license": "proprietary",
     "require": {

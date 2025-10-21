@@ -1,5 +1,6 @@
 {
     "name": "spryker/spryker",
+    "version": "dev-main",
     "description": "Spryker Framework",
     "license": "proprietary",
     "require": {

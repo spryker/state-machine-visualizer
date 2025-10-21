@@ -226,7 +226,10 @@
             "url": "src/Spryker/",
             "options": {
                 "symlink": true,
-                "reference": "none"
+                "reference": "none",
+                "versions": {
+                    "spryker/spryker": "dev-main"
+                }
             },
             "canonical": true
         },
@@ -235,7 +238,10 @@
             "url": "src/SprykerShop/",
             "options": {
                 "symlink": true,
-                "reference": "none"
+                "reference": "none",
+                "versions": {
+                    "spryker/spryker-shop": "dev-main"
+                }
             },
             "canonical": true
         },
@@ -244,7 +250,10 @@
             "url": "src/SprykerFeature/",
             "options": {
                 "symlink": true,
-                "reference": "none"
+                "reference": "none",
+                "versions": {
+                    "spryker/spryker-feature": "dev-main"
+                }
             },
             "canonical": true
         },
