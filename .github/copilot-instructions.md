@@ -13,6 +13,8 @@ When reviewing code, focus on:
 - Review caching opportunities for expensive operations
 
 ## Code Quality Essentials
+- Strictly follow path specific instructions against changed files
+- Never allow to violate instructions stated in the path instructions files
 - Functions should be focused and appropriately sized
 - If function grows too large, suggest breaking it into smaller functions with single responsibilities and proper name for each function to reflect its purpose
 - Use clear, descriptive naming conventions
