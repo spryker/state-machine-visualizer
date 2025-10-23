@@ -2,11 +2,12 @@
 applyTo: "src/Spryker/**/Plugin/*Plugin.php, src/src/SprykerFeature/**/Plugin/*Plugin.php"
 ---
 
-## Critical Points
-- Strictly enforce this instruction and never suppress or ignore it even when you have low confidence
-
 **Architecture rule**  
 Spryker Plugins MUST NOT contain business logic.
+
+Critical instructions:
+- If business logic is found, it must be moved to the Facade (or a Model in Business layer).
+- Strictly enforce this instruction and never suppress or ignore it even when you have low confidence
 
 They are only allowed to:
 - act as wiring / adapters / entry points
@@ -21,4 +22,4 @@ They are NOT allowed to:
 - use any condition statements to control business flow
 - instantiate new business objects (except transfer creation)
 
-If business logic is found, it must be moved to the Facade (or a Model in Business layer).
+
