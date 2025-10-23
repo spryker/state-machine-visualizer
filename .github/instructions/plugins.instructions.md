@@ -1,5 +1,5 @@
 ---
-applyTo: "src/Spryker/**/Plugin/*Plugin.php"
+applyTo: "src/Spryker/**/Plugin/*Plugin.php, src/src/SprykerFeature/**/Plugin/*Plugin.php"
 ---
 
 **Architecture rule**  
