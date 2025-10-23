@@ -13,7 +13,7 @@ When reviewing code, focus on:
 - Review caching opportunities for expensive operations
 
 ## Code Quality Essentials
-- Strictly follow path specific instructions against changed files
+- Whenever you detect path specific instructions files (e.g., .github/instructions/plugins.instructions.md), strictly enforce the instruction defined within them and never suppress or ignore them even when you have low confidence
 - Never allow to violate instructions stated in the path instructions files
 - Functions should be focused and appropriately sized
 - If function grows too large, suggest breaking it into smaller functions with single responsibilities and proper name for each function to reflect its purpose

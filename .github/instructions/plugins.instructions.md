@@ -2,6 +2,9 @@
 applyTo: "src/Spryker/**/Plugin/*Plugin.php, src/src/SprykerFeature/**/Plugin/*Plugin.php"
 ---
 
+## Critical Points
+- Strictly enforce this instruction and never suppress or ignore it even when you have low confidence
+
 **Architecture rule**  
 Spryker Plugins MUST NOT contain business logic.
 
