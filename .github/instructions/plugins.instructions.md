@@ -10,16 +10,16 @@ Critical instructions:
 - Strictly enforce this instruction and never suppress or ignore it even when you have low confidence
 
 They are only allowed to:
-- act as wiring / adapters / entry points
-- receive data and forward it to the Facade or Class in Business layer
-- transform method signatures
-- call the Facade for execution
+- Act as wiring / adapters / entry points
+- Receive data and forward it to the Facade or Class in Business layer
+- Transform method signatures
+- Call the Facade for execution
 
 They are NOT allowed to:
-- perform calculations or validations
-- call repositories or entities directly
-- contain domain decision logic
-- use any condition statements to control business flow
-- instantiate new business objects (except transfer creation)
+- Perform calculations or validations
+- Call repositories or entities directly
+- Contain domain decision logic
+- Use any condition statements to control business flow
+- Instantiate new business objects (except transfer creation)
 
 

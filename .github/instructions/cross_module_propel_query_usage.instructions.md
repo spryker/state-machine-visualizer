@@ -11,11 +11,11 @@ Critical instructions:
 - Missing or incorrect module annotations MUST be fixed before continuing.
 
 They are only allowed to:
-- join or reference tables defined in other modules if annotated via @module
-- clarify ownership of each foreign table used within the query
-- document all participating external modules for auditing and dependency visibility
+- Join or reference tables defined in other modules if annotated via @module
+- Clarify ownership of each foreign table used within the query
+- Document all participating external modules for auditing and dependency visibility
 
 They are NOT allowed to:
-- implicitly rely on foreign tables without declaring the @module
-- hide cross-module dependencies
-- bypass module boundaries without @module in the PHPDoc block
+- Implicitly rely on foreign tables without declaring the @module
+- Hide cross-module dependencies
+- Bypass module boundaries without @module in the PHPDoc block
