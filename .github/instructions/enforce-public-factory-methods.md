@@ -20,4 +20,4 @@ They are NOT allowed to:
 
 WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
  - Rule justification [RFC](https://spryker.atlassian.net/wiki/spaces/RFC/pages/135102465/INTEGRATED+RFC+Public+methods+in+Core+Factories)
- - Rule in [public documentation](https://spryker.atlassian.net/wiki/spaces/RFC/pages/135102465/INTEGRATED+RFC+Public+methods+in+Core+Factories)
+ - Rule in [public documentation](https://docs.spryker.com/docs/dg/dev/architecture/architectural-convention.html#factory)
