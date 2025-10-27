@@ -1,5 +1,5 @@
 ---
-applyTo: "src/Spryker/**/Plugin/*Plugin.php, src/src/SprykerFeature/**/Plugin/*Plugin.php"
+applyTo: "src/Spryker/**/Plugin/**/*Plugin.php, src/SprykerFeature/**/Plugin/**/*Plugin.php, src/SprykerShop/**/Plugin/**/*Plugin.php"
 ---
 
 **Architecture rule**  
@@ -22,4 +22,8 @@ They are NOT allowed to:
 - Use any condition statements to control business flow
 - Instantiate new business objects (except transfer creation)
 
-
+WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
+- Improves maintainability: Centralizing logic avoids duplication and scattered domain decisions across multiple executors.
+- Supports reusability: Logic in Facades/Business layer can be reused by multiple Plugins or other consumers.
+- Reduces coupling: Prevents Plugins from directly accessing repositories or entities, keeping the domain layer encapsulated.
+- Aligns with Spryker best practices: Keeps Plugins simple, predictable, and focused on integration rather than decision-making.

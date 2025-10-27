@@ -1,5 +1,5 @@
 ---
-applyTo: "src/Spryker/**/Persistence/*Repository.php"
+applyTo: "src/Spryker/**/Persistence/*Repository.php, src/SprykerShop/**/Persistence/*Repository.php, src/SprykerFeature/**/Persistence/*Repository.php"
 ---
 
 **Architecture rule**
@@ -19,3 +19,7 @@ They are NOT allowed to:
 - Implicitly rely on foreign tables without declaring the @module
 - Hide cross-module dependencies
 - Bypass module boundaries without @module in the PHPDoc block
+
+WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
+ - Rule justification [RFC](https://spryker.atlassian.net/wiki/spaces/RFC/pages/258015310/INTEGRATED+RFC+Cross+module+Propel+query+usage)
+ - Rule in [public documentation](https://docs.spryker.com/docs/dg/dev/architecture/architectural-convention.html#query-object)
