@@ -113,6 +113,8 @@ public/Acp/*
 
 # GitHub Copilot
 /.github/copilot-*.md
+!.github/instructions/*.instructions.md
+!.github/copilot-instructions.md
 
 # Generated icon sprite
 /frontend/assets/global/default/icons/sprite.svg
