@@ -6,6 +6,16 @@ const { findComponentEntryPoints, findComponentStyles, findAppEntryPoint } = req
 const { getAliasList } = require('../libs/alias');
 const { getAssetsConfig } = require('../libs/assets-configurator');
 
+let cleanDirsEnabled = false;
+let cleanDirs = false;
+
+try {
+    cleanDirs = require('../libs/clean-dirs');
+    cleanDirsEnabled = true;
+} catch (e) {
+    console.info('clean dirs is disabled', e);
+}
+
 let isImagesOptimizationEnabled = false;
 let imagesOptimization = null;
 
@@ -38,6 +48,14 @@ const getConfiguration = async (appSettings) => {
                 sourcePath: appSettings.paths.iconSprite.sources.map((src) => join(process.cwd(), src)),
                 targetPath: join(process.cwd(), appSettings.paths.iconSprite.target),
             });
+        } catch (error) {
+            console.error('Error extracting icon sprites:', error);
+        }
+    }
+
+    if(cleanDirsEnabled) {
+        try {
+            cleanDirs([appSettings.paths.public, appSettings.paths.publicStatic]);
         } catch (error) {
             console.error('Error extracting icon sprites:', error);
         }
