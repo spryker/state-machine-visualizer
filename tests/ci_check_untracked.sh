@@ -1,17 +1,26 @@
 #!/usr/bin/env bash
 
-cd vendor/spryker/spryker
+cd src/Spryker
 if [ -z "$(git add -n -A)" ] ; then
-    echo "no untracked files in spryker/spryker, all good" ;
+    echo "no untracked files in src/Spryker, all good" ;
 else
     git add -n -A
     exit 1
 fi
 cd -
 
-cd vendor/spryker/spryker-shop
+cd src/SprykerShop
 if [ -z "$(git add -n -A)" ] ; then
-    echo "no untracked files in spryker/spryker-shop, all good" ;
+    echo "no untracked files in src/SprykerShop, all good" ;
+else
+    git add -n -A
+    exit 1
+fi
+cd -
+
+cd src/SprykerFeature
+if [ -z "$(git add -n -A)" ] ; then
+    echo "no untracked files in src/SprykerFeature, all good" ;
 else
     git add -n -A
     exit 1

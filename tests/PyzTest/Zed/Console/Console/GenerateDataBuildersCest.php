@@ -31,7 +31,7 @@ class GenerateDataBuildersCest
     public function dataBuilder(ConsoleConsoleTester $i): void
     {
         $i->runSprykerCommand('transfer:databuilder:generate -vvv');
-        $i->seeInShellOutput('CustomerBuilder.php was generated');
-        $i->seeFileFound(codecept_data_dir() . 'cli_sandbox/src/Generated/Shared/DataBuilder/CustomerBuilder.php');
+        $i->seeInShellOutput('ModuleBuilder.php was generated');
+        $i->seeFileFound(codecept_data_dir() . 'cli_sandbox/src/Generated/Shared/DataBuilder/ModuleBuilder.php');
     }
 }

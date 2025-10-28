@@ -23,8 +23,7 @@
         "Console/bin/console",
         "Console/bin/yves",
         "Console/bin/glue",
-        "Development/bin/phpstorm-command-line-tools.sh",
-        ".local-ci/bin/local-ci"
+        "Development/bin/phpstorm-command-line-tools.sh"
     ],
     "scripts": {
         "cs-check": "phpcs"

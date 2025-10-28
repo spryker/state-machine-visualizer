@@ -8,13 +8,14 @@
 namespace Spryker\Client\ProductConfigurationShoppingList\Plugin\ShoppingList;
 
 use Generated\Shared\Transfer\ProductViewTransfer;
+use Spryker\Client\Kernel\AbstractPlugin;
 use Spryker\Client\ProductStorageExtension\Dependency\Plugin\ProductViewExpanderPluginInterface;
 
 /**
  * @method \Spryker\Client\ProductConfigurationShoppingList\ProductConfigurationShoppingListClientInterface getClient()
  * @method \Spryker\Client\ProductConfigurationShoppingList\ProductConfigurationShoppingListFactory getFactory()
  */
-class ProductConfigurationShoppingListProductAvailabilityExpanderPlugin implements ProductViewExpanderPluginInterface
+class ProductConfigurationShoppingListProductAvailabilityExpanderPlugin extends AbstractPlugin implements ProductViewExpanderPluginInterface
 {
     /**
      * {@inheritDoc}

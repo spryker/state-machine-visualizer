@@ -22,7 +22,7 @@ image:
 
 composer:
     mode: '--no-dev --quiet'
-    autoload: '-a -o'
+    autoload: '-o'
 
 regions:
     EU:
@@ -128,12 +128,12 @@ services:
             username: 'spryker'
             password: 'secret'
     session:
-        engine: valkey
+        engine: redis
     key_value_store:
-        engine: valkey
+        engine: redis
     search:
         engine: elastic
-        version: 6.8
+        version: '6.8'
     mail_catcher:
         engine: mailpit
 
@@ -151,5 +151,3 @@ docker:
 
     mount:
         native:
-            platforms:
-                - linux

@@ -24,7 +24,7 @@ image:
         npm: 9
 
 composer:
-    mode: '--no-dev --quiet'
+    mode: '--no-dev --quiet -o'
     autoload: '-a -o'
 
 regions:
@@ -148,9 +148,9 @@ services:
             username: 'spryker'
             password: 'secret'
     session:
-        engine: valkey
+        engine: redis
     key_value_store:
-        engine: valkey
+        engine: redis
     search:
         engine: elastic
         version: '6.8'

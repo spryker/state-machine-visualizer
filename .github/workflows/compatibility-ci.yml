@@ -57,7 +57,8 @@ jobs:
 
             -   name: Run docker
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    composer require "ruflin/elastica:^6.2.0"  --with-dependencies  --prefer-lowest --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto --ignore-platform-reqs
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.dynamic-store-off.prefer-lowest.php83.es6.yml
                     docker/sdk up -t
                     docker/sdk cli composer dump-autoload -o -a --apcu
@@ -131,7 +132,7 @@ jobs:
 
             -   name: Install Project
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.dynamic-store-off.php83.robot.yml
                     docker/sdk up
                     docker/sdk cli composer dump-autoload -o -a --apcu
@@ -172,8 +173,8 @@ jobs:
                     aws configure set default.s3.max_queue_size 6000
                     aws configure set default.s3.multipart_threshold 36MB
                     aws configure set default.s3.multipart_chunksize 16MB
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
-                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
+                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
                     echo "You must have VPN access to AWS (Spryker-Internal account)"
 
             -   name: Slack Notification for failed job
@@ -211,18 +212,20 @@ jobs:
                     tools: composer:v2
                     coverage: none
 
-            -   name: Install Composer dependencies (prefer-lowest)
-                run: |
-                    composer config github-oauth.github.com ${{ env.GITHUB_TOKEN }}
-                    composer update --prefer-lowest --optimize-autoloader --no-interaction --prefer-install=auto
-                    composer require --dev dereuromark/composer-prefer-lowest:dev-master --with-all-dependencies
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
+                    dependency-versions: "lowest"
 
             -   name: Run docker
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    composer require "ruflin/elastica:^6.2.0"  --with-dependencies  --prefer-lowest --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto --ignore-platform-reqs
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.functional.postgres.dynamic-store-off.prefer-lowest.php83.es6.yml
                     docker/sdk up -t
-                    docker/sdk cli composer dump-autoload -o -a --apcu
+                    docker/sdk cli composer dump-autoload -o --apcu
 
             -   name: Run Functional Tests
                 if: >
@@ -291,7 +294,7 @@ jobs:
             -   name: Install Project
                 continue-on-error: false
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.api.dynamic-store-off.php83.postgres.robot.yml
                     docker/sdk up
                     docker/sdk cli composer dump-autoload -o -a --apcu
@@ -307,8 +310,8 @@ jobs:
                     aws configure set default.s3.max_queue_size 6000
                     aws configure set default.s3.multipart_threshold 36MB
                     aws configure set default.s3.multipart_chunksize 16MB
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
-                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/suite-nonsplit/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
+                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/suite/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
                     echo "You must have VPN access to AWS (Spryker-Internal account)"
 
             -   name: Slack Notification for failed job
@@ -375,8 +378,8 @@ jobs:
                 continue-on-error: true
                 if: always() && steps.core_tests.outcome == 'failure'
                 run: |
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/ --recursive
-                    echo "Check the Cypress screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"'
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/ --recursive
+                    echo "Check the Cypress screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"'
                     echo "You must have VPN access to AWS (Spryker-Internal account)"
 
             -   name: Run Tests (SSP)
@@ -391,7 +394,7 @@ jobs:
             -   name: Upload SSP artifacts
                 if: always() && steps.ssp_tests.outcome == 'failure'
                 run: |
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/ --recursive
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/ --recursive
 
             -   name: Output test results
                 if: always()
@@ -403,10 +406,10 @@ jobs:
                     echo "SSP tests result: ${SSP}"
 
                     if [[ "${CORE}" == "failure" ]]; then
-                        echo "❌ 'Core' tests failed. Check screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"
+                        echo "❌ 'Core' tests failed. Check screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"
                     fi
                     if [[ "${SSP}" == "failure" ]]; then
-                        echo "❌ 'SSP' tests failed. Check  screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/&showversions=false"
+                        echo "❌ 'SSP' tests failed. Check  screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/&showversions=false"
                     fi
 
                     if [[ "${CORE}" == "failure" || "${SSP}" == "failure" ]]; then

@@ -21,6 +21,7 @@ class TransferConfig extends SprykerTransferConfig
     protected function getCoreSourceDirectoryGlobPatterns(): array
     {
         $directoryGlobPatterns = parent::getCoreSourceDirectoryGlobPatterns();
+        $directoryGlobPatterns[] = APPLICATION_ROOT_DIR . '/src/Pyz/*/src/Pyz/Shared/*/Transfer/';
         $directoryGlobPatterns[] = APPLICATION_ROOT_DIR . '/src/Spryker/*/src/Spryker/Shared/*/Transfer/';
         $directoryGlobPatterns[] = APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/src/SprykerFeature/Shared/*/Transfer/';
         $directoryGlobPatterns[] = APPLICATION_ROOT_DIR . '/src/SprykerShop/*/src/SprykerShop/Shared/*/Transfer/';

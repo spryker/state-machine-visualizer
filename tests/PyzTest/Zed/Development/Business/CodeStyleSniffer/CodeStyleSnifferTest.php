@@ -72,7 +72,7 @@ class CodeStyleSnifferTest extends Unit
     public function testCheckCodeStyleRunsCommandInProjectModule(): void
     {
         $options = ['ignore' => 'vendor/'] + $this->defaultOptions;
-        $pathToApplicationRoot = rtrim(APPLICATION_ROOT_DIR) . '/src/Pyz/Zed/Development/';
+        $pathToApplicationRoot = rtrim(APPLICATION_ROOT_DIR) . '/src/Pyz/Development/src/Pyz/Zed/Development/';
         $codeStyleSnifferMock = $this->getCodeStyleSnifferMock($pathToApplicationRoot, $options);
 
         $codeStyleSnifferMock->checkCodeStyle('Development', $options);

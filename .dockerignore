@@ -5,6 +5,7 @@ node_modules
 /vendor
 /data
 !/data/import
+!/data/.ci
 !/data/export
 .unison*
 .docker-sync

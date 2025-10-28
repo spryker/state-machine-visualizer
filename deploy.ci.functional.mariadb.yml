@@ -19,7 +19,7 @@ image:
 
 composer:
     mode: '--no-dev --quiet'
-    autoload: '-a -o'
+    autoload: '-o'
 
 regions:
     EU:

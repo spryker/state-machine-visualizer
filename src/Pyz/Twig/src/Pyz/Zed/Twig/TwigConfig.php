@@ -22,9 +22,13 @@ class TwigConfig extends SprykerTwigConfig
      */
     protected function addCoreTemplatePaths(array $paths): array
     {
-        $paths = parent::addCoreTemplatePaths($paths);
         $paths[] = $this->getBundlesDirectory() . '/%2$s/src/Spryker/Zed/%1$s/Presentation/';
-        $paths[] = '/data/src/SprykerFeature/%2$s/src/SprykerFeature/Zed/%1$s/Presentation/';
+        $paths[] = APPLICATION_SOURCE_DIR . '/SprykerFeature/%2$s/src/SprykerFeature/Zed/%1$s/Presentation/';
+        $namespaces = $this->getCoreNamespaces();
+
+        foreach (array_diff($namespaces, ['SprykerFeature', 'SprykerShop']) as $namespace) {
+            $paths[] = rtrim(APPLICATION_VENDOR_DIR, '/') . '/*/*/src/' . $namespace . '/Zed/%s/Presentation/';
+        }
 
         return $paths;
     }
@@ -37,9 +41,10 @@ class TwigConfig extends SprykerTwigConfig
     public function getZedDirectoryPathPatterns(): array
     {
         $directories = array_merge(
-            glob('src/Spryker/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
-            glob('src/SprykerFeature/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
-            glob('src/SprykerShop/*/src/*/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
+            glob('src/Pyz/*/src/Pyz/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
+            glob('src/Spryker/*/src/Spryker/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
+            glob('src/SprykerFeature/*/src/SprykerFeature/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
+            glob('src/SprykerShop/*/src/SprykerShop/Zed/*/Presentation', GLOB_NOSORT | GLOB_ONLYDIR) ?: [],
         );
 
         $directories = array_merge(
@@ -74,6 +79,6 @@ class TwigConfig extends SprykerTwigConfig
     {
         $themeNameDefault = $this->getSharedConfig()->getYvesThemeNameDefault();
 
-        return glob(APPLICATION_SOURCE_DIR . '/*/*/src/*/Yves/*/Theme/' . $themeNameDefault, GLOB_NOSORT | GLOB_ONLYDIR) ?: [];
+        return glob(APPLICATION_SOURCE_DIR . '/Pyz/*/src/Pyz/Yves/*/Theme/' . $themeNameDefault, GLOB_NOSORT | GLOB_ONLYDIR) ?: [];
     }
 }
