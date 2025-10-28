@@ -358,12 +358,10 @@ jobs:
                 if: always()
 
     php-84-mariadb-acceptance-alpine:
-        name: "[run-ui-ci] Codeception / Acceptance & API"
+        name: "Codeception / Acceptance & API"
         needs: [standard-validation, js-validation]
         if: >
-            contains(github.event.pull_request.labels.*.name, 'run-ui-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-api-ci')
+            github.event_name == 'pull_request'
             || github.ref == 'refs/heads/master'
         runs-on: ubuntu-latest
         env:
@@ -411,10 +409,6 @@ jobs:
             -   name: Run Presentation Tests for changed modules
                 id: presentation-tests
                 if: >
-                    (contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
-                    ||
-                    contains(github.event.pull_request.labels.*.name, 'run-functional-ci'))
-                    &&
                     github.ref != 'refs/heads/master'
                 run: |
                     docker/sdk testing codecept run -c codeception.acceptance.project.yml
@@ -445,12 +439,11 @@ jobs:
                 if: always()
 
     php-84-mariadb-functional-alpine:
-        name: "[run-functional-ci] Codeception / Functional Tests"
+        name: "Codeception / Functional Tests"
         needs: [standard-validation]
         if: >
-            contains(github.event.pull_request.labels.*.name, 'run-functional-ci')
+            github.event_name == 'pull_request'
             || contains(github.event.pull_request.labels.*.name, 'run-ssp-latest-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
             || github.ref == 'refs/heads/master'
         runs-on: ubuntu-latest
         env:
@@ -500,10 +493,6 @@ jobs:
 
             -   name: Run Functional Tests for project and changed modules
                 if: >
-                      (contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
-                      ||
-                      contains(github.event.pull_request.labels.*.name, 'run-functional-ci'))
-                      &&
                       github.ref != 'refs/heads/master'
                 run: |
                     docker/sdk testing codecept run -c codeception.functional.project.yml
@@ -518,7 +507,8 @@ jobs:
         needs: [standard-validation, js-validation]
         runs-on: ubuntu-latest
         if: >
-            github.ref == 'refs/heads/master'
+            github.event_name == 'pull_request'
+            || github.ref == 'refs/heads/master'
         env:
             PROGRESS_TYPE: plain
             SPRYKER_PLATFORM_IMAGE: spryker/php:8.4
@@ -552,11 +542,10 @@ jobs:
                 if: always()
 
     docker-alpine-php-84-mariadb-robot-api:
-        name: "[run-api-ci] Robot / API"
+        name: "Robot / API"
         needs: [standard-validation]
         if: >
-            contains(github.event.pull_request.labels.*.name, 'run-api-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
+            github.event_name == 'pull_request'
             || github.ref == 'refs/heads/master'
         runs-on: ubuntu-latest
         env:
@@ -634,11 +623,10 @@ jobs:
                 if: always()
 
     docker-alpine-php-84-mariadb-robot-ui:
-        name: "[run-ui-ci] Robot / UI"
+        name: "Robot / UI"
         needs: [standard-validation, js-validation]
         if: >
-            contains(github.event.pull_request.labels.*.name, 'run-ui-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
+            github.event_name == 'pull_request'
             || github.ref == 'refs/heads/master'
         runs-on: ubuntu-latest
         env:
@@ -746,11 +734,10 @@ jobs:
                 if: always()
 
     docker-alpine-php-84-mariadb-cypress:
-        name: "[run-ui-ci] Cypress / UI"
+        name: "Cypress / UI"
         needs: [standard-validation, js-validation]
         if: >
-            contains(github.event.pull_request.labels.*.name, 'run-ui-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
+            github.event_name == 'pull_request'
             || contains(github.event.pull_request.labels.*.name, 'run-ssp-latest-ci')
             || github.ref == 'refs/heads/master'
         runs-on: ubuntu-latest
@@ -810,11 +797,7 @@ jobs:
                 id: core_tests_context
                 continue-on-error: true
                 if: >
-                    (
-                        contains(github.event.pull_request.labels.*.name, 'run-latest-ci')
-                        || contains(github.event.pull_request.labels.*.name, 'run-ui-ci')
-                    )
-                    && github.ref != 'refs/heads/master'
+                    github.ref != 'refs/heads/master'
                 run: |
                     tests/spryker-ci.sh CypressSuite all
 
