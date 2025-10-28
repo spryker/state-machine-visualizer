@@ -14,6 +14,17 @@ Core PRs
 {Relevant changes for project level go here. Those will be copied to the release log for suite if necessary.}
 
 ###### CI Notice
-Tests do **not** run automatically on every PR.
-To trigger the required test suites, please add the appropriate label(s) to your PR.
-For the full list of labels and their associated tests, see our Confluence page: [CI Test Labels & Triggers](https://spryker.atlassian.net/wiki/spaces/Framework/pages/4715216905/Using+PR+labels+to+control+CI+runs+for+project+repositories)
+The following test suites run **automatically** on every PR:
+- Standard Validation (PHP 8.4)
+- Standard Validation / Prefer Lowest (PHP 8.3)
+- NPM Validation
+- Codeception / Acceptance & API
+- Codeception / Functional Tests
+- Frontend & Assets in production mode
+- Robot / API
+- Robot / UI
+- Cypress / UI
+
+**Additional test suites** can be triggered by adding labels:
+- `run-phpstan-core-ci` - Runs PHPStan Core Validation
+- `run-ssp-latest-ci` - Runs additional SSP tests in Functional and Cypress suites
