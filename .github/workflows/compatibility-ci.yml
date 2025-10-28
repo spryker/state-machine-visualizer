@@ -184,7 +184,6 @@ jobs:
     php-83-postgres-functional-debian-prefer-lowest-dynamic-store-off:
         if: >
             contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci')
             || github.ref == 'refs/heads/master'
         name: "[run-compatibility-ci] PHP 8.3 / PostgreSQL / Functional / Debian / Prefer Lowest / Dynamic Store OFF"
         runs-on: ubuntu-latest
@@ -241,8 +240,7 @@ jobs:
 
             -   name: Run Functional Tests (SSP)
                 if: >
-                    contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci')
-                    || github.ref == 'refs/heads/master'
+                    github.ref == 'refs/heads/master'
                 run: |
                     docker/sdk testing codecept run --no-ansi -c codeception.functional.feature.yml
 
@@ -321,7 +319,7 @@ jobs:
     docker-debian-php-83-postgresql-cypress-dynamic-store-off:
         if: >
             (github.event_name == 'pull_request'
-            && (contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci') || contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci'))
+            && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
             ) || github.event_name == 'schedule'
         name: "[run-compatibility-ci] PHP 8.3 / Debian /  PostgreSql / Cypress / Dynamic Store OFF"
         runs-on: ubuntu-latest
@@ -386,8 +384,7 @@ jobs:
                 id: ssp_tests
                 continue-on-error: true
                 if: >
-                    contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci')
-                    || github.ref == 'refs/heads/master'
+                    github.ref == 'refs/heads/master'
                 run: |
                     docker/sdk exec --env "ENV_REPOSITORY_ID=suite" cypress-tests npm run cy:ci:ssp
 
@@ -418,6 +415,71 @@ jobs:
                     echo "All tests passed."
                     exit 0
                     fi
+
+            -   name: Slack Notification for failed job
+                uses: ./.github/actions/job-slack-notifications
+                if: always()
+
+    phpstan-validation:
+        if: >
+            (github.event_name == 'pull_request'
+            && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
+            ) || github.event_name == 'schedule'
+        name: "PHPStan Core Validation"
+        runs-on: ubuntu-latest
+        env:
+            APPLICATION_ENV: ci.mysql
+            SPRYKER_CURRENT_REGION: EU
+            SPRYKER_DYNAMIC_STORE_MODE: true
+
+        steps:
+            -   uses: actions/checkout@v4
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.4'
+                    extensions: mbstring, intl, pdo_mysql, redis, grpc, protobuf, opentelemetry
+                    tools: composer:v2
+                    coverage: none
+
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--optimize-autoloader --no-interaction --prefer-install=auto"
+
+            -   name: Setup PHPStan prerequisites
+                run: |
+                    echo "Setup PHPStan prerequisites"
+                    vendor/bin/console transfer:generate
+                    vendor/bin/console search:setup:source-map
+                    vendor/bin/console propel:schema:copy
+                    vendor/bin/console propel:model:build
+                    vendor/bin/console transfer:entity:generate
+                    vendor/bin/console dev:ide-auto-completion:generate
+                    composer dump-autoload -o -a --apcu
+
+            -   name: Run PHPStan (spryker/spryker [1/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 0,275
+
+            -   name: Run PHPStan (spryker/spryker [2/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 275,275
+
+            -   name: Run PHPStan (spryker/spryker [3/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 550,150
+
+            -   name: Run PHPStan (spryker/spryker [4/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 700,300
+
+            -   name: Run PHPStan (spryker/spryker [5/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 1000
+
+            -   name: Run PHPStan (spryker/spryker feature)
+                run: vendor/bin/console --no-ansi code:phpstan -m SprykerFeature.all -v
+
+            -   name: Run PHPStan (spryker/spryker-shop)
+                run: vendor/bin/console --no-ansi code:phpstan -m SprykerShop.all -v
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
