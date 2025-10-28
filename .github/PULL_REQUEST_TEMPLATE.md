@@ -28,3 +28,10 @@ The following test suites run **automatically** on every PR:
 **Additional test suites** can be triggered by adding labels:
 - `run-phpstan-core-ci` - Runs PHPStan Core Validation
 - `run-ssp-latest-ci` - Runs additional SSP tests in Functional and Cypress suites
+- `run-compatibility-ci` - Runs compatibility tests (PHP 8.3 / PostgreSQL / Debian / Prefer Lowest / Dynamic Store OFF):
+  - Codeception / Acceptance & API
+  - Codeception / Functional Tests
+  - Robot / API
+  - Robot / UI
+  - Cypress / UI
+- `run-ssp-compatibility-ci` - Runs SSP compatibility tests in Functional and Cypress suites (PHP 8.3 / PostgreSQL)
