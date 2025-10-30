@@ -9,4 +9,4 @@ module.exports = function cleanDirs(dirs) {
         fs.rmSync(dir, { recursive: true, force: true });
         console.log(`🧹 Cleaned: ${dir}`);
     }
-}
+};
