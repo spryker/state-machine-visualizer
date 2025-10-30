@@ -29,7 +29,7 @@ const globalSettings = {
         eco: './vendor/spryker-eco',
 
         // features folders
-        features: './src/SprykerFeatures',
+        features: './src/SprykerFeature',
 
         // project folders
         project: './src/Pyz/*/src/Pyz/Yves',
