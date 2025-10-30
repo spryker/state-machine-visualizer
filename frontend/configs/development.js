@@ -57,7 +57,7 @@ const getConfiguration = async (appSettings) => {
         try {
             cleanDirs([appSettings.paths.public, appSettings.paths.publicStatic]);
         } catch (error) {
-            console.error('Error extracting icon sprites:', error);
+            console.error('Error: Unable to remove files.', error);
         }
     }
 
