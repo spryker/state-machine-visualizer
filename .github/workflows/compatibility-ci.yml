@@ -421,10 +421,7 @@ jobs:
                 if: always()
 
     phpstan-validation:
-        if: >
-            (github.event_name == 'pull_request'
-            && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
-            ) || github.event_name == 'schedule'
+        if: github.event_name == 'schedule'
         name: "PHPStan Core Validation"
         runs-on: ubuntu-latest
         env:
