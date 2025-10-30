@@ -5,16 +5,7 @@ const filePathFilter = require('@jsdevtools/file-path-filter');
 const { findComponentEntryPoints, findComponentStyles, findAppEntryPoint } = require('../libs/finder');
 const { getAliasList } = require('../libs/alias');
 const { getAssetsConfig } = require('../libs/assets-configurator');
-
-let cleanDirsEnabled = false;
-let cleanDirs = false;
-
-try {
-    cleanDirs = require('../libs/clean-dirs');
-    cleanDirsEnabled = true;
-} catch (e) {
-    console.info('clean dirs is disabled', e);
-}
+const cleanDirs = require('../libs/clean-dirs');
 
 let isImagesOptimizationEnabled = false;
 let imagesOptimization = null;
@@ -53,12 +44,10 @@ const getConfiguration = async (appSettings) => {
         }
     }
 
-    if(cleanDirsEnabled) {
-        try {
-            cleanDirs([appSettings.paths.public, appSettings.paths.publicStatic]);
-        } catch (error) {
-            console.error('Error: Unable to remove files.', error);
-        }
+    try {
+        cleanDirs([appSettings.paths.public, appSettings.paths.publicStatic]);
+    } catch (error) {
+        console.error('Error: Unable to remove files.', error);
     }
 
     const vendorTs = await findAppEntryPoint(appSettings.find.shopUiEntryPoints, './vendor.ts');
