@@ -26,7 +26,7 @@ image:
 
 composer:
     mode: '--quiet'
-    autoload: '-o'
+    autoload: '-o -a'
 
 regions:
     EU:

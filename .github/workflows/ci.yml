@@ -63,6 +63,44 @@ jobs:
                 uses: ./.github/actions/job-slack-notifications
                 if: always()
 
+    js-validation:
+        name: "NPM validation"
+        runs-on: ubuntu-latest
+
+        steps:
+            -   uses: actions/checkout@v4
+
+            -   name: Setup Node.js
+                uses: actions/setup-node@v5
+                with:
+                    node-version: '18'
+                    cache: 'npm'
+
+            -   name: Install NPM packages
+                run: npm ci # 19s
+
+            -   name: Front-end Formatter
+                run: npm run formatter # 7s
+
+            -   name: Style lint
+                run: npm run yves:stylelint # 1s
+
+            -   name: ES lint
+                run: npm run yves:lint # 14s
+
+            -   name: Front-end MP Style lint
+                run: npm run mp:stylelint # 0.5s
+
+            -   name: Front-end MP Lint
+                run: npm run mp:lint # 6s
+
+            -   name: Front-end MP Unit Tests
+                run: npm run mp:test # 1.5s
+
+            -   name: Slack Notification for failed job
+                uses: ./.github/actions/job-slack-notifications
+                if: always()
+
     standard-validation:
         name: "Standard Validation / PHP 8.4"
         runs-on: ubuntu-latest
@@ -71,6 +109,7 @@ jobs:
             PROJECT: suite-nonsplit
             SPRYKER_CURRENT_REGION: EU
             SPRYKER_DYNAMIC_STORE_MODE: true
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
 
         steps:
             -   uses: actions/checkout@v4
@@ -89,7 +128,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--optimize-autoloader --no-interaction --prefer-install=auto"
+                    composer-options: "-q --optimize-autoloader --no-interaction --prefer-install=auto"
 
             -   name: Run Evaluator
                 run: vendor/bin/evaluator evaluate --path=src/Pyz --exclude-checkers=SPRYKER_DEV_PACKAGES_CHECKER,MINIMUM_ALLOWED_SHOP_VERSION --format=compact  # 6.5s
@@ -139,10 +178,11 @@ jobs:
 #                    speccy lint src/Generated/GlueStorefront/Specification/spryker_storefront_api.schema.yml --rules=default --skip openapi-tags
 #                    speccy lint src/Generated/GlueBackend/Specification/spryker_backend_api.schema.yml --rules=default --skip openapi-tags
 
-            -   name: Run PHP 8.4 specific validations
+            -   name: Check touched modules
                 run: |
                     tests/spryker-ci.sh Transfer all
                     tests/spryker-ci.sh Architecture all
+                    tests/spryker-ci.sh CodeSniffer all
 
             -   name: Run PHPStan (spryker/spryker [1/5])
                 run: tests/spryker-ci.sh PhpStan Spryker 0 275
@@ -165,11 +205,6 @@ jobs:
             -   name: Run PHPStan (spryker/spryker-shop)
                 run: tests/spryker-ci.sh PhpStan SprykerShop
 
-            -   name: Run CodeSniffer For Vendor
-                if: >
-                    github.ref != 'refs/heads/master'
-                run: tests/spryker-ci.sh CodeSniffer all
-
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
                 if: always()
@@ -183,6 +218,7 @@ jobs:
             PROJECT: suite-nonsplit
             SPRYKER_CURRENT_REGION: EU
             SPRYKER_DYNAMIC_STORE_MODE: false
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
 
         steps:
             -   uses: actions/checkout@v4
@@ -249,19 +285,115 @@ jobs:
                 uses: ./.github/actions/job-slack-notifications
                 if: always()
 
-    js-validation:
-        name: "NPM validation"
+    # 5-6min
+    spryker-build-db:
+        name: "Build Spryker DB"
+        needs: js-validation
         runs-on: ubuntu-latest
-        strategy:
-            fail-fast: false
-            matrix:
-                node-version: [ '18' ]
+        env:
+            APPLICATION_ENV: ci
+            PROJECT: suite
+            SPRYKER_CURRENT_REGION: EU
+            SPRYKER_DYNAMIC_STORE_MODE: true
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
+            TRAVIS: 1
+            SPRYKER_LOG_STDOUT: 'php://stdout'
+
+            SPRYKER_DB_ENGINE: mysql
+            SPRYKER_DB_HOST: 127.0.0.1
+            SPRYKER_DB_PORT: 3306
+            SPRYKER_DB_USERNAME: root
+            SPRYKER_DB_PASSWORD: ""
+            SPRYKER_DB_DATABASE: eu-docker
+
+            SPRYKER_BROKER_API_HOST: localhost
+            SPRYKER_BROKER_API_PORT: 15672
+            SPRYKER_BROKER_API_USERNAME: guest
+            SPRYKER_BROKER_API_PASSWORD: guest
+            SPRYKER_BROKER_HOST: localhost
+            SPRYKER_BROKER_PORT: 5672
+            SPRYKER_BROKER_USERNAME: guest
+            SPRYKER_BROKER_PASSWORD: guest
 
         steps:
             -   uses: actions/checkout@v4
 
-            -   name: Cache Node.js modules
-                uses: actions/cache@v4
+            -   name: Run services in Docker
+                run: docker compose -f .github/ci-build-db-job-services.docker-compose.yml up -d --wait
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.4'
+                    extensions: mbstring, intl, pdo_mysql, redis, grpc, protobuf, opentelemetry
+                    tools: composer:v2
+                    coverage: none
+
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "-q --optimize-autoloader --no-interaction --prefer-install=auto"
+
+            -   name: Run Spryker install
+                run: vendor/bin/install -r ci.build-db.stage1.yml -s build -s init-storages-per-region -s demodata -v
+
+            -   name: Install MariaDB client
+                run: sudo apt install -y mariadb-client
+
+            -   name: Create database dump
+                run: |
+                    EXCLUDED_TABLES=(
+                        "spy_oauth_client"
+                        "spy_unauthenticated_customer_access"
+                        "spy_oauth_client_access_token_cache"
+                    )
+
+                    # Build ignore-table parameters
+                    IGNORE_PARAMS=""
+                    for table in "${EXCLUDED_TABLES[@]}"; do
+                        IGNORE_PARAMS="$IGNORE_PARAMS --ignore-table=${{ env.SPRYKER_DB_DATABASE }}.$table"
+                    done
+
+                    mysqldump -h ${{ env.SPRYKER_DB_HOST }} -u ${{ env.SPRYKER_DB_USERNAME }} ${{ env.SPRYKER_DB_DATABASE }} --no-data > eu-docker.sql
+                    mysqldump -h ${{ env.SPRYKER_DB_HOST }} -u ${{ env.SPRYKER_DB_USERNAME }} ${{ env.SPRYKER_DB_DATABASE }} --no-create-info $IGNORE_PARAMS >> eu-docker.sql
+
+            -   name: Save project artifacts
+                uses: actions/upload-artifact@v4
+                with:
+                    name: spryker-app-db
+                    retention-days: 1
+                    overwrite: true
+                    path: |
+                        eu-docker.sql
+                    compression-level: 6 # 0: No compression, 1: Best speed, 6: Default compression (same as GNU Gzip), 9: Best compression
+
+            -   name: Slack Notification for failed job
+                uses: ./.github/actions/job-slack-notifications
+                if: always()
+
+    # 6-7 min
+    spryker-build-frontend:
+        name: "Build Spryker Frontend"
+        needs: js-validation
+        runs-on: ubuntu-latest
+        env:
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
+        steps:
+            -   uses: actions/checkout@v4
+
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+
+            -   name: Setup Node.js
+                uses: actions/setup-node@v5
+                with:
+                    node-version: '18'
+
+            -   uses: actions/cache@v4
                 with:
                     path: ~/.npm
                     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -269,33 +401,37 @@ jobs:
                         ${{ runner.os }}-node-
 
             -   name: Install NPM packages
-                run: npm ci # 19s
+                run: npm ci
 
-            -   name: Front-end Formatter
-                run: npm run formatter # 7s
+            -   name: Yves
+                run: npm run yves
 
-            -   name: Style lint
-                run: npm run yves:stylelint # 1s
+            -   name: Backoffice
+                run: npm run zed
 
-            -   name: ES lint
-                run: npm run yves:lint # 14s
+            -   name: Merchant Portal
+                run: npm run mp:build
 
-            -   name: Front-end MP Style lint
-                run: npm run mp:stylelint # 0.5s
-
-            -   name: Front-end MP Lint
-                run: npm run mp:lint # 6s
-
-            -   name: Front-end MP Unit Tests
-                run: npm run mp:test # 1.5s
+            -   name: Save project artifacts
+                uses: actions/upload-artifact@v4
+                with:
+                    name: spryker-app-frontend-assets
+                    retention-days: 1
+                    overwrite: true
+                    path: |
+                        public/Yves/assets
+                        public/Backoffice/assets
+                        public/MerchantPortal/assets
+                    compression-level: 6
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
                 if: always()
 
+
     php-84-mariadb-acceptance-alpine:
         name: "Codeception / Acceptance & API"
-        needs: [standard-validation, js-validation]
+        needs: [standard-validation, spryker-build-db, spryker-build-frontend]
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
@@ -309,6 +445,15 @@ jobs:
                 with:
                     fetch-depth: 0
 
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-db
+
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-frontend-assets
+                    path: public/
+
             -   name: Configure sysctl limits
                 run: |
                     sudo sysctl -w vm.swappiness=10
@@ -316,16 +461,32 @@ jobs:
                     sudo sysctl -w vm.max_map_count=262144
                     ulimit -n 65536
 
-            -   name: Run docker
+            # 8-9 min (mount: native) or 12-13 min (mount: baked)
+            -   name: Run project in Docker
                 run: |
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     bash tests/spryker-ci.sh CacheChangedModules all
                     docker/sdk boot deploy.ci.acceptance.mariadb.yml
-                    docker/sdk up -t
-                    docker/sdk testing composer dump-autoload -o -a --apcu
+                    SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up -t
+
+            # 6 min
+            -   name: Run Fixtures
+                run: |
+                    docker/sdk testing codecept build -q
                     docker/sdk testing codecept fixtures
+                    docker/sdk testing composer dump-autoload -o -a --apcu
+                    echo "console queue:worker:start --stop-when-empty"
                     docker/sdk testing console queue:worker:start --stop-when-empty
 
+            # 3min 30s
+            -   name: Run API Tests
+                id: api-tests
+                if: >
+                    github.ref == 'refs/heads/master'
+                run: |
+                    docker/sdk testing codecept run -c codeception.api.yml
+
+            # 9-10 min
             -   name: Run Acceptance Tests
                 id: acceptance-tests
                 if: >
@@ -333,12 +494,7 @@ jobs:
                 run: |
                     docker/sdk testing codecept run -c codeception.acceptance.yml
 
-            -   name: Run API Tests
-                if: >
-                    github.ref == 'refs/heads/master'
-                run: |
-                    docker/sdk testing codecept run -c codeception.api.yml
-
+            # 4 min
             -   name: Run Presentation Tests for changed modules
                 id: presentation-tests
                 if: >
@@ -348,7 +504,7 @@ jobs:
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --group=Presentation --enableChange
 
             -   name: Save PHP logs
-                if: steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure'
+                if: always() && (steps.api-tests.outcome == 'failure' || steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure')
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
@@ -356,8 +512,8 @@ jobs:
                     docker logs spryker_ci_yves_eu_1 > logs/yves_app.log 2>&1
                     docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1
 
-            -   name: Upload Failed Screenshots and HTML
-                if: steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure'
+            -   name: Upload logs, failed screenshots and HTML
+                if: always() && (steps.api-tests.outcome == 'failure' || steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure')
                 uses: actions/upload-artifact@v4
                 with:
                     name: codeception-failed-artifacts
@@ -373,7 +529,7 @@ jobs:
 
     php-84-mariadb-functional-alpine:
         name: "Codeception / Functional Tests"
-        needs: [standard-validation]
+        needs: [standard-validation, spryker-build-db]
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
@@ -381,86 +537,74 @@ jobs:
             SPRYKER_CURRENT_REGION: EU
             SPRYKER_DYNAMIC_STORE_MODE: true
             TRAVIS: 1
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
 
         steps:
             -   uses: actions/checkout@v4
                 with:
                     fetch-depth: 0
 
-            -   name: Configure sysctl limits
-                run: |
-                    sudo sysctl -w vm.swappiness=10
-                    sudo sysctl -w fs.file-max=262144
-                    sudo sysctl -w vm.max_map_count=262144
-                    ulimit -n 65536
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-db
+                    github-token: ${{ env.GITHUB_TOKEN }}
+                    run-id: '${{ github.run_id }}' # to download artifacts from another workflow use Workflow run ID
 
-            -   name: Run docker
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.4'
+                    tools: composer:v2
+
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+
+            # 6-8 min (mount: native)
+            -   name: Run project in Docker
                 run: |
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     bash tests/spryker-ci.sh CacheChangedModules all
                     docker/sdk boot deploy.ci.functional.mariadb.yml
-                    docker/sdk up -t
-                    docker/sdk cli composer dump-autoload -o --apcu
+                    SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up -t
 
-            -   name: Run Functional Tests
-                if: >
-                    github.ref == 'refs/heads/master'
+            # 10 sec
+            -   name: Codeception build
                 run: |
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.stage0.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.stage1.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional2.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.stage2.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.glue.yml
+                    docker/sdk testing codecept build -q
 
+            # 1-2 min + changed modules
+            -   name: Run Functional Tests for project and changed modules
+                if: >
+                    github.ref != 'refs/heads/master'
+                run: |
+                    docker/sdk testing codecept run -c codeception.functional.project.yml
+                    docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
+
+            # 30 sec
             -   name: Run Functional Tests (SSP)
                 if: >
                     github.ref == 'refs/heads/master'
                 run: |
                     docker/sdk testing codecept run --no-ansi -c codeception.functional.feature.yml
 
-            -   name: Run Functional Tests for project and changed modules
+            # 15-16 min. WARNING: dont run `composer dump -o -a` before (it breaks PropelOrm QueryBuilderTest & ObjectBuilderTest)
+            -   name: Run Functional Tests
                 if: >
-                      github.ref != 'refs/heads/master'
+                    github.ref == 'refs/heads/master'
                 run: |
-                    docker/sdk testing codecept run -c codeception.functional.project.yml
-                    docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
-
-            -   name: Slack Notification for failed job
-                uses: ./.github/actions/job-slack-notifications
-                if: always()
-
-    php-84-frontend-and-assets-alpine:
-        name: "Frontend & Assets in production mode"
-        needs: [standard-validation, js-validation]
-        runs-on: ubuntu-latest
-        env:
-            PROGRESS_TYPE: plain
-            SPRYKER_PLATFORM_IMAGE: spryker/php:8.4
-            SPRYKER_CURRENT_REGION: EU
-            SPRYKER_DYNAMIC_STORE_MODE: true
-            TRAVIS: 1
-
-        steps:
-            -   uses: actions/checkout@v4
-                with:
-                    fetch-depth: 0
-
-            -   name: Configure sysctl limits
-                run: |
-                    sudo sysctl -w vm.swappiness=10
-                    sudo sysctl -w fs.file-max=262144
-                    sudo sysctl -w vm.max_map_count=262144
-                    ulimit -n 65536
-
-            -   name: Run docker
-                run: |
-                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
-                    docker/sdk boot deploy.yml
-                    SPRYKER_BUILD_HASH=myhash docker/sdk export images
-                    docker run -i --rm -e SPRYKER_NGINX_CGI_HOST_YVES_EU=localhost -e SPRYKER_NGINX_CGI_HOST_BACKOFFICE_EU=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_GATEWAY_EU=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_API_EU=localhost -e SPRYKER_NGINX_CGI_HOST_GLUE_EU=localhost -e SPRYKER_NGINX_CGI_HOST_CONFIGURATOR_EU=localhost -e SPRYKER_NGINX_CGI_HOST_YVES_US=localhost -e SPRYKER_NGINX_CGI_HOST_GLUE_US=localhost -e SPRYKER_NGINX_CGI_HOST_BACKOFFICE_US=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_GATEWAY_US=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_API_US=localhost -e ALLOWED_IP=127.0.0.1 spryker_demo_frontend:1.0-frontend nginx -t
-                    docker run -i --rm --entrypoint='' spryker_demo_frontend:1.0-frontend ls -al /data/public/Yves/assets/myhash
-                    docker run -i --rm --entrypoint='' spryker_demo_frontend:1.0-frontend ls -al /data/public/Zed/assets/
+                    docker/sdk testing '
+                        EXIT_CODE=0
+                        echo "codecept run -c codeception.functional.glue.yml" && codecept run -c codeception.functional.glue.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage0.yml" && codecept run -c codeception.functional.stage0.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage1.yml" && codecept run -c codeception.functional.stage1.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.yml" && codecept run -c codeception.functional.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional2.yml" && codecept run -c codeception.functional2.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage2.yml" && codecept run -c codeception.functional.stage2.yml || EXIT_CODE=1
+                        exit $EXIT_CODE
+                    '
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
@@ -468,7 +612,7 @@ jobs:
 
     docker-alpine-php-84-mariadb-robot-api:
         name: "Robot / API"
-        needs: [standard-validation]
+        needs: [standard-validation, spryker-build-db]
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
@@ -477,6 +621,7 @@ jobs:
             ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
             SPRYKER_CURRENT_REGION: EU
             SPRYKER_DYNAMIC_STORE_MODE: true
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
         steps:
             -   uses: actions/checkout@v4
                 with:
@@ -490,6 +635,10 @@ jobs:
                     restore-keys: |
                         ${{ runner.os }}-pip-
 
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-db
+
             -   name: Configure sysctl limits
                 run: |
                     sudo sysctl -w vm.swappiness=10
@@ -497,25 +646,16 @@ jobs:
                     sudo sysctl -w vm.max_map_count=262144
                     ulimit -n 65536
 
-            -   name: Install packages
-                run: |
-                    sudo apt-get update
-                    sudo apt-get install -y python3-pip
-                    pip3 install --upgrade pip
-                    pip3 install awscli
-
             -   name: Install robotframework-suite-tests folder
                 run: |
                     cd ./data && composer require "spryker/robotframework-suite-tests:dev-master" --dev --no-interaction
                     cp -r vendor ../vendor
 
             -   name: Install Project
-                continue-on-error: false
                 run: |
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.api.mariadb.robot.yml
-                    docker/sdk up
-                    docker/sdk cli composer dump-autoload -o -a --apcu
+                    SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up -t
 
             -   name: Run Api Tests
                 if: >
@@ -546,7 +686,7 @@ jobs:
 
     docker-alpine-php-84-mariadb-robot-ui:
         name: "Robot / UI"
-        needs: [standard-validation, js-validation]
+        needs: [standard-validation, spryker-build-db, spryker-build-frontend]
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
@@ -554,6 +694,7 @@ jobs:
             TRAVIS: 1
             SPRYKER_CURRENT_REGION: EU
             SPRYKER_DYNAMIC_STORE_MODE: true
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
         steps:
             -   uses: actions/checkout@v4
                 with:
@@ -567,6 +708,22 @@ jobs:
                     restore-keys: |
                         ${{ runner.os }}-pip-
 
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-db
+                    github-token: ${{ env.GITHUB_TOKEN }}
+
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-frontend-assets
+                    path: public/
+
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+
             -   name: Configure sysctl limits
                 run: |
                     sudo sysctl -w vm.swappiness=10
@@ -574,23 +731,17 @@ jobs:
                     sudo sysctl -w vm.max_map_count=262144
                     ulimit -n 65536
 
-            -   name: Install packages
-                run: |
-                    sudo apt-get update
-                    sudo apt-get install -y python3-pip
-                    pip3 install --upgrade pip
-                    pip3 install awscli
-
-            -   name: Install robotframework-suite-tests folder
-                run: |
-                    cd ./data && composer require "spryker/robotframework-suite-tests:dev-master" --dev --no-interaction
-                    cp -r vendor ../vendor
+            #  needed for mount:baked
+            #-   name: Install robotframework-suite-tests folder
+            #    run: |
+            #        cd ./data && composer require "spryker/robotframework-suite-tests:dev-master" --dev --no-interaction
+            #        cp -r vendor ../vendor
 
             -   name: Install Project
                 run: |
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.mariadb.robot.yml
-                    docker/sdk up
+                    SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up
                     docker/sdk cli composer dump-autoload -o -a --apcu
 
             -   name: Run Dynamic Smoke UI Tests
@@ -654,7 +805,7 @@ jobs:
 
     docker-alpine-php-84-mariadb-cypress:
         name: "Cypress / UI"
-        needs: [standard-validation, js-validation]
+        needs: [standard-validation, spryker-build-db, spryker-build-frontend]
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
@@ -663,10 +814,27 @@ jobs:
             ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
             SPRYKER_CURRENT_REGION: EU
             DYNAMIC_STORE_MODE: true
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
         steps:
             -   uses: actions/checkout@v4
                 with:
                     fetch-depth: 0
+
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-db
+
+            -   uses: actions/download-artifact@v5
+                with:
+                    name: spryker-app-frontend-assets
+                    path: public/
+
+            # needed for tests/spryker-ci.sh
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
 
             -   name: Configure sysctl limits
                 run: |
@@ -675,27 +843,20 @@ jobs:
                     sudo sysctl -w vm.max_map_count=262144
                     ulimit -n 65536
 
-            -   name: Install packages
-                run: |
-                    sudo apt-get update
-                    sudo apt-get install -y python3-pip
-                    pip3 install --upgrade pip
-                    pip3 install awscli
-
-            -   name: Install cypress-tests folder
-                run: |
-                    cd ./data && composer require "spryker/cypress-tests:dev-master" --dev --no-interaction
-                    cp -r vendor/spryker/cypress-tests ../tests/cypress-tests
+            #  needed for mount:baked
+            #-   name: Install cypress-tests folder
+            #    run: |
+            #       cd ./data && composer require "spryker/cypress-tests:dev-master" --dev --no-interaction
+            #       cp -r vendor/spryker/cypress-tests ../tests/cypress-tests
 
             -   name: Install Project
                 run: |
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.mariadb.cypress.yml
-                    docker/sdk up
+                    SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up
                     docker/sdk cli composer dump-autoload -o -a --apcu
 
             -   name: Install Cypress
-                continue-on-error: true
                 run: |
                     docker/sdk exec cypress-tests cp .env.dynamic-store.example .env
                     docker/sdk exec cypress-tests npx cypress install
@@ -718,7 +879,7 @@ jobs:
 
             -   name: Upload artifacts
                 continue-on-error: true
-                if: always() && steps.core_tests.outcome == 'failure'
+                if: always() && (steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure')
                 run: |
                     AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-on/cypress/${GITHUB_RUN_ID}/PHP8.4MariaDB/core/ --recursive
                     echo "Check the Cypress screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-on/cypress/${GITHUB_RUN_ID}/PHP8.4MariaDB/core/&showversions=false"'
@@ -736,6 +897,25 @@ jobs:
                 if: always() && steps.ssp_tests.outcome == 'failure'
                 run: |
                     AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-on/cypress/${GITHUB_RUN_ID}/PHP8.4MariaDB/ssp/ --recursive
+
+            -   name: Save PHP logs
+                if: always() && (steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure')
+                run: |
+                    mkdir -p logs
+                    docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
+                    docker logs spryker_ci_glue_eu_1 > logs/glue_app.log 2>&1
+                    docker logs spryker_ci_yves_eu_1 > logs/yves_app.log 2>&1
+                    docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1
+                    docker logs spryker_ci_glue_backend_eu_1 > logs/glue_backend_eu.log 2>&1
+
+            -   name: Upload PHP logs
+                if: always() && (steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure')
+                uses: actions/upload-artifact@v4
+                with:
+                    name: cypress-failed-artifacts
+                    retention-days: 5 # save for 5 days
+                    path: |
+                        logs/*.log
 
             -   name: Output test results
                 if: always()

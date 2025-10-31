@@ -126,3 +126,6 @@ docker:
 
     testing:
         region: EU
+
+    mount:
+        native:

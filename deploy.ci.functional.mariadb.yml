@@ -18,7 +18,7 @@ image:
         npm: 9
 
 composer:
-    mode: '--no-dev --quiet'
+    mode: '--quiet'
     autoload: '-o'
 
 regions:
@@ -103,4 +103,4 @@ docker:
         region: EU
 
     mount:
-        baked:
+        native:
