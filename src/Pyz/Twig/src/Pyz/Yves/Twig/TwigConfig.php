@@ -51,14 +51,18 @@ class TwigConfig extends SprykerTwigConfig
      */
     protected function addCoreTemplatePaths(array $paths): array
     {
-        $paths = parent::addCoreTemplatePaths($paths);
+        $namespaces = $this->getCoreNamespaces();
 
         $paths[] = APPLICATION_ROOT_DIR . '/src/Spryker/%1$s/src/Spryker/Yves/%1$s/Theme/' . $this->getThemeNameDefault();
-        $paths[] = APPLICATION_ROOT_DIR . '/src/Spryker/%1$s/src/Spryker/Shared/%1$s/Theme/' . $this->getThemeNameDefault();
         $paths[] = APPLICATION_ROOT_DIR . '/src/SprykerFeature/%1$s/src/SprykerFeature/Yves/%1$s/Theme/' . $this->getThemeNameDefault();
         $paths[] = APPLICATION_ROOT_DIR . '/src/SprykerShop/%1$s/src/SprykerShop/Yves/%1$s/Theme/' . $this->getThemeNameDefault();
         $paths[] = APPLICATION_ROOT_DIR . '/src/SprykerShop/%1$s/src/SprykerShop/Shared/%1$s/Theme/' . $this->getThemeNameDefault();
         $paths[] = APPLICATION_VENDOR_DIR . '/spryker-eco/%1$s/src/SprykerEco/Yves/%1$s/Theme/' . $this->getThemeNameDefault();
+
+        foreach (array_diff($namespaces, ['SprykerFeature', 'SprykerShop']) as $namespace) {
+            $paths[] = rtrim(APPLICATION_VENDOR_DIR, DIRECTORY_SEPARATOR) . '/*/*/src/' . $namespace . '/Yves/%s/Theme/' . $this->getThemeNameDefault();
+            $paths[] = rtrim(APPLICATION_VENDOR_DIR, DIRECTORY_SEPARATOR) . '/*/*/src/' . $namespace . '/Shared/%s/Theme/' . $this->getThemeNameDefault();
+        }
 
         return $paths;
     }

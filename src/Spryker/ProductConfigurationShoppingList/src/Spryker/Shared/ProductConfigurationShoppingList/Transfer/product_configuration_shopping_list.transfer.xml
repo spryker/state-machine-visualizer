@@ -113,4 +113,11 @@
     <transfer name="ProductConfigurationInstanceConditions">
         <property name="skus" type="string[]" singular="sku"/>
     </transfer>
+
+    <transfer name="ProductView">
+        <property name="productConfigurationInstance" type="ProductConfigurationInstance"/>
+        <property name="shoppingListItem" type="ShoppingListItem"/>
+        <property name="available" type="bool"/>
+    </transfer>
+
 </transfers>

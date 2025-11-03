@@ -1,6 +1,90 @@
 #!/usr/bin/env bash
 
 set -e
+#set -x # Enable debug mode
+
+# CodeSniffer tool
+CodeSniffer() {
+    local module_paths=$1
+    for path in $module_paths; do
+        if [[ ! -d "$path/src/" && ! -d "$path/tests/" ]]; then
+            continue
+        fi
+
+        local SRC_FOLDER=''
+        local TESTS_FOLDER=''
+        if [[ -d "$path/src/" ]]; then
+            SRC_FOLDER="$path/src/"
+        fi
+        if [ -d "$path/tests/" ]; then
+            TESTS_FOLDER="$path/tests/"
+        fi
+
+        local RULESET="$path/phpcs.xml"
+        if [ -f "$RULESET" ]; then
+          output=$(run_command "vendor/bin/phpcs $path --standard=$RULESET -p $SRC_FOLDER $TESTS_FOLDER")
+          if ! [ $? -ne 0 ]; then
+              echo "${output}"
+              EXITCODE=1
+          fi
+
+          continue
+        fi
+
+        LEVEL=$(get_cs_configuration_option $path/tooling.yml code-sniffer level)
+        if [ -z "$LEVEL" ]; then
+          LEVEL=1
+        fi
+
+        local RULESET="src/Spryker/Development/rulesetStrict.xml"
+
+        if [[ "$path" == *"/SprykerFeature/"* ]]; then
+          RULESET="src/SprykerFeature/phpcs.xml"
+        elif [ $LEVEL == 1 ]; then
+          RULESET="src/Spryker/Development/ruleset.xml"
+        fi
+
+        echo $(convert_path_to_module_name "$path")
+        output=$(run_command "vendor/bin/phpcs $path --standard=$RULESET -p $SRC_FOLDER $TESTS_FOLDER")
+        if [ $? -ne 0 ]; then
+            EXITCODE=1
+            FAILED_MODULES+=("$path")
+        fi
+    done
+}
+
+# Architecture tool
+Transfer() {
+    local module_paths=$1
+
+    for path in $module_paths; do
+        module_name=$(convert_path_to_module_name "$path")
+
+        if ! run_command "vendor/bin/spryker-dev-console dev:validate-module-transfers -v -m $module_name"; then
+            EXITCODE=1
+            FAILED_MODULES+=("$path")
+        fi
+    done
+}
+
+# Architecture tool
+Architecture() {
+    local module_paths=$1
+
+    for path in $module_paths; do
+        module_name=$(convert_path_to_module_name "$path")
+
+        if ! run_command "vendor/bin/console code:sniff:architecture -v -m $module_name"; then
+            EXITCODE=1
+            FAILED_MODULES+=("$path")
+        fi
+    done
+}
+
+# command to upload changed modules to cache
+CacheChangedModules() {
+    exit 0
+}
 
 # Cypress tool
 CypressSuite() {
@@ -21,20 +105,57 @@ CypressSuite() {
     fi
 }
 
-# Robot tool
-RobotSuite() {
+# Robot dynamic ui suite tool
+RobotDynamicUiSuite() {
+    IS_FEATURE_PACKAGES=1
+    local groups
+    groups=$(get_suite_feature_packages "$1")
+    include="--include smoke"
+    if [[ -n "$groups" ]]; then
+        include="--include smokeAND${groups// / --include smokeAND} "
+    fi
+
+    echo "Running pabot: docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --runemptysuite ${include} -s '*'.tests.parallel_ui.suite ."
+    if ! docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --runemptysuite ${include} -s '*'.tests.parallel_ui.suite .; then
+        EXITCODE=1
+        if [[ -n "$groups" ]]; then
+            FAILED_MODULES+=($groups)
+        fi
+    fi
+}
+
+# Robot static ui suite tool
+RobotStaticUiSuite() {
     IS_FEATURE_PACKAGES=1
     local groups
     groups=$(get_suite_feature_packages "$1")
 
-    local cmd=(docker/sdk exec robot-framework robot -v env:ui_suite -v dms:false -v headless:true -v docker:true -d results)
+    include="--include static-setANDsmoke"
     if [[ -n "$groups" ]]; then
-        cmd+=(--include $(echo "$groups" | tr ' ' 'AND'))
+        include="--include static-setANDsmokeAND${groups// / --include static-setANDsmokeAND} "
     fi
 
-    cmd+=( -s robotframework.tests.ui.suite .)
+    echo "Running pabot: docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --runemptysuite ${include} -s '*'.tests.parallel_ui.suite ."
+    if ! docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --runemptysuite ${include} -s '*'.tests.parallel_ui.suite .; then
+        EXITCODE=1
+        if [[ -n "$groups" ]]; then
+            FAILED_MODULES+=($groups)
+        fi
+    fi
+}
 
-    if ! "${cmd[@]}"; then
+# Robot api suite tool
+RobotApiSuite() {
+    IS_FEATURE_PACKAGES=1
+    local groups
+    groups=$(get_suite_feature_packages "$1")
+    include=""
+    if [[ -n "$groups" ]]; then
+        include="--include ${groups// /OR}"
+    fi
+
+    echo "Running pabot: docker/sdk exec robot-framework robot -v env:api_suite -v dms:true -v docker:true -d results --runemptysuite --exclude skip-due-to-issueORskip-due-to-refactoring ${include} -s '*'.tests.api.suite ."
+    if ! docker/sdk exec robot-framework robot -v env:api_suite -v dms:true -v docker:true -d results --runemptysuite --exclude skip-due-to-issueORskip-due-to-refactoring ${include} -s '*'.tests.api.suite .; then
         EXITCODE=1
         if [[ -n "$groups" ]]; then
             FAILED_MODULES+=($groups)
@@ -46,6 +167,7 @@ RobotSuite() {
 Codeception() {
     local module_paths=$1
     local option=$2
+    [[ "$option" == "null" ]] && option=""
 
     for path in $module_paths; do
         if [[ ! -f "$path/codeception.yml" ]]; then
@@ -59,7 +181,7 @@ Codeception() {
 }
 
 # PhpStan tool
-phpStan() {
+PhpStan() {
     local module_paths=$1
 
     mkdir -p ./data/.ci/phpstan
@@ -100,6 +222,12 @@ phpStan() {
     done
 }
 
+convert_path_to_module_name() {
+    local path=$1
+
+    echo "$path" | sed 's|^src/||; s|/|.|'
+}
+
 parse_diff_output() {
     awk '
         /"name": *"spryker[^"]*\/[^"]+"/ {
@@ -134,8 +262,6 @@ get_suite_feature_packages() {
                     continue
                 fi
                 packages+=("$pkg")
-            else
-                echo "Warning: composer.json not found in $module_path" >&2
             fi
         done
 
@@ -187,40 +313,19 @@ extract_modules_from_nonsplit_repo() {
 
 # Extract changed module paths from nonsplit repos
 extract_module_paths_from_nonsplit_repo() {
-  local package=$1
-  local module_directory=$2
-#  echo $(find "vendor/$package/$module_directory" -mindepth 1 -maxdepth 1 -type d)  # All modules
-  echo $(git -C ./vendor/${package} diff --name-only --diff-filter=ACMRTUXB master... | grep "^$module_directory\/" | cut -d "/" -f1,2 | sort | uniq | sed "s|^|vendor/${package}/|")
+  echo $(git diff --name-only --diff-filter=ACMRTUXB origin/master... | grep "^$1/" | cut -d "/" -f1-3 | sort -u)
 }
 
 # Returns changed Spryker packages for the project
 get_changed_package_paths() {
     local changedPackages=();
-    for packageNoneSplit in $(extract_module_paths_from_nonsplit_repo "spryker/spryker" Bundles); do
+    for packageNoneSplit in $(extract_module_paths_from_nonsplit_repo "src"); do
+        if [[ ! -d "$packageNoneSplit" ]]; then
+            continue
+        fi
         changedPackages+=("$packageNoneSplit")
     done
-    for packageNoneSplit in $(extract_module_paths_from_nonsplit_repo "spryker/spryker" Features); do
-        changedPackages+=("$packageNoneSplit")
-    done
-    for packageNoneSplit in $(extract_module_paths_from_nonsplit_repo "spryker/spryker-shop" Bundles); do
-        changedPackages+=("$packageNoneSplit")
-    done
-#    for package in $(get_changed_packages_on_project_level | sort -u); do
-#      if [[ "$package" == "spryker/spryker" ]]; then
-#        for packageNoneSplit in $(extract_module_paths_from_nonsplit_repo $package Bundles); do
-#            changedPackages+=("$packageNoneSplit")
-#        done
-#        for packageNoneSplit in $(extract_module_paths_from_nonsplit_repo $package Features); do
-#            changedPackages+=("$packageNoneSplit")
-#        done
-#      elif [[ "$package" == "spryker/spryker-shop" ]]; then
-#          for packageNoneSplit in $(extract_module_paths_from_nonsplit_repo $package Bundles); do
-#              changedPackages+=("$packageNoneSplit")
-#          done
-##      else
-##        changedPackages+=("$package")
-#      fi
-#    done
+
     echo "${changedPackages[@]}" | tr ' ' '\n' | sort | uniq
 }
 # Save file with changed module paths
@@ -235,6 +340,23 @@ create_file_with_changed_module_paths() {
     fi
 }
 
+# Get CodeSniffer configuration option from tooling.yml
+get_cs_configuration_option() {
+   local tool=$2
+   local option=$3
+   local space='[[:space:]]*' key='[a-zA-Z0-9_]*' fs=$(echo @|tr @ '\034')
+   sed -ne "s|^\($space\)\($key\)$space:$space\"\(.*\)\"$space\$|\1$fs\2$fs\3|p" \
+        -e "s|^\($space\)\($key\)$space:$space\(.*\)$space\$|\1$fs\2$fs\3|p"  $1 |
+   awk -F$fs '{
+      indent = length($1)/2;
+      vname[indent] = $2;
+      for (i in vname) {if (i > indent) {delete vname[i]}}
+         if (length($3) > 0 && "'$option'" == $3) {
+            printf("%s\n", $value);
+         }
+   }'
+}
+
 # Read modules from file with offset and limit if they're provided
 get_core_command_list() {
     local organization=$1
@@ -242,7 +364,9 @@ get_core_command_list() {
     local limit=$3
     local file="./data/.ci/changed_module_paths.txt"
 
-    create_file_with_changed_module_paths "$file"
+    if [ ! -f "./data/.ci/changed_module_paths.txt" ] || (( !ENABLE_CACHE )); then
+        create_file_with_changed_module_paths "$file"
+    fi
 
     if [[ ! -s "$file" ]]; then
         printf ""
@@ -252,18 +376,18 @@ get_core_command_list() {
     local all_paths=()
 
     if [[ "$organization" == "all" ]]; then
-        mapfile -t all_paths < "$file"
+        mapfile -t all_paths < <(grep -E '^src/(Spryker|SprykerShop|SprykerFeature)/' "$file")
     else
         local path_prefix=""
         case "$organization" in
             Spryker)
-                path_prefix="vendor/spryker/spryker/Bundles"
+                path_prefix="src/Spryker"
                 ;;
             SprykerShop)
-                path_prefix="vendor/spryker/spryker-shop/Bundles"
+                path_prefix="src/SprykerShop"
                 ;;
             SprykerFeature)
-                path_prefix="vendor/spryker/spryker/Features"
+                path_prefix="src/SprykerFeature"
                 ;;
             *)
                 echo "❌ Unknown organization: '$organization'. Available: Spryker, SprykerShop, SprykerFeature, all" >&2
@@ -272,7 +396,7 @@ get_core_command_list() {
         esac
 
         while IFS= read -r line; do
-            if [[ "$line" == "$path_prefix/"* ]]; then
+            if [[ "$line" == "$path_prefix/"* ]] && [[ -d "$line" ]]; then
                 all_paths+=("$line")
             fi
         done < "$file"
@@ -312,6 +436,7 @@ run_command() {
 EXITCODE=0
 FAILED_MODULES=()
 IS_FEATURE_PACKAGES=0
+ENABLE_CACHE=0
 
 command="$1"
 organization="$2" # Spryker, SprykerShop, SprykerFeature, all
@@ -324,16 +449,29 @@ if [[ -z "$1" ]]; then
   exit 1
 fi
 if ! declare -f "$command" > /dev/null; then
-  echo "Error: the command tool '$command' is not found. Available: PhpStan, Codeception, RobotSuite, CypressSuite."
+  echo "Error: the command tool '$command' is not found. Available: PhpStan, Codeception, RobotDynamicUiSuite, Transfer, Architecture, RobotStaticUiSuite, CodeSniffer."
   exit 1
 fi
 
+for arg in "$@"; do
+  case $arg in
+    --enableChange)
+      ENABLE_CACHE=1
+      ;;
+  esac
+done
+
 module_paths=$(get_core_command_list "$organization" "$offset" "$limit")
+echo "----------------------------------------------------------------------------------------------------"
+echo "Running: $command"
+echo "----------------------------------------------------------------------------------------------------"
 "$command" "$module_paths" "$option"
 
 mapfile -t array_modules < <(echo "$module_paths" | grep -v '^$')
 
 echo "📦 ${#array_modules[@]} touched module(s)."
+
+echo "✅ Checked module(s):"
 for module in "${array_modules[@]}"; do
     echo "- $module"
 done

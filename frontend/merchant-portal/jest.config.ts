@@ -2,7 +2,7 @@ export default {
     displayName: 'merchant-portal',
     preset: './jest.preset.js',
     setupFilesAfterEnv: ['<rootDir>/test-setup.ts'],
-    roots: ['<rootDir>/../../src/Pyz/*/src/Pyz/Zed'],
+    roots: ['<rootDir>/../../src/Pyz'],
     testMatch: ['**/+(*.)+(spec|test).+(ts|js)?(x)'],
     resolver: '@nx/jest/plugins/resolver',
     moduleFileExtensions: ['ts', 'js', 'html'],

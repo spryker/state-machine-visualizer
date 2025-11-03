@@ -225,6 +225,7 @@ use Spryker\Zed\ZedNavigation\Communication\Console\RemoveNavigationCacheConsole
 use SprykerFeature\Zed\SelfServicePortal\SelfServicePortalConfig;
 use SprykerSdk\Zed\Benchmark\Communication\Console\BenchmarkRunConsole;
 use SprykerSdk\Zed\ComposerConstrainer\Communication\Console\ComposerConstraintConsole;
+use SprykerSdk\Zed\ComposerReplace\Communication\Console\ComposerReplaceConsole;
 use SprykerShop\Zed\DateTimeConfiguratorPageExample\Communication\Console\DateTimeProductConfiguratorBuildFrontendConsole;
 
 /**
@@ -613,6 +614,7 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
         $commands[] = new DependencyViolationFixConsole();
         $commands[] = new ComposerJsonValidatorConsole();
         $commands[] = new PropelAbstractValidateConsole();
+        $commands[] = new ComposerReplaceConsole();
 
         return $commands;
     }

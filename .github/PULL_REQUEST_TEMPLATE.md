@@ -14,6 +14,24 @@ Core PRs
 {Relevant changes for project level go here. Those will be copied to the release log for suite if necessary.}
 
 ###### CI Notice
-Tests do **not** run automatically on every PR.
-To trigger the required test suites, please add the appropriate label(s) to your PR.
-For the full list of labels and their associated tests, see our Confluence page: [CI Test Labels & Triggers](https://spryker.atlassian.net/wiki/spaces/Framework/pages/4715216905/Using+PR+labels+to+control+CI+runs+for+project+repositories)
+The following test suites run **automatically** on every PR:
+- Scan for Credentials
+- Snyk Validation
+- Standard Validation (PHP 8.4 / MySQL)
+- Standard Validation / Prefer Lowest (PHP 8.3 / PostgreSQL)
+- NPM Validation
+- Codeception / Acceptance & API (PHP 8.4 / MariaDB)
+- Codeception / Functional Tests (PHP 8.4 / MariaDB)
+- Frontend & Assets in production mode (PHP 8.4)
+- Robot / API (PHP 8.4 / MariaDB)
+- Robot / UI (PHP 8.4 / MariaDB)
+- Cypress / UI (PHP 8.4 / MariaDB)
+
+**Additional test suites** can be triggered by adding labels:
+- `run-compatibility-ci` - Runs compatibility tests (PHP 8.3 / PostgreSQL / Debian / Prefer Lowest / Dynamic Store OFF):
+  - Codeception / Acceptance & API
+  - Codeception / Functional Tests
+  - Robot / API
+  - Robot / UI
+  - Cypress / UI
+  - PHPStan Core Validation

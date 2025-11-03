@@ -31,4 +31,31 @@ class CmsBlockConfig extends SprykerCmsBlockConfig
             ),
         ];
     }
+
+    /**
+     * @project Only needed in Project, not in demoshop
+     *
+     * @param string $templateRelativePath
+     * @param string $twigLayer
+     * @param string $themeName
+     *
+     * @return string
+     */
+    protected function getAbsolutePath(
+        string $templateRelativePath,
+        string $twigLayer,
+        string $themeName = self::THEME_NAME_DEFAULT,
+    ): string {
+        $templateRelativePath = str_replace(static::CMS_TWIG_TEMPLATE_PREFIX, '', $templateRelativePath);
+
+        return sprintf(
+            '%s/%s/CmsBlock/src/%s/%s/CmsBlock/Theme/%s%s',
+            APPLICATION_SOURCE_DIR,
+            $this->get(CmsBlockConstants::PROJECT_NAMESPACE),
+            $this->get(CmsBlockConstants::PROJECT_NAMESPACE),
+            $twigLayer,
+            $themeName,
+            $templateRelativePath,
+        );
+    }
 }

@@ -174,6 +174,8 @@ class NavigationTreeCest
         $i->waitForNavigationTree();
         $i->clickNode($idNavigationNode);
         $i->switchToNodeForm();
+        $i->waitForElement('#delete_navigation_node_form__token');
+        $i->wait(5);
         $i->see('Edit node');
         $i->submitUpdateNodeToCategoryType('/en/computer', '/de/computer');
 

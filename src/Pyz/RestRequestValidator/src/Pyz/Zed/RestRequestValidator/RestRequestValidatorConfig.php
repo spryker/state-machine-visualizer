@@ -14,9 +14,17 @@ use Spryker\Zed\RestRequestValidator\RestRequestValidatorConfig as SprykerRestRe
 class RestRequestValidatorConfig extends SprykerRestRequestValidatorConfig
 {
     /**
-     * @project Only needed in internal nonsplit project, not in public split project.
+     * @project Only needed in internal nonsplit project, not in public split project
      *
-     * @var string
+     * @return array<string>
      */
-    protected const PATH_PATTERN_CORE_VALIDATION = '/*/*/*/*/*/*/Glue/*/Validation';
+    public function getValidationSchemaPathPattern(): array
+    {
+        return [
+            APPLICATION_SOURCE_DIR . '/Spryker/*/src/*/Glue/*/Validation',
+            APPLICATION_SOURCE_DIR . '/SprykerFeature/*/src/*/Glue/*/Validation',
+            APPLICATION_SOURCE_DIR . '/Pyz/*/src/*/Glue/*/Validation',
+            APPLICATION_SOURCE_DIR . '/Pyz/*/src/*/Glue/*%s/Validation',
+        ];
+    }
 }

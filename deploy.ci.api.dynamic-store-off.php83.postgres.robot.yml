@@ -152,9 +152,7 @@ docker:
         store: DE
 
     mount:
-        native:
-            platforms:
-                - linux
+        baked:
 
     compose:
         yamls:

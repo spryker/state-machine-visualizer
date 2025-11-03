@@ -6,6 +6,7 @@ declare(strict_types = 1);
 // ########################## CI CYPRESS CONFIGURATION ########################
 // ############################################################################
 
+use Pyz\Shared\Console\ConsoleConstants;
 use Spryker\Shared\AgentSecurityBlockerMerchantPortal\AgentSecurityBlockerMerchantPortalConstants;
 use Spryker\Shared\ErrorHandler\ErrorHandlerConstants;
 use Spryker\Shared\ErrorHandler\ErrorRenderer\WebExceptionErrorRenderer;
@@ -16,6 +17,8 @@ use Spryker\Shared\SecurityBlockerStorefrontAgent\SecurityBlockerStorefrontAgent
 use Spryker\Shared\SecurityBlockerStorefrontCustomer\SecurityBlockerStorefrontCustomerConstants;
 
 require 'config_default-docker.ci.php';
+
+$config[ConsoleConstants::ENABLE_DEVELOPMENT_CONSOLE_COMMANDS] = true;
 
 //-----------------------------------------------------------------------------
 //------------------------------- ErrorHandler --------------------------------

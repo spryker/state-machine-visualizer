@@ -2,7 +2,6 @@ name: SN-COMPATIBILITY-CI
 
 on:
     pull_request:
-        types: [ labeled, unlabeled, synchronize, opened ]
     schedule:
         - cron: '0 4 * * 6'
     workflow_dispatch:
@@ -57,7 +56,8 @@ jobs:
 
             -   name: Run docker
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    composer require "ruflin/elastica:^6.2.0"  --with-dependencies  --prefer-lowest --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto --ignore-platform-reqs
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.dynamic-store-off.prefer-lowest.php83.es6.yml
                     docker/sdk up -t
                     docker/sdk cli composer dump-autoload -o -a --apcu
@@ -131,7 +131,7 @@ jobs:
 
             -   name: Install Project
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.dynamic-store-off.php83.robot.yml
                     docker/sdk up
                     docker/sdk cli composer dump-autoload -o -a --apcu
@@ -172,8 +172,8 @@ jobs:
                     aws configure set default.s3.max_queue_size 6000
                     aws configure set default.s3.multipart_threshold 36MB
                     aws configure set default.s3.multipart_chunksize 16MB
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
-                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
+                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
                     echo "You must have VPN access to AWS (Spryker-Internal account)"
 
             -   name: Slack Notification for failed job
@@ -183,7 +183,6 @@ jobs:
     php-83-postgres-functional-debian-prefer-lowest-dynamic-store-off:
         if: >
             contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
-            || contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci')
             || github.ref == 'refs/heads/master'
         name: "[run-compatibility-ci] PHP 8.3 / PostgreSQL / Functional / Debian / Prefer Lowest / Dynamic Store OFF"
         runs-on: ubuntu-latest
@@ -211,18 +210,20 @@ jobs:
                     tools: composer:v2
                     coverage: none
 
-            -   name: Install Composer dependencies (prefer-lowest)
-                run: |
-                    composer config github-oauth.github.com ${{ env.GITHUB_TOKEN }}
-                    composer update --prefer-lowest --optimize-autoloader --no-interaction --prefer-install=auto
-                    composer require --dev dereuromark/composer-prefer-lowest:dev-master --with-all-dependencies
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto"
+                    dependency-versions: "lowest"
 
             -   name: Run docker
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    composer require "ruflin/elastica:^6.2.0"  --with-dependencies  --prefer-lowest --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto --ignore-platform-reqs
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.functional.postgres.dynamic-store-off.prefer-lowest.php83.es6.yml
                     docker/sdk up -t
-                    docker/sdk cli composer dump-autoload -o -a --apcu
+                    docker/sdk cli composer dump-autoload -o --apcu
 
             -   name: Run Functional Tests
                 if: >
@@ -238,8 +239,7 @@ jobs:
 
             -   name: Run Functional Tests (SSP)
                 if: >
-                    contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci')
-                    || github.ref == 'refs/heads/master'
+                    github.ref == 'refs/heads/master'
                 run: |
                     docker/sdk testing codecept run --no-ansi -c codeception.functional.feature.yml
 
@@ -291,7 +291,7 @@ jobs:
             -   name: Install Project
                 continue-on-error: false
                 run: |
-                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.api.dynamic-store-off.php83.postgres.robot.yml
                     docker/sdk up
                     docker/sdk cli composer dump-autoload -o -a --apcu
@@ -307,8 +307,8 @@ jobs:
                     aws configure set default.s3.max_queue_size 6000
                     aws configure set default.s3.multipart_threshold 36MB
                     aws configure set default.s3.multipart_chunksize 16MB
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
-                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/suite-nonsplit/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
+                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/suite/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
                     echo "You must have VPN access to AWS (Spryker-Internal account)"
 
             -   name: Slack Notification for failed job
@@ -318,7 +318,7 @@ jobs:
     docker-debian-php-83-postgresql-cypress-dynamic-store-off:
         if: >
             (github.event_name == 'pull_request'
-            && (contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci') || contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci'))
+            && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
             ) || github.event_name == 'schedule'
         name: "[run-compatibility-ci] PHP 8.3 / Debian /  PostgreSql / Cypress / Dynamic Store OFF"
         runs-on: ubuntu-latest
@@ -375,23 +375,22 @@ jobs:
                 continue-on-error: true
                 if: always() && steps.core_tests.outcome == 'failure'
                 run: |
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/ --recursive
-                    echo "Check the Cypress screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"'
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/ --recursive
+                    echo "Check the Cypress screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"'
                     echo "You must have VPN access to AWS (Spryker-Internal account)"
 
             -   name: Run Tests (SSP)
                 id: ssp_tests
                 continue-on-error: true
                 if: >
-                    contains(github.event.pull_request.labels.*.name, 'run-ssp-compatibility-ci')
-                    || github.ref == 'refs/heads/master'
+                    github.ref == 'refs/heads/master'
                 run: |
                     docker/sdk exec --env "ENV_REPOSITORY_ID=suite" cypress-tests npm run cy:ci:ssp
 
             -   name: Upload SSP artifacts
                 if: always() && steps.ssp_tests.outcome == 'failure'
                 run: |
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/ --recursive
+                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/ --recursive
 
             -   name: Output test results
                 if: always()
@@ -403,10 +402,10 @@ jobs:
                     echo "SSP tests result: ${SSP}"
 
                     if [[ "${CORE}" == "failure" ]]; then
-                        echo "❌ 'Core' tests failed. Check screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"
+                        echo "❌ 'Core' tests failed. Check screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"
                     fi
                     if [[ "${SSP}" == "failure" ]]; then
-                        echo "❌ 'SSP' tests failed. Check  screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite-nonsplit/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/&showversions=false"
+                        echo "❌ 'SSP' tests failed. Check  screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/&showversions=false"
                     fi
 
                     if [[ "${CORE}" == "failure" || "${SSP}" == "failure" ]]; then
@@ -415,6 +414,102 @@ jobs:
                     echo "All tests passed."
                     exit 0
                     fi
+
+            -   name: Slack Notification for failed job
+                uses: ./.github/actions/job-slack-notifications
+                if: always()
+
+    phpstan-validation:
+        if: github.event_name == 'schedule'
+        name: "PHPStan Core Validation"
+        runs-on: ubuntu-latest
+        env:
+            APPLICATION_ENV: ci.mysql
+            SPRYKER_CURRENT_REGION: EU
+            SPRYKER_DYNAMIC_STORE_MODE: true
+
+        steps:
+            -   uses: actions/checkout@v4
+
+            -   name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: '8.4'
+                    extensions: mbstring, intl, pdo_mysql, redis, grpc, protobuf, opentelemetry
+                    tools: composer:v2
+                    coverage: none
+
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--optimize-autoloader --no-interaction --prefer-install=auto"
+
+            -   name: Setup PHPStan prerequisites
+                run: |
+                    echo "Setup PHPStan prerequisites"
+                    vendor/bin/console transfer:generate
+                    vendor/bin/console search:setup:source-map
+                    vendor/bin/console propel:schema:copy
+                    vendor/bin/console propel:model:build
+                    vendor/bin/console transfer:entity:generate
+                    vendor/bin/console dev:ide-auto-completion:generate
+                    composer dump-autoload -o -a --apcu
+
+            -   name: Run PHPStan (spryker/spryker [1/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 0,275
+
+            -   name: Run PHPStan (spryker/spryker [2/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 275,275
+
+            -   name: Run PHPStan (spryker/spryker [3/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 550,150
+
+            -   name: Run PHPStan (spryker/spryker [4/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 700,300
+
+            -   name: Run PHPStan (spryker/spryker [5/5])
+                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 1000
+
+            -   name: Run PHPStan (spryker/spryker feature)
+                run: vendor/bin/console --no-ansi code:phpstan -m SprykerFeature.all -v
+
+            -   name: Run PHPStan (spryker/spryker-shop)
+                run: vendor/bin/console --no-ansi code:phpstan -m SprykerShop.all -v
+
+            -   name: Slack Notification for failed job
+                uses: ./.github/actions/job-slack-notifications
+                if: always()
+
+    php-84-frontend-and-assets-alpine:
+        name: "Frontend & Assets in production mode"
+        runs-on: ubuntu-latest
+        if: github.event_name == 'schedule'
+        env:
+            PROGRESS_TYPE: plain
+            SPRYKER_PLATFORM_IMAGE: spryker/php:8.4
+            SPRYKER_CURRENT_REGION: EU
+            SPRYKER_DYNAMIC_STORE_MODE: true
+            TRAVIS: 1
+
+        steps:
+            -   uses: actions/checkout@v4
+
+            -   name: Configure sysctl limits
+                run: |
+                    sudo sysctl -w vm.swappiness=10
+                    sudo sysctl -w fs.file-max=262144
+                    sudo sysctl -w vm.max_map_count=262144
+                    ulimit -n 65536
+
+            -   name: Run docker
+                run: |
+                    git clone --depth 1 https://github.com/spryker/docker-sdk.git ./docker
+                    docker/sdk boot deploy.yml
+                    SPRYKER_BUILD_HASH=myhash docker/sdk export images
+                    docker run -i --rm -e SPRYKER_NGINX_CGI_HOST_YVES_EU=localhost -e SPRYKER_NGINX_CGI_HOST_BACKOFFICE_EU=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_GATEWAY_EU=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_API_EU=localhost -e SPRYKER_NGINX_CGI_HOST_GLUE_EU=localhost -e SPRYKER_NGINX_CGI_HOST_CONFIGURATOR_EU=localhost -e SPRYKER_NGINX_CGI_HOST_YVES_US=localhost -e SPRYKER_NGINX_CGI_HOST_GLUE_US=localhost -e SPRYKER_NGINX_CGI_HOST_BACKOFFICE_US=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_GATEWAY_US=localhost -e SPRYKER_NGINX_CGI_HOST_BACKEND_API_US=localhost -e ALLOWED_IP=127.0.0.1 spryker_demo_frontend:1.0-frontend nginx -t
+                    docker run -i --rm --entrypoint='' spryker_demo_frontend:1.0-frontend ls -al /data/public/Yves/assets/myhash
+                    docker run -i --rm --entrypoint='' spryker_demo_frontend:1.0-frontend ls -al /data/public/Zed/assets/
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
