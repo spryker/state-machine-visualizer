@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bf78554832ec44c14bd900f3ca590aa4",
+    "content-hash": "288cbc47d3b97130003cf1e71bc30897",
     "packages": [
         {
             "name": "async-aws/core",
@@ -19881,18 +19881,19 @@
         },
         {
             "name": "spryker/cypress-tests",
-            "version": "dev-bugfix/cc-36499-issues-with-data-import-mp",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "60440a9bd351dfe5acaadf9b18aad60dcdbc8769"
+                "reference": "0f9e2016fd48507f4da6e78f4038b443052d6495"
             },
+            "default-branch": true,
             "type": "spryker-test",
             "license": [
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2025-10-29T11:34:29+00:00"
+            "time": "2025-11-06T14:30:17+00:00"
         },
         {
             "name": "spryker/development-core",
