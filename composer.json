@@ -15,7 +15,7 @@
         "spryker/checksum-generator": "dev-master",
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
-        "spryker/decimal-object": "^1.0.0",
+        "spryker/decimal-object": "^1.0.2",
         "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
         "spryker/tax-app-vertex": "dev-master",
         "php": ">=8.3",
@@ -156,7 +156,7 @@
         "spryker-sdk/async-api": "^0.3.1",
         "spryker/profiler": "dev-master",
         "spryker/commerce-k6-performance-tests": "dev-master",
-        "spryker/cypress-tests": "dev-master",
+        "spryker/cypress-tests": "dev-bugfix/cc-36499-issues-with-data-import-mp",
         "phpstan/phpdoc-parser": "^1.33",
         "spryker-sdk/spryker-ci": "dev-feature/frw-9592-spryker-ci"
     },
