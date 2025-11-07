@@ -6,6 +6,8 @@ on:
         branches:
             - master
     workflow_dispatch:
+    issue_comment:
+        types: [created]
 
 env:
     GITHUB_TOKEN: ${{ secrets.SPRYKER_BOT_TOKEN }}
@@ -14,6 +16,7 @@ env:
     WEEKLY_CI_SLACK_CHANNEL_ID: ${{ secrets.WEEKLY_CI_SLACK_CHANNEL_ID }}
     JIRA_TICKET_SLACK_USER_GROUP_MAPPING: ${{ secrets.JIRA_TICKET_SLACK_USER_GROUP_MAPPING }}
     ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
+    COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -944,3 +947,39 @@ jobs:
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
                 if: always()
+
+    generate-changelog:
+        name: "Generate Changelog"
+        if: |
+            github.event_name == 'issue_comment' &&
+            github.event.issue.pull_request &&
+            startsWith(github.event.comment.body, '/generate-changelogs')
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: write
+            issues: write
+
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@v4
+
+            -   name: Get PR number and context
+                id: pr-info
+                run: |
+                    PR_NUMBER="${{ github.event.issue.number }}"
+                    COMMENT_BODY="${{ github.event.comment.body }}"
+                    CONTEXT=$(echo "$COMMENT_BODY" | sed 's|^/generate-changelogs[[:space:]]*||')
+                    if [ -z "$CONTEXT" ]; then
+                      CONTEXT="${{ github.event.issue.title }}"
+                    fi
+                    echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
+                    echo "context=$CONTEXT" >> $GITHUB_OUTPUT
+
+            -   name: Generate changelog
+                uses: ./.github/actions/generate-changelog
+                with:
+                    pr_number: ${{ steps.pr-info.outputs.pr_number }}
+                    context: ${{ steps.pr-info.outputs.context }}
+                    copilot_token: ${{ env.COPILOT_TOKEN }}
+                    github_token: ${{ env.GITHUB_TOKEN }}

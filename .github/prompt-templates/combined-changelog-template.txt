@@ -1,0 +1,62 @@
+Generate changelogs and release table for the following PR diffs.
+
+**Modules to Process:**
+{ModuleList}
+
+**CRITICAL: Process EVERY module**
+     - For EACH module listed above, analyze the changes in the corresponding .diff file
+     - Validate at the end that all modules have changelogs
+     - Carefully analyze the changes in the corresponding .diff file (module)
+     - Changelogs must reflect relevant information, examples inside instructions are not related to changes in PR and cannot be copied directly.
+     - Focus on BUSINESS IMPACT and VALUE for each changelog entry, use Specification tags for additional context
+     - Do not guess the intent behind changes, only use information present in the specifications, diffs and context.
+     - Strictly follow constraint rules when generating the release table: `instructions/release-table-generation.instructions.md`.
+
+**Important:**
+- Consider only the net effect of the diff.
+- Analyze each module's changes carefully in the provided context - validate that all modules are mentioned.
+- Specification tags can be helpful in retrieving additional context about changes and relevant information.
+
+**Instructions:**
+Follow the changelog generation workflow in `changelog-generation-workflow.instructions.md` and reference all supporting instruction files in this directory.
+
+**Business Context:**
+{ProvidedContext}
+
+**Requirements:**
+1. **Focus on BUSINESS IMPACT** - Explain how this helps customers solve the visibility/sellability problem
+2. **Emphasize VALUE** - Reduced debugging time, improved transparency, better experience
+3. **Use customer-facing language** - Explain benefits, not just technical changes
+4. **Avoid simple mirroring diffs** - instead of technical details,summarize changes impact and explain WHY and WHAT VALUE it provides
+5. Generate both release table and individual module changelogs
+6. Ignore all `src/Pyz/` changes
+
+**Example of Good vs Bad Changelog Entries:**
+
+❌ **Bad (just mirrors diff):**
+- Introduced `ProductFacade::addProduct()`.
+- Added `ProductReadinessTransfer`.
+
+✅ **Good (focuses on business value):**
+- Added Cart validation checks to help customers understand what prevents them form order placing.
+- Introduced product health dashboard to provide clear insights into what makes products sellable on the frontend.
+
+**Output Format:**
+1. Release table with correct constraint updates (follow constraint rules carefully)
+2. Individual module changelogs with business-value-focused entries
+3. Each entry should answer: 'How does this help customers?'
+4. Print output in markdown format as described in the instructions without any extra information.
+
+**Release table example:**
+```markdown
+#### Release Table
+
+   Module                | Release Type         | Constraint Updates         |
+   :--------------------- | :------------------- | :------------------------- |
+   SomeModuleName            | minor                | AnotherModuleFromCurrentReleaseGroup, SomeModuleOutsideReleaseGroup: ^3.30.0            |
+   AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
+   OneMoreModule         | minor                |                            |
+
+
+-----------------------------------------
+```

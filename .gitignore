@@ -118,3 +118,12 @@ public/Acp/*
 
 # Generated icon sprite
 /frontend/assets/global/default/icons/sprite.svg
+
+# Changelog generation
+/pr.diff
+/modules.txt
+/changelog-output.md
+/diffs/
+/prompt-*.txt
+/temp-outputs/
+/release-table.txt
