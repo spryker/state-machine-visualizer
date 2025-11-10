@@ -16,7 +16,7 @@
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
         "spryker/decimal-object": "^1.0.2",
-        "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
+        "spryker/composer-merge-plugin": "dev-feature/monorepo-do-not-merge",
         "spryker/tax-app-vertex": "dev-master",
         "php": ">=8.3",
         "ext-bcmath": "*",

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7f325a9d57598e2710eefbfed8a4192f",
+    "content-hash": "6cebcb10a70b3091325587b02ecd6c02",
     "packages": [
         {
             "name": "async-aws/core",
@@ -6855,16 +6855,16 @@
         },
         {
             "name": "spryker/composer-merge-plugin",
-            "version": "dev-feature/monorepo-transformation",
+            "version": "dev-feature/monorepo-do-not-merge",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/composer-merge-plugin.git",
-                "reference": "6a62630f9ca951fe42f4d17d14de43e5f243baac"
+                "reference": "8c738f2304634e93943bbf0a8b1469cffd4f6c4e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/composer-merge-plugin/zipball/6a62630f9ca951fe42f4d17d14de43e5f243baac",
-                "reference": "6a62630f9ca951fe42f4d17d14de43e5f243baac",
+                "url": "https://api.github.com/repos/spryker/composer-merge-plugin/zipball/8c738f2304634e93943bbf0a8b1469cffd4f6c4e",
+                "reference": "8c738f2304634e93943bbf0a8b1469cffd4f6c4e",
                 "shasum": ""
             },
             "require": {
@@ -6899,9 +6899,9 @@
             "description": "Composer plugin to merge multiple autoload and autoload-dev from composer.json files",
             "support": {
                 "issues": "https://github.com/spryker/composer-merge-plugin/issues",
-                "source": "https://github.com/spryker/composer-merge-plugin/tree/feature/monorepo-transformation"
+                "source": "https://github.com/spryker/composer-merge-plugin/tree/feature/monorepo-do-not-merge"
             },
-            "time": "2025-11-07T09:26:32+00:00"
+            "time": "2025-10-22T20:52:08+00:00"
         },
         {
             "name": "spryker/decimal-object",
