@@ -56,7 +56,6 @@ jobs:
 
             -   name: Run docker
                 run: |
-                    composer require "ruflin/elastica:^6.2.0"  --with-dependencies  --prefer-lowest --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto --ignore-platform-reqs
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.dynamic-store-off.prefer-lowest.php83.es6.yml
                     docker/sdk up -t
@@ -219,7 +218,6 @@ jobs:
 
             -   name: Run docker
                 run: |
-                    composer require "ruflin/elastica:^6.2.0"  --with-dependencies  --prefer-lowest --ignore-platform-reqs --optimize-autoloader --no-interaction --prefer-install=auto --ignore-platform-reqs
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.functional.postgres.dynamic-store-off.prefer-lowest.php83.es6.yml
                     docker/sdk up -t
