@@ -44,11 +44,7 @@ const getConfiguration = async (appSettings) => {
         }
     }
 
-    try {
-        cleanDirs([appSettings.paths.public, appSettings.paths.publicStatic]);
-    } catch (error) {
-        console.error('Error: Unable to remove files.', error);
-    }
+    cleanDirs([appSettings.paths.public, appSettings.paths.publicStatic]);
 
     const vendorTs = await findAppEntryPoint(appSettings.find.shopUiEntryPoints, './vendor.ts');
     const appTs = await findAppEntryPoint(appSettings.find.shopUiEntryPoints, './app.ts');
