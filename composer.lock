@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "244e4337ce09cad08dc1cd18169dadd8",
+    "content-hash": "288cbc47d3b97130003cf1e71bc30897",
     "packages": [
         {
             "name": "async-aws/core",
@@ -19666,6 +19666,82 @@
             "time": "2025-10-02T12:10:58+00:00"
         },
         {
+            "name": "spryker-sdk/spryker-ci",
+            "version": "dev-feature/frw-9592-spryker-ci",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:spryker-sdk/spryker-ci.git",
+                "reference": "a0e8a4f4566b3650cb1986b2918f16c340fd9def"
+            },
+            "require": {
+                "php": ">=8.1",
+                "symfony/console": "^6.0|^7.0",
+                "symfony/finder": "^6.0|^7.0",
+                "symfony/framework-bundle": "^6.0|^7.0",
+                "symfony/http-foundation": "^6.0|^7.0",
+                "symfony/http-kernel": "^6.0|^7.0",
+                "symfony/process": "^6.0|^7.0"
+            },
+            "require-dev": {
+                "codeception/codeception": "^5.0",
+                "codeception/module-asserts": "^3.0",
+                "codeception/module-symfony": "^3.7",
+                "phpstan/phpstan": "^1.0",
+                "phpunit/phpunit": "^10.0",
+                "squizlabs/php_codesniffer": "^3.7"
+            },
+            "bin": [
+                "bin/spryker-ci"
+            ],
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Spryker\\SprykerCi\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "SprykerTest\\SprykerCi\\": "tests/",
+                    "SprykerTest\\SprykerCi\\Helper\\": "tests/Helper/"
+                }
+            },
+            "scripts": {
+                "cs-check": [
+                    "phpcs -p --standard=phpcs.xml src/ tests/"
+                ],
+                "cs-fix": [
+                    "phpcbf -p --standard=phpcs.xml src/ tests/"
+                ],
+                "phpstan": [
+                    "phpstan analyse -c phpstan.neon src/"
+                ],
+                "test": [
+                    "codecept run"
+                ],
+                "test:regression": [
+                    "codecept run tests/Regression/"
+                ],
+                "test-cover": [
+                    "codecept run --coverage-html"
+                ],
+                "capture-baseline": [
+                    "./tools/capture-baseline-behavior.sh"
+                ],
+                "local-ci": [
+                    "@cs-fix",
+                    "@cs-check",
+                    "@phpstan",
+                    "@test:regression",
+                    "@test"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Spryker CI tool for running code quality checks on changed modules",
+            "time": "2025-11-03T09:02:12+00:00"
+        },
+        {
             "name": "spryker/architecture-sniffer",
             "version": "dev-master",
             "source": {
@@ -19809,7 +19885,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "17dfd91dbcc31db8885b2b61a43f98860092a1b7"
+                "reference": "0f9e2016fd48507f4da6e78f4038b443052d6495"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -19817,7 +19893,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2025-10-31T12:57:12+00:00"
+            "time": "2025-11-06T14:30:17+00:00"
         },
         {
             "name": "spryker/development-core",
@@ -19989,15 +20065,18 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/robotframework-suite-tests.git",
-                "reference": "03313a1f2d5112386fa3617693ae39f74ff6587c"
+                "reference": "97f698566feda2b12c29ea8afffaf53402f28572"
             },
             "default-branch": true,
+            "bin": [
+                "bin/run-robot-suite-tests.sh"
+            ],
             "type": "library",
             "license": [
                 "MIT"
             ],
             "description": "Automated tests for the Robot Framework",
-            "time": "2025-10-21T12:02:27+00:00"
+            "time": "2025-11-07T15:20:01+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
@@ -20594,6 +20673,7 @@
         "spryker-sdk/evaluator": 20,
         "spryker-sdk/load-testing": 20,
         "spryker-sdk/spryk": 20,
+        "spryker-sdk/spryker-ci": 20,
         "spryker/architecture-sniffer": 20,
         "spryker/checksum-generator": 20,
         "spryker/code-sniffer": 20,

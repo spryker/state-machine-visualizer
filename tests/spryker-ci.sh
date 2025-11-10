@@ -5,6 +5,7 @@ set -e
 
 # CodeSniffer tool
 CodeSniffer() {
+    set +e # Disable exit on error for this function
     local module_paths=$1
     for path in $module_paths; do
         if [[ ! -d "$path/src/" && ! -d "$path/tests/" ]]; then
@@ -22,12 +23,12 @@ CodeSniffer() {
 
         local RULESET="$path/phpcs.xml"
         if [ -f "$RULESET" ]; then
-          output=$(run_command "vendor/bin/phpcs $path --standard=$RULESET -p $SRC_FOLDER $TESTS_FOLDER")
+          output=$(run_command "vendor/bin/phpcs $path --standard=$RULESET $SRC_FOLDER $TESTS_FOLDER")
           if ! [ $? -ne 0 ]; then
               echo "${output}"
               EXITCODE=1
+              FAILED_MODULES+=("$path")
           fi
-
           continue
         fi
 
@@ -38,19 +39,21 @@ CodeSniffer() {
 
         local RULESET="src/Spryker/Development/rulesetStrict.xml"
 
-        if [[ "$path" == *"/SprykerFeature/"* ]]; then
+        if [[ "$path" == */SprykerFeature/* ]]; then
           RULESET="src/SprykerFeature/phpcs.xml"
         elif [ $LEVEL == 1 ]; then
           RULESET="src/Spryker/Development/ruleset.xml"
         fi
 
         echo $(convert_path_to_module_name "$path")
-        output=$(run_command "vendor/bin/phpcs $path --standard=$RULESET -p $SRC_FOLDER $TESTS_FOLDER")
+        output=$(run_command "vendor/bin/phpcs $path --standard=$RULESET $SRC_FOLDER $TESTS_FOLDER")
         if [ $? -ne 0 ]; then
+            echo "${output}"
             EXITCODE=1
             FAILED_MODULES+=("$path")
         fi
     done
+    set -e # Re-enable exit on error after function (optional)
 }
 
 # Architecture tool
