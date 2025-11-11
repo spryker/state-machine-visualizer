@@ -115,14 +115,15 @@
         "spryker/opentelemetry": "^1.18.0",
         "spryker/monitoring-extension": "^1.1.0",
         "symfony/lock": "^5.4.0 || ^6.4.0",
-        "oomphinc/composer-installers-extender": "^2.0.1"
+        "oomphinc/composer-installers-extender": "^2.0.1",
+        "friendsofphp/proxy-manager-lts": "v1.0.18"
     },
     "require-dev": {
         "phpunit/phpunit": "11.4.0",
         "codeception/codeception": "~5.2.2",
         "codeception/lib-innerbrowser": "^4.0.3",
         "spryker/architecture-sniffer": "dev-master",
-        "spryker/development-core": "dev-feature/monorepo-transformation",
+        "spryker/development-core": "dev-feature/frw-11017/master-as-a-project-engineer-i-want-to-access-facades-clients-and-other-services-directly-through-the-di-container",
         "spryker/code-sniffer": "dev-feature/monorepo-transformation",
         "spryker/robotframework-suite-tests": "dev-master",
         "pdepend/pdepend": "dev-master as 2.11.0",

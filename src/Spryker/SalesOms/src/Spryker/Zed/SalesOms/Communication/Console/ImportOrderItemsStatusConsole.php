@@ -92,11 +92,6 @@ class ImportOrderItemsStatusConsole extends Console
     protected const OMS_EVENT_TRIGGER_RESPONSE = 'oms_event_trigger_response';
 
     /**
-     * @var \Symfony\Component\Console\Output\ConsoleOutputInterface
-     */
-    protected $output;
-
-    /**
      * @var \Symfony\Component\Console\Helper\Table
      */
     protected $outputTable;
@@ -274,7 +269,10 @@ class ImportOrderItemsStatusConsole extends Console
             return;
         }
 
-        $table = (new Table($this->output->section()))->setHeaders([
+        /** @phpstan-var \Symfony\Component\Console\Output\ConsoleOutputInterface $output */
+        $output = $this->output;
+
+        $table = (new Table($output->section()))->setHeaders([
             static::TABLE_HEADER_COLUMN_ROW_NUMBER,
             static::TABLE_HEADER_COLUMN_ORDER_REFERENCE,
             static::TABLE_HEADER_COLUMN_ORDER_ITEM_REFERENCE,
