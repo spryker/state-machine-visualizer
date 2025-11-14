@@ -2,7 +2,7 @@ name: SN-CI
 
 on:
     pull_request:
-        types: [labeled]
+        types: [opened, synchronize, reopened, labeled]
     push:
         branches:
             - master
@@ -957,9 +957,7 @@ jobs:
              github.event.label.name == 'generate-changelog') ||
             (github.event_name == 'issue_comment' &&
              github.event.issue.pull_request != null &&
-             startsWith(github.event.comment.body, '/generate-changelogs')) ||
-            (github.event_name == 'workflow_dispatch' &&
-             github.event.inputs.pr_number != '')
+             startsWith(github.event.comment.body, '/generate-changelogs'))
         runs-on: ubuntu-latest
         permissions:
             contents: read
