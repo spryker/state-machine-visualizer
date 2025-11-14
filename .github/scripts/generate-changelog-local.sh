@@ -2,7 +2,7 @@
 # ============================================================================
 # Local Changelog Generation Script
 # ============================================================================
-# 
+#
 # This script allows you to test changelog generation locally before running
 # it in GitHub Actions.
 #
@@ -39,7 +39,9 @@ set -e
 if [ -z "$1" ]; then
   echo "Usage: $0 <PR_NUMBER> [context]"
   echo ""
-  echo "Example: $0 12345 \"Added new customer features\""
+  echo "Examples:"
+  echo "  $0 12345                              # Uses PR title as context"
+  echo "  $0 12345 \"Added new customer features\" # Uses custom context"
   echo ""
   echo "Make sure to export required tokens:"
   echo "  export GH_TOKEN=ghp_xxxxxxxxxxxx"
@@ -48,7 +50,13 @@ if [ -z "$1" ]; then
 fi
 
 PR_NUMBER=$1
-CONTEXT="${2:-Testing changelog generation}"
+CONTEXT="$2"
+
+# If no context provided, get it from PR title
+if [ -z "$CONTEXT" ]; then
+  echo "No context provided, fetching PR title..."
+  CONTEXT=$(gh pr view "$PR_NUMBER" --json title -q .title 2>/dev/null || echo "Testing changelog generation")
+fi
 
 echo "============================================"
 echo "Local Changelog Generation"
@@ -70,16 +78,27 @@ if ! command -v copilot &> /dev/null; then
   exit 1
 fi
 
-# Check required environment variables
+# Check and set tokens
 if [ -z "$GH_TOKEN" ]; then
-  echo "❌ Error: GH_TOKEN environment variable not set"
-  echo "   Export with: export GH_TOKEN=ghp_your_token_here"
-  exit 1
+  # Try to get from gh CLI
+  if command -v gh &> /dev/null; then
+    GH_TOKEN=$(gh auth token 2>/dev/null)
+    if [ -n "$GH_TOKEN" ]; then
+      export GH_TOKEN
+      echo "✓ Using token from gh CLI"
+    else
+      echo "⚠️  GH_TOKEN not set, gh CLI will use its authenticated session"
+    fi
+  fi
 fi
 
 if [ -z "$COPILOT_TOKEN" ]; then
-  echo "⚠️  Warning: COPILOT_TOKEN not set, using GH_TOKEN"
-  export COPILOT_TOKEN=$GH_TOKEN
+  if [ -n "$GH_TOKEN" ]; then
+    echo "⚠️  COPILOT_TOKEN not set, using GH_TOKEN"
+    export COPILOT_TOKEN=$GH_TOKEN
+  else
+    echo "⚠️  COPILOT_TOKEN not set"
+  fi
 fi
 
 echo "✓ Prerequisites check passed"

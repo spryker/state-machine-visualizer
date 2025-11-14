@@ -17,9 +17,11 @@ The release table indicates:
 ```markdown
 #### Release Table
 
-   Module                | Release Type         | Constraint Updates         |
+Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   ModuleName            | minor/major/patch    | DependencyModule: ^1.2.0   |
+   SomeModuleName            | minor                | AnotherModuleFromCurrentReleaseGroup         |
+   AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
+   OneMoreModule         | minor                |                            |
 ```
 
 ## Process
@@ -52,43 +54,26 @@ The release table indicates:
 - Bug fixes, refactoring, performance optimizations (all without API changes)
 - Zed translations, databuilder properties
 
-### 3. Determine Constraint Updates
-
-## Understanding Constraints vs Versions
-
-**Critical distinction:**
-- **Constraint**: A rule for allowed versions (e.g., `^3.30.0` means "≥3.30.0 but <4.0.0")
-- **Version**: A specific version (e.g., `3.30.0`)
-- **Constraint Updates reflect changes to constraints, NOT versions**
-
 ## Constraint Update Rules
 
 ### When to List Constraint Updates
 
-**Analyze Code Changes First:**
-- Identify all public API changes (method signatures, new methods, interface changes)
-- Find all modules that use these changes (search other diffs)
-- List these as constraint updates
+**MUST analyze BOTH code and composer.json:**
 
-**ALWAYS list when composer.json changes:**
-- The release table is a **preview** of composer.json changes
-- Update the table **immediately** when a dependency changes
-- The validator uses this to check composer.json accuracy
-- If you don't list it, validation will fail
+1. **Code Changes (PRIMARY SOURCE - Most Important):**
+   - Check `use` statements in all diffs - if module B imports classes from module A, then A is a dependency
+   - Look for interface implementations - if module B implements interfaces from module A, then A is a dependency
+   - Check method calls - if module B calls Facade/Client methods from module A, then A is a dependency
+   - Search ALL diffs in the release group to find cross-module usage
+   - **Example:** If `ProductStorage.diff` has `use Spryker\Zed\Product\Business\ProductFacadeInterface`, then ProductStorage depends on Product
 
+2. **composer.json Changes (Secondary validation):**
+   - Check if module's composer.json has `require` entries for other modules in the release group
+   - This confirms code-level dependencies
 
-### Case 1: External Dependency (Not in Release Group)
-**When:** Adding/updating a dependency that is NOT being released in the same PR
+3. **Rule:** If module B uses module A (both in release group), then module A MUST be listed in module B's "Constraint Updates" column
 
-**Format:** `ModuleName: ^X.Y.Z` (with specific version constraint)
-
-**Example:** `Kernel: ^3.30.0`
-
-**Why specific version:** You almost always want to depend on a specific minimum version, not "latest". If you forget to list it, you risk releasing a version incompatible with the lowest possible version.
-
-**Wrong:** `Kernel` (without version - this assumes it's in the release group)
-
-### Case 2: Internal Dependency (In Release Group)
+### Example: Internal Dependency (In Release Group)
 **When:** Adding/updating a dependency that IS being released in the same PR
 
 **Format:** `ModuleName` (no version number)
@@ -97,32 +82,6 @@ The release table indicates:
 
 **Why no version:** The module is being released simultaneously, so the version isn't known yet.
 
-### Case 3: Bump to New Minor
-**When:** Increasing constraint to require a newer minor version
-
-**Format:** `ModuleName: ^X.Y.0`
-
-**Example:** `Gui: ^3.3.0` (was `^3.2.0`)
-
-**Impact:** Causes **minor** release in the parent module
-
-### Case 4: Bump to New Major
-**When:** Increasing constraint to require a newer major version
-
-**Format:** `ModuleName: ^X.0.0`
-
-**Example:** `Gui: ^4.0.0` (was `^3.0.0`)
-
-**Impact:** Causes **major** release in the parent module (discouraged - major cascade)
-
-### When NOT to List Constraint Updates
-
-**Do NOT list when:**
-1. **No composer.json changes** - If you never change composer.json, never update constraints
-2. **Removing a dependency** - Removed dependencies don't need constraint updates
-3. **Adding major version support** - When expanding compatibility: `^2.0.0` → `^2.0.0 || ^3.0.0`
-4. **Not using new features** - If the change doesn't actually require the new dependency version
-
 ## Examples
 
 **Bug fix:**
@@ -130,13 +89,6 @@ The release table indicates:
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
    Product               | patch                |                            |
-```
-
-**New feature with external dependency:**
-```markdown
-   Module                | Release Type         | Constraint Updates         |
-   :--------------------- | :------------------- | :------------------------- |
-   Product               | minor                | Kernel: ^3.30.0            |
 ```
 
 **Multiple modules in release group:**
@@ -148,48 +100,7 @@ The release table indicates:
    ProductCategory       | minor                | Product, Category          |
 ```
 
-**Major cascade:**
-```markdown
-   Module                | Release Type         | Constraint Updates         |
-   :--------------------- | :------------------- | :------------------------- |
-   Kernel                | major                |                            |
-   Product               | major                | Kernel: ^4.0.0             |
-```
-
-**Adding major version support (patch, no constraint listed):**
-```markdown
-   Module                | Release Type         | Constraint Updates         |
-   :--------------------- | :------------------- | :------------------------- |
-   Product               | patch                |                            |
-```
-*Note: `Kernel: ^3.0.0` → `Kernel: ^3.0.0 || ^4.0.0` in composer.json, but NOT in table*
-
-## Important Workflow Notes
-
-### Timing of Updates
-
-1. **Update release table FIRST** when dependency changes
-    - Table = preview of final composer updates
-    - Prevents forgetting to update composer.json
-
-2. **Update composer.json AFTER** table is updated
-    - Align with Stream Architect/Tech Lead on timing
-    - Package versions may change if other streams release features
-    - Example: You release Product minor, another stream also releases Product feature → version changes
-
-3. **composer.json must be accurate** when releasing
-    - Validator checks against release table
-    - Inaccurate constraints = failed validation
-
 ### Common Mistakes
-
-❌ **Forgetting to list external dependency with version**
-```markdown
-   Module                | Release Type         | Constraint Updates         |
-   :--------------------- | :------------------- | :------------------------- |
-   ModuleA               | minor                | Kernel                     |
-```
-Should be: `Kernel: ^3.30.0` (unless Kernel is also in the release group)
 
 ❌ **Adding version for internal dependency**
 ```markdown
@@ -199,17 +110,6 @@ Should be: `Kernel: ^3.30.0` (unless Kernel is also in the release group)
    Product               | minor                |                            |
 ```
 Should be: `Product` (no version, it's in the same release)
-
-❌ **Not updating table when composer.json changes**
-- If you change composer.json, you MUST update the table
-- Validator will fail otherwise
-
-✅ **Correct: External dependency with version**
-```markdown
-   Module                | Release Type         | Constraint Updates         |
-   :--------------------- | :------------------- | :------------------------- |
-   ModuleA               | minor                | Kernel: ^3.30.0            |
-```
 
 ✅ **Correct: Internal dependency without version**
 ```markdown

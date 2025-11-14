@@ -1,0 +1,53 @@
+name: 'Generate Changelog'
+description: 'Generate changelog for Spryker module changes in a PR'
+
+inputs:
+    pr_number:
+        description: 'Pull request number'
+        required: true
+    context:
+        description: 'Context for changelog generation (e.g., PR title or custom message)'
+        required: true
+    copilot_token:
+        description: 'GitHub Copilot token for AI-powered changelog generation'
+        required: true
+    github_token:
+        description: 'GitHub token for API access'
+        required: true
+
+runs:
+    using: "composite"
+    steps:
+        - name: Setup Node.js
+          uses: actions/setup-node@v4
+          with:
+              node-version: '22'
+
+        - name: Install GitHub Copilot CLI
+          shell: bash
+          run: npm install -g @github/copilot
+
+        - name: Generate changelog
+          shell: bash
+          run: |
+              bash .github/scripts/generate-changelog.sh "${{ inputs.pr_number }}" "${{ inputs.context }}"
+          env:
+              GH_TOKEN: ${{ inputs.github_token }}
+              COPILOT_TOKEN: ${{ inputs.copilot_token }}
+
+        - name: Post changelog comment
+          uses: actions/github-script@v7
+          with:
+              github-token: ${{ inputs.github_token }}
+              script: |
+                  const fs = require('fs');
+                  const changelog = fs.readFileSync('changelog-output.md', 'utf8');
+
+                  const formattedBody = '```markdown\n' + changelog + '\n```';
+
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: parseInt('${{ inputs.pr_number }}'),
+                    body: formattedBody
+                  });

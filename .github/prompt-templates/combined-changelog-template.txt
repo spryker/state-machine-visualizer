@@ -3,17 +3,28 @@ Generate changelogs and release table for the following PR diffs.
 **Modules to Process:**
 {ModuleList}
 
+**CRITICAL: NON-INTERACTIVE MODE - Do not ask for confirmations, do not wait for user input, do not request additional permissions. Work only with provided information and permissions. Complete the entire task autonomously.**
+
 **CRITICAL: Process EVERY module**
      - For EACH module listed above, analyze the changes in the corresponding .diff file
      - Validate at the end that all modules have changelogs
      - Carefully analyze the changes in the corresponding .diff file (module)
      - Changelogs must reflect relevant information, examples inside instructions are not related to changes in PR and cannot be copied directly.
-     - Focus on BUSINESS IMPACT and VALUE for each changelog entry, use Specification tags for additional context
-     - Do not guess the intent behind changes, only use information present in the specifications, diffs and context.
+     - **ABSOLUTELY NO GUESSING OR FABRICATION**: Only use business value from the provided Business Context section.
+     - Do NOT invent new benefits, performance claims, or purposes beyond what's stated in the Business Context.
+     - Connect code changes to the Business Context when relevant, but stay truthful to what actually changed.
+     - If a code change doesn't clearly relate to the Business Context, describe it factually without making up a connection.
      - Strictly follow constraint rules when generating the release table: `instructions/release-table-generation.instructions.md`.
 
+**CRITICAL: Constraint Updates (Release Table)**
+     - For EACH module, analyze code dependencies by checking:
+       1. **Code changes (PRIMARY SOURCE)**: Look for `use` statements, class imports, interface implementations - if module B uses classes/interfaces from module A, then A is a dependency of B
+       2. **composer.json changes**: Check if module's composer.json shows dependencies on other modules in the release group
+     - If module B's code uses classes from module A (both in release group), then module A MUST appear in module B's "Constraint Updates" column
+     - Analyze ALL diffs to find cross-module usage patterns
+     - Code changes are the source of truth - even if composer.json is missing, use code analysis to determine dependencies
+
 **Important:**
-- Consider only the net effect of the diff.
 - Analyze each module's changes carefully in the provided context - validate that all modules are mentioned.
 - Specification tags can be helpful in retrieving additional context about changes and relevant information.
 
@@ -24,28 +35,44 @@ Follow the changelog generation workflow in `changelog-generation-workflow.instr
 {ProvidedContext}
 
 **Requirements:**
-1. **Focus on BUSINESS IMPACT** - Explain how this helps customers solve the visibility/sellability problem
-2. **Emphasize VALUE** - Reduced debugging time, improved transparency, better experience
-3. **Use customer-facing language** - Explain benefits, not just technical changes
-4. **Avoid simple mirroring diffs** - instead of technical details,summarize changes impact and explain WHY and WHAT VALUE it provides
-5. Generate both release table and individual module changelogs
-6. Ignore all `src/Pyz/` changes
+1. **Use the Business Context** - Frame changes using the business value from the provided Business Context section
+2. **Describe WHAT changed AND WHY** - Connect specific code changes to the business purpose from the context
+3. **Be concise** - Group related changes together. One module should typically have 1-3 bullet points, not 5+
+4. **Don't list every file/class** - Describe the feature/capability added, not every implementation detail
+5. **Don't fabricate new benefits** - Only use benefits explicitly mentioned in the Business Context
+6. Generate both release table and individual module changelogs
+7. Ignore all `src/Pyz/` changes
 
 **Example of Good vs Bad Changelog Entries:**
 
-❌ **Bad (just mirrors diff):**
-- Introduced `ProductFacade::addProduct()`.
-- Added `ProductReadinessTransfer`.
+Given Business Context: "Added Cart validation to help customers understand checkout issues and reduce support tickets"
 
-✅ **Good (focuses on business value):**
-- Added Cart validation checks to help customers understand what prevents them form order placing.
-- Introduced product health dashboard to provide clear insights into what makes products sellable on the frontend.
+❌ **Bad (fabricated benefits NOT in context):**
+- Enhanced database performance for faster cart operations.
+- Improved microservice architecture for better scalability across multiple regions.
+- Optimized caching layer for reduced latency.
+
+❌ **Bad (too technical, ignores business context):**
+- Introduced `CartFacade::validateItems()`.
+- Added `CartValidationTransfer`.
+
+✅ **Good (concise, groups related changes, includes business value):**
+- Added cart validation with error messages to help customers understand checkout issues and reduce support tickets.
+- Extended checkout process to validate product availability and stock before order placement.
+
+❌ **Bad (too verbose, lists every implementation detail):**
+- Added `validationMessages` field to `QuoteTransfer` to help customers understand checkout issues.
+- Introduced `CartItemValidatorPlugin` to check product availability during checkout.
+- Introduced `CartStockValidator` class to validate stock levels.
+- Extended `CheckoutFacade::placeOrder()` to return validation errors.
+- Modified `Cart` module to validate stock availability before checkout.
+- Added dependency provider support for validation plugins.
 
 **Output Format:**
-1. Release table with correct constraint updates (follow constraint rules carefully)
-2. Individual module changelogs with business-value-focused entries
-3. Each entry should answer: 'How does this help customers?'
-4. Print output in markdown format as described in the instructions without any extra information.
+1. Release table with correct constraint updates (follow constraint rules carefully, modules that are not present in the diffs must not be included)
+2. Individual module changelogs that combine specific code changes with business value from the provided Business Context
+3. Each entry should describe WHAT changed (specific fields/methods/classes) and WHY (using business context)
+4. Print output in markdown format as described in the instructions without any extra information without creating a separate files.
 
 **Release table example:**
 ```markdown
@@ -53,7 +80,7 @@ Follow the changelog generation workflow in `changelog-generation-workflow.instr
 
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   SomeModuleName            | minor                | AnotherModuleFromCurrentReleaseGroup, SomeModuleOutsideReleaseGroup: ^3.30.0            |
+   SomeModuleName            | minor                | AnotherModuleFromCurrentReleaseGroup         |
    AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
    OneMoreModule         | minor                |                            |
 
