@@ -42,17 +42,19 @@ class ProductStockPdoTest extends AbstractProductStockWriterTest
         $writer = $this->getDataImportBusinessFactoryStub()->createProductStockBulkPdoWriter();
 
         $product = $this->tester->haveProduct();
-        $stock = $this->tester->haveStock();
         $store = $this->tester->getAllowedStore();
 
-        $this->tester->haveStockStoreRelation($stock, $store);
+        $stockFacade = $this->getStockFacade();
+        $warehouseMapping = $stockFacade->getStoreToWarehouseMapping();
+        $stockName = $warehouseMapping[$store->getName()][0] ?? null;
 
-        $dataSets = $this->createDataSets([$product->getSku()], [$stock->getName()]);
+        $dataSets = $this->createDataSets([$product->getSku()], [$stockName]);
+
         foreach ($dataSets as $dataSet) {
             $writer->write($dataSet);
         }
         $writer->flush();
 
-        $this->assertImportedData($dataSets, $this->queryDataFromDB([$product->getSku()], [$stock->getName()]));
+        $this->assertImportedData($dataSets, $this->queryDataFromDB([$product->getSku()], [$stockName]));
     }
 }

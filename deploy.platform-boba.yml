@@ -185,7 +185,7 @@ groups:
 services:
     database:
         engine: mysql
-        version: mariadb-10.4
+        version: mariadb-11.8
         root:
             username: 'root'
             password: 'secret'
@@ -210,8 +210,8 @@ services:
             localhost:16379:
                 protocol: tcp
     search:
-        engine: elastic
-        version: '7.10'
+        engine: opensearch
+        version: '1.3'
         endpoints:
             localhost:9200:
                 protocol: tcp
@@ -219,7 +219,7 @@ services:
         engine: jenkins
         endpoints:
             scheduler.boba.cloud.spryker.toys:
-        version: '2.442'
+        version: '2.516.3'
     mail_catcher:
         engine: mailpit
         endpoints:

@@ -57,7 +57,7 @@ jobs:
             -   name: Run docker
                 run: |
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
-                    docker/sdk boot deploy.ci.acceptance.dynamic-store-off.prefer-lowest.php83.es6.yml
+                    docker/sdk boot deploy.ci.acceptance.dynamic-store-off.prefer-lowest.php83.yml
                     docker/sdk up -t
                     docker/sdk cli composer dump-autoload -o -a --apcu
                     docker/sdk testing codecept fixtures
@@ -219,7 +219,7 @@ jobs:
             -   name: Run docker
                 run: |
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
-                    docker/sdk boot deploy.ci.functional.postgres.dynamic-store-off.prefer-lowest.php83.es6.yml
+                    docker/sdk boot deploy.ci.functional.postgres.dynamic-store-off.prefer-lowest.php83.yml
                     docker/sdk up -t
                     docker/sdk cli composer dump-autoload -o --apcu
 
