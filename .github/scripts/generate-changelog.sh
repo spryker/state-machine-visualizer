@@ -6,6 +6,7 @@ readonly DIFFS_DIR="diffs"
 readonly TEMP_DIR="temp-outputs"
 readonly OUTPUT_FILE="changelog-output.md"
 readonly MODULE_DIFF_SPLIT_THRESHOLD=${MODULE_DIFF_SPLIT_THRESHOLD:-1000}  # Lines threshold for splitting module diffs
+readonly COPILOT_TIMEOUT=${COPILOT_TIMEOUT:-10m}  # Timeout for copilot command (default: 10 minutes)
 
 split_large_module_diff() {
   local org=$1
@@ -143,7 +144,7 @@ run_copilot() {
   local output_name=$2
   local start_pattern=$3
 
-  echo "  - Calling Copilot..."
+  echo "  - Calling Copilot (timeout: $COPILOT_TIMEOUT)..."
   echo "  - Token set: ${COPILOT_TOKEN:+yes}"
 
   # Make instruction files accessible from current directory
@@ -151,7 +152,7 @@ run_copilot() {
 
   cd "$cwd" && \
   TMPDIR="$cwd/$TEMP_DIR" TMP="$cwd/$TEMP_DIR" TEMP="$cwd/$TEMP_DIR" \
-    COPILOT_GITHUB_TOKEN=$COPILOT_TOKEN copilot -p "$(cat $prompt_file)" \
+    COPILOT_GITHUB_TOKEN=$COPILOT_TOKEN timeout $COPILOT_TIMEOUT copilot -p "$(cat $prompt_file)" \
     --allow-tool 'shell(ls)' \
     --allow-tool 'shell(cat)' \
     --allow-tool 'shell(find)' \
@@ -160,7 +161,10 @@ run_copilot() {
 
   local exit_code=${PIPESTATUS[0]}
 
-  if [ $exit_code -ne 0 ]; then
+  if [ $exit_code -eq 124 ]; then
+    echo "  ✗ Copilot execution timed out after $COPILOT_TIMEOUT"
+    return 124
+  elif [ $exit_code -ne 0 ]; then
     echo "  ✗ Copilot execution failed with exit code $exit_code"
     if grep -q "missing finish_reason" "$TEMP_DIR/${output_name}-full.md" 2>/dev/null; then
       echo "  ⚠️  API error: Response was incomplete. This may be due to request size or timeout."
