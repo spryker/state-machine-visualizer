@@ -5,6 +5,8 @@ Generate changelogs and release table for the following PR diffs.
 
 **CRITICAL: NON-INTERACTIVE MODE - If you cannot perform task because of lack of permissions, use another possible way. Do not ask for confirmations, do not wait for user input, do not request additional permissions. Work only with provided information and permissions. Complete the entire task autonomously.**
 
+**CRITICAL: DO NOT CREATE SCRIPTS - You have read-only access. Do NOT create any helper scripts, temporary files, or write to disk. Only use ls, cat, find, and wc commands to READ existing files in the diffs/ directory. Work directly with the diff files provided.**
+
 **CRITICAL: Process EVERY module**
      - For EACH module listed above, analyze the changes in the corresponding .diff file
      - Validate at the end that all modules have changelogs
