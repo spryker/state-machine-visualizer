@@ -41,7 +41,7 @@ runs:
               github-token: ${{ inputs.github_token }}
               script: |
                   const fs = require('fs');
-                  const changelog = fs.readFileSync('changelog-output.md', 'utf8');
+                  const changelog = fs.readFileSync('changelog-output.md', 'utf8').trim();
 
                   const formattedBody = '```markdown\n' + changelog + '\n```';
 

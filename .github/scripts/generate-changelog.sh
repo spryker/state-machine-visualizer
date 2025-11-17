@@ -144,7 +144,14 @@ run_copilot() {
   local output_name=$2
   local start_pattern=$3
 
-  echo "  - Calling Copilot (timeout: $COPILOT_TIMEOUT)..."
+  # Check if timeout command is available (Linux/CI has it, macOS might not)
+  local timeout_cmd=""
+  if command -v timeout &> /dev/null; then
+    timeout_cmd="timeout $COPILOT_TIMEOUT"
+    echo "  - Calling Copilot (timeout: $COPILOT_TIMEOUT)..."
+  else
+    echo "  - Calling Copilot (no timeout - not available on this system)..."
+  fi
   echo "  - Token set: ${COPILOT_TOKEN:+yes}"
 
   # Make instruction files accessible from current directory
@@ -152,11 +159,12 @@ run_copilot() {
 
   cd "$cwd" && \
   TMPDIR="$cwd/$TEMP_DIR" TMP="$cwd/$TEMP_DIR" TEMP="$cwd/$TEMP_DIR" \
-    COPILOT_GITHUB_TOKEN=$COPILOT_TOKEN timeout $COPILOT_TIMEOUT copilot -p "$(cat $prompt_file)" \
+    COPILOT_GITHUB_TOKEN=$COPILOT_TOKEN $timeout_cmd copilot -p "$(cat $prompt_file)" \
     --allow-tool 'shell(ls)' \
     --allow-tool 'shell(cat)' \
     --allow-tool 'shell(find)' \
     --allow-tool 'shell(wc)' \
+    --allow-tool 'shell(grep)' \
     2>&1 | tee "$TEMP_DIR/${output_name}-full.md"
 
   local exit_code=${PIPESTATUS[0]}
@@ -177,7 +185,8 @@ run_copilot() {
   awk "/$start_pattern/,0" "$TEMP_DIR/${output_name}-full.md" | \
     sed '/^Total usage est:/,$d' | \
     sed '/^Total duration/,$d' | \
-    sed '/^Usage by model:/,$d' > "$TEMP_DIR/${output_name}.md"
+    sed '/^Usage by model:/,$d' | \
+    sed ':a;N;$!ba;s/```\s*\n\s*```\s*$/```/g' > "$TEMP_DIR/${output_name}.md"
 
   rm -f "$TEMP_DIR/${output_name}-full.md"
 
