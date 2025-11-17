@@ -14,7 +14,6 @@ env:
     WEEKLY_CI_SLACK_CHANNEL_ID: ${{ secrets.WEEKLY_CI_SLACK_CHANNEL_ID }}
     JIRA_TICKET_SLACK_USER_GROUP_MAPPING: ${{ secrets.JIRA_TICKET_SLACK_USER_GROUP_MAPPING }}
     ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
-    COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
