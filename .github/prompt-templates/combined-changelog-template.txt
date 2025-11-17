@@ -3,7 +3,7 @@ Generate changelogs and release table for the following PR diffs.
 **Modules to Process:**
 {ModuleList}
 
-**CRITICAL: NON-INTERACTIVE MODE - Do not ask for confirmations, do not wait for user input, do not request additional permissions. Work only with provided information and permissions. Complete the entire task autonomously.**
+**CRITICAL: NON-INTERACTIVE MODE - If you cannot perform task because of lack of permissions, use another possible way. Do not ask for confirmations, do not wait for user input, do not request additional permissions. Work only with provided information and permissions. Complete the entire task autonomously.**
 
 **CRITICAL: Process EVERY module**
      - For EACH module listed above, analyze the changes in the corresponding .diff file
