@@ -7672,6 +7672,7 @@
                 "spryker/company-mail-connector": "*",
                 "spryker/company-role": "*",
                 "spryker/company-role-data-import": "*",
+                "spryker/company-role-extension": "*",
                 "spryker/company-role-gui": "*",
                 "spryker/company-role-gui-extension": "*",
                 "spryker/company-roles-rest-api": "*",
@@ -20047,7 +20048,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "7e0294e44cda4a6911e7c54b78bf27fdcbae4104"
+                "reference": "d3d6ad3b84f3e4a9169c98bfd8af377d9ecb90ea"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -20055,7 +20056,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2025-11-15T10:50:34+00:00"
+            "time": "2025-11-18T11:41:48+00:00"
         },
         {
             "name": "spryker/development-core",
