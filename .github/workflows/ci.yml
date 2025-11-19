@@ -101,6 +101,26 @@ jobs:
                 uses: ./.github/actions/job-slack-notifications
                 if: always()
 
+
+    evaluator:
+        name: "Evaluator"
+        runs-on: ubuntu-latest
+        env:
+            SPRYKER_CURRENT_REGION: EU
+            SPRYKER_DYNAMIC_STORE_MODE: true
+            COMPOSER_IGNORE_CHROMEDRIVER: 1
+        steps:
+            -   uses: actions/checkout@v4
+
+            -   uses: ramsey/composer-install@v3
+                env:
+                    COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
+                with:
+                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+
+            -   name: Run Evaluator
+                run: vendor/bin/evaluator evaluate --path=src/Pyz --exclude-checkers=SPRYKER_DEV_PACKAGES_CHECKER,MINIMUM_ALLOWED_SHOP_VERSION --format=compact
+
     standard-validation:
         name: "Standard Validation / PHP 8.4"
         runs-on: ubuntu-latest
@@ -129,9 +149,6 @@ jobs:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
                     composer-options: "-q --optimize-autoloader --no-interaction --prefer-install=auto"
-
-            -   name: Run Evaluator
-                run: vendor/bin/evaluator evaluate --path=src/Pyz --exclude-checkers=SPRYKER_DEV_PACKAGES_CHECKER,MINIMUM_ALLOWED_SHOP_VERSION --format=compact  # 6.5s
 
             -   name: Run static checks
                 run: |
