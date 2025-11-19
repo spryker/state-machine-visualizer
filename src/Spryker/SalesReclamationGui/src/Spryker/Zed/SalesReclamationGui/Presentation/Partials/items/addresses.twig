@@ -34,10 +34,10 @@
     {% block widget_content %}
 
         <div class="row">
-            <div class="col-xs-12 col-sm-6">
+            <div class="col-sm-6">
                 {{ show.address(order, order.billingAddress, 'Billing address', 'Billing address not provided') }}
             </div>
-            <div class="col-xs-12 col-sm-6">
+            <div class="col-sm-6">
                 {{ show.address(order, order.shippingAddress, 'Shipping address', 'Shipping address not provided') }}
             </div>
         </div>

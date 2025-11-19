@@ -56,7 +56,6 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
     {
         return '
             INSERT INTO spy_stock_product (
-                  id_stock_product,
                   fk_product,
                   fk_stock,
                   quantity,
@@ -102,17 +101,16 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
                 )
                 (
                   SELECT
-                    idStockProduct,
-                    fkStock,
                     id_product,
+                    fkStock,
                     inputQuantity,
                     inputIsNeverOutOfStock
                   FROM records
                 )
-                ON DUPLICATE KEY UPDATE fk_product = records.id_product,
-                  fk_stock = records.fkStock,
-                  quantity = records.inputQuantity,
-                  is_never_out_of_stock = records.inputIsNeverOutOfStock
+                ON DUPLICATE KEY UPDATE fk_product = VALUES(fk_product),
+                  fk_stock = VALUES(fk_stock),
+                  quantity = VALUES(quantity),
+                  is_never_out_of_stock = VALUES(is_never_out_of_stock)
                 RETURNING id_stock_product';
     }
 
@@ -123,7 +121,6 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
     {
         return '
             INSERT INTO spy_availability_abstract (
-              id_availability_abstract,
               abstract_sku,
               quantity,
               fk_store
@@ -157,14 +154,13 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
             )
             (
               SELECT
-                idAvailabilityAbstract,
                 records.sku,
                 records.qty,
                 records.store
               FROM records
             )
-            ON DUPLICATE KEY UPDATE abstract_sku = records.sku,
-                                    quantity = records.qty
+            ON DUPLICATE KEY UPDATE abstract_sku = VALUES(abstract_sku),
+                                    quantity = VALUES(quantity)
             RETURNING id_availability_abstract';
     }
 
@@ -175,7 +171,6 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
     {
         return '
             INSERT INTO spy_availability (
-              id_availability,
               sku,
               quantity,
               is_never_out_of_stock,
@@ -198,19 +193,19 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
                    SELECT DISTINCT
                         NULLIF(SUBSTRING_INDEX(SUBSTRING_INDEX(temp.skus, \',\', n.digit + 1), \',\', -1), \'\') as sku,
                         NULLIF(SUBSTRING_INDEX(SUBSTRING_INDEX(temp.qtys, \',\', n.digit + 1), \',\', -1), \'\') as qty,
-                        NULLIF(SUBSTRING_INDEX(SUBSTRING_INDEX(temp.stores, \',\', n.digit + 1), \',\', -1), \'\') as store,
-                        NULLIF(SUBSTRING_INDEX(SUBSTRING_INDEX(temp.is_never_out_of_stocks, \',\', n.digit + 1), \',\', -1), \'\') as is_never_out_of_stock
+                        NULLIF(SUBSTRING_INDEX(SUBSTRING_INDEX(temp.is_never_out_of_stocks, \',\', n.digit + 1), \',\', -1), \'\') as is_never_out_of_stock,
+                        NULLIF(SUBSTRING_INDEX(SUBSTRING_INDEX(temp.stores, \',\', n.digit + 1), \',\', -1), \'\') as store
                    FROM (
                         SELECT ? as skus,
                                ? as qtys,
-                               ? as stores,
-                               ? as is_never_out_of_stocks
+                               ? as is_never_out_of_stocks,
+                               ? as stores
                    ) temp
                    INNER JOIN n
                       ON LENGTH(REPLACE(skus, \',\', \'\')) <= LENGTH(skus) - n.digit
                         AND LENGTH(REPLACE(qtys, \',\', \'\')) <= LENGTH(qtys) - n.digit
-                        AND LENGTH(REPLACE(stores, \',\', \'\')) <= LENGTH(stores) - n.digit
                         AND LENGTH(REPLACE(is_never_out_of_stocks, \',\', \'\')) <= LENGTH(is_never_out_of_stocks) - n.digit
+                        AND LENGTH(REPLACE(stores, \',\', \'\')) <= LENGTH(stores) - n.digit
                 ) input
                 INNER JOIN spy_product ON spy_product.sku = input.sku
                 INNER JOIN spy_product_abstract ON spy_product_abstract.id_product_abstract = spy_product.fk_product_abstract
@@ -219,18 +214,16 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
             )
             (
               SELECT
-                records.idAvailability,
                 records.sku,
                 records.qty,
                 records.is_never_out_of_stock,
                 records.idAvailabilityAbstract,
                 records.store
               FROM records
-              WHERE records.idAvailability is null
             )
-            ON DUPLICATE KEY UPDATE sku = records.sku,
-              quantity = records.qty,
-              is_never_out_of_stock = records.is_never_out_of_stock
+            ON DUPLICATE KEY UPDATE sku = VALUES(sku),
+              quantity = VALUES(quantity),
+              is_never_out_of_stock = VALUES(is_never_out_of_stock)
             RETURNING id_availability';
     }
 }

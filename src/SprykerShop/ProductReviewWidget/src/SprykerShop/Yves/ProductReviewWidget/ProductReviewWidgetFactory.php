@@ -14,6 +14,8 @@ use SprykerShop\Yves\ProductReviewWidget\Controller\Calculator\ProductReviewSumm
 use SprykerShop\Yves\ProductReviewWidget\Dependency\Client\ProductReviewWidgetToCustomerClientInterface;
 use SprykerShop\Yves\ProductReviewWidget\Dependency\Client\ProductReviewWidgetToProductReviewClientInterface;
 use SprykerShop\Yves\ProductReviewWidget\Dependency\Client\ProductReviewWidgetToProductReviewStorageClientInterface;
+use SprykerShop\Yves\ProductReviewWidget\Expander\ProductReviewStorageProductViewExpander;
+use SprykerShop\Yves\ProductReviewWidget\Expander\ProductReviewStorageProductViewExpanderInterface;
 use SprykerShop\Yves\ProductReviewWidget\Form\DataProvider\ProductReviewFormDataProvider;
 use SprykerShop\Yves\ProductReviewWidget\Form\ProductReviewForm;
 use SprykerShop\Yves\ProductReviewWidget\ProductReviewSearchRequestBuilder\ProductReviewSearchRequestBuilder;
@@ -47,6 +49,16 @@ class ProductReviewWidgetFactory extends SprykerProductReviewFactory
     public function getProductReviewStorageClient(): ProductReviewWidgetToProductReviewStorageClientInterface
     {
         return $this->getProvidedDependency(ProductReviewWidgetDependencyProvider::CLIENT_PRODUCT_REVIEW_STORAGE);
+    }
+
+    /**
+     * @return \SprykerShop\Yves\ProductReviewWidget\Expander\ProductReviewStorageProductViewExpander
+     */
+    public function createProductReviewStorageProductViewExpander(): ProductReviewStorageProductViewExpanderInterface
+    {
+        return new ProductReviewStorageProductViewExpander(
+            $this->getProductReviewStorageClient(),
+        );
     }
 
     /**

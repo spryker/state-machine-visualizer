@@ -14,6 +14,8 @@ use SprykerShop\Yves\ProductGroupWidgetExtension\Dependency\Plugin\ProductViewBu
 
 /**
  * @method \SprykerShop\Yves\ProductReviewWidget\ProductReviewWidgetFactory getFactory()
+ *
+ * @deprecated Will be removed without replacement. Use {@link \SprykerShop\Yves\ProductReviewWidget\Plugin\ProductGroupWidget\ProductReviewStorageProductViewExpanderPlugin} instead.
  */
 class ProductReviewSummaryProductViewBulkExpanderPlugin extends AbstractPlugin implements ProductViewBulkExpanderPluginInterface
 {

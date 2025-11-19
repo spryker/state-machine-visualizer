@@ -29,6 +29,21 @@ class ProductAbstractStoreWriterPdoTest extends AbstractProductAbstractStoreWrit
     use LocatorHelperTrait;
 
     /**
+     * MariaDB 11.8: Generate unique SKUs to avoid conflicts with existing data
+     *
+     * @return void
+     */
+    protected function _before(): void
+    {
+        parent::_before();
+
+        $this->testSkus = [
+            'testSku-pdo-' . uniqid() . '-1',
+            'testSku-pdo-' . uniqid() . '-2',
+        ];
+    }
+
+    /**
      * @group ProductWriterTest
      * @group ProductAbstractStoreWriterTest
      * @group ProductAbstractStoreWriterPropelTest
@@ -37,12 +52,7 @@ class ProductAbstractStoreWriterPdoTest extends AbstractProductAbstractStoreWrit
      */
     public function testProductAbstractStoreWriter(): void
     {
-        //these SKUs data comes from import/ProductAbstractStore/product_abstract_store.csv
         foreach ($this->testSkus as $sku) {
-            if ($this->getProductFacade()->findProductAbstractIdBySku($sku)) {
-                continue;
-            }
-
             $this->tester->haveProductAbstract(['sku' => $sku]);
         }
         $this->markTestSkippedOnDatabaseConstraintsMismatch();

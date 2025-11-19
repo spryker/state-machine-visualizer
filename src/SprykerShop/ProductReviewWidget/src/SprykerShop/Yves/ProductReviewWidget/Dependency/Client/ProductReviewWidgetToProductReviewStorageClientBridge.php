@@ -7,6 +7,8 @@
 
 namespace SprykerShop\Yves\ProductReviewWidget\Dependency\Client;
 
+use ArrayObject;
+
 class ProductReviewWidgetToProductReviewStorageClientBridge implements ProductReviewWidgetToProductReviewStorageClientInterface
 {
     /**
@@ -30,5 +32,15 @@ class ProductReviewWidgetToProductReviewStorageClientBridge implements ProductRe
     public function findProductAbstractReview($idProductAbstract)
     {
         return $this->productReviewStorageClient->findProductAbstractReview($idProductAbstract);
+    }
+
+    /**
+     * @param array<int> $idProductAbstracts
+     *
+     * @return \ArrayObject<int, \Generated\Shared\Transfer\ProductReviewStorageTransfer>
+     */
+    public function findProductAbstractReviewBulk(array $idProductAbstracts): ArrayObject
+    {
+        return $this->productReviewStorageClient->findProductAbstractReviewBulk($idProductAbstracts);
     }
 }

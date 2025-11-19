@@ -1,7 +1,7 @@
 # Docker Compose file for Spryker database build job in CI builds. Required because of GitHub Actions limitations with services configuration.
 services:
     database:
-        image: mariadb:10.4
+        image: mariadb:11.8
         networks:
             - private
         ports:
@@ -12,7 +12,7 @@ services:
             MARIADB_DATABASE: eu-docker
             LANG: C.UTF-8
         healthcheck:
-            test: [ "CMD", "mysqladmin", "ping", "--silent" ]
+            test: [ "CMD", "mariadb-admin", "ping", "--silent" ]
             interval: 10s
             timeout: 10s
             retries: 5

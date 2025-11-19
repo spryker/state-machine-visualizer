@@ -225,6 +225,7 @@
         "spryker/company-gui-extension": "*",
         "spryker/company-mail-connector": "*",
         "spryker/company-role": "*",
+        "spryker/company-role-extension": "*",
         "spryker/company-role-data-import": "*",
         "spryker/company-role-gui": "*",
         "spryker/company-role-gui-extension": "*",
