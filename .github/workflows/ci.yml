@@ -101,7 +101,6 @@ jobs:
                 uses: ./.github/actions/job-slack-notifications
                 if: always()
 
-
     evaluator:
         name: "Evaluator"
         runs-on: ubuntu-latest
