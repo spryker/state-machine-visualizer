@@ -6,10 +6,6 @@ on:
     issue_comment:
         types: [created]
 
-env:
-    GITHUB_TOKEN: ${{ secrets.SPRYKER_BOT_TOKEN }}
-    COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
-
 jobs:
     generate-changelog:
         name: "Generate Changelog"
@@ -55,5 +51,5 @@ jobs:
                 with:
                     pr_number: ${{ steps.pr-info.outputs.pr_number }}
                     context: ${{ steps.pr-info.outputs.context }}
-                    copilot_token: ${{ env.COPILOT_TOKEN }}
-                    github_token: ${{ env.GITHUB_TOKEN }}
+                    copilot_token: ${{ secrets.COPILOT_TOKEN }}
+                    github_token: ${{ secrets.SPRYKER_BOT_TOKEN }}

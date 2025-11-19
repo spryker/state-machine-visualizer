@@ -16,18 +16,18 @@ description: 'Style guide for writing Spryker module changelog entries'
 
 ### Grammar and Tense
 - **Simple past tense**, starting with verbs
-  - ✅ "Added new method"
-  - ✅ "Removed deprecated class"
-  - ❌ "Add new method"
-  - ❌ "Adding new method"
+  - GOOD: "Added new method"
+  - GOOD: "Removed deprecated class"
+  - BAD: "Add new method"
+  - BAD: "Adding new method"
 
 - **Passive voice**
-  - ✅ "Method was introduced"
-  - ❌ "We introduced method"
+  - GOOD: "Method was introduced"
+  - BAD: "We introduced method"
 
 - **No personal pronouns** (I, you, he, she, it, we)
-  - ✅ "The method was deprecated"
-  - ❌ "We deprecated the method"
+  - GOOD: "The method was deprecated"
+  - BAD: "We deprecated the method"
 
 ### Casing
 - **Proper English casing** for regular text
@@ -144,7 +144,7 @@ Always use backticks for code elements:
 
 ## Writing Examples
 
-### Good Examples ✅
+### Good Examples
 
 ```markdown
 - Introduced `ProductFacade::validateProduct()` to enable product validation.
@@ -154,7 +154,7 @@ Always use backticks for code elements:
 - Adjusted `ProductTransfer` to include new fields.
 ```
 
-### Bad Examples ❌
+### Bad Examples
 
 ```markdown
 - We added a new method for validation (personal pronoun)

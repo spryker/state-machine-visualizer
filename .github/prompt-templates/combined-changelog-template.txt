@@ -49,20 +49,20 @@ Follow the changelog generation workflow in `changelog-generation-workflow.instr
 
 Given Business Context: "Added Cart validation to help customers understand checkout issues and reduce support tickets"
 
-❌ **Bad (fabricated benefits NOT in context):**
+ **Bad (fabricated benefits NOT in context):**
 - Enhanced database performance for faster cart operations.
 - Improved microservice architecture for better scalability across multiple regions.
 - Optimized caching layer for reduced latency.
 
-❌ **Bad (too technical, ignores business context):**
+ **Bad (too technical, ignores business context):**
 - Introduced `CartFacade::validateItems()`.
 - Added `CartValidationTransfer`.
 
-✅ **Good (concise, groups related changes, includes business value):**
+**Good (concise, groups related changes, includes business value):**
 - Added cart validation with error messages to help customers understand checkout issues and reduce support tickets.
 - Extended checkout process to validate product availability and stock before order placement.
 
-❌ **Bad (too verbose, lists every implementation detail):**
+**Bad (too verbose, lists every implementation detail):**
 - Added `validationMessages` field to `QuoteTransfer` to help customers understand checkout issues.
 - Introduced `CartItemValidatorPlugin` to check product availability during checkout.
 - Introduced `CartStockValidator` class to validate stock levels.
@@ -82,9 +82,9 @@ Given Business Context: "Added Cart validation to help customers understand chec
 
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   SomeModuleName            | minor                | AnotherModuleFromCurrentReleaseGroup         |
-   AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
-   OneMoreModule         | minor                |                            |
+   {OrganizationName}.SomeModuleName            | minor                | {OrganizationName}.AnotherModuleFromCurrentReleaseGroup         |
+   {OrganizationName}.AnotherModule         | minor                | {OrganizationName}.OneMoreModuleFromCurrentReleaseGroup                      |
+   {OrganizationName}.OneMoreModule         | minor                |                            |
 
 
 -----------------------------------------

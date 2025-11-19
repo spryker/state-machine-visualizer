@@ -93,12 +93,12 @@ if [ -z "$GH_TOKEN" ]; then
 fi
 
 if [ -z "$COPILOT_TOKEN" ]; then
-  if [ -n "$GH_TOKEN" ]; then
-    echo "⚠️  COPILOT_TOKEN not set, using GH_TOKEN"
-    export COPILOT_TOKEN=$GH_TOKEN
-  else
-    echo "⚠️  COPILOT_TOKEN not set"
-  fi
+  echo "❌ Error: COPILOT_TOKEN not set"
+  echo "   COPILOT_TOKEN is required for AI-powered changelog generation"
+  echo "   Create a token at: https://github.com/settings/personal-access-tokens/new"
+  echo "   Required permission: 'Read access to user copilot requests'"
+  echo "   Export: export COPILOT_TOKEN=github_pat_xxxxxxxxxxxx"
+  exit 1
 fi
 
 echo "✓ Prerequisites check passed"
@@ -108,8 +108,8 @@ echo ""
 echo "Cleaning up previous runs..."
 rm -rf diffs/ pr.diff changelog-output.md prompt-*.txt temp-outputs/ 2>/dev/null || true
 
-# Run the script
-bash .github/scripts/generate-changelog.sh "$PR_NUMBER" "$CONTEXT"
+# Run the script (pass tokens as arguments)
+bash .github/scripts/generate-changelog.sh "$PR_NUMBER" "$CONTEXT" "$GH_TOKEN" "$COPILOT_TOKEN"
 
 # Show results
 echo ""

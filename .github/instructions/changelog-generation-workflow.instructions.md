@@ -13,6 +13,7 @@ This is the main entry point for generating changelogs and release tables for Sp
 ### Step 1: Analyze Changes
 1. **Identify changed modules**
     - Look for changes in `src/Spryker/`, `src/SprykerShop/`, `src/SprykerFeature/`
+    - Include organization name (Spryker, SprykerShop, SprykerFeature) in the module names, e.g. `Spryker.Product`, `SprykerShop.CategoryPage`
     - **IGNORE all `src/Pyz/` changes** - no changelogs needed for project code
     - Exclude test files, documentation, code style changes
 
@@ -21,14 +22,14 @@ This is the main entry point for generating changelogs and release tables for Sp
     - Identify type of change (API, database, transfer, frontend, etc.)
     - Determine impact (breaking, new feature, bug fix)
 
-   📖 **Reference:** `spryker-architecture-reference.md` for module structure
+   **Reference:** `spryker-architecture-reference.md` for module structure
 
 ### Step 2: Generate Release Table
 1. **Determine release type** for each module (major/minor/patch)
 2. **Identify constraint updates** (dependencies)
 3. **Create release table** in markdown format
 
-📖 **Follow:** `release-table-generation.instructions.md`
+**Follow:** `release-table-generation.instructions.md`
 
 ### Step 3: Write Changelogs
 For each module in the release table:
@@ -46,7 +47,7 @@ For each module in the release table:
     - Include proper code references
     - **CRITICAL: Verify all class/method/field names come from actual changed files in THIS module**
 
-📖 **Follow:**
+**Follow:**
 - `changelog-structure-templates.instructions.md` for structure and templates
 - `changelog-writing-style.instructions.md` for writing style
 
@@ -68,12 +69,12 @@ Review the complete output:
 
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   Product               | minor                | Kernel: ^3.30.0            |
-   Category              | patch                |                            |
+   SprykerFeature.SelfServicePortal               | minor                |  Spryker.Category           |
+   Spryker.Category              | patch                |                            |
 
 -----------------------------------------
 
-#### Module Product
+#### Module Spryker.Product
 
 ##### Change log
 
@@ -83,7 +84,7 @@ Improvements
 
 -----------------------------------------
 
-#### Module Category
+#### Module SprykerShop.Category
 
 ##### Change log
 
@@ -139,27 +140,27 @@ Fixes
 ## Error Prevention
 
 ### Common Mistakes to Avoid
-- ❌ Including `src/Pyz/` changes
-- ❌ Wrong release type (major vs minor vs patch)
-- ❌ Missing constraint updates for new dependencies
-- ❌ Version numbers for internal dependencies in release table
-- ❌ Code references without backticks
-- ❌ Methods without `()` suffix
-- ❌ Personal pronouns (we, you, I)
-- ❌ Present tense or future tense
-- ❌ British English spelling
-- ❌ Entries longer than 2 lines
+- Including `src/Pyz/` changes
+- Wrong release type (major vs minor vs patch)
+- Missing constraint updates for new dependencies
+- Version numbers for internal dependencies in release table
+- Code references without backticks
+- Methods without `()` suffix
+- Personal pronouns (we, you, I)
+- Present tense or future tense
+- British English spelling
+- Entries longer than 2 lines
 
 ### Validation Checklist
 Before submitting output:
-1. ✅ No `src/Pyz/` changes included
-2. ✅ Release table format is correct
-3. ✅ All modules have changelogs
-4. ✅ Sections in correct order
-5. ✅ All code in backticks
-6. ✅ American English, past tense
-7. ✅ Business value is clear
-8. ✅ Constraint updates match composer changes
+1. No `src/Pyz/` changes included
+2. Release table format is correct
+3. All modules have changelogs
+4. Sections in correct order
+5. All code in backticks
+6. American English, past tense
+7. Business value is clear
+8. Constraint updates match composer changes
 
 ## Questions to Ask Yourself
 

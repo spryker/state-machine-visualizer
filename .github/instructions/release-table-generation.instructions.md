@@ -19,9 +19,9 @@ The release table indicates:
 
 Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   SomeModuleName            | minor                | AnotherModuleFromCurrentReleaseGroup         |
-   AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
-   OneMoreModule         | minor                |                            |
+   Spryker.SomeModuleName            | minor                | SprykerShop.AnotherModuleFromCurrentReleaseGroup         |
+   SprykerShop.AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
+   SprykerFeature.OneMoreModule         | minor                |                            |
 ```
 
 ## Process
@@ -76,9 +76,9 @@ Module                | Release Type         | Constraint Updates         |
 ### Example: Internal Dependency (In Release Group)
 **When:** Adding/updating a dependency that IS being released in the same PR
 
-**Format:** `ModuleName` (no version number)
+**Format:** `{OrganizationName}.ModuleName` (no version number)
 
-**Example:** `Product` (when Product is also in the release table)
+**Example:** `Spryker.Product` (when Product is also in the release table)
 
 **Why no version:** The module is being released simultaneously, so the version isn't known yet.
 
@@ -88,35 +88,35 @@ Module                | Release Type         | Constraint Updates         |
 ```markdown
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   Product               | patch                |                            |
+   {OrganizationName}.Product               | patch                |                            |
 ```
 
 **Multiple modules in release group:**
 ```markdown
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   Product               | minor                | Category                   |
-   Category              | minor                |                            |
-   ProductCategory       | minor                | Product, Category          |
+   {OrganizationName}.Product               | minor                | {OrganizationName}.Category                   |
+   {OrganizationName}.Category              | minor                |                            |
+   {OrganizationName}.ProductCategory       | minor                | {OrganizationName}.Product, {OrganizationName}.Category          |
 ```
 
 ### Common Mistakes
 
-❌ **Adding version for internal dependency**
+**BAD: Adding version for internal dependency**
 ```markdown
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   ModuleA               | minor                | Product: ^1.2.0            |
-   Product               | minor                |                            |
+   {OrganizationName}.ModuleA               | minor                | Product: ^1.2.0            |
+   {OrganizationName}.Product               | minor                |                            |
 ```
 Should be: `Product` (no version, it's in the same release)
 
-✅ **Correct: Internal dependency without version**
+**CORRECT: Internal dependency without version**
 ```markdown
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   ModuleA               | minor                | Product                    |
-   Product               | minor                |                            |
+   {OrganizationName}.ModuleA               | minor                | {OrganizationName}.Product                    |
+   {OrganizationName}.Product               | minor                |                            |
 ```
 
 ## Edge Cases

@@ -10,7 +10,7 @@ Spryker modules are organized in the following structure:
 - **Core modules**: `src/Spryker/`
 - **Shop modules**: `src/SprykerShop/`
 - **Feature modules**: `src/SprykerFeature/`
-- **Project modules**: `src/Pyz/` (⚠️ **IGNORE - No changelogs needed**)
+- **Project modules**: `src/Pyz/` (WARNING: IGNORE - No changelogs needed)
 
 ## Layer Organization
 
