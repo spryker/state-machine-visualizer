@@ -161,7 +161,6 @@ run_copilot() {
   else
     echo "  - Calling Copilot (no timeout - not available on this system)..."
   fi
-  echo "  - Token set: ${COPILOT_TOKEN:+yes}"
 
   # Make instruction files accessible from current directory
   local cwd=$(pwd)
