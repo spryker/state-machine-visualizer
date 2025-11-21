@@ -9,5 +9,6 @@
 /src/Generated/
 /src/Orm/Propel/Schema/
 /package-lock.json
+/.robot/
 
 /.nx/cache
