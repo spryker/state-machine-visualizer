@@ -13,7 +13,7 @@ This is the main entry point for generating changelogs and release tables for Sp
 ### Step 1: Analyze Changes
 1. **Identify changed modules**
     - Look for changes in `src/Spryker/`, `src/SprykerShop/`, `src/SprykerFeature/`
-    - Include organization name (Spryker, SprykerShop, SprykerFeature) in the module names, e.g. `Spryker.Product`, `SprykerShop.CategoryPage`
+    - Include organization name (SprykerShop, SprykerFeature) in the module names in case SprykerShop or SprykerFeature org, e.g. `Product`, `SprykerShop.CategoryPage`
     - **IGNORE all `src/Pyz/` changes** - no changelogs needed for project code
     - Exclude test files, documentation, code style changes
 
@@ -69,12 +69,12 @@ Review the complete output:
 
    Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   SprykerFeature.SelfServicePortal               | minor                |  Spryker.Category           |
-   Spryker.Category              | patch                |                            |
+   SprykerFeature.SelfServicePortal               | minor                |  Category           |
+   Category              | patch                |                            |
 
 -----------------------------------------
 
-#### Module Spryker.Product
+#### Module Product
 
 ##### Change log
 

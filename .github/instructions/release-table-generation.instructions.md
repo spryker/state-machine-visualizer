@@ -11,6 +11,7 @@ The release table indicates:
 2. **Constraint Updates** - used to validate composer.json changes in Pull Requests
 
 **Important:** The release table does NOT automatically change composer.json files. It serves as a validation preview.
+**Important:** {OrganizationName} must be written only in case module does not belong to Spryker org.
 
 ## Output Format
 
@@ -19,9 +20,9 @@ The release table indicates:
 
 Module                | Release Type         | Constraint Updates         |
    :--------------------- | :------------------- | :------------------------- |
-   Spryker.SomeModuleName            | minor                | SprykerShop.AnotherModuleFromCurrentReleaseGroup         |
-   SprykerShop.AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
-   SprykerFeature.OneMoreModule         | minor                |                            |
+   SomeModuleName            | minor                | SprykerShop.AnotherModuleFromCurrentReleaseGroup         |
+   {OrganizationName}.AnotherModule         | minor                | OneMoreModuleFromCurrentReleaseGroup                      |
+   {OrganizationName}.OneMoreModule         | minor                |                            |
 ```
 
 ## Process
@@ -78,7 +79,7 @@ Module                | Release Type         | Constraint Updates         |
 
 **Format:** `{OrganizationName}.ModuleName` (no version number)
 
-**Example:** `Spryker.Product` (when Product is also in the release table)
+**Example:** `Product` (when Product is also in the release table)
 
 **Why no version:** The module is being released simultaneously, so the version isn't known yet.
 
