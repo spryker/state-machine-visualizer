@@ -182,6 +182,10 @@ run_copilot() {
     return 124
   elif [ $exit_code -ne 0 ]; then
     echo "  ✗ Copilot execution failed with exit code $exit_code"
+    echo "  📋 Raw Copilot output:"
+    echo "  ----------------------------------------"
+    cat "$TEMP_DIR/${output_name}-full.md"
+    echo "  ----------------------------------------"
     if grep -q "missing finish_reason" "$TEMP_DIR/${output_name}-full.md" 2>/dev/null; then
       echo "  ⚠️  API error: Response was incomplete. This may be due to request size or timeout."
       echo "  💡 Tip: Try reducing the PR size or splitting into smaller changes."
