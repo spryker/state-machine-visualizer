@@ -1,0 +1,55 @@
+name: Changelog Generation
+
+on:
+    pull_request:
+        types: [labeled]
+    issue_comment:
+        types: [created]
+
+jobs:
+    generate-changelog:
+        name: "Generate Changelog"
+        if: |
+            (github.event_name == 'pull_request' &&
+             github.event.action == 'labeled' &&
+             github.event.label.name == 'generate-changelog') ||
+            (github.event_name == 'issue_comment' &&
+             github.event.issue.pull_request != null &&
+             startsWith(github.event.comment.body, '/generate-changelogs'))
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: write
+            issues: write
+
+        steps:
+            -   name: Checkout
+                uses: actions/checkout@v4
+                with:
+                    ref: ${{ github.event_name == 'issue_comment' && format('refs/pull/{0}/head', github.event.issue.number) || github.ref }}
+                    fetch-depth: 1
+
+            -   name: Get PR number and context
+                id: pr-info
+                run: |
+                    if [ "${{ github.event_name }}" == "pull_request" ]; then
+                      PR_NUMBER="${{ github.event.number }}"
+                      CONTEXT="${{ github.event.pull_request.title }}"
+                    else
+                      PR_NUMBER="${{ github.event.issue.number }}"
+                      COMMENT_BODY="${{ github.event.comment.body }}"
+                      CONTEXT=$(echo "$COMMENT_BODY" | sed 's|^/generate-changelogs[[:space:]]*||')
+                      if [ -z "$CONTEXT" ]; then
+                        CONTEXT="${{ github.event.issue.title }}"
+                      fi
+                    fi
+                    echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
+                    echo "context=$CONTEXT" >> $GITHUB_OUTPUT
+
+            -   name: Generate changelog
+                uses: ./.github/actions/generate-changelog
+                with:
+                    pr_number: ${{ steps.pr-info.outputs.pr_number }}
+                    context: ${{ steps.pr-info.outputs.context }}
+                    copilot_token: ${{ secrets.COPILOT_TOKEN }}
+                    github_token: ${{ secrets.SPRYKER_BOT_TOKEN }}
