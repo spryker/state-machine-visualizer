@@ -3,9 +3,6 @@
     "description": "Spryker Suite (internal)",
     "license": "MIT",
     "require": {
-        "spryker/spryker": "dev-main",
-        "spryker/spryker-shop": "dev-main",
-        "spryker/spryker-feature": "dev-main",
         "spryker/install": "dev-master",
         "spryker/rabbit-mq": "dev-master",
         "spryker/event-behavior": "dev-master",
@@ -16,7 +13,8 @@
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
         "spryker/decimal-object": "^1.0.2",
-        "spryker/composer-merge-plugin": "dev-feature/monorepo-do-not-merge",
+        "spryker/composer-autoload-plugin": "^0.1.0",
+        "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation-psr4",
         "spryker/tax-app-vertex": "dev-master",
         "php": ">=8.3",
         "ext-bcmath": "*",
@@ -111,9 +109,7 @@
         "minishlink/web-push": "~v8.0.0",
         "web-token/jwt-util-ecc": "^2.1.0",
         "hidehalo/nanoid-php": "^2.0",
-        "spryker/monitoring": "^2.10.0",
         "spryker/opentelemetry": "^1.18.0",
-        "spryker/monitoring-extension": "^1.1.0",
         "symfony/lock": "^5.4.0 || ^6.4.0",
         "oomphinc/composer-installers-extender": "^2.0.1",
         "friendsofphp/proxy-manager-lts": "v1.0.18"
@@ -136,7 +132,6 @@
         "filp/whoops": "^2.7",
         "spryker-sdk/phpstan-spryker": "^0.4.0",
         "spryker-sdk/composer-constrainer": "dev-master",
-        "spryker-sdk/composer-replace": "dev-feature/monorepo-transformation",
         "spryker-sdk/spryk": "dev-master as 0.7.1",
         "codeception/phpunit-wrapper": "^9.0.0",
         "codeception/module-rest": "^3.3.2",
@@ -189,6 +184,12 @@
             "vendor/flow/jsonpath/tests/"
         ]
     },
+    "bin": [
+        "src/Spryker/Console/bin/console",
+        "src/Spryker/Console/bin/yves",
+        "src/Spryker/Console/bin/glue",
+        "src/Spryker/Development/bin/phpstorm-command-line-tools.sh"
+    ],
     "minimum-stability": "dev",
     "prefer-stable": true,
     "config": {
@@ -217,46 +218,51 @@
             "php-http/discovery": true,
             "tbachert/spi": true,
             "composer/installers": true,
-            "oomphinc/composer-installers-extender": true
+            "oomphinc/composer-installers-extender": true,
+            "spryker/composer-autoload-plugin": true
         }
     },
+    "replace": {
+        "spryker/application-extension": "*",
+        "spryker/checkout": "*",
+        "spryker/config": "*",
+        "spryker/container": "*",
+        "spryker/development": "*",
+        "spryker/elastica": "*",
+        "spryker/event": "*",
+        "spryker/event-dispatcher-extension": "*",
+        "spryker/event-extension": "*",
+        "spryker/glue-application": "*",
+        "spryker/graph": "*",
+        "spryker/graphviz": "*",
+        "spryker/guzzle": "*",
+        "spryker/kernel": "*",
+        "spryker/laminas": "*",
+        "spryker/log": "*",
+        "spryker/module-finder": "*",
+        "spryker/monolog": "*",
+        "spryker/monitoring": "*",
+        "spryker/monitoring-extension": "*",
+        "spryker/propel": "*",
+        "spryker/propel-orm": "*",
+        "spryker/queue": "*",
+        "spryker/queue-extension": "*",
+        "spryker/quote": "*",
+        "spryker/redis": "*",
+        "spryker/store": "*",
+        "spryker/symfony": "*",
+        "spryker/synchronization": "*",
+        "spryker/tax-app-extension": "*",
+        "spryker/testify": "*",
+        "spryker/transfer": "*",
+        "spryker/twig": "*",
+        "spryker/twig-extension": "*",
+        "spryker/util-encoding": "*",
+        "spryker/util-text": "*",
+        "spryker/util-uuid-generator": "*",
+        "spryker/web-profiler-extension": "*"
+    },
     "repositories": [
-        {
-            "type": "path",
-            "url": "src/Spryker/",
-            "options": {
-                "symlink": true,
-                "reference": "none",
-                "versions": {
-                    "spryker/spryker": "dev-main"
-                }
-            },
-            "canonical": true
-        },
-        {
-            "type": "path",
-            "url": "src/SprykerShop/",
-            "options": {
-                "symlink": true,
-                "reference": "none",
-                "versions": {
-                    "spryker/spryker-shop": "dev-main"
-                }
-            },
-            "canonical": true
-        },
-        {
-            "type": "path",
-            "url": "src/SprykerFeature/",
-            "options": {
-                "symlink": true,
-                "reference": "none",
-                "versions": {
-                    "spryker/spryker-feature": "dev-main"
-                }
-            },
-            "canonical": true
-        },
         {
             "type": "git",
             "url": "git@github.com:spryker/development-core.git"

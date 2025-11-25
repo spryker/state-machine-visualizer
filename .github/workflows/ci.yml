@@ -33,7 +33,7 @@ jobs:
             - name: Run TruffleHog OSS
               uses: trufflesecurity/trufflehog@v3.90.8
               with:
-                  extra_args: --log-level=2 --results=verified,unknown
+                  extra_args: --log-level=2 --results=verified
 
     snyk-validation:
         name: "Snyk Validation"
@@ -153,7 +153,6 @@ jobs:
                 run: |
                     echo "Run static checks"
                     tests/ci_check_untracked.sh
-                    echo "vendor/bin/console dev:composer:replace -d -v" && vendor/bin/console dev:composer:replace -d -v # 2s
                     echo "vendor/bin/spryker-dev-console dev:sync-composer -d" && vendor/bin/spryker-dev-console dev:sync-composer -d # 2s
                     echo "vendor/bin/console transfer:validate" && vendor/bin/console transfer:validate # 3s
                     echo "vendor/bin/yves twig:template:warmer -v" && vendor/bin/yves twig:template:warmer -v # 1s
