@@ -512,8 +512,7 @@ jobs:
             # 4 min
             -   name: Run Presentation Tests for changed modules
                 id: presentation-tests
-                if: >
-                    ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
+                if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
                     docker/sdk testing codecept run -c codeception.acceptance.project.yml
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --group=Presentation --enableChange
@@ -600,8 +599,7 @@ jobs:
 
             # 1-2 min + changed modules
             -   name: Run Functional Tests for project and changed modules
-                if: >
-                    ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
+                if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
                     docker/sdk testing codecept run -c codeception.functional.project.yml
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
@@ -693,8 +691,7 @@ jobs:
 
             -   name: Run Context Api Tests
                 id: tests_only_changed
-                if: >
-                    ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
+                if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
                     tests/spryker-ci.sh RobotApiSuite all
 
@@ -793,15 +790,13 @@ jobs:
                     docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --include static-setANDsmoke -s '*'.tests.parallel_ui.suite .
 
             -   name: Run Context Dynamic Smoke UI Tests
-                if: >
-                    ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
+                if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 continue-on-error: true
                 run:  |
                     tests/spryker-ci.sh RobotDynamicUiSuite all
 
             -   name: Run Context Static Smoke UI Tests
-                if: >
-                    ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
+                if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 continue-on-error: true
                 run:  |
                     tests/spryker-ci.sh RobotStaticUiSuite all
@@ -916,8 +911,7 @@ jobs:
             -   name: Run Tests (Core) in Context
                 id: core_tests_context
                 continue-on-error: true
-                if: >
-                    ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
+                if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
                     tests/spryker-ci.sh CypressSuite all
 
