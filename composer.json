@@ -13,8 +13,7 @@
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
         "spryker/decimal-object": "^1.0.2",
-        "spryker/composer-autoload-plugin": "^0.1.0",
-        "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation-psr4",
+        "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
         "spryker/tax-app-vertex": "dev-master",
         "php": ">=8.3",
         "ext-bcmath": "*",
@@ -218,8 +217,7 @@
             "php-http/discovery": true,
             "tbachert/spi": true,
             "composer/installers": true,
-            "oomphinc/composer-installers-extender": true,
-            "spryker/composer-autoload-plugin": true
+            "oomphinc/composer-installers-extender": true
         }
     },
     "replace": {

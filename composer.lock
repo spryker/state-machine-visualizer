@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d304308890c11a556bbb994b1d16e62f",
+    "content-hash": "85a8676aee7534dd00570b73a45e91dc",
     "packages": [
         {
             "name": "async-aws/core",
@@ -6878,64 +6878,17 @@
             "time": "2025-10-02T13:38:34+00:00"
         },
         {
-            "name": "spryker/composer-autoload-plugin",
-            "version": "0.1.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spryker/composer-autoload-plugin.git",
-                "reference": "b4a3dc22cf706eb09d33605d7f2190d92a9987e5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spryker/composer-autoload-plugin/zipball/b4a3dc22cf706eb09d33605d7f2190d92a9987e5",
-                "reference": "b4a3dc22cf706eb09d33605d7f2190d92a9987e5",
-                "shasum": ""
-            },
-            "require": {
-                "composer-plugin-api": "^2.0",
-                "php": ">=8.3"
-            },
-            "type": "composer-plugin",
-            "extra": {
-                "class": "Spryker\\Composer\\Plugin\\AutoloadPlugin",
-                "branch-alias": {
-                    "dev-master": "1.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Spryker\\Composer\\": "src/Spryker/Composer"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Spryker",
-                    "homepage": "https://spryker.com"
-                }
-            ],
-            "description": "Composer plugin to optimize autoload generation for Spryker projects",
-            "support": {
-                "issues": "https://github.com/spryker/composer-autoload-plugin/issues",
-                "source": "https://github.com/spryker/composer-autoload-plugin/tree/0.1.0"
-            },
-            "time": "2025-11-21T12:35:13+00:00"
-        },
-        {
             "name": "spryker/composer-merge-plugin",
-            "version": "dev-feature/monorepo-transformation-psr4",
+            "version": "dev-feature/monorepo-transformation",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/composer-merge-plugin.git",
-                "reference": "4f010882731e3f13b990917cdd97686c69d70f95"
+                "reference": "32b56f6579c3e3cc94f8f74cdf5a7dc9ddcb8b07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/composer-merge-plugin/zipball/4f010882731e3f13b990917cdd97686c69d70f95",
-                "reference": "4f010882731e3f13b990917cdd97686c69d70f95",
+                "url": "https://api.github.com/repos/spryker/composer-merge-plugin/zipball/32b56f6579c3e3cc94f8f74cdf5a7dc9ddcb8b07",
+                "reference": "32b56f6579c3e3cc94f8f74cdf5a7dc9ddcb8b07",
                 "shasum": ""
             },
             "require": {
@@ -6970,9 +6923,9 @@
             "description": "Composer plugin to merge multiple autoload and autoload-dev from composer.json files",
             "support": {
                 "issues": "https://github.com/spryker/composer-merge-plugin/issues",
-                "source": "https://github.com/spryker/composer-merge-plugin/tree/feature/monorepo-transformation-psr4"
+                "source": "https://github.com/spryker/composer-merge-plugin/tree/feature/monorepo-transformation"
             },
-            "time": "2025-11-20T09:20:08+00:00"
+            "time": "2025-11-14T10:22:28+00:00"
         },
         {
             "name": "spryker/decimal-object",
@@ -19302,33 +19255,33 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
-        "pdepend/pdepend": 20,
+        "spryker/install": 20,
+        "spryker/rabbit-mq": 20,
+        "spryker/event-behavior": 20,
+        "spryker/synchronization-behavior": 20,
+        "spryker/uuid-behavior": 20,
+        "spryker/silexphp": 20,
+        "spryker/checksum-generator": 20,
         "spryker-eco/loggly": 20,
         "spryker-eco/new-relic": 20,
-        "spryker-sdk/benchmark": 20,
+        "spryker/composer-merge-plugin": 20,
+        "spryker/tax-app-vertex": 20,
+        "spryker/architecture-sniffer": 20,
+        "spryker/development-core": 20,
+        "spryker/code-sniffer": 20,
+        "spryker/robotframework-suite-tests": 20,
+        "pdepend/pdepend": 20,
         "spryker-sdk/codeception-phantoman": 20,
         "spryker-sdk/composer-constrainer": 20,
-        "spryker-sdk/evaluator": 20,
-        "spryker-sdk/load-testing": 20,
         "spryker-sdk/spryk": 20,
-        "spryker-sdk/spryker-ci": 20,
-        "spryker/architecture-sniffer": 20,
-        "spryker/checksum-generator": 20,
-        "spryker/code-sniffer": 20,
-        "spryker/commerce-k6-performance-tests": 20,
-        "spryker/composer-merge-plugin": 20,
-        "spryker/cypress-tests": 20,
-        "spryker/development-core": 20,
+        "spryker-sdk/benchmark": 20,
         "spryker/docker-chromedriver": 20,
-        "spryker/event-behavior": 20,
-        "spryker/install": 20,
+        "spryker-sdk/load-testing": 20,
+        "spryker-sdk/evaluator": 20,
         "spryker/profiler": 20,
-        "spryker/rabbit-mq": 20,
-        "spryker/robotframework-suite-tests": 20,
-        "spryker/silexphp": 20,
-        "spryker/synchronization-behavior": 20,
-        "spryker/tax-app-vertex": 20,
-        "spryker/uuid-behavior": 20
+        "spryker/commerce-k6-performance-tests": 20,
+        "spryker/cypress-tests": 20,
+        "spryker-sdk/spryker-ci": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
@@ -19347,9 +19300,9 @@
         "ext-readline": "*",
         "ext-redis": "*"
     },
-    "platform-dev": {},
+    "platform-dev": [],
     "platform-overrides": {
         "php": "8.3.13"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }
