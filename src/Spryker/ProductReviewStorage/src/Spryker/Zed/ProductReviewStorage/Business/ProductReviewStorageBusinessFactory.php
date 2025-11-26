@@ -21,6 +21,7 @@ class ProductReviewStorageBusinessFactory extends AbstractBusinessFactory
      */
     public function createProductReviewStorageWriter()
     {
+
         return new ProductReviewStorageWriter(
             $this->getQueryContainer(),
             $this->getConfig()->isSendingToQueue(),
