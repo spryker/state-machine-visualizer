@@ -924,8 +924,6 @@ jobs:
             -   name: Run Tests (SSP)
                 id: ssp_tests
                 continue-on-error: true
-                if: >
-                    github.ref == 'refs/heads/master'
                 run: |
                     docker/sdk exec --env "ENV_REPOSITORY_ID=suite" cypress-tests npm run cy:ci:ssp
 
