@@ -505,7 +505,7 @@ jobs:
             -   name: Run Acceptance Tests
                 id: acceptance-tests
                 if: >
-                    github.ref == 'refs/heads/master'
+                    github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 run: |
                     docker/sdk testing codecept run -c codeception.acceptance.yml
 
@@ -516,14 +516,6 @@ jobs:
                 run: |
                     docker/sdk testing codecept run -c codeception.acceptance.project.yml
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --group=Presentation --enableChange
-
-            # ? min
-            -   name: Run Presentation Tests for all modules
-                id: presentation-tests
-                if: >
-                    github.ref != 'refs/heads/master' && contains(github.event.pull_request.labels.*.name, 'without-context')
-                run: |
-                    docker/sdk testing codecept run -c codeception.acceptance.yml
 
             -   name: Save PHP logs
                 if: always() && (steps.api-tests.outcome == 'failure' || steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure')
