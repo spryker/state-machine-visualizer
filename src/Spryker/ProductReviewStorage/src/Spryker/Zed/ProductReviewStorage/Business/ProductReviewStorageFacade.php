@@ -11,7 +11,6 @@ use Spryker\Zed\Kernel\Business\AbstractFacade;
 
 /**
  * @method \Spryker\Zed\ProductReviewStorage\Business\ProductReviewStorageBusinessFactory getFactory()
- * @method \Spryker\Zed\ProductReviewStorage\ProductReviewStorageConfig getConfig()
  */
 class ProductReviewStorageFacade extends AbstractFacade implements ProductReviewStorageFacadeInterface
 {
