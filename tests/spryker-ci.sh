@@ -115,6 +115,7 @@ RobotDynamicUiSuite() {
     groups=$(get_suite_feature_packages "$1")
     include="--include smoke"
     if [[ -n "$groups" ]]; then
+        groups="default-run-feature $groups"
         include="--include smokeAND${groups// / --include smokeAND} "
     fi
 
@@ -135,6 +136,7 @@ RobotStaticUiSuite() {
 
     include="--include static-setANDsmoke"
     if [[ -n "$groups" ]]; then
+        groups="default-run-feature $groups"
         include="--include static-setANDsmokeAND${groups// / --include static-setANDsmokeAND} "
     fi
 
@@ -154,6 +156,7 @@ RobotApiSuite() {
     groups=$(get_suite_feature_packages "$1")
     include=""
     if [[ -n "$groups" ]]; then
+        groups="default-run-feature $groups"
         include="--include ${groups// /OR}"
     fi
 
