@@ -18584,7 +18584,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/development-core.git",
-                "reference": "c0e2999d5edb2aefd871de25ead40bc3525f8a2d"
+                "reference": "022793ea9b2a7ec947adbeb784220d8e35cafab1"
             },
             "require": {
                 "composer/semver": "^1.0.0 || ^2.0.0 || ^3.0.0",
@@ -18648,7 +18648,7 @@
                 "proprietary"
             ],
             "description": "DevelopmentCore module",
-            "time": "2025-10-31T05:12:23+00:00"
+            "time": "2025-11-28T14:05:05+00:00"
         },
         {
             "name": "spryker/docker-chromedriver",
