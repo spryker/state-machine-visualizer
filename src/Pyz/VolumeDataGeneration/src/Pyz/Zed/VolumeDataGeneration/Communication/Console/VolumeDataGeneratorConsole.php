@@ -14,6 +14,7 @@ use Spryker\Zed\Kernel\Communication\Console\Console;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Process\Process;
 
 /**
  * @method \Pyz\Zed\VolumeDataGeneration\Communication\VolumeDataGenerationCommunicationFactory getFactory()
@@ -87,7 +88,7 @@ class VolumeDataGeneratorConsole extends Console
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $this->buildCodeception();
+        $this->runCommand('vendor/bin/codecept build -c' . $this->getCodeceptionConfigPath());
 
         if ($input->getOption(static::OPTION_ALL)) {
             foreach ($this->getFactory()->getConfig()->getEntityTypes() as $entityType) {
@@ -118,12 +119,35 @@ class VolumeDataGeneratorConsole extends Console
     }
 
     /**
-     * @return void
+     * @param string $command
+     *
+     * @return array<string>
      */
-    protected function buildCodeception(): void
+    protected function runCommand(string $command): array
     {
-        $command = 'vendor/bin/codecept build -c ' . $this->getCodeceptionConfigPath();
-        exec($command . ' 2>&1');
+        $process = Process::fromShellCommandline($command);
+        $process->setTimeout(null);
+        $process->setWorkingDirectory(getcwd());
+        $process->run();
+
+        $fullOutput = '';
+        if ($process->getOutput()) {
+            $fullOutput .= $process->getOutput();
+        }
+        if ($process->getErrorOutput()) {
+            $fullOutput .= $process->getErrorOutput();
+        }
+
+        $commandOutput = [];
+        if ($fullOutput !== '') {
+            $commandOutput = preg_split("/\r\n|\n|\r/", $fullOutput);
+
+            if (end($commandOutput) === '') {
+                array_pop($commandOutput);
+            }
+        }
+
+        return $commandOutput;
     }
 
     /**
@@ -148,9 +172,7 @@ class VolumeDataGeneratorConsole extends Console
 
             $currentCommand = sprintf($command, $currentIteration, $entityType);
             $output->writeln(sprintf('Running: %s', $currentCommand));
-
-            $commandOutput = [];
-            exec($currentCommand . ' 2>&1', $commandOutput);
+            $commandOutput = $this->runCommand($currentCommand);
 
             $commandOutputAsString = implode("\n", $commandOutput);
 
