@@ -26,6 +26,7 @@
     "include": [
         "./src/Spryker/**/*",
         "./src/SprykerShop/**/*",
+        "./src/SprykerFeature/**/*",
         "./vendor/spryker-eco/**/*",
         "./src/Pyz/*/src/Pyz/Yves/**/*",
         "./src/Pyz/*/src/Pyz/Zed/**/*"

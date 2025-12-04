@@ -176,6 +176,9 @@ jobs:
                     echo "vendor/bin/console transfer:databuilder:generate" && vendor/bin/console transfer:databuilder:generate # 1s
                     echo "vendor/bin/console dev:ide-auto-completion:generate" && vendor/bin/console dev:ide-auto-completion:generate # 2s
                     echo "vendor/bin/codecept build" && vendor/bin/codecept build --quiet # 4s
+                    echo "vendor/bin/glue api:generate" && vendor/bin/glue api:generate
+                    echo "GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate
+                    echo "GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate
                     echo "vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2" && vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2 # 10s
                     echo "vendor/bin/console code:sniff:style" && vendor/bin/console code:sniff:style # 35s
 
@@ -268,6 +271,9 @@ jobs:
                     echo "vendor/bin/console transfer:entity:generate" && vendor/bin/console transfer:entity:generate
                     echo "vendor/bin/console transfer:databuilder:generate" && vendor/bin/console transfer:databuilder:generate
                     echo "vendor/bin/console dev:ide-auto-completion:generate" && vendor/bin/console dev:ide-auto-completion:generate
+                    echo "vendor/bin/glue api:generate" && vendor/bin/glue api:generate
+                    echo "GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate
+                    echo "GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate
                     vendor/bin/codecept --version
                     echo "vendor/bin/codecept build" && vendor/bin/codecept build --quiet
                     vendor/bin/phpmd --version

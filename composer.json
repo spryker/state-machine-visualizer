@@ -110,8 +110,16 @@
         "hidehalo/nanoid-php": "^2.0",
         "spryker/opentelemetry": "^1.18.0",
         "symfony/lock": "^5.4.0 || ^6.4.0",
-        "oomphinc/composer-installers-extender": "^2.0.1",
-        "friendsofphp/proxy-manager-lts": "v1.0.18"
+        "oomphinc/composer-installers-extender": "^2.0",
+        "friendsofphp/proxy-manager-lts": "v1.0.18",
+        "symfony/dependency-injection": "^6.0.0 || ^7.0.0",
+        "symfony/framework-bundle": "^6.4.0 || ^7.0.0",
+        "api-platform/api-pack": "^1.4.0",
+        "api-platform/hal": "^4.2.0",
+        "api-platform/json-api": "^4.2.0",
+        "api-platform/metadata": "^4.2.0",
+        "api-platform/state": "^4.2.0",
+        "api-platform/symfony": "^4.2.0"
     },
     "require-dev": {
         "phpunit/phpunit": "11.4.0",
@@ -154,7 +162,10 @@
         "spryker/commerce-k6-performance-tests": "dev-master",
         "spryker/cypress-tests": "dev-master",
         "phpstan/phpdoc-parser": "^1.33",
-        "spryker-sdk/spryker-ci": "dev-feature/frw-9592-spryker-ci"
+        "rector/rector": "^1.2",
+        "spryker-sdk/spryker-ci": "dev-feature/frw-9592-spryker-ci",
+        "nelmio/cors-bundle": "^2.6",
+        "codeception/module-symfony": "^3.5"
     },
     "autoload": {
         "psr-4": {
@@ -162,7 +173,8 @@
             "Orm\\": "src/Orm/",
             "SprykerConfig\\": "src/SprykerConfig/",
             "Propel\\": "src/Spryker/PropelOrm/src/Spryker/Zed/PropelOrm/Business/Polyfill/",
-            "SprykerShop\\Configurator\\": "src/SprykerShop/DateTimeConfiguratorPageExample/src/SprykerShop/Configurator/"
+            "SprykerShop\\Configurator\\": "src/SprykerShop/DateTimeConfiguratorPageExample/src/SprykerShop/Configurator/",
+            "SprykerFeature\\Zed\\CustomerRelationManagement\\": "src/SprykerFeature/CustomerRelationManagement/src/SprykerFeature/"
         },
         "psr-0": {
             "Pimple": "src/Spryker/Container/src/Spryker/"

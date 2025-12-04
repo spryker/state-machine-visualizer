@@ -7,12 +7,14 @@
 
 namespace SprykerTest\Zed\Console\Helper;
 
-use Codeception\Module;
-use Symfony\Component\Console\Application;
+use SprykerTest\Shared\Console\Helper\ConsoleHelper as SharedConsoleHelper;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 
-class ConsoleHelper extends Module
+/**
+ * @deprecated Use {@link \SprykerTest\Shared\Console\Helper\ConsoleHelper} instead.
+ */
+class ConsoleHelper extends SharedConsoleHelper
 {
     /**
      * @param \Symfony\Component\Console\Command\Command $command
@@ -21,11 +23,6 @@ class ConsoleHelper extends Module
      */
     public function getConsoleTester(Command $command): CommandTester
     {
-        $application = new Application();
-        $application->add($command);
-
-        $command = $application->find($command->getName());
-
-        return new CommandTester($command);
+        return parent::getConsoleTester($command);
     }
 }
