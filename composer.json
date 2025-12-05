@@ -167,7 +167,8 @@
         "spryker-sdk/spryker-ci": "dev-feature/frw-9592-spryker-ci",
         "nelmio/cors-bundle": "^2.6",
         "codeception/module-symfony": "^3.5",
-        "squizlabs/php_codesniffer": "^3.9.0"
+        "squizlabs/php_codesniffer": "^3.9.0",
+        "spryker-sdk/ai-dev": "dev-master"
     },
     "autoload": {
         "psr-4": {
@@ -260,6 +261,7 @@
         "spryker/queue": "*",
         "spryker/queue-extension": "*",
         "spryker/quote": "*",
+        "spryker/oms": "*",
         "spryker/redis": "*",
         "spryker/store": "*",
         "spryker/symfony": "*",

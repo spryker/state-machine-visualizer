@@ -226,6 +226,8 @@ use Spryker\Zed\Uuid\Communication\Console\UuidGeneratorConsole;
 use Spryker\Zed\ZedNavigation\Communication\Console\BuildNavigationConsole;
 use Spryker\Zed\ZedNavigation\Communication\Console\RemoveNavigationCacheConsole;
 use SprykerFeature\Zed\SelfServicePortal\SelfServicePortalConfig;
+use SprykerSdk\Zed\AiDev\Communication\Console\GeneratePromptsConsole;
+use SprykerSdk\Zed\AiDev\Communication\Console\McpServerConsole;
 use SprykerSdk\Zed\Benchmark\Communication\Console\BenchmarkRunConsole;
 use SprykerSdk\Zed\ComposerConstrainer\Communication\Console\ComposerConstraintConsole;
 use SprykerShop\Zed\DateTimeConfiguratorPageExample\Communication\Console\DateTimeProductConfiguratorBuildFrontendConsole;
@@ -570,6 +572,14 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
 
             if (class_exists(BenchmarkRunConsole::class)) {
                 $commands[] = new BenchmarkRunConsole();
+            }
+
+            if (class_exists(GeneratePromptsConsole::class)) {
+                $commands[] = new GeneratePromptsConsole();
+            }
+
+            if (class_exists(McpServerConsole::class)) {
+                $commands[] = new McpServerConsole();
             }
         }
 
