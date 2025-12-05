@@ -35,3 +35,5 @@ The following test suites run **automatically** on every PR:
   - Robot / UI
   - Cypress / UI
   - PHPStan Core Validation
+
+- `without-context` - Runs the same tests as will be run on master without the feature context. Should be used when fixing master tests or when the PR is big and complex and/or affects a lot of things
