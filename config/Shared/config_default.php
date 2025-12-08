@@ -55,6 +55,7 @@ use Spryker\Service\FlysystemLocalFileSystem\Plugin\Flysystem\LocalFilesystemBui
 use Spryker\Shared\Acl\AclConstants;
 use Spryker\Shared\Agent\AgentConstants;
 use Spryker\Shared\AgentSecurityBlockerMerchantPortal\AgentSecurityBlockerMerchantPortalConstants;
+use Spryker\Shared\AiFoundation\AiFoundationConstants;
 use Spryker\Shared\AppCatalogGui\AppCatalogGuiConstants;
 use Spryker\Shared\Application\ApplicationConstants;
 use Spryker\Shared\Application\Log\Config\SprykerLoggerConfig;
@@ -1167,3 +1168,21 @@ $config[SelfServicePortalConstants::DEFAULT_TOTAL_FILE_MAX_SIZE] = getenv('SPRYK
 $config[SelfServicePortalConstants::DEFAULT_FILE_MAX_SIZE] = getenv('SPRYKER_SSP_DEFAULT_FILE_MAX_SIZE') ?: '20M';
 $config[SelfServicePortalConstants::GOOGLE_MAPS_API_KEY] = getenv('SPRYKER_GOOGLE_MAPS_API_KEY') ?: '';
 $config[SelfServicePortalConstants::SSP_MODEL_IMAGE_STORAGE_NAME] = 'ssp-model-image';
+
+// Ai Foundation
+$config[AiFoundationConstants::AI_CONFIGURATIONS] = [
+    AiFoundationConstants::AI_CONFIGURATION_DEFAULT => [
+        'provider_name' => AiFoundationConstants::PROVIDER_OLLAMA, // required
+        'provider_config' => [ // required
+            'url' => 'http://host.docker.internal:11434/api', // required
+            'model' => 'qwen3:8b', // required
+            'parameters' => [], // optional
+            'httpOptions' => [ // optional
+                'timeout' => 60, // optional
+                'connectTimeout' => 5, // optional
+                'headers' => [], // optional
+            ],
+        ],
+        'system_prompt' => 'You are a helpful assistant.', // optional
+    ],
+];
