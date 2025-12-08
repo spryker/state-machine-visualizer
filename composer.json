@@ -119,7 +119,8 @@
         "api-platform/json-api": "^4.2.0",
         "api-platform/metadata": "^4.2.0",
         "api-platform/state": "^4.2.0",
-        "api-platform/symfony": "^4.2.0"
+        "api-platform/symfony": "^4.2.0",
+        "neuron-core/neuron-ai": "^2.8"
     },
     "require-dev": {
         "phpunit/phpunit": "11.4.0",
