@@ -57,8 +57,7 @@ use Spryker\Zed\WebProfiler\Communication\Plugin\Twig\WebProfilerTwigLoaderPlugi
 use Spryker\Zed\ZedNavigation\Communication\Plugin\Twig\ZedNavigationTwigPlugin;
 use Spryker\Zed\ZedUi\Communication\Plugin\Twig\BooleanToStringTwigPlugin;
 use Spryker\Zed\ZedUi\Communication\Plugin\ZedUiNavigationTwigPlugin;
-use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Twig\FileSizeFormatterTwigPlugin;
-use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Twig\ProductServiceClassNameTwigPlugin;
+use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Twig\SelfServicePortalTwigPlugin;
 
 class TwigDependencyProvider extends SprykerTwigDependencyProvider
 {
@@ -115,8 +114,7 @@ class TwigDependencyProvider extends SprykerTwigDependencyProvider
             new MerchantUserTwigPlugin(),
             new MerchantNavigationTypeTwigPlugin(),
 
-            new FileSizeFormatterTwigPlugin(),
-            new ProductServiceClassNameTwigPlugin(),
+            new SelfServicePortalTwigPlugin(),
         ];
     }
 

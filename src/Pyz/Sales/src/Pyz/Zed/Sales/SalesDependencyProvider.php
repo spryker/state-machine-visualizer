@@ -115,6 +115,7 @@ use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Sales\SspAssetOrde
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Sales\SspAssetOrderItemsPostSavePlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Sales\SspProductClassSalesOrderItemCollectionPreDeletePlugin;
 use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Sales\SspServiceCancellableOrderItemExpanderPlugin;
+use SprykerFeature\Zed\SelfServicePortal\Communication\Plugin\Sales\SspServiceReschedulableOrderExpanderPlugin;
 
 class SalesDependencyProvider extends SprykerSalesDependencyProvider
 {
@@ -156,6 +157,7 @@ class SalesDependencyProvider extends SprykerSalesDependencyProvider
             new IsAmendableOrderExpanderPlugin(),
             new SspAssetOrderExpanderPlugin(),
             new ProductClassOrderExpanderPlugin(),
+            new SspServiceReschedulableOrderExpanderPlugin(),
         ];
     }
 
