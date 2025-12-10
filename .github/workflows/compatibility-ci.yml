@@ -453,6 +453,9 @@ jobs:
                     vendor/bin/console propel:model:build
                     vendor/bin/console transfer:entity:generate
                     vendor/bin/console dev:ide-auto-completion:generate
+                    vendor/bin/glue api:generate
+                    GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate
+                    GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate
                     composer dump-autoload -o -a --apcu
 
             -   name: Run PHPStan (spryker/spryker [1/5])
