@@ -4467,16 +4467,16 @@
         },
         {
             "name": "inspector-apm/inspector-php",
-            "version": "3.16.4",
+            "version": "3.16.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inspector-apm/inspector-php.git",
-                "reference": "d3183dac9a333f85721b293862698cc9fed76834"
+                "reference": "7da3ed54da70cde01daa1476ba089e4cd27b7a24"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inspector-apm/inspector-php/zipball/d3183dac9a333f85721b293862698cc9fed76834",
-                "reference": "d3183dac9a333f85721b293862698cc9fed76834",
+                "url": "https://api.github.com/repos/inspector-apm/inspector-php/zipball/7da3ed54da70cde01daa1476ba089e4cd27b7a24",
+                "reference": "7da3ed54da70cde01daa1476ba089e4cd27b7a24",
                 "shasum": ""
             },
             "require": {
@@ -4523,9 +4523,9 @@
             ],
             "support": {
                 "issues": "https://github.com/inspector-apm/inspector-php/issues",
-                "source": "https://github.com/inspector-apm/inspector-php/tree/3.16.4"
+                "source": "https://github.com/inspector-apm/inspector-php/tree/3.16.5"
             },
-            "time": "2025-11-28T13:00:39+00:00"
+            "time": "2025-12-10T11:54:57+00:00"
         },
         {
             "name": "justinrainbow/json-schema",
@@ -22402,12 +22402,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/profiler.git",
-                "reference": "d2c7a1acff8a0d47491643653558a1e4135c3177"
+                "reference": "ac30a1d3610fc437af684664bf13a3d6184fa5f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/profiler/zipball/d2c7a1acff8a0d47491643653558a1e4135c3177",
-                "reference": "d2c7a1acff8a0d47491643653558a1e4135c3177",
+                "url": "https://api.github.com/repos/spryker/profiler/zipball/ac30a1d3610fc437af684664bf13a3d6184fa5f1",
+                "reference": "ac30a1d3610fc437af684664bf13a3d6184fa5f1",
                 "shasum": ""
             },
             "require": {
@@ -22448,7 +22448,7 @@
             "support": {
                 "source": "https://github.com/spryker/profiler/tree/master"
             },
-            "time": "2025-10-02T10:51:13+00:00"
+            "time": "2025-12-10T15:12:41+00:00"
         },
         {
             "name": "spryker/robotframework-suite-tests",
