@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a63309d82c5545c00654abe17acf00bb",
+    "content-hash": "b66c486974d56ab9d523ec821b00e049",
     "packages": [
         {
             "name": "api-platform/api-pack",
@@ -1593,16 +1593,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.366.3",
+            "version": "3.366.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "11d27829df69c67506d15e6b057ed928b88c4f05"
+                "reference": "1861cc8eede21cdaab0732fd44f43f19ddf1effd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/11d27829df69c67506d15e6b057ed928b88c4f05",
-                "reference": "11d27829df69c67506d15e6b057ed928b88c4f05",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/1861cc8eede21cdaab0732fd44f43f19ddf1effd",
+                "reference": "1861cc8eede21cdaab0732fd44f43f19ddf1effd",
                 "shasum": ""
             },
             "require": {
@@ -1684,9 +1684,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.366.3"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.366.4"
             },
-            "time": "2025-12-08T19:11:08+00:00"
+            "time": "2025-12-09T19:21:22+00:00"
         },
         {
             "name": "brick/math",
@@ -6894,16 +6894,16 @@
         },
         {
             "name": "neuron-core/neuron-ai",
-            "version": "2.9.0",
+            "version": "2.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neuron-core/neuron-ai.git",
-                "reference": "97e5d3da0b9d423891f5a128335da27a4e5a4b1f"
+                "reference": "d24f30df766db22e1d88102b4f5b8e2490e88a77"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/97e5d3da0b9d423891f5a128335da27a4e5a4b1f",
-                "reference": "97e5d3da0b9d423891f5a128335da27a4e5a4b1f",
+                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/d24f30df766db22e1d88102b4f5b8e2490e88a77",
+                "reference": "d24f30df766db22e1d88102b4f5b8e2490e88a77",
                 "shasum": ""
             },
             "require": {
@@ -6957,9 +6957,9 @@
             "description": "The PHP Agentic Framework.",
             "support": {
                 "issues": "https://github.com/neuron-core/neuron-ai/issues",
-                "source": "https://github.com/neuron-core/neuron-ai/tree/2.9.0"
+                "source": "https://github.com/neuron-core/neuron-ai/tree/2.9.1"
             },
-            "time": "2025-12-02T19:04:16+00:00"
+            "time": "2025-12-09T15:47:06+00:00"
         },
         {
             "name": "nikic/php-parser",
