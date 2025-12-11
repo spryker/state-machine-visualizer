@@ -403,6 +403,10 @@ actions:
     - data_entity: service-point-store
       source: data/import/common/AT/service_point_store.csv
 
+    #10. Product Shipment Type import
+    - data_entity: product-shipment-type
+      source: data/import/common/common/product_shipment_type.csv
+
     # Acl import
     - data_entity: acl-role
       source: data/import/common/common/acl_role.csv
@@ -414,3 +418,19 @@ actions:
       source: data/import/common/common/acl_entity_rule.csv
     - data_entity: acl-entity-segment-connector
       source: data/import/common/common/acl_entity_segment_connector.csv
+
+    # SelfServicePortal
+    - data_entity: ssp-inquiry
+      source: data/import/common/common/ssp_inquiry.csv
+    - data_entity: ssp-asset
+      source: data/import/common/common/ssp_asset.csv
+    - data_entity: ssp-model
+      source: data/import/common/common/ssp_model.csv
+    - data_entity: ssp-model-asset
+      source: data/import/common/common/ssp_model_asset.csv
+    - data_entity: ssp-model-product-list
+      source: data/import/common/common/ssp_model_product_list.csv
+    - data_entity: product-class
+      source: data/import/common/common/product_class.csv
+    - data_entity: product-to-product-class
+      source: data/import/common/common/product_to_product_class.csv

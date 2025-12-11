@@ -9,7 +9,7 @@
         "spryker/kernel": "^3.33.0",
         "spryker/product": "^6.0.0",
         "spryker/product-offer": "^1.9.0",
-        "spryker/product-offer-storage-extension": "^1.0.0",
+        "spryker/product-offer-storage-extension": "^1.1.0",
         "spryker/product-storage-extension": "^1.4.0",
         "spryker/propel": "^3.47.0",
         "spryker/propel-orm": "^1.0.0",
@@ -24,6 +24,7 @@
     },
     "require-dev": {
         "spryker/code-sniffer": "*",
+        "spryker/container": "*",
         "spryker/queue": "*",
         "spryker/rabbit-mq": "*",
         "spryker/testify": "*"

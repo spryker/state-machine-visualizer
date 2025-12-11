@@ -54,6 +54,11 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
     public const PLUGIN_PRODUCT_OFFER_STORAGE_COLLECTION_SORTER = 'PLUGIN_PRODUCT_OFFER_STORAGE_COLLECTION_SORTER';
 
     /**
+     * @var string
+     */
+    public const PLUGINS_PRODUCT_OFFER_STORAGE_FILTER = 'PLUGINS_PRODUCT_OFFER_STORAGE_FILTER';
+
+    /**
      * @param \Spryker\Client\Kernel\Container $container
      *
      * @return \Spryker\Client\Kernel\Container
@@ -69,6 +74,7 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         $container = $this->addProductOfferReferenceStrategyPlugins($container);
         $container = $this->addProductOfferStorageExpanderPlugins($container);
         $container = $this->addProductOfferStorageCollectionSorterPlugin($container);
+        $container = $this->addProductOfferStorageFilterPlugins($container);
 
         return $container;
     }
@@ -137,6 +143,28 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
     protected function createProductOfferStorageCollectionSorterPlugin(): ProductOfferStorageCollectionSorterPluginInterface
     {
         return new DefaultProductOfferStorageCollectionSorterPlugin();
+    }
+
+    /**
+     * @param \Spryker\Client\Kernel\Container $container
+     *
+     * @return \Spryker\Client\Kernel\Container
+     */
+    protected function addProductOfferStorageFilterPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_PRODUCT_OFFER_STORAGE_FILTER, function () {
+            return $this->getProductOfferStorageFilterPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @return list<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageFilterPluginInterface>
+     */
+    protected function getProductOfferStorageFilterPlugins(): array
+    {
+        return [];
     }
 
     /**

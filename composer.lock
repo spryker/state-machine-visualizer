@@ -22276,7 +22276,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "85f5d452a19a0cc2c27969fe557d6d1ed0f3e742"
+                "reference": "03177fede7582c985c29434c3ae9c4784044bf55"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -22284,7 +22284,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2025-12-08T11:30:14+00:00"
+            "time": "2025-12-11T13:52:55+00:00"
         },
         {
             "name": "spryker/development-core",

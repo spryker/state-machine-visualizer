@@ -59,12 +59,18 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
     protected $productOfferStorageCollectionSorterPlugin;
 
     /**
+     * @var list<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageFilterPluginInterface>
+     */
+    protected array $productOfferStorageFilterPlugins;
+
+    /**
      * @param \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStorageClientInterface $storageClient
      * @param \Spryker\Client\ProductOfferStorage\Mapper\ProductOfferMapperInterface $productOfferMapper
      * @param \Spryker\Client\ProductOfferStorage\Dependency\Service\ProductOfferStorageToUtilEncodingServiceInterface $utilEncodingService
      * @param \Spryker\Client\ProductOfferStorage\Storage\ProductOfferStorageKeyGeneratorInterface $productOfferStorageKeyGenerator
      * @param \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageCollectionSorterPluginInterface $productOfferStorageCollectionSorterPlugin
      * @param array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageExpanderPluginInterface> $productOfferStorageExpanderPlugins
+     * @param list<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageFilterPluginInterface> $productOfferStorageFilterPlugins
      */
     public function __construct(
         ProductOfferStorageToStorageClientInterface $storageClient,
@@ -72,7 +78,8 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         ProductOfferStorageToUtilEncodingServiceInterface $utilEncodingService,
         ProductOfferStorageKeyGeneratorInterface $productOfferStorageKeyGenerator,
         ProductOfferStorageCollectionSorterPluginInterface $productOfferStorageCollectionSorterPlugin,
-        array $productOfferStorageExpanderPlugins
+        array $productOfferStorageExpanderPlugins,
+        array $productOfferStorageFilterPlugins
     ) {
         $this->storageClient = $storageClient;
         $this->productOfferMapper = $productOfferMapper;
@@ -80,6 +87,7 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         $this->productOfferStorageKeyGenerator = $productOfferStorageKeyGenerator;
         $this->productOfferStorageCollectionSorterPlugin = $productOfferStorageCollectionSorterPlugin;
         $this->productOfferStorageExpanderPlugins = $productOfferStorageExpanderPlugins;
+        $this->productOfferStorageFilterPlugins = $productOfferStorageFilterPlugins;
     }
 
     /**
@@ -110,6 +118,10 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         $productOfferStorageTransfers = $this->executeProductOfferStorageExpanderPlugins($productOfferStorageTransfers);
 
         $productOfferStorageCollectionTransfer->setProductOffers(new ArrayObject($productOfferStorageTransfers));
+        $productOfferStorageCollectionTransfer = $this->executeProductOfferStorageFilterPlugins(
+            $productOfferStorageCriteriaTransfer,
+            $productOfferStorageCollectionTransfer,
+        );
         $productOfferStorageCollectionTransfer = $this->productOfferStorageCollectionSorterPlugin
             ->sort($productOfferStorageCollectionTransfer);
 
@@ -124,8 +136,7 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
     public function findDefaultProductOfferReference(ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer): ?string
     {
         $productOfferStorageCollectionTransfer = $this->getProductOfferStoragesBySkus(
-            (new ProductOfferStorageCriteriaTransfer())
-                ->setProductConcreteSkus($productOfferStorageCriteriaTransfer->getProductConcreteSkus()),
+            $productOfferStorageCriteriaTransfer,
         );
 
         $productOfferStorageTransfers = $productOfferStorageCollectionTransfer->getProductOffers();
@@ -263,6 +274,26 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         }
 
         return $productOfferStorageTransfers;
+    }
+
+    /**
+     * @param \Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
+     * @param \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
+     *
+     * @return \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer
+     */
+    protected function executeProductOfferStorageFilterPlugins(
+        ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer,
+        ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
+    ): ProductOfferStorageCollectionTransfer {
+        foreach ($this->productOfferStorageFilterPlugins as $productOfferStorageFilterPlugin) {
+            $productOfferStorageCollectionTransfer = $productOfferStorageFilterPlugin->filter(
+                $productOfferStorageCollectionTransfer,
+                $productOfferStorageCriteriaTransfer,
+            );
+        }
+
+        return $productOfferStorageCollectionTransfer;
     }
 
     /**

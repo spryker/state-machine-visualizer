@@ -1,6 +1,7 @@
 namespace: ProductOfferStorage
 include:
     - tests/SprykerTest/Zed/ProductOfferStorage
+    - tests/SprykerTest/Client/ProductOfferStorage
 paths:
     tests: tests
     output: tests/_output

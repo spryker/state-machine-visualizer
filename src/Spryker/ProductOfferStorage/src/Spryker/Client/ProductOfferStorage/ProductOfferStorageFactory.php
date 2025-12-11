@@ -38,6 +38,7 @@ class ProductOfferStorageFactory extends AbstractFactory
             $this->createProductOfferStorageKeyGenerator(),
             $this->getProductOfferStorageCollectionSorterPlugin(),
             $this->getProductOfferStorageExpanderPlugins(),
+            $this->getProductOfferStorageFilterPlugins(),
         );
     }
 
@@ -132,5 +133,13 @@ class ProductOfferStorageFactory extends AbstractFactory
     public function getProductOfferStorageCollectionSorterPlugin(): ProductOfferStorageCollectionSorterPluginInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::PLUGIN_PRODUCT_OFFER_STORAGE_COLLECTION_SORTER);
+    }
+
+    /**
+     * @return list<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageFilterPluginInterface>
+     */
+    public function getProductOfferStorageFilterPlugins(): array
+    {
+        return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::PLUGINS_PRODUCT_OFFER_STORAGE_FILTER);
     }
 }

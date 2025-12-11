@@ -20,7 +20,10 @@
         "rootDir": ".",
         "paths": {
             "*": ["*"],
-            "ShopUi/*": ["./src/SprykerShop/ShopUi/src/SprykerShop/Yves/ShopUi/Theme/default/*"]
+            "ShopUi/*": ["./src/SprykerShop/ShopUi/src/SprykerShop/Yves/ShopUi/Theme/default/*"],
+            "ServicePointWidget/*": [
+                "./src/SprykerShop/ServicePointWidget/src/SprykerShop/Yves/ServicePointWidget/Theme/default/*"
+            ]
         }
     },
     "include": [
