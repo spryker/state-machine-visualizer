@@ -15,7 +15,7 @@ use Symfony\Config\ApiPlatformConfig;
 return static function (ApiPlatformConfig $apiPlatform, string $env): void {
     $apiPlatform->doctrine()->enabled(false);
     $apiPlatform->doctrineMongodbOdm()->enabled(false);
-    $apiPlatform->mapping()->paths(['%kernel.project_dir%/src/Generated/Api/Backend']);
+    $apiPlatform->mapping()->paths(['%kernel.project_dir%/src/Generated/Api/Storefront']);
     $apiPlatform->enableSwagger($env === 'dockerdev');
     $apiPlatform->enableSwaggerUi($env === 'dockerdev');
     $apiPlatform->enableReDoc($env === 'dockerdev');
