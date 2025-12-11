@@ -95,11 +95,11 @@ regions:
                 username: spryker
                 password: secret
             broker:
-                namespace: eu-docker
+                namespace: eu-docker-scos
             key_value_store:
-                namespace: 1
+                namespace: 10
             search:
-                namespace: eu_search
+                namespace: eu_search_scos
 groups:
     EU:
         region: EU
@@ -113,7 +113,7 @@ groups:
                         primal: true
                         services:
                             session:
-                                namespace: 7
+                                namespace: 11
             yves:
                 application: yves
                 endpoints:
@@ -123,7 +123,7 @@ groups:
                         region: EU
                         services:
                             session:
-                                namespace: 1
+                                namespace: 12
                 http:
                     max-request-body-size: 100M
             boffice:
@@ -134,7 +134,7 @@ groups:
                         primal: true
                         services:
                             session:
-                                namespace: 3
+                                namespace: 13
                 http:
                     max-request-body-size: 100M
             backgw:
