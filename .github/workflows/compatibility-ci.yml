@@ -22,7 +22,7 @@ jobs:
     php-83-postgres-acceptance-debian-prefer-lowest-dynamic-store-off:
         if: >
             (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci'))
-            || github.event_name == 'schedule'
+            || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         name: "[run-compatibility-ci] PHP 8.3 / PostgreSQL / Acceptance & API / Debian / Prefer Lowest / Dynamic Store OFF"
         runs-on: ubuntu-latest
         env:
@@ -69,6 +69,7 @@ jobs:
                     docker/sdk testing codecept run -c codeception.acceptance.yml
 
             -   name: Run API Tests
+                id: run_tests
                 run: |
                     docker/sdk testing codecept run -c codeception.api.yml
 
@@ -82,8 +83,8 @@ jobs:
                     docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1
 
             -   name: Upload Failed Screenshots and HTML
-                if: always()
-                uses: actions/upload-artifact@v4
+                if: steps.run_tests.outcome == 'failure'
+                uses: actions/upload-artifact@v5
                 with:
                     name: codeception-failed-artifacts
                     retention-days: 5 # save for 5 days
@@ -99,7 +100,7 @@ jobs:
     php-83-postgres-debian-robot-ui-dynamic-store-off:
         if: >
             (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci'))
-            || github.event_name == 'schedule'
+            || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         name: "[run-compatibility-ci] PHP 8.3 / PostgreSQL / Debian / Robot / UI / Dynamic Store OFF"
         runs-on: ubuntu-latest
         env:
@@ -161,20 +162,32 @@ jobs:
                     docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v dms:false -v headless:true -v ignore_console:false -v db_engine:psycopg2 -d results/rerun --runemptysuite --rerunfailed results/output.xml --output rerun.xml -s '*'.tests.parallel_ui.suite .
 
             -   name: Merge Final Test Results
-                if: always() && steps.merge_initial_results.outcome != 'success'
+                if: steps.merge_initial_results.outcome != 'success'
                 run: |
                     docker/sdk exec robot-framework rebot -d results --merge results/output.xml results/rerun/rerun.xml
 
-            -   name: Upload artifacts
-                if: failure()
+            -   name: Save PHP logs
+                if: steps.merge_initial_results.outcome != 'success' || steps.rerun_failed_tests.outcome != 'success'
                 run: |
-                    aws configure set default.s3.max_concurrent_requests 80
-                    aws configure set default.s3.max_queue_size 6000
-                    aws configure set default.s3.multipart_threshold 36MB
-                    aws configure set default.s3.multipart_chunksize 16MB
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
-                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/robot-ui/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
-                    echo "You must have VPN access to AWS (Spryker-Internal account)"
+                    mkdir -p logs
+                    docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
+                    docker logs spryker_ci_glue_eu_1 > logs/glue_app.log 2>&1
+                    docker logs spryker_ci_yves_eu_1 > logs/yves_app.log 2>&1
+                    docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1
+                    docker logs spryker_ci_glue_backend_eu_1 > logs/glue_backend_eu.log 2>&1 || true
+                    mkdir -p robot-results
+                    cp -r .robot/results/* robot-results/ 2>/dev/null || true
+
+            -   name: Upload PHP logs & report
+                if: steps.merge_initial_results.outcome != 'success' || steps.rerun_failed_tests.outcome != 'success'
+                uses: actions/upload-artifact@v5
+                with:
+                    name: robot-ui-failed-artifacts
+                    retention-days: 5 # save for 5 days
+                    path: |
+                        logs/*.log
+                        robot-results/report.html
+                        robot-results/log.html
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
@@ -183,7 +196,7 @@ jobs:
     php-83-postgres-functional-debian-prefer-lowest-dynamic-store-off:
         if: >
             contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
-            || github.ref == 'refs/heads/master'
+            || github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch'
         name: "[run-compatibility-ci] PHP 8.3 / PostgreSQL / Functional / Debian / Prefer Lowest / Dynamic Store OFF"
         runs-on: ubuntu-latest
         env:
@@ -249,14 +262,13 @@ jobs:
     docker-debian-php-83-postgres-robot-dynamic-store-off:
         if: >
             (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci'))
-            || github.event_name == 'schedule'
+            || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         name: "[run-compatibility-ci] PHP 8.3 / Debian / PostgreSQL / Robot / API / Dynamic Store OFF"
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
             SPRYKER_PLATFORM_IMAGE: spryker/php:8.3-debian
             TRAVIS: 1
-            ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
         steps:
             -   uses: actions/checkout@v4
 
@@ -296,19 +308,31 @@ jobs:
                     docker/sdk cli composer dump-autoload -o -a --apcu > /dev/null 2>&1
 
             -   name: Run Tests
+                id: tests
                 run: |
                     docker/sdk exec robot-framework robot -v env:api_suite -v dms:false -v docker:true -v db_engine:psycopg2 -v ignore_console:false --exclude skip-due-to-issueORskip-due-to-refactoring -d results -s '*'.tests.api.suite .
 
-            -   name: Upload artifacts
-                if: failure()
+            -   name: Save PHP logs
+                if: steps.tests.outcome == 'failure'
                 run: |
-                    aws configure set default.s3.max_concurrent_requests 80
-                    aws configure set default.s3.max_queue_size 6000
-                    aws configure set default.s3.multipart_threshold 36MB
-                    aws configure set default.s3.multipart_chunksize 16MB
-                    AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .robot/results/log.html s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html
-                    echo "Check the logs - https://s3.console.aws.amazon.com/s3/object/suite/dms-off/robot-api/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/log.html"
-                    echo "You must have VPN access to AWS (Spryker-Internal account)"
+                    mkdir -p logs
+                    docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1 || true
+                    docker logs spryker_ci_glue_eu_1 > logs/glue_app.log 2>&1 || true
+                    docker logs spryker_ci_glue_backend_eu_1 > logs/glue_backend_eu.log 2>&1 || true
+                    docker logs spryker_ci_glue_storefront_eu_1 > logs/glue_storefront_eu.log 2>&1 || true
+                    mkdir -p robot-results
+                    cp -r .robot/results/* robot-results/ 2>/dev/null || true
+
+            -   name: Upload PHP logs & report
+                if: steps.tests.outcome == 'failure'
+                uses: actions/upload-artifact@v5
+                with:
+                    name: robot-api-failed-artifacts
+                    retention-days: 5 # save for 5 days
+                    path: |
+                        logs/*.log
+                        robot-results/report.html
+                        robot-results/log.html
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
@@ -318,15 +342,13 @@ jobs:
         if: >
             (github.event_name == 'pull_request'
             && contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
-            ) || github.event_name == 'schedule'
+            ) || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         name: "[run-compatibility-ci] PHP 8.3 / Debian /  PostgreSql / Cypress / Dynamic Store OFF"
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
             SPRYKER_PLATFORM_IMAGE: spryker/php:8.3-debian
             TRAVIS: 1
-            ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
-
         steps:
             -   uses: actions/checkout@v4
 
@@ -372,7 +394,7 @@ jobs:
 
             -   name: Upload artifacts
                 continue-on-error: true
-                if: always() && steps.core_tests.outcome == 'failure'
+                if: steps.core_tests.outcome == 'failure'
                 run: |
                     AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/ --recursive
                     echo "Check the Cypress screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/core/&showversions=false"'
@@ -387,7 +409,7 @@ jobs:
                     docker/sdk exec --env "ENV_REPOSITORY_ID=suite" cypress-tests npm run cy:ci:ssp
 
             -   name: Upload SSP artifacts
-                if: always() && steps.ssp_tests.outcome == 'failure'
+                if: steps.ssp_tests.outcome == 'failure'
                 run: |
                     AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-off/cypress/${GITHUB_RUN_ID}/PHP8.3PostgreSQL/ssp/ --recursive
 

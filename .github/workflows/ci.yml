@@ -380,7 +380,7 @@ jobs:
                     mysqldump -h ${{ env.SPRYKER_DB_HOST }} -u ${{ env.SPRYKER_DB_USERNAME }} ${{ env.SPRYKER_DB_DATABASE }} --no-create-info $IGNORE_PARAMS >> eu-docker.sql
 
             -   name: Save project artifacts
-                uses: actions/upload-artifact@v4
+                uses: actions/upload-artifact@v5
                 with:
                     name: spryker-app-db
                     retention-days: 1
@@ -434,7 +434,7 @@ jobs:
                 run: npm run mp:build
 
             -   name: Save project artifacts
-                uses: actions/upload-artifact@v4
+                uses: actions/upload-artifact@v5
                 with:
                     name: spryker-app-frontend-assets
                     retention-days: 1
@@ -534,7 +534,7 @@ jobs:
 
             -   name: Upload logs, failed screenshots and HTML
                 if: always() && (steps.api-tests.outcome == 'failure' || steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure')
-                uses: actions/upload-artifact@v4
+                uses: actions/upload-artifact@v5
                 with:
                     name: codeception-failed-artifacts
                     retention-days: 5 # save for 5 days
@@ -637,7 +637,6 @@ jobs:
             PROGRESS_TYPE: plain
             SPRYKER_PLATFORM_IMAGE: spryker/php:8.4
             TRAVIS: 1
-            ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
             SPRYKER_CURRENT_REGION: EU
             SPRYKER_DYNAMIC_STORE_MODE: true
             COMPOSER_IGNORE_CHROMEDRIVER: 1
@@ -693,26 +692,27 @@ jobs:
                 run: |
                     tests/spryker-ci.sh RobotApiSuite all
 
-
             -   name: Save PHP logs
-                if: always() && (steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure')
+                if: steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure'
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1 || true
                     docker logs spryker_ci_glue_eu_1 > logs/glue_app.log 2>&1 || true
                     docker logs spryker_ci_glue_backend_eu_1 > logs/glue_backend_eu.log 2>&1 || true
                     docker logs spryker_ci_glue_storefront_eu_1 > logs/glue_storefront_eu.log 2>&1 || true
+                    mkdir -p robot-results
+                    cp -r .robot/results/* robot-results/ 2>/dev/null || true
 
             -   name: Upload PHP logs & report
-                if: always() && (steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure')
-                uses: actions/upload-artifact@v4
+                if: steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure'
+                uses: actions/upload-artifact@v5
                 with:
                     name: robot-api-failed-artifacts
                     retention-days: 5 # save for 5 days
                     path: |
                         logs/*.log
-                        .robot/results/report.html
-                        .robot/results/log.html
+                        robot-results/report.html
+                        robot-results/log.html
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
@@ -816,7 +816,7 @@ jobs:
                     docker/sdk exec robot-framework rebot -d results --merge results/output.xml results/rerun/rerun.xml
 
             -   name: Save PHP logs
-                if: always() && steps.merge_initial_results.outcome != 'success'
+                if: steps.merge_initial_results.outcome != 'success' || steps.rerun_failed_tests.outcome != 'success'
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
@@ -824,17 +824,19 @@ jobs:
                     docker logs spryker_ci_yves_eu_1 > logs/yves_app.log 2>&1
                     docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1
                     docker logs spryker_ci_glue_backend_eu_1 > logs/glue_backend_eu.log 2>&1 || true
+                    mkdir -p robot-results
+                    cp -r .robot/results/* robot-results/ 2>/dev/null || true
 
             -   name: Upload PHP logs & report
-                if: always() && steps.merge_initial_results.outcome != 'success'
-                uses: actions/upload-artifact@v4
+                if: steps.merge_initial_results.outcome != 'success' || steps.rerun_failed_tests.outcome != 'success'
+                uses: actions/upload-artifact@v5
                 with:
                     name: robot-ui-failed-artifacts
                     retention-days: 5 # save for 5 days
                     path: |
                         logs/*.log
-                        .robot/results/report.html
-                        .robot/results/log.html
+                        robot-results/report.html
+                        robot-results/log.html
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
@@ -848,7 +850,6 @@ jobs:
             PROGRESS_TYPE: plain
             SPRYKER_PLATFORM_IMAGE: spryker/php:8.4
             TRAVIS: 1
-            ROBOT_TESTS_ARTIFACTS_BUCKET_REGION: eu-west-1
             SPRYKER_CURRENT_REGION: EU
             DYNAMIC_STORE_MODE: true
             COMPOSER_IGNORE_CHROMEDRIVER: 1
@@ -915,7 +916,7 @@ jobs:
 
             -   name: Upload artifacts
                 continue-on-error: true
-                if: always() && (steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure')
+                if: steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure'
                 run: |
                     AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-on/cypress/${GITHUB_RUN_ID}/PHP8.4MariaDB/core/ --recursive
                     echo "Check the Cypress screenshots - https://s3.console.aws.amazon.com/s3/buckets/${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}?region=eu-central-1&prefix=suite/dms-on/cypress/${GITHUB_RUN_ID}/PHP8.4MariaDB/core/&showversions=false"'
@@ -928,12 +929,12 @@ jobs:
                     docker/sdk exec --env "ENV_REPOSITORY_ID=suite" cypress-tests npm run cy:ci:ssp
 
             -   name: Upload SSP artifacts
-                if: always() && steps.ssp_tests.outcome == 'failure'
+                if: steps.ssp_tests.outcome == 'failure'
                 run: |
                     AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-on/cypress/${GITHUB_RUN_ID}/PHP8.4MariaDB/ssp/ --recursive
 
             -   name: Save PHP logs
-                if: always() && (steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure')
+                if: steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure'
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
@@ -943,8 +944,8 @@ jobs:
                     docker logs spryker_ci_glue_backend_eu_1 > logs/glue_backend_eu.log 2>&1
 
             -   name: Upload PHP logs
-                if: always() && (steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure')
-                uses: actions/upload-artifact@v4
+                if: steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure'
+                uses: actions/upload-artifact@v5
                 with:
                     name: cypress-failed-artifacts
                     retention-days: 5 # save for 5 days
