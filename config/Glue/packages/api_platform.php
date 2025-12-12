@@ -16,12 +16,16 @@ return static function (ApiPlatformConfig $apiPlatform, string $env): void {
     $apiPlatform->doctrine()->enabled(false);
     $apiPlatform->doctrineMongodbOdm()->enabled(false);
     $apiPlatform->mapping()->paths(['%kernel.project_dir%/src/Generated/Api/Storefront']);
-    $apiPlatform->enableSwagger($env === 'dockerdev');
-    $apiPlatform->enableSwaggerUi($env === 'dockerdev');
-    $apiPlatform->enableReDoc($env === 'dockerdev');
-    $apiPlatform->enableEntrypoint($env === 'dockerdev');
-    $apiPlatform->enableDocs($env === 'dockerdev');
-    $apiPlatform->enableProfiler($env === 'dockerdev');
+
+    if ($env === 'dockerdev') {
+        $apiPlatform->enableSwagger(true);
+        $apiPlatform->enableSwaggerUi(true);
+        $apiPlatform->enableReDoc(true);
+        $apiPlatform->enableEntrypoint(true);
+        $apiPlatform->enableDocs(true);
+        $apiPlatform->enableProfiler(true);
+    }
+
     $apiPlatform->defaults()->paginationItemsPerPage(10);
     $apiPlatform->collection()
         ->existsParameterName('exists')
