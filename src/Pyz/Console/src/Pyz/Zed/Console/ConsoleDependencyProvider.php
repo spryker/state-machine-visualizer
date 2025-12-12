@@ -17,6 +17,7 @@ use Pyz\Zed\MerchantProductOfferDataImport\MerchantProductOfferDataImportConfig;
 use Pyz\Zed\VolumeDataGeneration\Communication\Console\VolumeDataGeneratorConsole;
 use SecurityChecker\Command\SecurityCheckerCommand;
 use Spryker\Zed\AclDataImport\AclDataImportConfig;
+use Spryker\Zed\AclEntity\Communication\Console\AclEntityMetadataConfigValidateConsole;
 use Spryker\Zed\AclEntityDataImport\AclEntityDataImportConfig;
 use Spryker\Zed\AclMerchantPortal\Communication\Console\AclEntitySynchronizeConsole;
 use Spryker\Zed\BusinessOnBehalfDataImport\BusinessOnBehalfDataImportConfig;
@@ -498,6 +499,7 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
             new IncrementalInstallersConsole(),
             new IncrementalInstallersRollbackConsole(),
             new AclEntitySynchronizeConsole(),
+            new AclEntityMetadataConfigValidateConsole(),
             new SitemapGenerateConsole(),
             new DataImportMerchantImportConsole(),
 
