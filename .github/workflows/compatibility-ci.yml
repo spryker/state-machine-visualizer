@@ -33,6 +33,12 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
 
+            - name: Remove unnecessary files to release disk space
+              run: |
+                  df -h /
+                  rm -rf /opt/hostedtoolcache
+                  df -h /
+
             -   name: Setup PHP
                 uses: shivammathur/setup-php@v2
                 with:
@@ -110,13 +116,11 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
 
-            -   name: Cache pip
-                uses: actions/cache@v4
-                with:
-                    path: ~/.cache/pip
-                    key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
-                    restore-keys: |
-                        ${{ runner.os }}-pip-
+            - name: Remove unnecessary files to release disk space
+              run: |
+                  df -h /
+                  rm -rf /opt/hostedtoolcache
+                  df -h /
 
             -   name: Configure sysctl limits
                 run: |
@@ -272,13 +276,11 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
 
-            -   name: Cache pip
-                uses: actions/cache@v4
-                with:
-                    path: ~/.cache/pip
-                    key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
-                    restore-keys: |
-                        ${{ runner.os }}-pip-
+            - name: Remove unnecessary files to release disk space
+              run: |
+                  df -h /
+                  rm -rf /opt/hostedtoolcache
+                  df -h /
 
             -   name: Configure sysctl limits
                 run: |
@@ -351,6 +353,12 @@ jobs:
             TRAVIS: 1
         steps:
             -   uses: actions/checkout@v4
+
+            - name: Remove unnecessary files to release disk space
+              run: |
+                  df -h /
+                  rm -rf /opt/hostedtoolcache
+                  df -h /
 
             -   name: Configure sysctl limits
                 run: |
