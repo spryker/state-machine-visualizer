@@ -1,13 +1,6 @@
 #### Overview
 
-- Ticket: URL_HERE
-
-###### Optional
-
-Reference all core PRs for auto-link back-references.
-
-Core PRs
-- URL_HERE
+- Ticket: 
 
 ###### Change log
 
