@@ -115,7 +115,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* -q --no-interaction --prefer-install=auto"
 
             -   name: Run Evaluator
                 run: vendor/bin/evaluator evaluate --path=src/Pyz --exclude-checkers=SPRYKER_DEV_PACKAGES_CHECKER,MINIMUM_ALLOWED_SHOP_VERSION --format=compact
@@ -139,7 +139,6 @@ jobs:
                 uses: shivammathur/setup-php@v2
                 with:
                     php-version: '8.4'
-                    extensions: mbstring, intl, pdo_mysql, redis, grpc, protobuf, opentelemetry
                     tools: composer:v2
                     coverage: none
 
@@ -147,7 +146,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "-q --optimize-autoloader --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* -q --optimize-autoloader --no-interaction --prefer-install=auto"
 
             -   name: Run static checks
                 run: |
@@ -247,7 +246,6 @@ jobs:
                 uses: shivammathur/setup-php@v2
                 with:
                     php-version: '8.3'
-                    extensions: mbstring, intl, pdo_pgsql, pgsql, redis, grpc, protobuf, opentelemetry
                     tools: composer:v2
                     coverage: none
 
@@ -255,7 +253,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--optimize-autoloader --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* --optimize-autoloader --no-interaction --prefer-install=auto"
                     dependency-versions: "lowest"
 
             -   name: Run static checks
@@ -346,7 +344,6 @@ jobs:
                 uses: shivammathur/setup-php@v2
                 with:
                     php-version: '8.4'
-                    extensions: mbstring, intl, pdo_mysql, redis, grpc, protobuf, opentelemetry
                     tools: composer:v2
                     coverage: none
 
@@ -354,7 +351,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "-q --optimize-autoloader --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* -q --optimize-autoloader --no-interaction --prefer-install=auto"
 
             -   name: Run Spryker install
                 run: vendor/bin/install -r ci.build-db.stage1.yml -s build -s init-storages-per-region -s demodata -v
@@ -407,7 +404,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* -q --no-interaction --prefer-install=auto"
 
             -   name: Setup Node.js
                 uses: actions/setup-node@v5
@@ -580,7 +577,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* -q --no-interaction --prefer-install=auto"
 
             # 6-8 min (mount: native)
             -   name: Run project in Docker
@@ -660,14 +657,14 @@ jobs:
             #    env:
             #        COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
             #    with:
-            #        composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+            #        composer-options: "--ignore-platform-req=ext-* -q --no-interaction --prefer-install=auto"
 
             #  needed for mount:baked
             -   name: Install robotframework-suite-tests folder
                 run: |
                     cd data
                     VERSION=$(php -r "echo json_decode(file_get_contents('../composer.json'), true)['require-dev']['spryker/robotframework-suite-tests'] ?? 'dev-master';")
-                    composer require "spryker/robotframework-suite-tests:$VERSION" --dev --no-interaction --ignore-platform-reqs
+                    composer require "spryker/robotframework-suite-tests:$VERSION" --dev --no-interaction --ignore-platform-req=ext-*
                     mv vendor ../
 
             -   name: Configure sysctl limits
@@ -760,14 +757,14 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* -q --no-interaction --prefer-install=auto"
 
             #  needed for mount:baked
             #-   name: Install robotframework-suite-tests folder
             #    run: |
             #        cd data
             #        VERSION=$(php -r "echo json_decode(file_get_contents('../composer.json'), true)['require-dev']['spryker/robotframework-suite-tests'] ?? 'dev-master';")
-            #        composer require "spryker/robotframework-suite-tests:$VERSION" --dev --no-interaction --ignore-platform-reqs
+            #        composer require "spryker/robotframework-suite-tests:$VERSION" --dev --no-interaction --ignore-platform-req=ext-*
             #        mv vendor ../
 
             -   name: Configure sysctl limits
@@ -889,7 +886,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--ignore-platform-reqs -q --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* -q --no-interaction --prefer-install=auto"
 
             -   name: Configure sysctl limits
                 run: |
