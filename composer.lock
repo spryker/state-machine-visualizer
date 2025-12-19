@@ -1593,16 +1593,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.368.1",
+            "version": "3.368.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "f7916ea27b5214fa1b4b6ecfa0c3f549b388a70c"
+                "reference": "96397db9a3fd0b5e6b3c52e363b6a55831a93b1d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/f7916ea27b5214fa1b4b6ecfa0c3f549b388a70c",
-                "reference": "f7916ea27b5214fa1b4b6ecfa0c3f549b388a70c",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/96397db9a3fd0b5e6b3c52e363b6a55831a93b1d",
+                "reference": "96397db9a3fd0b5e6b3c52e363b6a55831a93b1d",
                 "shasum": ""
             },
             "require": {
@@ -1684,9 +1684,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.368.1"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.368.2"
             },
-            "time": "2025-12-17T19:06:44+00:00"
+            "time": "2025-12-18T19:07:30+00:00"
         },
         {
             "name": "brick/math",
@@ -13494,19 +13494,20 @@
         },
         {
             "name": "symfony/orm-pack",
-            "version": "v2.5.0",
+            "version": "v2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/orm-pack.git",
-                "reference": "ca19fea56d4987a1cd87dfd037c2486b676310d7"
+                "reference": "0b6bfd50c44c63cc2207c684eb6efee89a525845"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/orm-pack/zipball/ca19fea56d4987a1cd87dfd037c2486b676310d7",
-                "reference": "ca19fea56d4987a1cd87dfd037c2486b676310d7",
+                "url": "https://api.github.com/repos/symfony/orm-pack/zipball/0b6bfd50c44c63cc2207c684eb6efee89a525845",
+                "reference": "0b6bfd50c44c63cc2207c684eb6efee89a525845",
                 "shasum": ""
             },
             "require": {
+                "doctrine/dbal": "^3",
                 "doctrine/doctrine-bundle": "*",
                 "doctrine/doctrine-migrations-bundle": "*",
                 "doctrine/orm": "*"
@@ -13522,7 +13523,7 @@
             "description": "A pack for the Doctrine ORM",
             "support": {
                 "issues": "https://github.com/symfony/orm-pack/issues",
-                "source": "https://github.com/symfony/orm-pack/tree/v2.5.0"
+                "source": "https://github.com/symfony/orm-pack/tree/v2.6.0"
             },
             "funding": [
                 {
@@ -13542,7 +13543,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-11-19T09:35:44+00:00"
+            "time": "2025-12-19T07:18:51+00:00"
         },
         {
             "name": "symfony/password-hasher",
