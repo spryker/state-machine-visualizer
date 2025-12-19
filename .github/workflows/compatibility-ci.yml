@@ -86,7 +86,7 @@ jobs:
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
                     docker logs spryker_ci_glue_eu_1 > logs/glue_app.log 2>&1
                     docker logs spryker_ci_yves_eu_1 > logs/yves_app.log 2>&1
-                    docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1
+                    docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1 || true
 
             -   name: Upload Failed Screenshots and HTML
                 if: steps.run_tests.outcome == 'failure'
@@ -161,17 +161,17 @@ jobs:
 
             -   name: Rerun Failed Tests
                 id: rerun_failed_tests
-                if: always() && steps.merge_initial_results.outcome != 'success'
+                if: always() && (steps.run_dynamic_tests.outcome == 'failure' || steps.run_static_tests.outcome == 'failure')
                 run: |
                     docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v dms:false -v headless:true -v ignore_console:false -v db_engine:psycopg2 -d results/rerun --runemptysuite --rerunfailed results/output.xml --output rerun.xml -s '*'.tests.parallel_ui.suite .
 
             -   name: Merge Final Test Results
-                if: steps.merge_initial_results.outcome != 'success'
+                if: always() && steps.rerun_failed_tests.outcome != 'skipped'
                 run: |
                     docker/sdk exec robot-framework rebot -d results --merge results/output.xml results/rerun/rerun.xml
 
             -   name: Save PHP logs
-                if: steps.merge_initial_results.outcome != 'success' || steps.rerun_failed_tests.outcome != 'success'
+                if: always() && (steps.rerun_failed_tests.outcome == 'skipped' || steps.rerun_failed_tests.outcome == 'failure')
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
@@ -183,7 +183,7 @@ jobs:
                     cp -r .robot/results/* robot-results/ 2>/dev/null || true
 
             -   name: Upload PHP logs & report
-                if: steps.merge_initial_results.outcome != 'success' || steps.rerun_failed_tests.outcome != 'success'
+                if: always() && (steps.rerun_failed_tests.outcome == 'skipped' || steps.rerun_failed_tests.outcome == 'failure')
                 uses: actions/upload-artifact@v5
                 with:
                     name: robot-ui-failed-artifacts
