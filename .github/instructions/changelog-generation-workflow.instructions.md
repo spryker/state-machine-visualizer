@@ -166,8 +166,8 @@ Before submitting output:
 
 Before finalizing:
 1. Would this change break existing customer implementations? → MAJOR
-2. Does this add new functionality customers can use? → MINOR
-3. Is this just a bug fix with no API changes? → PATCH
+2. Does this add new functionality customers can use or fix issues? → MINOR
+3. Is this just a small bug fix without significant code changes like new methods/variables introduction/removing? → PATCH
 4. Are there new dependencies that need constraints? → Check composer.json
 5. Is the business value clear from the description? → Rewrite if not
 6. Are all code references properly formatted? → Check backticks, `()`, `$`

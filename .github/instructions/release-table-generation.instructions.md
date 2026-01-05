@@ -52,7 +52,7 @@ Module                | Release Type         | Constraint Updates         |
 - **Database/Search:** Add btree index, add optional storage key, add search document type
 
 #### PATCH - Bug Fixes
-- Bug fixes, refactoring, performance optimizations (all without API changes)
+- Small Bug fixes, refactoring, performance optimizations without significant code changes that may break extended code, like introducing new methods/variables or changing signature of protected methods.
 - Zed translations, databuilder properties
 
 ## Constraint Update Rules

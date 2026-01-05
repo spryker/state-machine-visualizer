@@ -29,10 +29,13 @@ runs:
 
         - name: Generate changelog
           shell: bash
+          env:
+            PR_NUMBER: ${{ inputs.pr_number }}
+            CONTEXT: ${{ inputs.context }}
           run: |
               bash .github/scripts/generate-changelog.sh \
-                "${{ inputs.pr_number }}" \
-                "${{ inputs.context }}" \
+                "$PR_NUMBER" \
+                "$CONTEXT" \
                 "${{ inputs.github_token }}" \
                 "${{ inputs.copilot_token }}"
 

@@ -31,20 +31,31 @@ jobs:
 
             -   name: Get PR number and context
                 id: pr-info
+                env:
+                    EVENT_NAME: ${{ github.event_name }}
+                    PR_EVENT_NUMBER: ${{ github.event.number }}
+                    PR_TITLE: ${{ github.event.pull_request.title }}
+                    ISSUE_NUMBER: ${{ github.event.issue.number }}
+                    ISSUE_TITLE: ${{ github.event.issue.title }}
+                    COMMENT_BODY: ${{ github.event.comment.body }}
                 run: |
-                    if [ "${{ github.event_name }}" == "pull_request" ]; then
-                      PR_NUMBER="${{ github.event.number }}"
-                      CONTEXT="${{ github.event.pull_request.title }}"
+                    set -euo pipefail
+                    if [[ "$EVENT_NAME" == "pull_request" ]]; then
+                      PR_NUMBER="$PR_EVENT_NUMBER"
+                      CONTEXT="$PR_TITLE"
                     else
-                      PR_NUMBER="${{ github.event.issue.number }}"
-                      COMMENT_BODY="${{ github.event.comment.body }}"
-                      CONTEXT=$(echo "$COMMENT_BODY" | sed 's|^/generate-changelogs[[:space:]]*||')
-                      if [ -z "$CONTEXT" ]; then
-                        CONTEXT="${{ github.event.issue.title }}"
+                      PR_NUMBER="$ISSUE_NUMBER"
+                      CONTEXT="$(printf '%s' "$COMMENT_BODY" | sed 's|^/generate-changelogs[[:space:]]*||')"
+                      if [[ -z "$CONTEXT" ]]; then
+                        CONTEXT="$ISSUE_TITLE"
                       fi
                     fi
-                    echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
-                    echo "context=$CONTEXT" >> $GITHUB_OUTPUT
+                    {
+                      echo "pr_number=$PR_NUMBER"
+                      echo "context<<EOF"
+                      printf '%s\n' "$CONTEXT"
+                      echo "EOF"
+                    } >> "$GITHUB_OUTPUT"
 
             -   name: Generate changelog
                 uses: ./.github/actions/generate-changelog
