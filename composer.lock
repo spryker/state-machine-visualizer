@@ -1595,16 +1595,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.369.6",
+            "version": "3.369.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "b1e1846a4b6593b6916764d86fc0890a31727370"
+                "reference": "8678ee11ac680d462fabbecb455112a17aa7728d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/b1e1846a4b6593b6916764d86fc0890a31727370",
-                "reference": "b1e1846a4b6593b6916764d86fc0890a31727370",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/8678ee11ac680d462fabbecb455112a17aa7728d",
+                "reference": "8678ee11ac680d462fabbecb455112a17aa7728d",
                 "shasum": ""
             },
             "require": {
@@ -1686,9 +1686,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.369.6"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.369.7"
             },
-            "time": "2026-01-02T19:09:23+00:00"
+            "time": "2026-01-05T19:05:14+00:00"
         },
         {
             "name": "brick/math",
@@ -23057,7 +23057,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker-sdk/spryker-ci.git",
-                "reference": "22a3808e5fb01ed585095b33f75f13ba20186017"
+                "reference": "2de61fce06e422f92e5b614a2103d6e5797cc99f"
             },
             "require": {
                 "php": ">=8.1",
@@ -23066,7 +23066,8 @@
                 "symfony/framework-bundle": "^6.0|^7.0",
                 "symfony/http-foundation": "^6.0|^7.0",
                 "symfony/http-kernel": "^6.0|^7.0",
-                "symfony/process": "^6.0|^7.0"
+                "symfony/process": "^6.0|^7.0",
+                "symfony/yaml": "^6.0|^7.0"
             },
             "require-dev": {
                 "codeception/codeception": "^5.0",
@@ -23125,7 +23126,7 @@
                 "MIT"
             ],
             "description": "Spryker CI tool for running code quality checks on changed modules",
-            "time": "2025-11-07T08:55:47+00:00"
+            "time": "2026-01-06T10:00:43+00:00"
         },
         {
             "name": "spryker/architecture-sniffer",
@@ -23451,7 +23452,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/robotframework-suite-tests.git",
-                "reference": "b537c6d987745ea946afaf802c353e41fd722b34"
+                "reference": "cc03acb453cc32368cd55123818008596c28d907"
             },
             "default-branch": true,
             "bin": [
@@ -23462,7 +23463,7 @@
                 "MIT"
             ],
             "description": "Automated tests for the Robot Framework",
-            "time": "2025-12-15T09:31:35+00:00"
+            "time": "2026-01-06T14:01:24+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
@@ -23958,5 +23959,5 @@
     "platform-overrides": {
         "php": "8.3.13"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }
