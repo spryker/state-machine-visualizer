@@ -146,7 +146,7 @@ jobs:
                 env:
                     COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
                 with:
-                    composer-options: "--ignore-platform-req=ext-* -q --optimize-autoloader --no-interaction --prefer-install=auto"
+                    composer-options: "--ignore-platform-req=ext-* --optimize-autoloader --no-interaction --prefer-install=auto"
 
             -   name: Run static checks
                 run: |
