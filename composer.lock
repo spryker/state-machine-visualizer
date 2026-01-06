@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a9d5b1d0b11568ba54543022cb30f2da",
+    "content-hash": "7c5cf80e8d483033c1d353aa47908ac2",
     "packages": [
         {
             "name": "api-platform/api-pack",
@@ -22641,12 +22641,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/ai-dev.git",
-                "reference": "2f0bb25f872a13654f9b03e7742f612a51f6cb23"
+                "reference": "6d494cc8762f798d30234146f895363dba9e28e3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/2f0bb25f872a13654f9b03e7742f612a51f6cb23",
-                "reference": "2f0bb25f872a13654f9b03e7742f612a51f6cb23",
+                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/6d494cc8762f798d30234146f895363dba9e28e3",
+                "reference": "6d494cc8762f798d30234146f895363dba9e28e3",
                 "shasum": ""
             },
             "require": {
@@ -22654,8 +22654,8 @@
                 "php-mcp/server": "^3.3",
                 "spryker/kernel": "^3.30.0",
                 "spryker/oms": ">=8.0.0",
-                "spryker/sales": "*",
-                "spryker/symfony": "*",
+                "spryker/sales": ">=11.0.0",
+                "spryker/symfony": ">=3.0.0",
                 "spryker/transfer": "^3.27.0"
             },
             "require-dev": {
@@ -22685,7 +22685,7 @@
                 "issues": "https://github.com/spryker-sdk/ai-dev/issues",
                 "source": "https://github.com/spryker-sdk/ai-dev/tree/master"
             },
-            "time": "2026-01-06T08:45:14+00:00"
+            "time": "2026-01-06T08:58:52+00:00"
         },
         {
             "name": "spryker-sdk/async-api",
