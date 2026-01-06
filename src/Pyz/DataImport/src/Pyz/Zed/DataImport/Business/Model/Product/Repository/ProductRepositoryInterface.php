@@ -16,26 +16,18 @@ use Propel\Runtime\Collection\Collection;
 
 interface ProductRepositoryInterface
 {
-    /**
-     * @param string $sku
-     *
-     * @return int
-     */
     public function getIdProductByConcreteSku(string $sku): int;
 
-    /**
-     * @param string $sku
-     *
-     * @return string
-     */
     public function getAbstractSkuByConcreteSku(string $sku): string;
 
-    /**
-     * @param string $sku
-     *
-     * @return int
-     */
     public function getIdProductAbstractByAbstractSku(string $sku): int;
+
+    /**
+     * @param array<string> $productConcreteSkuList
+     *
+     * @return array<string, string>
+     */
+    public function getAbstractSkusByConcreteSkus(array $productConcreteSkuList): array;
 
     /**
      * @return array<string>
@@ -54,23 +46,9 @@ interface ProductRepositoryInterface
      */
     public function getProductConcreteAttributesCollection(PaginationTransfer $paginationTransfer): Collection;
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProductAbstract $productAbstractEntity
-     *
-     * @return void
-     */
     public function addProductAbstract(SpyProductAbstract $productAbstractEntity): void;
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProduct $productEntity
-     * @param string|null $abstractSku
-     *
-     * @return void
-     */
     public function addProductConcrete(SpyProduct $productEntity, ?string $abstractSku = null): void;
 
-    /**
-     * @return void
-     */
     public function flush(): void;
 }

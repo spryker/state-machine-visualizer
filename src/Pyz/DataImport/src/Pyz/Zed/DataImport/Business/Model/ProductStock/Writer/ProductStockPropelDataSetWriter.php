@@ -9,7 +9,6 @@ declare(strict_types = 1);
 
 namespace Pyz\Zed\DataImport\Business\Model\ProductStock\Writer;
 
-use Generated\Shared\Transfer\ProductBundleCriteriaFilterTransfer;
 use Generated\Shared\Transfer\StoreTransfer;
 use Orm\Zed\Availability\Persistence\Map\SpyAvailabilityAbstractTableMap;
 use Orm\Zed\Availability\Persistence\Map\SpyAvailabilityTableMap;
@@ -19,8 +18,6 @@ use Orm\Zed\Availability\Persistence\SpyAvailabilityQuery;
 use Orm\Zed\Oms\Persistence\Map\SpyOmsProductReservationTableMap;
 use Orm\Zed\Oms\Persistence\SpyOmsProductReservationQuery;
 use Orm\Zed\Oms\Persistence\SpyOmsProductReservationStoreQuery;
-use Orm\Zed\Product\Persistence\Map\SpyProductAbstractTableMap;
-use Orm\Zed\Product\Persistence\SpyProductQuery;
 use Orm\Zed\Stock\Persistence\Map\SpyStockProductTableMap;
 use Orm\Zed\Stock\Persistence\SpyStock;
 use Orm\Zed\Stock\Persistence\SpyStockProductQuery;
@@ -39,83 +36,51 @@ use Spryker\Zed\Store\Business\StoreFacadeInterface;
 
 class ProductStockPropelDataSetWriter implements DataSetWriterInterface
 {
+    protected const FLUSH_SIZE = 200;
+
     protected const COLUMN_CONCRETE_SKU = ProductStockHydratorStep::COLUMN_CONCRETE_SKU;
 
     protected const COLUMN_IS_BUNDLE = ProductStockHydratorStep::COLUMN_IS_BUNDLE;
 
     protected const COLUMN_IS_NEVER_OUT_OF_STOCK = ProductStockHydratorStep::COLUMN_IS_NEVER_OUT_OF_STOCK;
 
-    /**
-     * @var string
-     */
     protected const KEY_AVAILABILITY_SKU = 'KEY_AVAILABILITY_SKU';
 
-    /**
-     * @var string
-     */
     protected const KEY_AVAILABILITY_QUANTITY = 'KEY_AVAILABILITY_QUANTITY';
 
-    /**
-     * @var string
-     */
     protected const KEY_AVAILABILITY_ID_STORE = 'KEY_AVAILABILITY_ID_STORE';
 
-    /**
-     * @var string
-     */
     protected const KEY_AVAILABILITY_IS_NEVER_OUT_OF_STOCK = 'KEY_AVAILABILITY_IS_NEVER_OUT_OF_STOCK';
 
-    /**
-     * @var string
-     */
     protected const KEY_AVAILABILITY_ID_AVAILABILITY_ABSTRACT = 'KEY_AVAILABILITY_ID_AVAILABILITY_ABSTRACT';
 
-    /**
-     * @var string
-     */
     protected const COL_AVAILABILITY_TOTAL_QUANTITY = 'availabilityTotalQuantity';
 
-    /**
-     * @var string
-     */
     protected const COL_STOCK_PRODUCT_TOTAL_QUANTITY = 'stockProductTotalQuantity';
-
-    /**
-     * @var array<string>
-     */
-    protected static $productAbstractSkus = [];
 
     /**
      * @var array<string, array<int, \Orm\Zed\Availability\Persistence\SpyAvailabilityAbstract>>
      */
-    protected static $availabilityAbstractEntitiesIndexedByAbstractSkuAndIdStore = [];
+    protected static array $availabilityAbstractEntitiesIndexedByAbstractSkuAndIdStore = [];
 
     /**
-     * @var \Pyz\Zed\DataImport\Business\Model\Product\Repository\ProductRepositoryInterface
+     * @var array<string>
      */
-    protected $productRepository;
+    protected static array $productConcreteSkus = [];
 
     /**
-     * @var \Spryker\Zed\ProductBundle\Business\ProductBundleFacadeInterface
+     * @var array<string, \Orm\Zed\Stock\Persistence\SpyStock>
      */
-    protected $productBundleFacade;
+    protected static array $stockEntitiesIndexedByName = [];
 
-    /**
-     * @var \Spryker\Zed\Store\Business\StoreFacadeInterface
-     */
-    protected $storeFacade;
+    protected ProductRepositoryInterface $productRepository;
 
-    /**
-     * @var \Spryker\Zed\Stock\Business\StockFacadeInterface
-     */
-    protected $stockFacade;
+    protected ProductBundleFacadeInterface $productBundleFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductBundle\Business\ProductBundleFacadeInterface $productBundleFacade
-     * @param \Pyz\Zed\DataImport\Business\Model\Product\Repository\ProductRepositoryInterface $productRepository
-     * @param \Spryker\Zed\Store\Business\StoreFacadeInterface $storeFacade
-     * @param \Spryker\Zed\Stock\Business\StockFacadeInterface $stockFacade
-     */
+    protected StoreFacadeInterface $storeFacade;
+
+    protected StockFacadeInterface $stockFacade;
+
     public function __construct(
         ProductBundleFacadeInterface $productBundleFacade,
         ProductRepositoryInterface $productRepository,
@@ -128,11 +93,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $this->stockFacade = $stockFacade;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $stockEntity = $this->createOrUpdateStock($dataSet);
@@ -146,41 +106,33 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
             $this->productBundleFacade->updateAffectedBundlesAvailability($dataSet[static::COLUMN_CONCRETE_SKU]);
             $this->productBundleFacade->updateAffectedBundlesStock($dataSet[static::COLUMN_CONCRETE_SKU]);
         }
+        $this->runtimeFlush();
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->triggerAvailabilityPublishEvents();
-        $this->triggerAvailabilityPublishEventsForBundleProducts();
         $this->productRepository->flush();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Orm\Zed\Stock\Persistence\SpyStock
-     */
     protected function createOrUpdateStock(DataSetInterface $dataSet): SpyStock
     {
         $stockTransfer = $dataSet[ProductStockHydratorStep::STOCK_ENTITY_TRANSFER];
-        $stockEntity = SpyStockQuery::create()
-            ->filterByName($stockTransfer->getName())
-            ->findOneOrCreate();
-        $stockEntity->fromArray($stockTransfer->modifiedToArray());
-        $stockEntity->save();
+        $stockName = $stockTransfer->getName();
 
-        return $stockEntity;
+        if (!isset(static::$stockEntitiesIndexedByName[$stockName])) {
+            $stockEntity = SpyStockQuery::create()
+                ->filterByName($stockName)
+                ->findOneOrCreate();
+            $stockEntity->fromArray($stockTransfer->modifiedToArray());
+            $stockEntity->save();
+
+            static::$stockEntitiesIndexedByName[$stockName] = $stockEntity;
+        }
+
+        return static::$stockEntitiesIndexedByName[$stockName];
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Orm\Zed\Stock\Persistence\SpyStock $stockEntity
-     *
-     * @return void
-     */
     protected function createOrUpdateProductStock(DataSetInterface $dataSet, SpyStock $stockEntity): void
     {
         $stockProductEntityTransfer = $dataSet[ProductStockHydratorStep::STOCK_PRODUCT_ENTITY_TRANSFER];
@@ -193,36 +145,14 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $stockProductEntity->save();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectProductAbstractSku(DataSetInterface $dataSet): void
     {
-        $productConcreteSku = $dataSet[static::COLUMN_CONCRETE_SKU];
-        static::$productAbstractSkus[] = $this->productRepository->getAbstractSkuByConcreteSku($productConcreteSku);
+        static::$productConcreteSkus[] = $dataSet[static::COLUMN_CONCRETE_SKU];
     }
 
-    /**
-     * @return void
-     */
     protected function triggerAvailabilityPublishEvents(): void
     {
-        $availabilityAbstractIds = $this->getAvailabilityAbstractIdsByAbstractSkus(static::$productAbstractSkus);
-
-        foreach ($availabilityAbstractIds as $idAvailabilityAbstract) {
-            DataImporterPublisher::addEvent(AvailabilityEvents::AVAILABILITY_ABSTRACT_PUBLISH, $idAvailabilityAbstract);
-        }
-    }
-
-    /**
-     * @return void
-     */
-    protected function triggerAvailabilityPublishEventsForBundleProducts(): void
-    {
-        $productAbstractSkus = $this->getBundleProductAbstractSkus();
-        $availabilityAbstractIds = $this->getAvailabilityAbstractIdsByAbstractSkus($productAbstractSkus);
+        $availabilityAbstractIds = $this->getAvailabilityAbstractIdsForCollectedAbstractSkus();
 
         foreach ($availabilityAbstractIds as $availabilityAbstractId) {
             DataImporterPublisher::addEvent(AvailabilityEvents::AVAILABILITY_ABSTRACT_PUBLISH, $availabilityAbstractId);
@@ -230,21 +160,20 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
     }
 
     /**
-     * @param array<string> $productAbstractSkus
-     *
      * @return array<int>
      */
-    protected function getAvailabilityAbstractIdsByAbstractSkus(array $productAbstractSkus): array
+    protected function getAvailabilityAbstractIdsForCollectedAbstractSkus(): array
     {
         $storeIds = $this->getStoreIds();
 
-        // @phpstan-ignore-next-line
+        $productAbstractSkus = $this->productRepository->getAbstractSkusByConcreteSkus(static::$productConcreteSkus);
+
         return SpyAvailabilityAbstractQuery::create()
             ->joinWithSpyAvailability()
+            ->filterByAbstractSku_In($productAbstractSkus)
             ->useSpyAvailabilityQuery()
                 ->filterByFkStore_In($storeIds)
             ->endUse()
-            ->filterByAbstractSku_In($productAbstractSkus)
             ->select([
                 SpyAvailabilityAbstractTableMap::COL_ID_AVAILABILITY_ABSTRACT,
             ])
@@ -266,11 +195,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return $storeIds;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function updateAvailability(DataSetInterface $dataSet): void
     {
         foreach ($this->storeFacade->getAllStores() as $storeTransfer) {
@@ -278,12 +202,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     protected function updateAvailabilityForStore(DataSetInterface $dataSet, StoreTransfer $storeTransfer): void
     {
         $concreteSku = $dataSet[static::COLUMN_CONCRETE_SKU];
@@ -303,12 +221,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $this->updateAbstractAvailabilityQuantity($availabilityAbstractEntity, $idStore);
     }
 
-    /**
-     * @param string $concreteSku
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Spryker\DecimalObject\Decimal
-     */
     protected function getProductAvailabilityForStore(string $concreteSku, StoreTransfer $storeTransfer): Decimal
     {
         $physicalItems = $this->calculateProductStockForSkuAndStore($concreteSku, $storeTransfer);
@@ -318,12 +230,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return $stockProductQuantity->greatherThanOrEquals(0) ? $stockProductQuantity : new Decimal(0);
     }
 
-    /**
-     * @param string $concreteSku
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Spryker\DecimalObject\Decimal
-     */
     protected function calculateProductStockForSkuAndStore(string $concreteSku, StoreTransfer $storeTransfer): Decimal
     {
         $idProductConcrete = $this->productRepository->getIdProductByConcreteSku($concreteSku);
@@ -345,8 +251,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
     /**
      * @param int $idProductConcrete
      * @param array<string> $stockNames
-     *
-     * @return \Spryker\DecimalObject\Decimal
      */
     protected function getStockProductQuantityByIdProductAndStockNames(
         int $idProductConcrete,
@@ -355,7 +259,7 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $stockProductTotalQuantity = SpyStockProductQuery::create()
             ->filterByFkProduct($idProductConcrete)
             ->useStockQuery()
-                ->filterByName($stockNames, Criteria::IN)
+            ->filterByName($stockNames, Criteria::IN)
             ->endUse()
             ->withColumn(sprintf('SUM(%s)', SpyStockProductTableMap::COL_QUANTITY), static::COL_STOCK_PRODUCT_TOTAL_QUANTITY)
             ->select([static::COL_STOCK_PRODUCT_TOTAL_QUANTITY])
@@ -364,18 +268,14 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return new Decimal($stockProductTotalQuantity ?? 0);
     }
 
-    /**
-     * @param string $sku
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Spryker\DecimalObject\Decimal
-     */
     protected function getReservationQuantityForStore(string $sku, StoreTransfer $storeTransfer): Decimal
     {
         $idStore = $this->getIdStore($storeTransfer);
 
-        /** @var \Propel\Runtime\Collection\ArrayCollection $omsProductReservationCollection */
-        $omsProductReservationCollection = SpyOmsProductReservationQuery::create()
+        /**
+         * @var \Propel\Runtime\Collection\ObjectCollection $productReservationsCollection
+         */
+        $productReservationsCollection = SpyOmsProductReservationQuery::create()
             ->filterBySku($sku)
             ->filterByFkStore($idStore)
             ->select([
@@ -383,9 +283,14 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
             ])
             ->find();
 
+        $productReservations = $productReservationsCollection->toArray();
+
         $reservationQuantity = new Decimal(0);
 
-        foreach ($omsProductReservationCollection->toArray() as $productReservationQuantity) {
+        foreach ($productReservations as $productReservationQuantity) {
+            /**
+             * @var string $productReservationQuantity
+             */
             $reservationQuantity = $reservationQuantity->add($productReservationQuantity);
         }
 
@@ -394,12 +299,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return $reservationQuantity;
     }
 
-    /**
-     * @param string $sku
-     * @param \Generated\Shared\Transfer\StoreTransfer $currentStoreTransfer
-     *
-     * @return \Spryker\DecimalObject\Decimal
-     */
     protected function getReservationsFromOtherStores(string $sku, StoreTransfer $currentStoreTransfer): Decimal
     {
         $reservationQuantity = new Decimal(0);
@@ -418,11 +317,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return $reservationQuantity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return int
-     */
     protected function getIdStore(StoreTransfer $storeTransfer): int
     {
         if (!$storeTransfer->getIdStore()) {
@@ -437,8 +331,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
 
     /**
      * @param array<string, mixed> $availabilityData
-     *
-     * @return void
      */
     protected function persistAvailabilityData(array $availabilityData): void
     {
@@ -454,12 +346,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $spyAvailabilityEntity->save();
     }
 
-    /**
-     * @param string $abstractSku
-     * @param int $idStore
-     *
-     * @return \Orm\Zed\Availability\Persistence\SpyAvailabilityAbstract
-     */
     protected function getAvailabilityAbstract(string $abstractSku, int $idStore): SpyAvailabilityAbstract
     {
         if (!empty(static::$availabilityAbstractEntitiesIndexedByAbstractSkuAndIdStore[$abstractSku][$idStore])) {
@@ -480,12 +366,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return $availabilityAbstractEntity;
     }
 
-    /**
-     * @param string $abstractSku
-     * @param int $idStore
-     *
-     * @return \Orm\Zed\Availability\Persistence\SpyAvailabilityAbstract
-     */
     protected function createAvailabilityAbstract(string $abstractSku, int $idStore): SpyAvailabilityAbstract
     {
         $availableAbstractEntity = (new SpyAvailabilityAbstract())
@@ -497,12 +377,6 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return $availableAbstractEntity;
     }
 
-    /**
-     * @param \Orm\Zed\Availability\Persistence\SpyAvailabilityAbstract $availabilityAbstractEntity
-     * @param int $idStore
-     *
-     * @return \Orm\Zed\Availability\Persistence\SpyAvailabilityAbstract
-     */
     protected function updateAbstractAvailabilityQuantity(
         SpyAvailabilityAbstract $availabilityAbstractEntity,
         int $idStore,
@@ -521,33 +395,13 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         return $availabilityAbstractEntity;
     }
 
-    /**
-     * @psalm-suppress MissingTemplateParam
-     *
-     * @return array<string>
-     */
-    protected function getBundleProductAbstractSkus(): array
+    public function runtimeFlush(): void
     {
-        $concreteProductIds = [];
-        $productBundleTransfers = $this->productBundleFacade
-            ->getProductBundleCollectionByCriteriaFilter((new ProductBundleCriteriaFilterTransfer())->setApplyGrouped(true))
-            ->getProductBundles();
-
-        if (!$productBundleTransfers->count()) {
-            return [];
+        if (count(static::$productConcreteSkus) < self::FLUSH_SIZE) {
+            return;
         }
 
-        foreach ($productBundleTransfers as $productBundleTransfer) {
-            $concreteProductIds[] = $productBundleTransfer->getIdProductConcreteBundle();
-        }
-
-        return SpyProductQuery::create()
-            ->filterByIdProduct_In($concreteProductIds)
-            ->joinWithSpyProductAbstract()
-            ->select([
-                SpyProductAbstractTableMap::COL_SKU,
-            ])
-            ->find()
-            ->getData();
+        $this->flush();
+        static::$productConcreteSkus = [];
     }
 }
