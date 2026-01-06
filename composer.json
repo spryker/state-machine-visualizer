@@ -262,6 +262,7 @@
         "spryker/queue-extension": "*",
         "spryker/quote": "*",
         "spryker/oms": "*",
+        "spryker/sales": "*",
         "spryker/redis": "*",
         "spryker/store": "*",
         "spryker/symfony": "*",
