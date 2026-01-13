@@ -22640,12 +22640,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/ai-dev.git",
-                "reference": "a393b5afc102df315f0b86a2a593d02196593c23"
+                "reference": "c92e8a84a6dfde518cc6c822213bb0cad264050d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/a393b5afc102df315f0b86a2a593d02196593c23",
-                "reference": "a393b5afc102df315f0b86a2a593d02196593c23",
+                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/c92e8a84a6dfde518cc6c822213bb0cad264050d",
+                "reference": "c92e8a84a6dfde518cc6c822213bb0cad264050d",
                 "shasum": ""
             },
             "require": {
@@ -22656,6 +22656,7 @@
                 "spryker/kernel": ">=3.30.0",
                 "spryker/module-finder": ">=1.0.0",
                 "spryker/oms": ">=8.0.0",
+                "spryker/propel-orm": ">=1.8.0",
                 "spryker/sales": ">=11.0.0",
                 "spryker/symfony": ">=3.0.0",
                 "spryker/transfer": ">=3.27.0"
@@ -22687,7 +22688,7 @@
                 "issues": "https://github.com/spryker-sdk/ai-dev/issues",
                 "source": "https://github.com/spryker-sdk/ai-dev/tree/master"
             },
-            "time": "2026-01-13T16:21:37+00:00"
+            "time": "2026-01-13T16:36:46+00:00"
         },
         {
             "name": "spryker-sdk/async-api",
