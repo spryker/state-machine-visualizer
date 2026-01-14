@@ -64,9 +64,8 @@ image:
             'opcache.enable_cli': 0
             'opcache.enable': 0
     node:
-        version: 18
-        npm: 9
-
+        version: 20
+        npm: 10
 composer:
     mode: --no-dev
     autoload: --classmap-authoritative

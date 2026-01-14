@@ -54,8 +54,8 @@ image:
         SPRYKER_YVES_HOST_DE: www.de.boba.cloud.spryker.toys
         SPRYKER_YVES_HOST_AT: www.at.boba.cloud.spryker.toys
     node:
-        version: 18
-        npm: 9
+        version: 20
+        npm: 10
     php:
         enabled-extensions:
             - newrelic

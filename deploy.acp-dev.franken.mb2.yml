@@ -43,9 +43,8 @@ image:
         # Application Store Suite
         PUBLIC_APP_STORE_SUITE_FOLDER: ../public/Acp/Apps/
     node:
-        version: 18
-        npm: 9
-
+        version: 20
+        npm: 10
 composer:
     mode: ''
     autoload: ''

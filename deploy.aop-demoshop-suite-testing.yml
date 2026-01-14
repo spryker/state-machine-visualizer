@@ -37,8 +37,8 @@ image:
             "AT": {"queue_name":"AOP_Demo_Testing-AT.fifo"}
             }}'
     node:
-        version: 18
-        npm: 9
+        version: 20
+        npm: 10
     php:
         ini:
             opcache.interned_strings_buffer: 32

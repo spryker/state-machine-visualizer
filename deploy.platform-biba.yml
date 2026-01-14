@@ -54,8 +54,8 @@ image:
         AWS_REGION: 'eu-central-1'
         SPRYKER_CUSTOMER_REMEMBER_ME_SECRET: bibaboba
     node:
-        version: 18
-        npm: 9
+        version: 20
+        npm: 10
     php:
         enabled-extensions:
             - otel

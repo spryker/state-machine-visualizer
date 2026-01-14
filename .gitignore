@@ -97,10 +97,7 @@ c3.php
 .githook_local
 
 # angular
-/.angular/cache
-/.angular
-
-.nx/cache
+**/.angular/
 
 # ACP
 /app-store-suite

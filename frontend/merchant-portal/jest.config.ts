@@ -1,15 +1,14 @@
 export default {
     displayName: 'merchant-portal',
-    preset: './jest.preset.js',
-    setupFilesAfterEnv: ['<rootDir>/test-setup.ts'],
-    roots: ['<rootDir>/../../src/Pyz'],
+    preset: 'jest-preset-angular',
+    setupFilesAfterEnv: ['<rootDir>/frontend/merchant-portal/test-setup.ts'],
+    roots: ['<rootDir>/src/Pyz', '<rootDir>/src/Spryker'],
     testMatch: ['**/+(*.)+(spec|test).+(ts|js)?(x)'],
-    resolver: '@nx/jest/plugins/resolver',
     moduleFileExtensions: ['ts', 'js', 'html'],
     passWithNoTests: true,
     globals: {
         'ts-jest': {
-            tsconfig: '<rootDir>/tsconfig.spec.json',
+            tsconfig: '<rootDir>/frontend/merchant-portal/tsconfig.spec.json',
             stringifyContentPathRegex: '\\.(html|svg)$',
         },
     },
