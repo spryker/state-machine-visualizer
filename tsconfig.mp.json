@@ -8,7 +8,6 @@
             "@mp/comment-merchant-portal-gui": ["src/Spryker/CommentMerchantPortalGui/mp.public-api.ts"],
             "@mp/dashboard-merchant-portal-gui": ["src/Spryker/DashboardMerchantPortalGui/mp.public-api.ts"],
             "@mp/data-import-merchant-portal-gui": ["src/Spryker/DataImportMerchantPortalGui/mp.public-api.ts"],
-            "@mp/dummy-merchant-portal-gui": ["src/Spryker/DummyMerchantPortalGui/mp.public-api.ts"],
             "@mp/gui-table": ["src/Spryker/GuiTable/mp.public-api.ts"],
             "@mp/merchant-app-merchant-portal-gui": ["src/Spryker/MerchantAppMerchantPortalGui/mp.public-api.ts"],
             "@mp/merchant-profile-merchant-portal-gui": [
