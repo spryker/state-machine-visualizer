@@ -17,7 +17,7 @@ image:
         version: 20
         npm: 10
 composer:
-    mode: '--quiet -o'
+    mode: '--quiet'
     autoload: '-o'
 
 regions:

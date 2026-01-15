@@ -36,27 +36,27 @@ use Spryker\Zed\Store\Business\StoreFacadeInterface;
 
 class ProductStockPropelDataSetWriter implements DataSetWriterInterface
 {
-    protected const FLUSH_SIZE = 200;
+    protected const int FLUSH_SIZE = 200;
 
-    protected const COLUMN_CONCRETE_SKU = ProductStockHydratorStep::COLUMN_CONCRETE_SKU;
+    protected const string COLUMN_CONCRETE_SKU = ProductStockHydratorStep::COLUMN_CONCRETE_SKU;
 
-    protected const COLUMN_IS_BUNDLE = ProductStockHydratorStep::COLUMN_IS_BUNDLE;
+    protected const string COLUMN_IS_BUNDLE = ProductStockHydratorStep::COLUMN_IS_BUNDLE;
 
-    protected const COLUMN_IS_NEVER_OUT_OF_STOCK = ProductStockHydratorStep::COLUMN_IS_NEVER_OUT_OF_STOCK;
+    protected const string COLUMN_IS_NEVER_OUT_OF_STOCK = ProductStockHydratorStep::COLUMN_IS_NEVER_OUT_OF_STOCK;
 
-    protected const KEY_AVAILABILITY_SKU = 'KEY_AVAILABILITY_SKU';
+    protected const string KEY_AVAILABILITY_SKU = 'KEY_AVAILABILITY_SKU';
 
-    protected const KEY_AVAILABILITY_QUANTITY = 'KEY_AVAILABILITY_QUANTITY';
+    protected const string KEY_AVAILABILITY_QUANTITY = 'KEY_AVAILABILITY_QUANTITY';
 
-    protected const KEY_AVAILABILITY_ID_STORE = 'KEY_AVAILABILITY_ID_STORE';
+    protected const string KEY_AVAILABILITY_ID_STORE = 'KEY_AVAILABILITY_ID_STORE';
 
-    protected const KEY_AVAILABILITY_IS_NEVER_OUT_OF_STOCK = 'KEY_AVAILABILITY_IS_NEVER_OUT_OF_STOCK';
+    protected const string KEY_AVAILABILITY_IS_NEVER_OUT_OF_STOCK = 'KEY_AVAILABILITY_IS_NEVER_OUT_OF_STOCK';
 
-    protected const KEY_AVAILABILITY_ID_AVAILABILITY_ABSTRACT = 'KEY_AVAILABILITY_ID_AVAILABILITY_ABSTRACT';
+    protected const string KEY_AVAILABILITY_ID_AVAILABILITY_ABSTRACT = 'KEY_AVAILABILITY_ID_AVAILABILITY_ABSTRACT';
 
-    protected const COL_AVAILABILITY_TOTAL_QUANTITY = 'availabilityTotalQuantity';
+    protected const string COL_AVAILABILITY_TOTAL_QUANTITY = 'availabilityTotalQuantity';
 
-    protected const COL_STOCK_PRODUCT_TOTAL_QUANTITY = 'stockProductTotalQuantity';
+    protected const string COL_STOCK_PRODUCT_TOTAL_QUANTITY = 'stockProductTotalQuantity';
 
     /**
      * @var array<string, array<int, \Orm\Zed\Availability\Persistence\SpyAvailabilityAbstract>>
@@ -72,6 +72,21 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
      * @var array<string, \Orm\Zed\Stock\Persistence\SpyStock>
      */
     protected static array $stockEntitiesIndexedByName = [];
+
+    /**
+     * @var array<int>|null
+     */
+    protected static ?array $storeIds = null;
+
+    /**
+     * @var array<\Generated\Shared\Transfer\StoreTransfer>|null
+     */
+    protected static ?array $stores = null;
+
+    /**
+     * @var array<string, array<string>>|null
+     */
+    protected static ?array $storeToWarehouseMapping = null;
 
     protected ProductRepositoryInterface $productRepository;
 
@@ -97,7 +112,7 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
     {
         $stockEntity = $this->createOrUpdateStock($dataSet);
         $this->createOrUpdateProductStock($dataSet, $stockEntity);
-        $this->collectProductAbstractSku($dataSet);
+        $this->collectProductConcreteSku($dataSet);
         $this->updateAvailability($dataSet);
 
         if ($dataSet[static::COLUMN_IS_BUNDLE]) {
@@ -106,13 +121,20 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
             $this->productBundleFacade->updateAffectedBundlesAvailability($dataSet[static::COLUMN_CONCRETE_SKU]);
             $this->productBundleFacade->updateAffectedBundlesStock($dataSet[static::COLUMN_CONCRETE_SKU]);
         }
-        $this->runtimeFlush();
+
+        if (count(static::$productConcreteSkus) < self::FLUSH_SIZE) {
+            return;
+        }
+
+        $this->flush();
     }
 
     public function flush(): void
     {
         $this->triggerAvailabilityPublishEvents();
         $this->productRepository->flush();
+        static::$productConcreteSkus = [];
+        static::$availabilityAbstractEntitiesIndexedByAbstractSkuAndIdStore = [];
     }
 
     protected function createOrUpdateStock(DataSetInterface $dataSet): SpyStock
@@ -142,10 +164,15 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
             ->filterByFkStock($stockEntity->getIdStock())
             ->findOneOrCreate();
         $stockProductEntity->fromArray($stockProductEntityTransfer->modifiedToArray());
+
+        if (!$stockProductEntity->isNew() && !$stockProductEntity->isModified()) {
+            return;
+        }
+
         $stockProductEntity->save();
     }
 
-    protected function collectProductAbstractSku(DataSetInterface $dataSet): void
+    protected function collectProductConcreteSku(DataSetInterface $dataSet): void
     {
         static::$productConcreteSkus[] = $dataSet[static::COLUMN_CONCRETE_SKU];
     }
@@ -172,7 +199,7 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
             ->joinWithSpyAvailability()
             ->filterByAbstractSku_In($productAbstractSkus)
             ->useSpyAvailabilityQuery()
-                ->filterByFkStore_In($storeIds)
+            ->filterByFkStore_In($storeIds)
             ->endUse()
             ->select([
                 SpyAvailabilityAbstractTableMap::COL_ID_AVAILABILITY_ABSTRACT,
@@ -186,18 +213,32 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
      */
     protected function getStoreIds(): array
     {
-        $storeIds = [];
-
-        foreach ($this->storeFacade->getAllStores() as $storeTransfer) {
-            $storeIds[] = $storeTransfer->getIdStoreOrFail();
+        if (static::$storeIds === null) {
+            foreach ($this->getAllStores() as $storeTransfer) {
+                static::$storeIds[] = $storeTransfer->getIdStoreOrFail();
+            }
         }
 
-        return $storeIds;
+        return static::$storeIds;
+    }
+
+    /**
+     * @return array<\Generated\Shared\Transfer\StoreTransfer>
+     */
+    protected function getAllStores(): array
+    {
+        if (static::$stores === null) {
+            foreach ($this->storeFacade->getAllStores() as $storeTransfer) {
+                static::$stores[] = $storeTransfer;
+            }
+        }
+
+        return static::$stores;
     }
 
     protected function updateAvailability(DataSetInterface $dataSet): void
     {
-        foreach ($this->storeFacade->getAllStores() as $storeTransfer) {
+        foreach ($this->getAllStores() as $storeTransfer) {
             $this->updateAvailabilityForStore($dataSet, $storeTransfer);
         }
     }
@@ -343,6 +384,10 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
         $spyAvailabilityEntity->setQuantity($availabilityData[static::KEY_AVAILABILITY_QUANTITY]);
         $spyAvailabilityEntity->setIsNeverOutOfStock($availabilityData[static::KEY_AVAILABILITY_IS_NEVER_OUT_OF_STOCK]);
 
+        if (!$spyAvailabilityEntity->isNew() && !$spyAvailabilityEntity->isModified()) {
+            return;
+        }
+
         $spyAvailabilityEntity->save();
     }
 
@@ -390,18 +435,11 @@ class ProductStockPropelDataSetWriter implements DataSetWriterInterface
 
         $availabilityAbstractEntity->setFkStore($idStore);
         $availabilityAbstractEntity->setQuantity((string)$sumQuantity);
-        $availabilityAbstractEntity->save();
 
-        return $availabilityAbstractEntity;
-    }
-
-    public function runtimeFlush(): void
-    {
-        if (count(static::$productConcreteSkus) < self::FLUSH_SIZE) {
-            return;
+        if ($availabilityAbstractEntity->isNew() || $availabilityAbstractEntity->isModified()) {
+            $availabilityAbstractEntity->save();
         }
 
-        $this->flush();
-        static::$productConcreteSkus = [];
+        return $availabilityAbstractEntity;
     }
 }

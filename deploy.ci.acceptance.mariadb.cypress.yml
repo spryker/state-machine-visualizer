@@ -27,7 +27,7 @@ image:
         npm: 10
 composer:
     mode: '--quiet'
-    autoload: '-o -a'
+    autoload: '-a'
 
 regions:
     EU:
