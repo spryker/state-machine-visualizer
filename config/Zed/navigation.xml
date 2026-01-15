@@ -4,7 +4,7 @@
     <analytics>
         <label>Analytics</label>
         <title>Analytics</title>
-        <icon>fa-chart-bar</icon>
+        <icon>bar_chart_4_bars</icon>
         <bundle>analytics-gui</bundle>
         <controller>analytics</controller>
         <action>index</action>
@@ -15,13 +15,13 @@
         <bundle>dashboard</bundle>
         <controller>index</controller>
         <action>index</action>
-        <icon>fa-chart-area</icon>
+        <icon>grid_view</icon>
     </dashboard>
     <sales>
         <label>Sales</label>
         <uri>/sales</uri>
         <title>Sales</title>
-        <icon>fa-shopping-cart</icon>
+        <icon>local_mall</icon>
         <pages>
             <order-matrix>
                 <label>Order Matrix</label>
@@ -90,7 +90,7 @@
     <ssp>
         <label>Customer Portal</label>
         <title>Customer Portal</title>
-        <icon>fa-id-badge</icon>
+        <icon>interactive_space</icon>
         <pages>
             <self-service-portal-model>
                 <label>Models</label>
@@ -126,14 +126,13 @@
                 <bundle>self-service-portal</bundle>
                 <controller>list-service</controller>
                 <action>index</action>
-                <icon>fa-paperclip</icon>
             </self-service-portal-services>
         </pages>
     </ssp>
     <customer>
         <label>Customers</label>
         <title>Customers</title>
-        <icon>fa-users</icon>
+        <icon>account_circle</icon>
         <pages>
             <customer>
                 <label>Customers</label>
@@ -198,7 +197,7 @@
     <catalog>
         <label>Catalog</label>
         <title>Catalog</title>
-        <icon>fa-book</icon>
+        <icon>package_2</icon>
         <uri>#</uri>
         <pages>
             <products>
@@ -279,7 +278,7 @@
     <content>
         <label>Content</label>
         <title>Content</title>
-        <icon>fa-file-alt</icon>
+        <icon>article</icon>
         <uri>#</uri>
         <pages>
             <content-items>
@@ -345,7 +344,7 @@
     <merchandising>
         <label>Merchandising</label>
         <title>Merchandising</title>
-        <icon>fa-tags</icon>
+        <icon>box</icon>
         <uri>#</uri>
         <pages>
             <discount>
@@ -411,7 +410,7 @@
     <marketplace>
         <label>Marketplace</label>
         <title>Marketplace</title>
-        <icon>fa-shopping-basket</icon>
+        <icon>local_convenience_store</icon>
         <pages>
             <merchant>
                 <label>Merchants</label>
@@ -475,7 +474,7 @@
     <users>
         <label>Users</label>
         <title>Users</title>
-        <icon>fa-user</icon>
+        <icon>background_replace</icon>
         <pages>
             <user>
                 <label>Users</label>
@@ -503,7 +502,7 @@
     <app-catalog-gui>
         <label>Apps</label>
         <title>Apps</title>
-        <icon>fa-cubes</icon>
+        <icon>add_to_queue</icon>
         <bundle>app-catalog-gui</bundle>
         <controller>index</controller>
         <action>index</action>
@@ -511,7 +510,7 @@
     <dynamic-entities-gui>
         <label>Data Exchange API Configuration</label>
         <title>Data Exchange API Configuration</title>
-        <icon>fa-exchange-alt</icon>
+        <icon>arrows_left_right_circle</icon>
         <bundle>dynamic-entity-gui</bundle>
         <controller>configuration-list</controller>
         <action>index</action>
@@ -537,7 +536,7 @@
     <administration>
         <label>Administration</label>
         <title>Administration</title>
-        <icon>fa-users-cog</icon>
+        <icon>add_moderator</icon>
         <pages>
             <stores>
                 <label>Stores</label>
@@ -659,7 +658,7 @@
     <maintenance>
         <label>Maintenance</label>
         <title>Maintenance</title>
-        <icon>fa-wrench</icon>
+        <icon>build</icon>
         <pages>
             <module-overview>
                 <label>Module Overview</label>

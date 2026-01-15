@@ -98,6 +98,7 @@ c3.php
 
 # angular
 **/.angular/
+/.nx
 
 # ACP
 /app-store-suite
