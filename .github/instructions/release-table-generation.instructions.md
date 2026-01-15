@@ -59,20 +59,53 @@ Module                | Release Type         | Constraint Updates         |
 
 ### When to List Constraint Updates
 
-**MUST analyze BOTH code and composer.json:**
+**For EACH module in the release group, use BOTH approaches below:**
 
-1. **Code Changes (PRIMARY SOURCE - Most Important):**
-   - Check `use` statements in all diffs - if module B imports classes from module A, then A is a dependency
-   - Look for interface implementations - if module B implements interfaces from module A, then A is a dependency
-   - Check method calls - if module B calls Facade/Client methods from module A, then A is a dependency
-   - Search ALL diffs in the release group to find cross-module usage
-   - **Example:** If `ProductStorage.diff` has `use Spryker\Zed\Product\Business\ProductFacadeInterface`, then ProductStorage depends on Product
+1. **Approach 1: New Dependencies (Diff-Based Analysis)**
+   - **CRITICAL: Only look at the specific module's own .diff file**
+   - Check for NEW `use` statements (lines starting with `+use`) in the module's diff
+   - If module X adds NEW imports of classes from module A, list module A (whether or not A is in the release group)
+   - This captures new dependencies being added in this PR
+   - **Example:** If `ProductStorage.diff` has `+use Spryker\Zed\Product\Business\ProductFacadeInterface` (NEW line), then Product goes in ProductStorage's "Constraint Updates" column
+   - **Counter-example:** Do NOT analyze Product.diff to find what depends on Product (that's reverse direction)
 
-2. **composer.json Changes (Secondary validation):**
-   - Check if module's composer.json has `require` entries for other modules in the release group
-   - This confirms code-level dependencies
+2. **Approach 2: Pre-existing Dependencies (composer.json-Based Analysis)**
+   - Check the module's FULL composer.json file (current version, not just diff)
+   - Look in BOTH `require` AND `require-dev` sections for Spryker module dependencies
+   - If module X already depends on module A (in composer.json), AND module A is in the release group, then list module A
+   - This ensures version constraints get updated for modules released together
+   - **Example:** If Store's composer.json has Currency, AND Currency is in the release table, then list Currency in Store's constraint updates
 
-3. **Rule:** If module B uses module A (both in release group), then module A MUST be listed in module B's "Constraint Updates" column
+3. **Combined Rule:** For module X, list module A in X's "Constraint Updates" column if EITHER:
+   - **NEW dependency:** X's .diff file contains NEW `+use` statements importing from module A, OR
+   - **Pre-existing dependency:** X's composer.json contains module A (in `require` or `require-dev`) AND module A is in the release group
+
+### Correct Analysis Process
+
+For each module in the release table, perform BOTH steps:
+
+**Step A: Check for NEW dependencies (diff-based)**
+1. Open that module's .diff file (e.g., `diffs/Spryker/Store.diff`)
+2. Search for NEW `use` statements (lines starting with `+use Spryker\`)
+3. Extract the module names from those imports (e.g., `+use Spryker\Zed\Product\...` → Product)
+4. Add all those modules to the constraint updates list
+
+**Step B: Check for PRE-EXISTING dependencies (composer.json-based)**
+1. Open that module's composer.json file (full current version)
+2. Look at BOTH `require` AND `require-dev` sections for Spryker module dependencies
+3. Cross-reference with the release table - if any are in the release group, add them to the constraint updates list
+4. Combine with the list from Step A (remove duplicates)
+
+**Important Rules:**
+- **DO NOT** search other modules' diffs to see if they depend on this module (reverse direction)
+- **DO NOT** confuse data property names (like "currencies" in YAML) with module dependencies (Currency module)
+- **DO** include modules from Step A even if they're not in the release group (new dependencies)
+- **DO** only include modules from Step B if they ARE in the release group (pre-existing dependencies)
+
+### Key Principle: Dependency Direction
+
+**Correct direction:** "Module X depends on Module Y" → Y appears in X's constraint updates row
+**Wrong direction:** "Module Y depends on Module X" → This does NOT mean Y goes in X's constraint updates
 
 ### Example: Internal Dependency (In Release Group)
 **When:** Adding/updating a dependency that IS being released in the same PR
@@ -125,3 +158,101 @@ Should be: `Product` (no version, it's in the same release)
 - **Removing 3rd party lib due to PHP conflict:** minor (not major)
 - **Prefer-lowest adjustment within major:** patch or merge-only
 - **Optional table/column, removing 3rd party dependency, mandatory Zed form fields:** manual evaluation needed
+
+## Dependency Direction Examples
+
+### Example 1: Store Module with Pre-existing Dependencies
+
+**Scenario:** Store module is being updated along with Container, Currency, Locale, and StoreContext modules.
+
+**Given:**
+- Release group contains: Store, Container, Currency, Locale, StoreContext
+- Store's composer.json `require-dev` section contains:
+  - `"spryker/container": "*"`
+  - `"spryker/currency": "*"`
+  - `"spryker/locale": "*"`
+  - (StoreContext is NOT in Store's composer.json)
+- Container's composer.json: does NOT depend on Store
+- Currency's composer.json `require` section contains: `"spryker/store": "^1.19.0"`
+- Locale's composer.json `require` section contains: `"spryker/store": "^1.19.0"`
+- StoreContext's composer.json `require` section contains: `"spryker/store": "^1.25.0"`
+
+**CORRECT Analysis:**
+```markdown
+   Module                | Release Type         | Constraint Updates         |
+   :--------------------- | :------------------- | :------------------------- |
+   Store                  | minor                | Container, Currency, Locale |
+   Container              | minor                |                            |
+   Currency               | minor                | Store                      |
+   Locale                 | minor                | Store                      |
+   StoreContext           | minor                | Store                      |
+```
+
+**Reasoning:**
+- Store depends on Container, Currency, Locale (in require-dev) AND all three are in release group → list all three
+- Store does NOT depend on StoreContext (not in composer.json) → do NOT list StoreContext
+- Container does NOT depend on Store (not in composer.json) → empty constraint updates
+- Currency depends on Store (in require) AND Store is in release group → Store in Currency's constraint updates
+- Locale depends on Store (in require) AND Store is in release group → Store in Locale's constraint updates
+- StoreContext depends on Store (in require) AND Store is in release group → Store in StoreContext's constraint updates
+
+**WRONG Analysis (Including Non-Dependencies):**
+```markdown
+   Module                | Release Type         | Constraint Updates         |
+   :--------------------- | :------------------- | :------------------------- |
+   Store                  | minor                | Currency, Locale, StoreContext |
+   Container              | minor                |                            |
+   Currency               | minor                | Store                      |
+   Locale                 | minor                | Store                      |
+   StoreContext           | minor                | Store                      |
+```
+
+This is wrong because:
+1. It's missing Container from Store's constraint updates (Container is in Store's require-dev)
+2. It incorrectly includes StoreContext even though Store doesn't depend on it (not in composer.json)
+
+**WRONG Analysis (Missing Pre-existing Dependencies):**
+```markdown
+   Module                | Release Type         | Constraint Updates         |
+   :--------------------- | :------------------- | :------------------------- |
+   Store                  | minor                |                            |
+   Container              | minor                |                            |
+   Currency               | minor                | Store                      |
+   Locale                 | minor                | Store                      |
+   StoreContext           | minor                | Store                      |
+```
+
+This is wrong because:
+1. It misses ALL of Store's pre-existing dependencies on Container, Currency, and Locale
+2. When modules are released together, their version constraints need to be updated
+
+### Example 2: Module with BOTH New AND Pre-existing Dependencies
+
+**Scenario:** ProductStorage module adds new Product usage AND already depends on Store which is being released.
+
+**Given:**
+- Release group contains: ProductStorage, Product, Store
+- `diffs/Spryker/ProductStorage.diff` contains:
+  - NEW: `+use Spryker\Zed\Product\Business\ProductFacadeInterface;` (new dependency)
+- ProductStorage's composer.json `require` section contains:
+  - `"spryker/store": "^1.0.0"` (pre-existing)
+  - (Product is NOT yet in composer.json - new dependency being added)
+
+**Analysis Process:**
+- **Step A (diff-based):** ProductStorage.diff has NEW +use for Product → add Product to list
+- **Step B (composer.json-based):** ProductStorage depends on Store, AND Store is in release group → add Store to list
+- **Combined:** ProductStorage's constraint updates = Product, Store
+
+**CORRECT Analysis:**
+```markdown
+   Module                | Release Type         | Constraint Updates         |
+   :--------------------- | :------------------- | :------------------------- |
+   ProductStorage         | minor                | Product, Store             |
+   Product                | minor                |                            |
+   Store                  | minor                |                            |
+```
+
+**Reasoning:**
+- Product is included because of NEW code usage (Approach 1: diff-based)
+- Store is included because it's a pre-existing dependency in release group (Approach 2: composer.json-based)
+- Both approaches work together to create the complete list

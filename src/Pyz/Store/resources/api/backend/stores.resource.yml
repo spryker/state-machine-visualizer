@@ -1,0 +1,16 @@
+resource:
+    name: Stores
+    shortName: stores
+
+    properties:
+        defaultLocaleIsoCode:
+            required: true
+
+        availableLocaleIsoCodes:
+            required: true
+
+        availableCurrencyIsoCodes:
+            required: true
+
+        defaultCurrencyIsoCode:
+            required: true

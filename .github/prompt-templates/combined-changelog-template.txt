@@ -19,12 +19,36 @@ Generate changelogs and release table for the following PR diffs.
      - Strictly follow constraint rules when generating the release table: `instructions/release-table-generation.instructions.md`.
 
 **CRITICAL: Constraint Updates (Release Table)**
-     - For EACH module, analyze code dependencies by checking:
-       1. **Code changes (PRIMARY SOURCE)**: Look for `use` statements, class imports, interface implementations - if module B uses classes/interfaces from module A, then A is a dependency of B
-       2. **composer.json changes**: Check if module's composer.json shows dependencies on other modules in the release group
-     - If module B's code uses classes from module A (both in release group), then module A MUST appear in module B's "Constraint Updates" column
-     - Analyze ALL diffs to find cross-module usage patterns
-     - Code changes are the source of truth - even if composer.json is missing, use code analysis to determine dependencies
+     - For EACH module, use BOTH approaches to determine constraint updates:
+
+     **Approach 1: NEW Dependencies (Diff Analysis)**
+       1. Open the module's .diff file (e.g., `diffs/Spryker/Store.diff`)
+       2. Search for NEW `use` statements (lines starting with `+use Spryker\`)
+       3. Extract module names from imports (e.g., `+use Spryker\Zed\Product\...` → Product module)
+       4. Add these modules to constraint updates (even if NOT in release group)
+
+     **Approach 2: PRE-EXISTING Dependencies (composer.json Analysis)**
+       1. Read the module's FULL composer.json with: `cat src/Spryker/ModuleName/composer.json`
+       2. Find Spryker dependencies in BOTH `require` AND `require-dev` sections
+       3. Cross-reference with release table - ONLY include if dependency is in release group
+       4. Add these modules to constraint updates
+
+     **Combined Result:** Merge both lists (remove duplicates)
+
+     **Example - Store module:**
+       - Step 1 (diff): No NEW +use statements for Spryker modules → []
+       - Step 2 (composer.json): Has Container, Currency, Locale in require-dev → check release table
+         - Container ✓ in release → include
+         - Currency ✓ in release → include
+         - Locale ✓ in release → include
+         - StoreContext ✗ not in Store's composer.json → exclude
+       - Result: Store's constraint updates = Container, Currency, Locale
+
+     **Critical Rules:**
+       - Dependency direction: "Module X depends on Module Y" → Y appears in X's row
+       - Do NOT reverse: If Container depends on Store, that means Store goes in Container's row, NOT Container in Store's row
+       - Do NOT confuse YAML properties (like "currencies" data field) with module dependencies (Currency module)
+       - Use shell commands: `cat src/Spryker/ModuleName/composer.json` and review diffs in `diffs/` directory
 
 **Important:**
 - Analyze each module's changes carefully in the provided context - validate that all modules are mentioned.

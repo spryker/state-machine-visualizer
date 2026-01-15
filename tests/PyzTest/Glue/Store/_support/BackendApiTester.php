@@ -7,15 +7,15 @@
 
 declare(strict_types = 1);
 
-namespace PyzTest\Yves\Application;
+namespace PyzTest\Glue\Store;
 
 use Codeception\Actor;
 
 /**
  * Inherited Methods
  *
- * @method void wantToTest($text)
  * @method void wantTo($text)
+ * @method void wantToTest($text)
  * @method void execute($callable)
  * @method void expectTo($prediction)
  * @method void expect($prediction)
@@ -23,11 +23,11 @@ use Codeception\Actor;
  * @method void am($role)
  * @method void lookForwardTo($achieveValue)
  * @method void comment($description)
- * @method \Codeception\Lib\Friend haveFriend($name, $actorClass = NULL)
+ * @method void pause($vars = [])
  *
- * @SuppressWarnings(\PyzTest\Yves\Application\PHPMD)
+ * @SuppressWarnings(PHPMD)
  */
-class ApplicationPresentationTester extends Actor
+class BackendApiTester extends Actor
 {
-    use _generated\ApplicationPresentationTesterActions;
+    use _generated\BackendApiTesterActions;
 }

@@ -1,0 +1,28 @@
+namespace: PyzTest\Glue\Store
+
+paths:
+    tests: .
+    data: _data
+    support: _support
+    output: _output
+
+coverage:
+    enabled: true
+    remote: false
+    whitelist: { include: ['../../../src/*'] }
+
+suites:
+    BackendApi:
+        actor: BackendApiTester
+        modules:
+            enabled:
+                - \SprykerTest\Shared\Testify\Helper\BootstrapHelper:
+                      applicationPluginProvider:
+                          class: Spryker\Glue\GlueBackendApiApplication\GlueBackendApiApplicationFactory
+                          method: getApplicationPlugins
+                - \PyzTest\Shared\Testify\Helper\Environment:
+                      application: GLUE_BACKEND
+                - \SprykerTest\Shared\Testify\Helper\LocatorHelper:
+                      projectNamespaces: ['Pyz']
+                - \SprykerTest\ApiPlatform\Helper\ApiPlatformHelper
+                - \SprykerTest\Shared\Propel\Helper\TransactionHelper

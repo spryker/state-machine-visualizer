@@ -15,13 +15,9 @@ use Symfony\Config\SprykerApiPlatformConfig;
 return static function (SprykerApiPlatformConfig $sprykerApiPlatform): void {
     $sprykerApiPlatform->apiTypes(['backend']);
 
-    // The following configuration is optional. By default, the source directories are set to 'src/Spryker', 'src/SprykerFeature', and 'src/Pyz'.
     $sprykerApiPlatform->sourceDirectories([
         'src/Spryker',
         'src/SprykerFeature',
         'src/Pyz',
     ]);
-
-    //    $sprykerApiPlatform->generatedDir('src/Generated/Api');
-    //    $sprykerApiPlatform->cacheDir('%kernel.cache_dir%/api-generator');
 };
