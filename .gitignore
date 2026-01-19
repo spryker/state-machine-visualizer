@@ -125,3 +125,5 @@ public/Acp/*
 /prompt-*.txt
 /temp-outputs/
 /release-table.txt
+
+.phpactor.json
