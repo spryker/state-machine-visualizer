@@ -233,6 +233,26 @@ This allows you to create local variants of any file:
 - `my-rule.local.instructions.md` - Local rule variant
 - `my-script.local.sh` - Local bash script
 
+## Best Practices
+
+### General
+
+1. Autocomplete by PHPStorm or Copilot still makes sense: faster for small code snippets and saves tokens.
+2. If you know how to implement something faster by yourself, do it. Save Claude for bigger tasks.
+3. If you can give Claude precise instructions withing single prompt and implementation affects small number of files - do it. No need to plan.
+4. For middle-sized tasks planning helps to get better results.
+5. For bigger tasks it is worth to split it into smaller sub-tasks with clear definitions and acceptance criteria and use planning for them.
+6. Do local code reviews by Claude of changed files always before pushing code. It makes CR process faster and better.
+7. User can debug code better than Claude. If something is not working as expected, try to debug it yourself first.
+8. Ask Claude to document any plan or review results in markdown files, review and change them if needed, and only after that ask to apply changes.
+
+### For Individual Developers
+
+1. **Create local CLAUDE.local.md**: Add your personal workflow notes and preferences
+2. **Override settings locally**: Use `settings.local.json` for machine-specific configuration
+3. **Experiment with local agents**: Try `.local.md` agent variants before committing
+4. **Keep secrets out of git**: Never commit credentials or tokens (use `.local.*` files)
+
 ## Public Documentation References
 
 ### Claude Code Documentation
@@ -242,24 +262,6 @@ This allows you to create local variants of any file:
 ### MCP (Model Context Protocol)
 - [MCP Documentation](https://modelcontextprotocol.io/)
 - [MCP Atlassian Server](https://github.com/felores/mcp-atlassian)
-
-
-## Best Practices
-
-### For Teams
-
-1. **Commit shared configuration**: Add agents, rules, and skills that benefit the whole team to version control
-2. **Use local overrides for personal preferences**: Keep personal customizations in `.local.*` files
-3. **Document custom agents**: Include clear descriptions and examples in agent files
-4. **Test rules before committing**: Validate architecture rules with your team before adding them
-5. **Share useful skills**: Create reusable skills for common workflows
-
-### For Individual Developers
-
-1. **Create local CLAUDE.local.md**: Add your personal workflow notes and preferences
-2. **Override settings locally**: Use `settings.local.json` for machine-specific configuration
-3. **Experiment with local agents**: Try `.local.md` agent variants before committing
-4. **Keep secrets out of git**: Never commit credentials or tokens (use `.local.*` files)
 
 ## LSP Server Configuration
 
@@ -378,4 +380,3 @@ Use these LSP operations for code navigation:
 - Searching for string patterns (not code symbols)
 - Searching in non-PHP files
 ```
-
