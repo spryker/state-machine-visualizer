@@ -6,12 +6,17 @@ declare(strict_types = 1);
 // ############################## CI CONFIGURATION ############################
 // ############################################################################
 
+use Spryker\Client\RabbitMq\Model\RabbitMqAdapter;
+use Spryker\Client\SymfonyMessenger\Adapter\SymfonyMessengerQueueAdapter;
 use Spryker\Service\FlysystemLocalFileSystem\Plugin\Flysystem\LocalFilesystemBuilderPlugin;
+use Spryker\Shared\Event\EventConstants;
 use Spryker\Shared\FileSystem\FileSystemConstants;
 use Spryker\Shared\GlueBackendApiApplication\GlueBackendApiApplicationConstants;
 use Spryker\Shared\GlueJsonApiConvention\GlueJsonApiConventionConstants;
 use Spryker\Shared\GlueStorefrontApiApplication\GlueStorefrontApiApplicationConstants;
 use Spryker\Shared\Product\ProductConstants;
+use Spryker\Shared\Queue\QueueConfig;
+use Spryker\Shared\Queue\QueueConstants;
 use Spryker\Shared\Redis\RedisConstants;
 use Spryker\Shared\StorageDatabase\StorageDatabaseConstants;
 use Spryker\Zed\Propel\PropelConfig;
@@ -91,3 +96,17 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
 // >>> STORAGE
 
 $config[RedisConstants::REDIS_IS_DEV_MODE] = false;
+
+// Broker
+
+$config[QueueConstants::QUEUE_ADAPTER_CONFIGURATION] = [
+    EventConstants::EVENT_QUEUE => [
+        QueueConfig::CONFIG_QUEUE_ADAPTER => getenv('CI_PREFER_LOWEST') ? RabbitMqAdapter::class : SymfonyMessengerQueueAdapter::class,
+        QueueConfig::CONFIG_MAX_WORKER_NUMBER => 5,
+    ],
+];
+
+$config[QueueConstants::QUEUE_ADAPTER_CONFIGURATION_DEFAULT] = [
+    QueueConfig::CONFIG_QUEUE_ADAPTER => getenv('CI_PREFER_LOWEST') ? RabbitMqAdapter::class : SymfonyMessengerQueueAdapter::class,
+    QueueConfig::CONFIG_MAX_WORKER_NUMBER => 1,
+];

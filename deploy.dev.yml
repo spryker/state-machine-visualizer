@@ -9,6 +9,7 @@ image:
     php:
         enabled-extensions:
             - otel
+            - amqp
         ini:
             'upload_max_filesize': '100M'
             'post_max_size': '100M'

@@ -48,6 +48,7 @@ image:
         enabled-extensions:
             - otel
             - newrelic
+            - amqp
     environment:
         SPRYKER_HOOK_BEFORE_DEPLOY: 'vendor/bin/install -r pre-deploy.dynamic-store-off -vvv'
         SPRYKER_HOOK_AFTER_DEPLOY: 'true'

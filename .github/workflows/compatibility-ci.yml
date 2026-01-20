@@ -29,6 +29,7 @@ jobs:
             PROGRESS_TYPE: plain
             SPRYKER_PLATFORM_IMAGE: spryker/php:8.3-debian
             TRAVIS: 1
+            CI_PREFER_LOWEST: 1
 
         steps:
             -   uses: actions/checkout@v4
@@ -207,7 +208,8 @@ jobs:
             PROGRESS_TYPE: plain
             SPRYKER_PLATFORM_IMAGE: spryker/php:8.3-debian
             TRAVIS: 1
-            DOCKER_PHP_EXTENSIONS: 'protobuf grpc opentelemetry'
+            DOCKER_PHP_EXTENSIONS: 'protobuf grpc opentelemetry amqp'
+            CI_PREFER_LOWEST: 1
 
         steps:
             -   uses: actions/checkout@v4

@@ -60,6 +60,7 @@ image:
         enabled-extensions:
             #            - newrelic
             - otel
+            - amqp
 composer:
     mode: --no-dev
     autoload: --classmap-authoritative

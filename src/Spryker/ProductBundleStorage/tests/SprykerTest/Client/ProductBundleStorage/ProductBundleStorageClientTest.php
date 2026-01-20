@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace SprykerTest\Client\PriceProductOfferVolume;
+namespace SprykerTest\Client\ProductBundleStorage;
 
 use Codeception\Test\Unit;
 use Generated\Shared\Transfer\ProductBundleStorageTransfer;
@@ -14,14 +14,13 @@ use Spryker\Client\ProductBundleStorage\Dependency\Client\ProductBundleStorageTo
 use Spryker\Client\ProductBundleStorage\Dependency\Client\ProductBundleStorageToProductStorageClientInterface;
 use Spryker\Client\ProductBundleStorage\ProductBundleStorageFactory;
 use Spryker\Client\ProductBundleStorage\Reader\ProductBundleStorageReaderInterface;
-use SprykerTest\Client\ProductBundleStorage\ProductBundleStorageClientTester;
 
 /**
  * Auto-generated group annotations
  *
  * @group SprykerTest
  * @group Client
- * @group PriceProductOfferVolume
+ * @group ProductBundleStorage
  * @group ProductBundleStorageClientTest
  * Add your own group annotations below this line
  */

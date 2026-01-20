@@ -59,6 +59,7 @@ image:
     php:
         enabled-extensions:
             - otel
+            - amqp
         ini:
             max_execution_time: 60
 
