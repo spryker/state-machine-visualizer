@@ -117,6 +117,11 @@ public/Acp/*
 # Generated icon sprite
 /frontend/assets/global/default/icons/sprite.svg
 
+# Temp
+/ui-components
+/src/Spryker/*/src/Spryker/Zed/*/Presentation/Application/.angular
+/src/Spryker/FalconUi/src/Spryker/Zed/FalconUi/Presentation/Application/auto.zed.entries.ts
+
 # Changelog generation
 /pr.diff
 /modules.txt

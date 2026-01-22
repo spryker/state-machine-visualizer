@@ -106,6 +106,9 @@ sections:
         date-time-product-configurator:
             command: 'vendor/bin/console frontend:date-time-product-configurator:build'
 
+        falcon-build:
+            command: 'npm run falcon:build:production'
+
     build-static-development:
         yves-build-frontend:
             command: 'vendor/bin/console frontend:yves:build'
@@ -119,6 +122,9 @@ sections:
 
         date-time-product-configurator:
             command: 'vendor/bin/console frontend:date-time-product-configurator:build'
+
+        falcon-build:
+            command: 'npm run falcon:build'
 
     scheduler-setup:
         jenkins-setup:

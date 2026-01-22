@@ -14,6 +14,7 @@ use Spryker\Glue\DynamicEntityBackendApi\Plugin\GlueApplication\DynamicEntityRou
 use Spryker\Glue\EventDispatcher\Plugin\GlueBackendApiApplication\EventDispatcherApplicationPlugin;
 use Spryker\Glue\GlueBackendApiApplication\GlueBackendApiApplicationDependencyProvider as SprykerGlueBackendApiApplicationDependencyProvider;
 use Spryker\Glue\GlueBackendApiApplication\Plugin\GlueApplication\ApplicationIdentifierRequestBuilderPlugin;
+use Spryker\Glue\GlueBackendApiApplication\Plugin\GlueApplication\CorsResponseFormatterPlugin;
 use Spryker\Glue\GlueBackendApiApplication\Plugin\GlueApplication\LocaleRequestBuilderPlugin;
 use Spryker\Glue\GlueBackendApiApplication\Plugin\GlueApplication\RequestCorsValidatorPlugin;
 use Spryker\Glue\GlueBackendApiApplication\Plugin\GlueApplication\ScopeRequestAfterRoutingValidatorPlugin;
@@ -126,6 +127,7 @@ class GlueBackendApiApplicationDependencyProvider extends SprykerGlueBackendApiA
     protected function getResponseFormatterPlugins(): array
     {
         return [
+            new CorsResponseFormatterPlugin(),
             new SecurityHeaderResponseFormatterPlugin(),
             new StrictTransportSecurityHeaderResponseFormatterPlugin(),
         ];

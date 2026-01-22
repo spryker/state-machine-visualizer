@@ -27,6 +27,9 @@
         "zed": "node ./node_modules/@spryker/oryx-for-zed/build",
         "zed:watch": "node ./node_modules/@spryker/oryx-for-zed/build --dev",
         "zed:production": "node ./node_modules/@spryker/oryx-for-zed/build --prod",
+        "falcon:build": "cd ./src/Spryker/FalconUi/src/Spryker/Zed/FalconUi/Presentation/Application && npm run build",
+        "falcon:build:watch": "cd ./src/Spryker/FalconUi/src/Spryker/Zed/FalconUi/Presentation/Application && npm run build:watch",
+        "falcon:build:production": "cd ./src/Spryker/FalconUi/src/Spryker/Zed/FalconUi/Presentation/Application && npm run build:prod",
         "mp:build": "ng build",
         "mp:build:watch": "ng build --watch",
         "mp:build:production": "ng build --configuration production",
@@ -59,6 +62,9 @@
         "rxjs": "~7.8.2",
         "search-insights": "~2.17.3",
         "zone.js": "~0.15.1"
+    },
+    "overrides": {
+        "tar": "^7.5.2"
     },
     "devDependencies": {
         "@angular-builders/custom-webpack": "~20.0.0",

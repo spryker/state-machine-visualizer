@@ -83,6 +83,8 @@ use Spryker\Zed\IndexGenerator\Communication\Console\PostgresIndexRemoverConsole
 use Spryker\Zed\Installer\Communication\Console\InitializeDatabaseConsole;
 use Spryker\Zed\Kernel\Communication\Console\ResolvableClassCacheConsole;
 use Spryker\Zed\Kernel\Container;
+use Spryker\Zed\KernelFeature\Communication\Console\FeatureDumpConsole;
+use Spryker\Zed\KernelFeature\Communication\Console\FeatureValidateConsole;
 use Spryker\Zed\Locale\Communication\Plugin\Application\ConsoleLocaleApplicationPlugin;
 use Spryker\Zed\LocaleDataImport\LocaleDataImportConfig;
 use Spryker\Zed\Log\Communication\Console\DeleteLogFilesConsole;
@@ -507,6 +509,10 @@ class ConsoleDependencyProvider extends SprykerConsoleDependencyProvider
 
             // Container commands
             new ContainerBuilderConsole(),
+
+            // KernelFeature commands
+            new FeatureDumpConsole(),
+            new FeatureValidateConsole(),
         ];
 
         $propelCommands = $container->getLocator()->propel()->facade()->getConsoleCommands();

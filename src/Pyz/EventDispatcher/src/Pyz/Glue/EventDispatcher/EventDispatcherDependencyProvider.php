@@ -13,6 +13,7 @@ use Spryker\Glue\EventBehavior\Plugin\EventDispatcher\EventBehaviorEventDispatch
 use Spryker\Glue\EventDispatcher\EventDispatcherDependencyProvider as SprykerEventDispatcherDependencyProvider;
 use Spryker\Glue\GlueApplication\Plugin\EventDispatcher\GlueRestControllerListenerEventDispatcherPlugin;
 use Spryker\Glue\GlueApplication\Plugin\EventDispatcher\ResponseSecurityHeadersEventDispatcherPlugin;
+use Spryker\Glue\GlueBackendApiApplication\Plugin\EventDispatcher\CorsEventDispatcherPlugin;
 use Spryker\Glue\Http\Plugin\EventDispatcher\CacheControlHeaderEventDispatcherPlugin;
 use Spryker\Glue\Http\Plugin\EventDispatcher\StrictTransportSecurityHeaderEventDispatcherPlugin;
 use Spryker\Glue\Kernel\Plugin\EventDispatcher\AutoloaderCacheEventDispatcherPlugin;
@@ -55,6 +56,7 @@ class EventDispatcherDependencyProvider extends SprykerEventDispatcherDependency
     protected function getBackendEventDispatcherPlugins(): array
     {
         $plugins = [
+            new CorsEventDispatcherPlugin(),
             new GlueRestControllerListenerEventDispatcherPlugin(),
             new StorageKeyCacheEventDispatcherPlugin(),
             new AutoloaderCacheEventDispatcherPlugin(),

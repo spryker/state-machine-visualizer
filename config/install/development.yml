@@ -293,3 +293,8 @@ sections:
 
         date-time-product-configurator:
             command: 'vendor/bin/console frontend:date-time-product-configurator:build'
+
+        falcon-build:
+            command: 'npm run falcon:build'
+            groups:
+                - falcon

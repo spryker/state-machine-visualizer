@@ -22,4 +22,9 @@ class SecurityGuiConfig extends SprykerSecurityGuiConfig
      * @var bool
      */
     protected const IS_BACKOFFICE_USER_SECURITY_BLOCKER_ENABLED = true;
+
+    /**
+     * @var bool
+     */
+    protected const IS_ACCESS_TOKEN_GENERATION_ON_LOGIN_ENABLED = true;
 }

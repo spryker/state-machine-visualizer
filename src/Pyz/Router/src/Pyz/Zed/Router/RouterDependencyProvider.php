@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace Pyz\Zed\Router;
 
 use Spryker\Zed\Api\Communication\Plugin\Router\ApiRouterPlugin;
+use Spryker\Zed\KernelFeature\Communication\Plugin\Router\SprykerFeatureRouterPlugin;
 use Spryker\Zed\Router\Communication\Plugin\Router\BackendGatewayRouterPlugin;
 use Spryker\Zed\Router\Communication\Plugin\Router\BackofficeRouterPlugin;
 use Spryker\Zed\Router\Communication\Plugin\Router\MerchantPortalRouterPlugin;
@@ -26,6 +27,7 @@ class RouterDependencyProvider extends SprykerRouterDependencyProvider
     protected function getBackofficeRouterPlugins(): array
     {
         return [
+            new SprykerFeatureRouterPlugin(),
             new BackofficeRouterPlugin(),
             new SymfonyFrameworkRouterPlugin(),
         ];

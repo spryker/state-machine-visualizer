@@ -431,6 +431,9 @@ jobs:
             -   name: Merchant Portal
                 run: npm run mp:build
 
+            -   name: Falcon UI
+                run: npm run falcon:build
+
             -   name: Save project artifacts
                 uses: actions/upload-artifact@v5
                 with:

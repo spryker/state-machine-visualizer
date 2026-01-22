@@ -71,6 +71,7 @@ use Spryker\Shared\ErrorHandler\ErrorHandlerConstants;
 use Spryker\Shared\ErrorHandler\ErrorRenderer\WebHtmlErrorRenderer;
 use Spryker\Shared\Event\EventConstants;
 use Spryker\Shared\EventBehavior\EventBehaviorConstants;
+use Spryker\Shared\FalconUi\FalconUiConstants;
 use Spryker\Shared\FileManager\FileManagerConstants;
 use Spryker\Shared\FileManagerGui\FileManagerGuiConstants;
 use Spryker\Shared\FileSystem\FileSystemConstants;
@@ -947,6 +948,9 @@ $config[GlueBackendApiApplicationConstants::PROJECT_NAMESPACES] = [
     'Pyz',
 ];
 $config[GlueBackendApiApplicationConstants::GLUE_BACKEND_CORS_ALLOW_ORIGIN] = getenv('SPRYKER_GLUE_APPLICATION_CORS_ALLOW_ORIGIN') ?: '*';
+
+// Falcon UI
+$config[FalconUiConstants::GLUE_BACKEND_API_DOMAIN] = 'http://' . $sprykerGlueBackendHost;
 
 if ($isTestifyConstantsClassExists) {
     $config[TestifyConstants::GLUE_BACKEND_API_DOMAIN] = sprintf(

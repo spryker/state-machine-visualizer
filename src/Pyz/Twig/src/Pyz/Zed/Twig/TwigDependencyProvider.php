@@ -20,6 +20,7 @@ use Spryker\Zed\ChartGui\Communication\Plugin\Twig\Chart\ChartGuiTwigPlugin;
 use Spryker\Zed\CmsBlock\Communication\Plugin\Twig\CmsBlockTemplateTwigLoaderPlugin;
 use Spryker\Zed\CmsBlock\Communication\Plugin\Twig\CmsBlockTwigExtensionPlugin;
 use Spryker\Zed\Currency\Communication\Plugin\Twig\CurrencyTwigPlugin;
+use Spryker\Zed\FalconUi\Communication\Plugin\Twig\FalconUiConfigTwigPlugin;
 use Spryker\Zed\Gui\Communication\Plugin\Twig\AssetsPathTwigPlugin;
 use Spryker\Zed\Gui\Communication\Plugin\Twig\Buttons\Action\BackActionButtonTwigPlugin;
 use Spryker\Zed\Gui\Communication\Plugin\Twig\Buttons\Action\CreateActionButtonTwigPlugin;
@@ -114,6 +115,7 @@ class TwigDependencyProvider extends SprykerTwigDependencyProvider
             new MerchantUserTwigPlugin(),
             new MerchantNavigationTypeTwigPlugin(),
 
+            new FalconUiConfigTwigPlugin(),
             new SelfServicePortalTwigPlugin(),
         ];
     }

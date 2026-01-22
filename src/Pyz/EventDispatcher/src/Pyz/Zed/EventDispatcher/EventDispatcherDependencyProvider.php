@@ -48,7 +48,7 @@ class EventDispatcherDependencyProvider extends SprykerEventDispatcherDependency
     protected function getEventDispatcherPlugins(): array
     {
         $plugins = [
-            new AccessControlEventDispatcherPlugin(),
+           new AccessControlEventDispatcherPlugin(),
             new EventBehaviorEventDispatcherPlugin(),
             new HeadersSecurityEventDispatcherPlugin(),
             new LocaleEventDispatcherPlugin(),

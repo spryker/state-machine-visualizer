@@ -1,11 +1,8 @@
 <?php
 
 /**
- * This is an example configuration that can be used inside a project to tell Symfony which services it has to make
- * available through the Dependency Injection Container. It automatically loads all services from all project modules,
- * except for the ones that are explicitly excluded in the $excludedModuleConfiguration array.
- *
- * You can also write your custom solution as it is explained in the Symfony documentation.
+ * This configuration tells Symfony which services to make available through the Dependency Injection Container.
+ * It automatically loads all services from project modules for Zed, Shared, Service, and Client applications.
  */
 
 declare(strict_types = 1);
@@ -21,11 +18,6 @@ return static function (ContainerConfigurator $configurator): void {
         ->public()
         ->autoconfigure();
 
-    /**
-     * Make ProxyFactory available in the DIC. The Proxy is used to be able to lazy-load services which are not known to
-     * the ContainerBuilder at compile time. The Container is compiled based on this configuration file, so services from modules
-     * that are not included here will not be available at runtime unless they are proxied.
-     */
     $services->set(ProxyFactory::class)->public();
 
     /**
@@ -52,6 +44,9 @@ return static function (ContainerConfigurator $configurator): void {
      * process would fail if those modules are not found.
      */
     $moduleFinder = new ModuleFinderFacade();
+
+    $allowedApplications = ['Zed', 'Shared', 'Service', 'Client'];
+
     $projectModules = $moduleFinder->getProjectModules();
 
     foreach ($projectModules as $moduleTransfer) {
@@ -62,34 +57,26 @@ return static function (ContainerConfigurator $configurator): void {
             continue;
         }
 
-        // Organization may be Pyz, or any of on the project level defined ones
         $organization = $moduleTransfer->getOrganization()->getName();
 
         foreach ($moduleTransfer->getApplications() as $applicationTransfer) {
-            if ($applicationTransfer->getName() === 'Yves' || $applicationTransfer->getName() === 'Glue') {
+            if (!in_array($applicationTransfer->getName(), $allowedApplications, true)) {
                 continue;
             }
 
-            $namespace = sprintf('%s\\%s\\', $organization, $applicationTransfer->getName());
-
-            /**
-             * Here is the path built to the services directory of the module for the specific application.
-             *
-             * This path structure is based on the standard Spryker project structure.
-             */
             $path = sprintf(
-                '../../src/%1$s/%2$s/src/%1$s/%3$s/',
+                '../src/%1$s/%2$s/src/%1$s/%3$s/',
                 $organization,
                 $moduleTransfer->getName(),
                 $applicationTransfer->getName(),
             );
 
-            /**
-             * This is the important part: Load all services from the module's application services directory into the DIC.
-             *
-             * You can also only use this line instead of the whole code in this file. But then you would have to make sure
-             * that all modules you want to be available in the DIC are included manually here, which is not the preferred way.
-             */
+            $absolutePath = __DIR__ . '/' . $path;
+            if (!is_dir($absolutePath)) {
+                continue;
+            }
+
+            $namespace = sprintf('%s\\%s\\', $organization, $applicationTransfer->getName());
             $services->load($namespace, $path);
         }
     }
