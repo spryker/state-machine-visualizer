@@ -65,9 +65,6 @@ Specialized AI assistants for specific domains or tasks.
 - Testing expert
 - Feature development expert
 
-
-
-
 ### Overriding Settings
 
 Create `.claude/settings.local.json` (gitignored) to override project settings:

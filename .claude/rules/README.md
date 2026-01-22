@@ -1,5 +1,7 @@
 ## Rules format
 
+[Claude Code memory](https://code.claude.com/docs/en/memory#basic-structure)
+
 **Rule File Format:**
 ```markdown
 ---

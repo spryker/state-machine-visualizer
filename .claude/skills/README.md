@@ -1,5 +1,7 @@
 ## Skill Structure
 
+[Claude Code Skills](https://code.claude.com/docs/en/skills)
+
 ```
 .claude/skills/
 └── my-skill/
