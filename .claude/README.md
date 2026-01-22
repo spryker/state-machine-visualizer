@@ -42,7 +42,7 @@ Architecture and coding rules that are applied project-wide by glob pattern:
 
 Rules are loaded automatically by Claude Code by any operation with file that matches the glob pattern.
 
-### .claude/skills/*/*.md
+### .claude/skills/*/SKILL.md
 
 Reusable workflows that can be invoked as slash commands or automatically by task matching.
 
@@ -65,138 +65,8 @@ Specialized AI assistants for specific domains or tasks.
 - Testing expert
 - Feature development expert
 
-## Adding Custom Agents
 
-Custom agents are specialized AI assistants for specific tasks. Create a new agent by adding a markdown file to `.claude/agents/`.
 
-### Agent File Format
-
-```markdown
----
-name: agent-name
-description: >
-  Brief description of what this agent does and when to use it.
-  Examples: specific use cases
-model: sonnet  # or opus, haiku
-color: green   # terminal display color
----
-
-# Agent instructions here
-
-You are an expert in [domain]...
-
-CORE PRINCIPLES:
-- Principle 1
-- Principle 2
-
-YOUR SKILLS:
-- Skill 1
-- Skill 2
-
-WHEN WORKING:
-- Guideline 1
-- Guideline 2
-```
-
-### Example Usage
-
-After creating an agent file, Claude Code will automatically detect it. The agent can be invoked:
-- Automatically when tasks match its description
-- Manually using the Task tool with the agent name
-
-## Adding Bash Commands and Rules
-
-### Bash Scripts
-
-Place bash scripts in `.claude/bash/` for validation, hooks, or automation.
-
-**Example: `.claude/bash/validation.sh`**
-```bash
-#!/bin/bash
-# Pre-commit validation script
-vendor/bin/phpstan analyze
-vendor/bin/phpcs
-```
-
-### Architecture Rules
-
-Place architecture and coding rules in `.claude/rules/` to enforce patterns.
-
-**Rule File Format:**
-```markdown
----
-paths: "*.transfer.xml"  # File pattern to match
-description: Brief description of the rule
----
-
-**Architecture rule**
-Detailed explanation of the rule...
-
-Critical instructions:
-- Instruction 1
-- Instruction 2
-
-Allowed patterns:
-- Pattern 1 with example
-- Pattern 2 with example
-
-Forbidden patterns:
-- Anti-pattern 1 with example
-- Anti-pattern 2 with example
-
-WHY (this section is for humans only):
-- Rationale 1
-- Rationale 2
-```
-
-## Adding Skills
-
-Skills are reusable workflows that can be invoked as slash commands. Create a skill by adding a directory to `.claude/skills/`.
-
-### Skill Structure
-
-```
-.claude/skills/
-└── my-skill/
-    ├── SKILL.md              # Skill definition
-    └── [additional files]     # Supporting files
-```
-
-### Skill File Format
-
-```markdown
----
-name: My Skill Name
-description: Brief description of what this skill does
-allowed-tools: Bash,Read,Write,Edit
-user-invocable: true
-context: fork
-model: haiku
-agent: general-purpose
-disable-model-invocation: true
----
-
-@path/to/instructions.md
-
-OR
-
-# Inline instructions here
-Step-by-step workflow...
-```
-
-### Example Skills
-
-- `generate-changelog` - Generates Spryker module changelogs
-- `check-pr-comments` - Analyzes PR comments and creates action plans
-
-### Using Skills
-
-Invoke skills with slash commands:
-```bash
-/generate-changelog
-/check-pr-comments
-/create-pr
-```
 
 ### Overriding Settings
 
