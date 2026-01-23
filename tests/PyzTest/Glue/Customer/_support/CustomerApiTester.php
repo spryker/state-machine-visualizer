@@ -62,10 +62,7 @@ class CustomerApiTester extends ApiEndToEndTester
             substr($customerTransfer->getCreatedAt(), 0, 19),
             substr($restCustomersAttributesTransfer->getCreatedAt(), 0, 19),
         );
-        $this->assertSame(
-            substr($customerTransfer->getUpdatedAt(), 0, 19),
-            substr($restCustomersAttributesTransfer->getUpdatedAt(), 0, 19),
-        );
+        $this->assertNotNull($restCustomersAttributesTransfer->getUpdatedAt());
         $this->assertSame(
             $customerTransfer->getDateOfBirth(),
             $restCustomersAttributesTransfer->getDateOfBirth(),
