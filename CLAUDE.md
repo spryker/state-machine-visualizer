@@ -13,12 +13,78 @@ This document defines the strict, non-negotiable coding standards for all code g
 | **Comments**                      | Use inline comments (`//`) to describe the **"why"** for business logic. |                                                                                                            |
 | **New Lines**                     | **ALWAYS** add a new line before PHP statements.                         | Exception: beginning of a method or when nesting (e.g., inside an `if` block).                             |
 | **Nesting**                       | **Max nesting level is TWO.**                                            | For `if -> if -> if` or deeper logic, **extract a new method** immediately.                                |
-| **Flow Control**                  | **ALWAYS** use **early return** over `if/else` constructs.               | Increases readability and reduces nesting.                                                                 |
+| **Flow Control**                  | **ALWAYS** use **early return** over `if/else` constructs.               | Increases readability and reduces nesting. See examples below.                                             |
 | **Abstraction**                   | Use **abstractions/helpers** for repeated code blocks.                   | Especially for implementations of the same interface.                                                      |
 | **DocBlock Text**                 | Add description after annotations **ONLY** when non-obvious.             | E.g., `@return string[] The list of user IDs to exclude.`                                                  |
 | **Abbreviations**                 | Never use abbreviations. Not in comments and not in code.                | E.g., use `Fully qualified class name` over FQCN                                                           |
 | **String concatination**          | Prefer sprintf.                                                          | E.g., use `sprintf('Message with data %s', $data)` over `"Message with data {$data}"`                      |
 | **Prefer protected over private** | Prefer protected.                                                        | E.g., use `protected int $foo` over `private int $foo`                                                     |
+
+### Flow Control Examples
+
+**NEVER use if/else constructs.** Always prefer early returns, early continues, or default value overrides.
+
+#### ❌ BAD - If/Else:
+```php
+if ($user->isActive()) {
+    return $this->processActiveUser($user);
+} else {
+    return $this->processInactiveUser($user);
+}
+```
+
+#### ✅ GOOD - Early return:
+```php
+if ($user->isActive()) {
+    return $this->processActiveUser($user);
+}
+
+return $this->processInactiveUser($user);
+```
+
+#### ❌ BAD - If/Else for assignment:
+```php
+if ($isAdmin) {
+    $message = 'Admin access granted';
+} else {
+    $message = 'User access granted';
+}
+```
+
+#### ✅ GOOD - Default value override:
+```php
+$message = 'User access granted';
+
+if ($isAdmin) {
+    $message = 'Admin access granted';
+}
+```
+
+#### ❌ BAD - If/Else in loop:
+```php
+foreach ($items as $item) {
+    if ($item->needsProcessing()) {
+        $result = $this->process($item);
+    } else {
+        $result = $this->skip($item);
+    }
+
+    $results[] = $result;
+}
+```
+
+#### ✅ GOOD - Early continue:
+```php
+foreach ($items as $item) {
+    if ($item->needsProcessing()) {
+        $results[] = $this->process($item);
+
+        continue;
+    }
+
+    $results[] = $this->skip($item);
+}
+```
 
 ## 2. Testing Guidelines (Codeception)
 
