@@ -1,1 +1,1 @@
-## It is recommended to use Skill instead of Command for new implementations.
+## It is recommended to use Skills instead of Commands for new implementations.

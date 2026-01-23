@@ -7,7 +7,7 @@ This directory contains configuration and customization files for Claude Code, a
 To add personal rules, create a file `.claude/CLAUDE.local.md`.
 It will be automatically included in the main CLAUDE.md but will not be committed to git.
 
-Feel free to still use the main `CLAUDE.md` in the root directory for additional instructions.
+Feel free to still use the main `CLAUDE.md` in the root directory for additional company-wide instructions.
 
 ## Manage Context Scope
 
@@ -91,7 +91,7 @@ Settings in `settings.local.json` override those in `settings.json`.
 The following patterns are automatically gitignored (see `.claude/.gitignore`):
 
 - `settings.local.json` - Local settings overrides
-- `CLAUDE.md` - Local project instructions
+- `CLAUDE.local.md` - Local project instructions
 - `*.local.*` - Any file with `.local.` in the name
 - `**/*local*/` - Any folder with `local` in the name
 
@@ -130,5 +130,6 @@ This allows you to create local variants of any file:
 - [MCP Documentation](https://modelcontextprotocol.io/)
 - [MCP Atlassian Server](https://github.com/felores/mcp-atlassian)
 
+Keep in mind that each added MCP adds costs for every run of Claude code. Only add a MCP server when you tried everything else or there is no other solution.
 ### LSP Server Configuration
 - [Language Server for Claude Code CLI](https://docs.spryker.com/docs/dg/dev/ai/ai-assistants/lsp-for-claude)

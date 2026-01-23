@@ -29,6 +29,6 @@ WHEN WORKING:
 
 ### Example Usage
 
-After creating an agent file, Claude Code will automatically detect it. The agent can be invoked:
+After creating an agent file, Claude Code will automatically detect it after you restarted Claude. The agent can be invoked:
 - Automatically when tasks match its description
 - Manually using the Task tool with the agent name

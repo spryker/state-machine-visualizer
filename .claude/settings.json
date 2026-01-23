@@ -1,16 +1,10 @@
 {
-  "respectGitignore": true,
+   "companyAnnouncements": [
+        "Spryker Claude code"
+    ],
+  "includeCoAuthoredBy": false,
   "permissions": {
     "allow": []
   },
-  "enabledPlugins": {
-    "php-lsp@claude-plugins-official": false,
-    "phpactor@claude-code-lsps": false
-  },
-  "companyAnnouncements": [
-    "Hello Sprykee!\nEnjoy coding with https://docs.spryker.com/docs/dg/dev/ai/ai-dev/ai-dev-mcp-server.",
-    "Hello Sprykee!\nEnjoy coding with https://docs.spryker.com/docs/dg/dev/ai/ai-assistants/context7-mcp-server",
-    "Hello Sprykee!\nEnjoy coding with https://docs.spryker.com/docs/dg/dev/ai/ai-assistants/ai-assistants",
-    "Hello Sprykee!\nEnjoy coding with https://github.com/spryker-dev/prompt-library"
-  ]
+  "enabledPlugins": {}
 }
