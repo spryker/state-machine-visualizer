@@ -1,0 +1,10 @@
+{
+   "companyAnnouncements": [
+        "Spryker Claude code"
+    ],
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "allow": []
+  },
+  "enabledPlugins": {}
+}
