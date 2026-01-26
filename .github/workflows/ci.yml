@@ -632,7 +632,7 @@ jobs:
 
     docker-alpine-php-84-mariadb-robot-api:
         name: "Robot / API"
-        needs: [standard-validation, spryker-build-db]
+        needs: [standard-validation]
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
@@ -652,18 +652,6 @@ jobs:
                   rm -rf /opt/hostedtoolcache
                   df -h /
 
-            -   uses: actions/download-artifact@v5
-                with:
-                    name: spryker-app-db
-
-            #  useful for mount:native
-            #-   uses: ramsey/composer-install@v3
-            #    env:
-            #        COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ env.GITHUB_TOKEN }}"}}'
-            #    with:
-            #        composer-options: "--ignore-platform-req=ext-* -q --no-interaction --prefer-install=auto"
-
-            #  needed for mount:baked
             -   name: Install robotframework-suite-tests folder
                 run: |
                     cd data
@@ -683,7 +671,7 @@ jobs:
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.api.mariadb.robot.yml
                     #sudo bash -c "echo '127.0.0.1 backend-api.eu.spryker.local backend-gateway.eu.spryker.local backoffice.eu.spryker.local glue-backend.eu.spryker.local glue-storefront.eu.spryker.local glue.eu.spryker.local mp.eu.spryker.local yves.eu.spryker.local date-time-configurator-example.spryker.local' >> /etc/hosts"
-                    SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up
+                    docker/sdk up
 
             -   name: Run Api Tests
                 id: tests
@@ -726,7 +714,7 @@ jobs:
 
     docker-alpine-php-84-mariadb-robot-ui:
         name: "Robot / UI"
-        needs: [standard-validation, spryker-build-db, spryker-build-frontend]
+        needs: [standard-validation, spryker-build-frontend]
         runs-on: ubuntu-latest
         env:
             PROGRESS_TYPE: plain
@@ -745,11 +733,6 @@ jobs:
                   df -h /
                   rm -rf /opt/hostedtoolcache
                   df -h /
-
-            -   uses: actions/download-artifact@v5
-                with:
-                    name: spryker-app-db
-                    github-token: ${{ env.GITHUB_TOKEN }}
 
             -   uses: actions/download-artifact@v5
                 with:
@@ -783,7 +766,7 @@ jobs:
                     git clone https://github.com/spryker/docker-sdk.git ./docker && git -C ./docker fetch --depth 1 origin $(cat .git.docker) && git -C ./docker checkout $(cat .git.docker)
                     docker/sdk boot deploy.ci.acceptance.mariadb.robot.yml
                     #sudo bash -c "echo '127.0.0.1 backend-api.eu.spryker.local backend-gateway.eu.spryker.local backoffice.eu.spryker.local glue-backend.eu.spryker.local glue-storefront.eu.spryker.local glue.eu.spryker.local mp.eu.spryker.local yves.eu.spryker.local date-time-configurator-example.spryker.local' >> /etc/hosts"
-                    SPRYKER_PIPELINE=ci.restore-db.stage2 docker/sdk up
+                    docker/sdk up
 
             -   name: Run Dynamic Smoke UI Tests
                 id: dynamic_smoke_ui_tests
