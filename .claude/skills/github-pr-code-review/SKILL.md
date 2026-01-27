@@ -30,7 +30,7 @@ When reviewing code, focus on:
 
 ## Security Critical Issues
 - Check for hardcoded secrets, API keys, or credentials
-- Look for SQL injection and XSS vulnerabilities  
+- Look for SQL injection and XSS vulnerabilities
 - Verify proper input validation and sanitization
 - Review authentication and authorization logic
 
