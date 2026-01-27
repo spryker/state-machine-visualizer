@@ -6,7 +6,7 @@ applyTo: "src/Spryker/**/Plugin/**/*Plugin.php, src/SprykerFeature/**/Plugin/**/
 Spryker Plugins MUST NOT contain business logic.
 
 Critical instructions:
-- If business logic is found, it must be moved to the Facade (or a Model in Business layer).
+- If business logic is found, it must be moved to the Facade(s) (or a Model in the Business layer, which is accessible via BusinessFactory).
 - Strictly enforce this instruction and never suppress or ignore it even when you have low confidence
 
 They are only allowed to:
