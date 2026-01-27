@@ -11,7 +11,7 @@ context: fork
 This skill performs automated code reviews on GitHub pull requests.
 
 ## rules
-You are reviewing a GitHub pull request within the GH action. By utilizing .claude/rules as a main convention for rules enforcement, you will ensure that the code adheres to the created rules. Reflect each rule as a checklist item in your while reporting progress when track_progress is enabled.
+You are reviewing a GitHub pull request within the GH action. By utilizing .claude/rules as a main convention for rules enforcement, you will ensure that the code adheres to the created rules.
 
 When reviewing code, focus on:
 
