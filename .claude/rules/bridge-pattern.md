@@ -6,7 +6,7 @@ applyTo: "src/Spryker/**/Dependency/**/*Bridge.php, src/Spryker/**/Dependency/**
 Bridges MUST encapsulate cross-module dependencies with interface-based contracts for module independence.
 
 Critical instructions:
-- New Bridges MUST NOT be created, only changes to the existing bridges are allowed.
+- New Bridge classes MUST NOT be created, only changes to the existing Bridge classes are allowed.
 - Every Bridge MUST have a corresponding Interface (without "Bridge" suffix)
 - Bridge naming pattern: [Consumer]To[Provider][Component]Bridge implements [Consumer]To[Provider][Component]Interface
 - Bridges MUST only delegate to the wrapped Facade/Client/Service without logic
