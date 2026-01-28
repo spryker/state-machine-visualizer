@@ -1,5 +1,8 @@
 ---
-applyTo: "src/Spryker/**/*DependencyProvider.php, src/SprykerShop/**/*DependencyProvider.php, src/SprykerFeature/**/*DependencyProvider.php"
+path:
+  src/Spryker/**/*DependencyProvider.php
+  src/SprykerShop/**/*DependencyProvider.php
+  src/SprykerFeature/**/*DependencyProvider.php
 ---
 
 **Architecture rule**

@@ -39,7 +39,9 @@ jobs:
             /github-pr-code-review PR_NUMBER=${{ github.event.pull_request.number }} REPO=${{ github.repository }}
 
           claude_args: |
+            --max-turns 10
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr *),Read,Grep,Glob"
+            --model sonnet
 
       - name: Comment on success
         if: success()

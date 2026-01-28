@@ -1,6 +1,6 @@
 ---
-applyTo: '**'
-description: 'Reference documentation for Spryker module structure and architecture'
+path: "**"
+description: "Reference documentation for Spryker module structure and architecture"
 ---
 # Spryker Architecture Reference
 
