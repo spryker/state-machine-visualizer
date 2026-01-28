@@ -1,5 +1,9 @@
 ---
-applyTo: "src/Spryker/**/Persistence/Mapper/**/*Mapper.php, src/Spryker/**/Business/Mapper/**/*Mapper.php, src/SprykerFeature/**/Persistence/Mapper/**/*Mapper.php, src/SprykerFeature/**/Business/Mapper/**/*Mapper.php"
+path:
+  src/Spryker/**/Persistence/Mapper/**/*Mapper.php
+  src/Spryker/**/Business/Mapper/**/*Mapper.php
+  src/SprykerFeature/**/Persistence/Mapper/**/*Mapper.php
+  src/SprykerFeature/**/Business/Mapper/**/*Mapper.php
 ---
 
 **Architecture rule**

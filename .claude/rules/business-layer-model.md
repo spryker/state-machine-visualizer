@@ -1,5 +1,14 @@
 ---
-applyTo: "src/Spryker/Zed/**/Business/**/*.php, src/Spryker/Client/**/*.php, src/Spryker/Service/**/*.php, src/SprykerShop/Zed/**/Business/**/*.php, src/SprykerShop/Client/**/*.php, src/SprykerShop/Service/**/*.php, src/SprykerFeature/Zed/**/Business/**/*.php, src/SprykerFeature/Client/**/*.php, src/SprykerFeature/Service/**/*.php"
+path:
+  src/Spryker/Zed/**/Business/**/*.php
+  src/Spryker/Client/**/*.php
+  src/Spryker/Service/**/*.php
+  src/SprykerShop/Zed/**/Business/**/*.php
+  src/SprykerShop/Client/**/*.php
+  src/SprykerShop/Service/**/*.php
+  src/SprykerFeature/Zed/**/Business/**/*.php
+  src/SprykerFeature/Client/**/*.php
+  src/SprykerFeature/Service/**/*.php
 ---
 
 **Architecture rule**

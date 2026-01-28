@@ -1,5 +1,6 @@
 ---
-applyTo: "src/Spryker/Zed/**/Communication/Controller/GatewayController.php"
+path:
+  src/Spryker/Zed/**/Communication/Controller/GatewayController.php
 ---
 
 **Architecture rule**

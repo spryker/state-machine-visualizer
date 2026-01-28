@@ -1,5 +1,8 @@
 ---
-applyTo: "src/Spryker/**/Persistence/*EntityManager.php, src/SprykerShop/**/Persistence/*EntityManager.php, src/SprykerFeature/**/Persistence/*EntityManager.php"
+path:
+  src/Spryker/**/Persistence/*EntityManager.php
+  src/SprykerShop/**/Persistence/*EntityManager.php
+  src/SprykerFeature/**/Persistence/*EntityManager.php
 ---
 
 **Architecture rule**

@@ -1,5 +1,8 @@
 ---
-applyTo: "src/Orm/Zed/**/Persistence/*Query.php, src/Spryker/**/Persistence/Propel/AbstractSpy*Query.php, src/SprykerFeature/**/Persistence/Propel/AbstractSpy*Query.php"
+path:
+  src/Orm/Zed/**/Persistence/*Query.php
+  src/Spryker/**/Persistence/Propel/AbstractSpy*Query.php
+  src/SprykerFeature/**/Persistence/Propel/AbstractSpy*Query.php
 ---
 
 **Architecture rule**
