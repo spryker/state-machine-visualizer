@@ -1,20 +1,20 @@
 ---
 path:
-  src/Spryker/Shared/**/*Constants.php
-  src/Spryker/Shared/**/*Config.php
-  src/Spryker/Zed/**/*Config.php
-  src/Spryker/Client/**/*Config.php
-  src/Spryker/Service/**/*Config.php
-  src/Spryker/Yves/**/*Config.php
-  src/SprykerShop/Shared/**/*Constants.php
-  src/SprykerShop/Shared/**/*Config.php
-  src/SprykerShop/Yves/**/*Config.php
-  src/SprykerFeature/Shared/**/*Constants.php
-  src/SprykerFeature/Shared/**/*Config.php
-  src/SprykerFeature/Zed/**/*Config.php
-  src/SprykerFeature/Client/**/*Config.php
-  src/SprykerFeature/Service/**/*Config.php
-  src/SprykerFeature/Yves/**/*Config.php
+  - "src/Spryker/Shared/**/*Constants.php"
+  - "src/Spryker/Shared/**/*Config.php"
+  - "src/Spryker/Zed/**/*Config.php"
+  - "src/Spryker/Client/**/*Config.php"
+  - "src/Spryker/Service/**/*Config.php"
+  - "src/Spryker/Yves/**/*Config.php"
+  - "src/SprykerShop/Shared/**/*Constants.php"
+  - "src/SprykerShop/Shared/**/*Config.php"
+  - "src/SprykerShop/Yves/**/*Config.php"
+  - "src/SprykerFeature/Shared/**/*Constants.php"
+  - "src/SprykerFeature/Shared/**/*Config.php"
+  - "src/SprykerFeature/Zed/**/*Config.php"
+  - "src/SprykerFeature/Client/**/*Config.php"
+  - "src/SprykerFeature/Service/**/*Config.php"
+  - "src/SprykerFeature/Yves/**/*Config.php"
 ---
 
 **Architecture rule**

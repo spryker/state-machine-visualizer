@@ -1,6 +1,6 @@
 ---
-path: "**"
-description: "Reference documentation for Spryker module structure and architecture"
+path:
+  - "**"
 ---
 # Spryker Architecture Reference
 

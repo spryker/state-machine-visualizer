@@ -1,17 +1,17 @@
 ---
 path:
-  src/Spryker/Zed/**/Business/*Facade.php
-  src/Spryker/Zed/**/Business/*FacadeInterface.php
-  src/Spryker/Client/**/*Client.php
-  src/Spryker/Client/**/*ClientInterface.php
-  src/Spryker/Service/**/*Service.php
-  src/Spryker/Service/**/*ServiceInterface.php
-  src/SprykerFeature/Zed/**/Business/*Facade.php
-  src/SprykerFeature/Zed/**/Business/*FacadeInterface.php
-  src/SprykerFeature/Client/**/*Client.php
-  src/SprykerFeature/Client/**/*ClientInterface.php
-  src/SprykerFeature/Service/**/*Service.php
-  src/SprykerFeature/Service/**/*ServiceInterface.php
+  - "src/Spryker/Zed/**/Business/*Facade.php"
+  - "src/Spryker/Zed/**/Business/*FacadeInterface.php"
+  - "src/Spryker/Client/**/*Client.php"
+  - "src/Spryker/Client/**/*ClientInterface.php"
+  - "src/Spryker/Service/**/*Service.php"
+  - "src/Spryker/Service/**/*ServiceInterface.php"
+  - "src/SprykerFeature/Zed/**/Business/*Facade.php"
+  - "src/SprykerFeature/Zed/**/Business/*FacadeInterface.php"
+  - "src/SprykerFeature/Client/**/*Client.php"
+  - "src/SprykerFeature/Client/**/*ClientInterface.php"
+  - "src/SprykerFeature/Service/**/*Service.php"
+  - "src/SprykerFeature/Service/**/*ServiceInterface.php"
 ---
 
 **Architecture rule**
