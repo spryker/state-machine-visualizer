@@ -1,14 +1,13 @@
 ---
 path:
-  **/*.php
-  **/*.js
-  **/*.ts
-  **/*.jsx
-  **/*.tsx
-  **/*.xml
-  **/*.yml
-  **/*.yaml
-description: "OWASP Top 10:2025 security standards enforcement"
+  - "**/*.php"
+  - "**/*.js"
+  - "**/*.ts"
+  - "**/*.jsx"
+  - "**/*.tsx"
+  - "**/*.xml"
+  - "**/*.yml"
+  - "**/*.yaml"
 ---
 
 **Security rule**

@@ -6,7 +6,6 @@
 ```markdown
 ---
 paths: "*.transfer.xml"  # File pattern to match
-description: Brief description of the rule
 ---
 
 **Architecture rule**

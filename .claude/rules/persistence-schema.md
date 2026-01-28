@@ -1,8 +1,8 @@
 ---
 path:
-  src/Spryker/**/Persistence/Propel/Schema/*.schema.xml
-  src/SprykerShop/**/Persistence/Propel/Schema/*.schema.xml
-  src/SprykerFeature/**/Persistence/Propel/Schema/*.schema.xml
+  - "src/Spryker/**/Persistence/Propel/Schema/*.schema.xml"
+  - "src/SprykerShop/**/Persistence/Propel/Schema/*.schema.xml"
+  - "src/SprykerFeature/**/Persistence/Propel/Schema/*.schema.xml"
 ---
 
 **Architecture rule**
