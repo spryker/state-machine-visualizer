@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7cee26645cef653c9fa14e31201a71ef",
+    "content-hash": "d43ac7972ea883bbfd56122f8f7889e1",
     "packages": [
         {
             "name": "api-platform/api-pack",
@@ -23125,11 +23125,11 @@
         },
         {
             "name": "spryker-sdk/spryker-ci",
-            "version": "dev-feature/frw-9592-spryker-ci",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker-sdk/spryker-ci.git",
-                "reference": "7f254f4ca1f4025b68a6d91eacc9bdff936dc71a"
+                "reference": "9d3060ee4a3a5a715bcda5d0dda1729e41a6db81"
             },
             "require": {
                 "php": ">=8.1",
@@ -23149,6 +23149,7 @@
                 "phpunit/phpunit": "^10.0",
                 "squizlabs/php_codesniffer": "^3.7"
             },
+            "default-branch": true,
             "bin": [
                 "bin/spryker-ci"
             ],
@@ -23198,7 +23199,7 @@
                 "MIT"
             ],
             "description": "Spryker CI tool for running code quality checks on changed modules",
-            "time": "2026-01-09T07:26:14+00:00"
+            "time": "2026-01-29T10:07:27+00:00"
         },
         {
             "name": "spryker/architecture-sniffer",
@@ -24025,5 +24026,5 @@
     "platform-overrides": {
         "php": "8.3.13"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }
