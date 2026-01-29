@@ -120,6 +120,18 @@ jobs:
             const issue = context.payload.issue;
             const prBody = `## 🤖 Auto-generated Rule
 
+            This PR was automatically generated from issue #${issue.number}.
+
+            **Issue:** ${issue.title}
+
+            Please review the generated rule file to ensure it:
+            - Follows the correct format
+            - Has clear and enforceable instructions
+            - Includes relevant code examples
+            - Aligns with Spryker conventions
+
+            Closes #${issue.number}`;
+
             const pr = await github.rest.pulls.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
