@@ -120,22 +120,6 @@ jobs:
             const issue = context.payload.issue;
             const prBody = `## 🤖 Auto-generated Rule
 
-            This rule was automatically generated from issue #${issue.number}.
-
-            ### Original Issue
-            **Title:** ${issue.title}
-
-            ${issue.body}
-
-            ### Review Checklist
-            - [ ] Rule structure follows template
-            - [ ] Path patterns are correct
-            - [ ] Critical instructions are clear
-            - [ ] Examples are provided
-            - [ ] WHY section is provided and informative
-
-            Closes #${issue.number}`;
-
             const pr = await github.rest.pulls.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -166,7 +150,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: pr.data.number,
-              labels: ['auto-generated', 'rule']
+              labels: ['auto-generated']
             });
 
       - name: Handle failure
