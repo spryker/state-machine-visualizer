@@ -1,0 +1,166 @@
+name: Generate Rule from Issue
+
+on:
+  issues:
+    types: [opened, edited]
+
+jobs:
+  generate-rule:
+    # Only run when issue title contains @rule
+    if: contains(github.event.issue.title, '@rule')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+
+    steps:
+      - name: Add comment to issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '🤖 Generating Claude Code rule from this issue...'
+            });
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Create branch for rule
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@spryker.com"
+          git checkout -b rule/issue-${{ github.event.issue.number }}
+
+      - name: Generate rule with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You are analyzing a GitHub issue to create a new Claude Code rule file.
+
+            **ISSUE #${{ github.event.issue.number }}**
+            **TITLE:** ${{ github.event.issue.title }}
+            **BODY:**
+            ${{ github.event.issue.body }}
+
+            **TASK:**
+            Create a new rule file in `.claude/rules/` directory based on this issue.
+
+            **STEPS:**
+            1. Read `.claude/rules/README.md` to understand the rule format
+            2. Read 3-5 existing rule files to understand the structure and style
+            3. Extract the coding standard, pattern, or architecture rule from the issue
+            4. Create a descriptive filename in kebab-case (e.g., `validate-api-responses.md`)
+            5. Write the rule file following this structure:
+
+            ```markdown
+            ---
+            path:
+              - "pattern1"
+              - "pattern2"
+            ---
+
+            **Architecture rule** or **Code quality rule** or **Security rule**
+            One-line summary of the rule.
+
+            Critical instructions:
+            - Instruction 1 with MUST/MUST NOT
+            - Instruction 2 with MUST/MUST NOT
+            - Make instructions clear, specific, and enforceable
+
+            They are only allowed to:
+            - Allowed pattern 1 with code example
+            - Allowed pattern 2 with code example
+
+            They are NOT allowed to:
+            - Forbidden pattern 1 with code example
+            - Forbidden pattern 2 with code example
+
+            WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
+            - Rationale 1
+            - Rationale 2
+            - Link to documentation if available
+            ```
+
+            6. After creating the rule file, you're done. DO NOT commit or push - the workflow will handle that.
+
+            **IMPORTANT:**
+            - Use strong language: MUST, MUST NOT, SHOULD, SHOULD NOT
+            - Include concrete code examples in PHP
+            - Follow Spryker conventions if applicable
+            - Make the rule specific and actionable
+            - Ensure path patterns match Spryker structure (src/Spryker/**/...)
+
+          claude_args: |
+            --max-turns 15
+            --allowedTools "Read,Write,Glob,Grep"
+            --model sonnet
+
+      - name: Commit and push rule
+        run: |
+          git add .claude/rules/
+          if git diff --staged --quiet; then
+            echo "No rule file was created"
+            exit 1
+          fi
+          git commit -m "Add rule from issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}"
+          git push origin rule/issue-${{ github.event.issue.number }}
+
+      - name: Create Pull Request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const prBody = `## 🤖 Auto-generated Rule
+
+            const pr = await github.rest.pulls.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Add rule: ${issue.title}`,
+              head: `rule/issue-${issue.number}`,
+              base: 'master',
+              body: prBody
+            });
+
+            // Comment on the issue with PR link
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: `✅ Rule generated! Review the PR: #${pr.data.number}`
+            });
+
+            // Add label to the issue
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: ['rule-generated']
+            });
+
+            // Add label to PR
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.data.number,
+              labels: ['auto-generated']
+            });
+
+      - name: Handle failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '❌ Failed to generate rule. Check the [workflow logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for details.'
+            });
