@@ -101,7 +101,7 @@ jobs:
           claude_args: |
             --max-turns 15
             --allowedTools "Read,Write,Glob,Grep"
-            --model opus
+            --model sonnet
 
       - name: Commit and push rule
         run: |
