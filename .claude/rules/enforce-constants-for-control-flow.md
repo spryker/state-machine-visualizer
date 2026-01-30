@@ -1,5 +1,5 @@
 ---
-path:
+paths:
   - "src/Spryker/**/src/Spryker/**/*.php"
   - "src/SprykerShop/**/src/Spryker/**/*.php"
   - "src/SprykerFeature/**/src/Spryker/**/*.php"

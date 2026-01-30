@@ -1,5 +1,5 @@
 ---
-path:
+paths:
   - "src/Spryker/Shared/**/*Constants.php"
   - "src/Spryker/Shared/**/*Config.php"
   - "src/Spryker/Zed/**/*Config.php"

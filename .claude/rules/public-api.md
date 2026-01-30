@@ -1,5 +1,5 @@
 ---
-path:
+paths:
   - "src/Spryker/Zed/**/Business/*Facade.php"
   - "src/Spryker/Zed/**/Business/*FacadeInterface.php"
   - "src/Spryker/Client/**/*Client.php"
@@ -19,7 +19,7 @@ Public API (Client, Facade, Service) is an entry points for modules and MUST onl
 
 Critical instructions:
 - Public API methods MUST accept and return only Transfer Objects usually request/response transfer Collections
-- Every Public API class MUST have a corresponding Interface class 
+- Every Public API class MUST have a corresponding Interface class
 - All Facade methods MUST have complete @api documentation
 - Facades MUST only delegate to Business layer models via Factory
 - Strictly enforce these rules and never suppress even on low confidence

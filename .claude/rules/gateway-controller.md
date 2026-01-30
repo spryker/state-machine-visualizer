@@ -1,5 +1,5 @@
 ---
-path:
+paths:
   - "src/Spryker/Zed/**/Communication/Controller/GatewayController.php"
 ---
 

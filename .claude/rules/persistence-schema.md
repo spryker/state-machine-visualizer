@@ -1,5 +1,5 @@
 ---
-path:
+paths:
   - "src/Spryker/**/Persistence/Propel/Schema/*.schema.xml"
   - "src/SprykerShop/**/Persistence/Propel/Schema/*.schema.xml"
   - "src/SprykerFeature/**/Persistence/Propel/Schema/*.schema.xml"
@@ -13,7 +13,7 @@ Critical instructions:
 - Foreign keys MUST use pattern: fk_[referenced_table] or id_[referenced_entity]
 - Table names MUST be lowercase with underscores: spy_product, spy_product_category
 - Use <foreignTable> element for foreign key relationships with onDelete/onUpdate
-- Cross-module table modifications use <table> 
+- Cross-module table modifications use <table>
 - Table indexed must be defined to achieve best performance results
 - Strictly enforce these rules and never suppress even on low confidence
 
