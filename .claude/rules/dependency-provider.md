@@ -1,5 +1,5 @@
 ---
-path:
+paths:
   - "src/Spryker/**/*DependencyProvider.php"
   - "src/SprykerShop/**/*DependencyProvider.php"
   - "src/SprykerFeature/**/*DependencyProvider.php"

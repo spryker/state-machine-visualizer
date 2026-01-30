@@ -1,6 +1,6 @@
 ---
 path:
-  - "**"
+  - "**/*.{php,xml,json,twig}"
 ---
 # Spryker Architecture Reference
 
@@ -127,3 +127,6 @@ src/Spryker/Shared/*/Transfer/*.transfer.xml            → Transfer objects (Pu
 - **Feature modules** (`src/SprykerFeature/`) follow the same rules as core modules
 - **Shop modules** (`src/SprykerShop/`) are primarily frontend-focused
 - **Core modules** (`src/Spryker/`) contain backend business logic
+
+
+

@@ -1,5 +1,5 @@
 ---
-path:
+paths:
   - "src/Spryker/**/Dependency/**/*Bridge.php"
   - "src/Spryker/**/Dependency/**/*Interface.php"
   - "src/SprykerShop/**/Dependency/**/*Bridge.php"
