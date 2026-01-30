@@ -6,6 +6,7 @@ nbproject/
 /.buildpath
 /.settings
 *.sublime-*
+.phpactor.json
 *.AppleDouble
 *.AppleDB
 *.AppleDesktop
@@ -130,5 +131,3 @@ public/Acp/*
 /prompt-*.txt
 /temp-outputs/
 /release-table.txt
-
-.phpactor.json

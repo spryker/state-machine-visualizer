@@ -42,6 +42,33 @@ Architecture and coding rules that are applied project-wide by glob pattern:
 
 Rules are loaded automatically by Claude Code by any operation with file that matches the glob pattern.
 
+**Rule File Format:**
+```markdown
+---
+paths: "*.transfer.xml"  # File pattern to match
+description: Brief description of the rule
+---
+
+**Architecture rule**
+Detailed explanation of the rule...
+
+Critical instructions:
+- Instruction 1
+- Instruction 2
+
+Allowed patterns:
+- Pattern 1 with example
+- Pattern 2 with example
+
+Forbidden patterns:
+- Anti-pattern 1 with example
+- Anti-pattern 2 with example
+
+WHY (this section is for humans only):
+- Rationale 1
+- Rationale 2
+```
+
 ### .claude/skills/*/SKILL.md
 
 Reusable workflows that can be invoked as slash commands or automatically by task matching.
@@ -64,6 +91,43 @@ Specialized AI assistants for specific domains or tasks.
 - Spryker architecture expert
 - Testing expert
 - Feature development expert
+
+**Agent File Format:**
+```markdown
+---
+name: agent-name
+description: >
+  Brief description of what this agent does and when to use it.
+  Examples: specific use cases
+model: sonnet  # or opus, haiku
+color: green   # terminal display color
+---
+
+# Agent instructions here
+
+You are an expert in [domain]...
+
+CORE PRINCIPLES:
+- Principle 1
+- Principle 2
+
+YOUR SKILLS:
+- Skill 1
+- Skill 2
+
+WHEN WORKING:
+- Guideline 1
+- Guideline 2
+```
+
+**Example Usage:**
+After creating an agent file, Claude Code will automatically detect it after you restarted Claude. The agent can be invoked:
+- Automatically when tasks match its description
+- Manually using the Task tool with the agent name
+
+### .claude/commands/*.md (Deprecated)
+
+**Note:** It is recommended to use Skills instead of Commands for new implementations.
 
 ### Overriding Settings
 

@@ -5,7 +5,7 @@
 ```
 .claude/skills/
 └── my-skill/
-    ├── SKILL.md              # Skill definition
+    ├── SKILL.md               # Skill definition
     └── [additional files]     # Supporting files
 ```
 

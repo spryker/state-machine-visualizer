@@ -29,6 +29,62 @@ They are NOT allowed to:
 - Modify behavior beyond simple delegation
 - Skip interface definition
 
+## Examples
+
+### ✅ Correct Implementation
+
+```php
+<?php
+namespace Spryker\Zed\ProductLabel\Dependency\Facade;
+
+use Generated\Shared\Transfer\ProductConcreteTransfer;
+
+interface ProductLabelToProductInterface
+{
+    public function getProductConcrete(int $idProduct): ?ProductConcreteTransfer;
+}
+
+class ProductLabelToProductBridge implements ProductLabelToProductInterface
+{
+    /**
+     * @var \Spryker\Zed\Product\Business\ProductFacadeInterface
+     */
+    protected $productFacade;
+
+    public function __construct($productFacade)
+    {
+        $this->productFacade = $productFacade;
+    }
+
+    public function getProductConcrete(int $idProduct): ?ProductConcreteTransfer
+    {
+        // Simple delegation only - no business logic
+        return $this->productFacade->findProductConcreteById($idProduct);
+    }
+}
+```
+
+### ❌ Incorrect Implementation
+
+```php
+<?php
+// ❌ WRONG: Bridge contains business logic
+class ProductLabelToProductBridge implements ProductLabelToProductInterface
+{
+    public function getProductConcrete(int $idProduct): ?ProductConcreteTransfer
+    {
+        $product = $this->productFacade->findProductConcreteById($idProduct);
+
+        // ❌ Business logic in Bridge - should be in Business layer
+        if ($product && $product->getPrice() > 1000) {
+            $product->setIsExpensive(true);
+        }
+
+        return $product;
+    }
+}
+```
+
 WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
 - Rule in [public documentation](https://docs.spryker.com/docs/dg/dev/architecture/architectural-convention.html#bridge)
 - Ensures module independence through dependency encapsulation

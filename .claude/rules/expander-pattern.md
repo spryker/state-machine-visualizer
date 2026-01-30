@@ -27,6 +27,80 @@ They are NOT allowed to:
 - Fail when related data is missing
 - Create circular expansion dependencies
 
+## Examples
+
+### ✅ Correct Implementation
+
+```php
+<?php
+namespace Spryker\Zed\Product\Business\Product;
+
+use Generated\Shared\Transfer\ProductTransfer;
+
+class ProductExpander
+{
+    public function __construct(
+        protected ProductImageFacadeInterface $productImageFacade
+    ) {
+    }
+
+    public function expandWithImages(ProductTransfer $productTransfer): ProductTransfer
+    {
+        // Fetch related data via Facade
+        $images = $this->productImageFacade->findImagesByIdProduct(
+            $productTransfer->getIdProduct()
+        );
+
+        // Handle missing data gracefully
+        if ($images === null) {
+            return $productTransfer;  // Return unchanged
+        }
+
+        // Modify and return same instance
+        $productTransfer->setImages($images);
+
+        return $productTransfer;
+    }
+}
+```
+
+### ❌ Incorrect Implementation
+
+```php
+<?php
+// ❌ WRONG: Returns void instead of modified transfer
+class ProductExpander
+{
+    public function expandWithImages(ProductTransfer $productTransfer): void  // ❌ Wrong return type
+    {
+        $images = $this->productImageFacade->findImagesByIdProduct(
+            $productTransfer->getIdProduct()
+        );
+
+        $productTransfer->setImages($images);
+        // ❌ No return statement
+    }
+}
+
+// ❌ WRONG: Creates and returns new instance
+class ProductExpander
+{
+    public function expandWithImages(ProductTransfer $productTransfer): ProductTransfer
+    {
+        $enrichedProduct = new ProductTransfer();  // ❌ Don't create new instance
+        $enrichedProduct->fromArray($productTransfer->toArray(), true);
+
+        $images = $this->productImageFacade->findImagesByIdProduct(
+            $productTransfer->getIdProduct()
+        );
+
+        $enrichedProduct->setImages($images);
+
+        return $enrichedProduct;  // ❌ Wrong - should return input instance
+    }
+}
+```
+
 WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
 - Rule in [public documentation](https://docs.spryker.com/docs/dg/dev/backend-development/data-manipulation/data-enrichment.html)
 - Implements Open/Closed Principle through plugin-based extensibility
