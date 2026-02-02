@@ -15,13 +15,12 @@ use Spryker\Zed\QuoteRequest\QuoteRequestConfig as SprykerQuoteRequestConfig;
 class QuoteRequestConfig extends SprykerQuoteRequestConfig
 {
     /**
-     * @return array<string>
+     * @return array<int|string, string|array<int|string, mixed>>
      */
     public function getQuoteFieldsAllowedForSaving(): array
     {
         return array_merge(parent::getQuoteFieldsAllowedForSaving(), [
             QuoteTransfer::CUSTOMER_REFERENCE,
-            QuoteTransfer::CUSTOMER,
             QuoteTransfer::STORE,
             QuoteTransfer::ITEMS,
             QuoteTransfer::TOTALS,
