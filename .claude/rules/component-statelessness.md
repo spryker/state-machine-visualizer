@@ -1,17 +1,5 @@
 ---
-paths:
-  - "src/Spryker/**/Business/**/*.php"
-  - "src/Spryker/**/Communication/**/*.php"
-  - "src/Spryker/Service/**/*.php"
-  - "src/Spryker/Client/**/*.php"
-  - "src/SprykerShop/**/Business/**/*.php"
-  - "src/SprykerShop/**/Communication/**/*.php"
-  - "src/SprykerShop/Service/**/*.php"
-  - "src/SprykerShop/Client/**/*.php"
-  - "src/SprykerFeature/**/Business/**/*.php"
-  - "src/SprykerFeature/**/Communication/**/*.php"
-  - "src/SprykerFeature/Service/**/*.php"
-  - "src/SprykerFeature/Client/**/*.php"
+paths: "src/Spryker/**/Business/**/*.php, src/Spryker/**/Communication/**/*.php, src/Spryker/Service/**/*.php, src/Spryker/Client/**/*.php, src/SprykerShop/**/Business/**/*.php, src/SprykerShop/**/Communication/**/*.php, src/SprykerShop/Service/**/*.php, src/SprykerShop/Client/**/*.php, src/SprykerFeature/**/Business/**/*.php, src/SprykerFeature/**/Communication/**/*.php, src/SprykerFeature/Service/**/*.php, src/SprykerFeature/Client/**/*.php"
 ---
 
 **Architecture rule**

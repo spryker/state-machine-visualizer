@@ -1,7 +1,5 @@
 ---
-paths:
-  - "src/*/*/tests/**/*.{php,yml,xml}"
-  - "tests/PyzTest/**/*.{php,yml,xml}"
+paths: "src/**/tests/**, tests/**"
 ---
 
 **Testing rule**
@@ -317,16 +315,8 @@ $I->amSure('Description')->whenI()->seeResponseDataContainsEmptyCollection();
 ## Running Tests
 
 ```bash
-# Unit tests
 docker/sdk testing codecept run -c src/Spryker/[Module]/tests/.../codeception.yml
 docker/sdk testing codecept run -c path/to/codeception.yml -g Business
-docker/sdk testing codecept run -c path/to/codeception.yml Business/FacadeTest
-docker/sdk testing codecept run -c path/to/codeception.yml Business/FacadeTest:testMethod
-
-# API tests
-docker/sdk testing codecept run -c tests/PyzTest/Glue/Orders/codeception.yml RestApi
-docker/sdk testing codecept run -c tests/PyzTest/Glue/Orders/codeception.yml RestApi/OrdersRestApiCest
-docker/sdk testing codecept run -c tests/PyzTest/Glue/Orders/codeception.yml RestApi --debug
 
 # Build after adding helpers
 docker/sdk testing codecept build -c path/to/codeception.yml

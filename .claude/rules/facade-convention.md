@@ -1,9 +1,5 @@
 ---
-paths:
-  - "src/**/FacadeInterface.php"
-  - "src/**/Facade.php"
-  - "src/**/Client.php"
-  - "src/**/ClientInterface.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/*{Facade,FacadeInterface,Client,ClientInterface}.php"
 ---
 
 # Spryker Facade Conventions

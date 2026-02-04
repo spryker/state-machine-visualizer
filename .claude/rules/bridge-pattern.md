@@ -1,9 +1,5 @@
 ---
-paths:
-  - "src/Spryker/**/Dependency/**/*Bridge.php"
-  - "src/Spryker/**/Dependency/**/*Interface.php"
-  - "src/SprykerShop/**/Dependency/**/*Bridge.php"
-  - "src/SprykerFeature/**/Dependency/**/*Bridge.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/Dependency/**/*{Bridge,Interface}.php"
 ---
 
 **Architecture rule**

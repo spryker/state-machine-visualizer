@@ -1,11 +1,5 @@
 ---
-paths:
-  - "src/Spryker/Zed/**/Communication/Controller/*Controller.php"
-  - "src/SprykerShop/Yves/**/Controller/*Controller.php"
-  - "src/Spryker/Glue/**/Controller/*Controller.php"
-  - "src/SprykerFeature/Yves/**/Controller/*Controller.php"
-  - "src/SprykerFeature/Zed/**/Controller/*Controller.php"
-  - "src/SprykerFeature/Glue/**/Controller/*Controller"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/*Controller.php"
 ---
 
 **Architecture rule**
