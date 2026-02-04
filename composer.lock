@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bdc631263a6ac6bf1d42d9adb2881a3a",
+    "content-hash": "a079183a75581807c0b13b1d4d45136b",
     "packages": [
         {
             "name": "api-platform/api-pack",
@@ -23543,13 +23543,12 @@
         },
         {
             "name": "spryker/robotframework-suite-tests",
-            "version": "dev-master",
+            "version": "dev-FRW-11546-ci-robot-ui-robotframework-tests-parallel-ui-suite-data-exchange-data-exchange",
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/robotframework-suite-tests.git",
-                "reference": "b0f35713c6547cd20ecac3c7518c607b8f19da2f"
+                "reference": "41d9efac85b4bcfbb56aff8142bf98e73faeb0c6"
             },
-            "default-branch": true,
             "bin": [
                 "bin/run-robot-suite-tests.sh"
             ],
@@ -23558,7 +23557,7 @@
                 "MIT"
             ],
             "description": "Automated tests for the Robot Framework",
-            "time": "2026-02-02T14:05:26+00:00"
+            "time": "2026-02-04T15:12:42+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
