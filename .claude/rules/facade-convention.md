@@ -11,14 +11,12 @@ The convention can be **optionally** followed for Client methods if the meaning 
 
 Facades in Spryker **MUST** follow these rules:
 
-| Rule | Description |
-|------|-------------|
-| **Stateless** | No properties, no internal state |
-| **Delegation** | Delegate all logic to internal classes |
-| **Layer Usage** | Used from other layers/modules, NOT from the business layer they belong to |
-| **Exception Handling** | Can throw exceptions |
-| **Interface** | Must implement `*FacadeInterface` exposing all public methods |
-| **Inheritance** | Must extend `\Spryker\Zed\Kernel\Business\AbstractFacade` |
+| Rule | Description                                                                         |
+|------|-------------------------------------------------------------------------------------|
+| **Stateless** | No properties, no internal state                                                    |
+| **Delegation** | Delegate all logic to internal classes                                              |
+| **Layer Usage** | Used from other layers/modules, NOT from the business layer they belong to          |
+| **Interface** | Must implement `*FacadeInterface` or `*ClientInterface` exposing all public methods |
 
 ---
 
