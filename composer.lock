@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bdc631263a6ac6bf1d42d9adb2881a3a",
+    "content-hash": "c13324b6676ca38dbdc529ba1609b3aa",
     "packages": [
         {
             "name": "api-platform/api-pack",
@@ -10047,16 +10047,16 @@
         },
         {
             "name": "spryker/event-behavior",
-            "version": "dev-master",
+            "version": "dev-frw-11561-duplications-and-dead-lock-fix",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/event-behavior.git",
-                "reference": "dcfa538e25ee25d3c49995510badb8be6e0c72b5"
+                "reference": "37e8a08c97a2e77c7c36a9374e999d8012e67b43"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/event-behavior/zipball/dcfa538e25ee25d3c49995510badb8be6e0c72b5",
-                "reference": "dcfa538e25ee25d3c49995510badb8be6e0c72b5",
+                "url": "https://api.github.com/repos/spryker/event-behavior/zipball/37e8a08c97a2e77c7c36a9374e999d8012e67b43",
+                "reference": "37e8a08c97a2e77c7c36a9374e999d8012e67b43",
                 "shasum": ""
             },
             "require": {
@@ -10065,7 +10065,7 @@
                 "spryker/event-dispatcher-extension": "^1.0.0",
                 "spryker/kernel": "^3.72.0",
                 "spryker/laminas": "^1.0.0",
-                "spryker/propel": "^3.45.0",
+                "spryker/propel": "^3.47.0",
                 "spryker/propel-orm": "^1.16.0",
                 "spryker/symfony": "^3.1.0",
                 "spryker/transfer": "^3.39.0",
@@ -10093,7 +10093,6 @@
                 "spryker/event-dispatcher": "If you want to use the EventBehaviorEventDispatcherPlugin",
                 "spryker/silex": "^2.0.0"
             },
-            "default-branch": true,
             "type": "propel-behavior",
             "extra": {
                 "name": "event",
@@ -10119,7 +10118,7 @@
             "support": {
                 "source": "https://github.com/spryker/event-behavior"
             },
-            "time": "2025-10-02T10:50:03+00:00"
+            "time": "2026-02-06T12:11:00+00:00"
         },
         {
             "name": "spryker/install",
