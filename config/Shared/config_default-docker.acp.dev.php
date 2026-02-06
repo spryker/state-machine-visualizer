@@ -37,3 +37,4 @@ require sprintf('%s/acp-toolbox/config/config_message-broker.php', APPLICATION_R
 // >>> STORAGE
 
 $config[RedisConstants::REDIS_IS_DEV_MODE] = getenv('SPRYKER_REDIS_IS_DEV_MODE') !== false ? getenv('SPRYKER_REDIS_IS_DEV_MODE') : true;
+$config[RedisConstants::REDIS_COMPRESSION_ENABLED] = getenv('SPRYKER_KEY_VALUE_COMPRESSING_ENABLED') ?: false;
