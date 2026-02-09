@@ -627,11 +627,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   name: Install robotframework-suite-tests folder
                 run: |
@@ -709,11 +706,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   uses: actions/download-artifact@v5
                 with:
@@ -839,11 +833,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   uses: actions/download-artifact@v5
                 with:
