@@ -131,7 +131,7 @@
         "spryker/architecture-sniffer": "dev-master",
         "spryker/development-core": "dev-feature/frw-11017/master-as-a-project-engineer-i-want-to-access-facades-clients-and-other-services-directly-through-the-di-container",
         "spryker/code-sniffer": "dev-feature/monorepo-transformation",
-        "spryker/robotframework-suite-tests": "dev-master",
+        "spryker/robotframework-suite-tests": "dev-FRW-11546-ci-robot-ui-robotframework-tests-cms-pages-and-product-2",
         "phpmd/phpmd": "^2.15.0",
         "composer/package-versions-deprecated": "^1.8.0",
         "symfony/web-profiler-bundle": "^5.0.0",
