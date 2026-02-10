@@ -134,7 +134,7 @@ Components: Config, Constants, Transfer
 - `config/Zed/oms` - Order management system configuration of processes, states, transitions
 - `config/Zed/StateMachine` - State machine configuration for various processes
 - `config/Zed/cronjobs` - Cron job definitions and schedules
-- `config/Zed/navigation*.xml` - Backend navigation structure and menu items
+- `config/Zed/navigation*.xml` - Backoffice navigation structure and menu items
 - `data/import` - Data import files for initial setup or testing
 - `data/export` - Data export files for backup or migration
 - `deploy.dev.yml` - Deployment configuration for development environment is used to boot docker (`docker/sdk boot deploy.dev.yml`)
