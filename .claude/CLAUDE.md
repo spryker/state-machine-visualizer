@@ -129,7 +129,7 @@ Components: Config, Constants, Transfer
 
 ## Configuration
 
-- `config/Shared/config_default.php` - shared application configuration
+- `config/Shared/config_default.php` - environment specific application configuration
 - `config/Shared/config_local.php` - local overrides
 - `config/Zed/oms` - Order management system configuration of processes, states, transitions
 - `config/Zed/StateMachine` - State machine configuration for various processes
