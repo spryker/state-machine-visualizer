@@ -146,7 +146,6 @@ Critical instructions:
 
 | Change | Major? |
 |---|---|
-| Adding 3rd party (non-Spryker) dependency | No |
 | Removing 3rd party (non-Spryker) dependency | Needs manual evaluation |
 | Adding Spryker module dependency requiring migration effort (such as database changes) | Yes |
 | Adding Spryker module dependency not requiring migration effort (such as util modules) | No |
