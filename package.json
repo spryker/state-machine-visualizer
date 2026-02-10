@@ -64,7 +64,8 @@
         "zone.js": "~0.15.1"
     },
     "overrides": {
-        "tar": "^7.5.2"
+        "tar": "~7.5.6",
+        "@modelcontextprotocol/sdk": "1.26.0"
     },
     "devDependencies": {
         "@angular-builders/custom-webpack": "~20.0.0",
@@ -87,7 +88,7 @@
         "@spryker/frontend-config.eslint": "~0.1.0",
         "@spryker/frontend-config.prettier": "~0.0.5",
         "@spryker/frontend-config.stylelint": "~0.0.6",
-        "@spryker/oryx-for-zed": "git+https://github.com/spryker/oryx-for-zed#feature/monorepo-transformation",
+        "@spryker/oryx-for-zed": "~3.6.0",
         "@types/jest": "~30.0.0",
         "@types/node": "~25.0.3",
         "@types/webpack": "~5.28.5",
@@ -126,8 +127,5 @@
         "typescript-eslint": "^8.51.0",
         "webpack": "~5.103.0",
         "webpack-merge": "~6.0.1"
-    },
-    "overrides": {
-        "tar": "~7.5.6"
     }
 }
