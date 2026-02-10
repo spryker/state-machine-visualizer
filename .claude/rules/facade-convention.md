@@ -355,6 +355,16 @@ interface ProductOfferFacade
 
 ## Review Checklist
 
+WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
+- Rule in [Spryker Application Namespace Conventions - Facade](https://spryker.atlassian.net/wiki/spaces/CORE/pages/478052552/Application+Namespace+Conventions#Facade)
+- Collection-based signatures enable bulk operations and prevent performance issues from N+1 calls
+- Single transfer object parameter allows for extensibility without breaking changes
+- Transactional mode ensures data consistency and rollback capability by default
+- Standardized error handling with entity identifiers enables precise error tracking and debugging
+- Interface methods guarantee public API stability and backward compatibility
+- Transfer objects decouple facade from internal implementation details
+- Clear naming conventions improve discoverability and maintainability
+
 ### ✅ Creating a New Facade Method
 
 - [ ] Use collection-based signature if not single-entity flow
