@@ -16,6 +16,18 @@ Codeception tests MUST follow Spryker conventions: expressive naming, AAA struct
 **Tester**: Access facade via `$this->tester->getFacade()`, factory via `$this->tester->getFactory()`
 **Mocking**: Mock external dependencies only (3rd party APIs), not internal components
 **API Tests**: Use Cest format, fixtures, OpenAPI validation, `@depends` annotation
+**Focus:** Test **entry points** (Controllers, Facades, Console Commands).
+**Coverage Goal:** Add as **less tests as possible** to cover core functionality.
+**Test Depth:** **Do not test method flows.** Focus on outcomes.
+**Body Structure:** Use the following four-part structure:
+  ```php
+  // Arrange
+  // Act
+  // Assert
+  // Expect (Optional: for exceptions/assertions that require setup)
+  ```
+**Readability:** Use **helper methods** and classes when possible to keep tests clean.
+**Setup:** **NEVER** use global framework `setup` methods for the whole test class. Setup must be done **per test method** (locally) when required.
 
 ## Test Naming
 
