@@ -19,75 +19,20 @@ use Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferSt
 class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
 {
     /**
-     * @var \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStorageClientInterface
-     */
-    protected $storageClient;
-
-    /**
-     * @var \Spryker\Client\ProductOfferStorage\Dependency\Service\ProductOfferStorageToSynchronizationServiceInterface
-     */
-    protected $synchronizationService;
-
-    /**
-     * @var \Spryker\Client\ProductOfferStorage\Mapper\ProductOfferMapperInterface
-     */
-    protected $productOfferMapper;
-
-    /**
-     * @var \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStoreClientInterface
-     */
-    protected $storeClient;
-
-    /**
-     * @var \Spryker\Client\ProductOfferStorage\Dependency\Service\ProductOfferStorageToUtilEncodingServiceInterface
-     */
-    protected $utilEncodingService;
-
-    /**
-     * @var \Spryker\Client\ProductOfferStorage\Storage\ProductOfferStorageKeyGeneratorInterface
-     */
-    protected $productOfferStorageKeyGenerator;
-
-    /**
-     * @var array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageExpanderPluginInterface>
-     */
-    protected $productOfferStorageExpanderPlugins;
-
-    /**
-     * @var \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageCollectionSorterPluginInterface
-     */
-    protected $productOfferStorageCollectionSorterPlugin;
-
-    /**
-     * @var list<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageFilterPluginInterface>
-     */
-    protected array $productOfferStorageFilterPlugins;
-
-    /**
-     * @param \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStorageClientInterface $storageClient
-     * @param \Spryker\Client\ProductOfferStorage\Mapper\ProductOfferMapperInterface $productOfferMapper
-     * @param \Spryker\Client\ProductOfferStorage\Dependency\Service\ProductOfferStorageToUtilEncodingServiceInterface $utilEncodingService
-     * @param \Spryker\Client\ProductOfferStorage\Storage\ProductOfferStorageKeyGeneratorInterface $productOfferStorageKeyGenerator
-     * @param \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageCollectionSorterPluginInterface $productOfferStorageCollectionSorterPlugin
      * @param array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageExpanderPluginInterface> $productOfferStorageExpanderPlugins
+     * @param array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageBulkExpanderPluginInterface> $productOfferStorageBulkExpanderPlugins
      * @param list<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageFilterPluginInterface> $productOfferStorageFilterPlugins
      */
     public function __construct(
-        ProductOfferStorageToStorageClientInterface $storageClient,
-        ProductOfferMapperInterface $productOfferMapper,
-        ProductOfferStorageToUtilEncodingServiceInterface $utilEncodingService,
-        ProductOfferStorageKeyGeneratorInterface $productOfferStorageKeyGenerator,
-        ProductOfferStorageCollectionSorterPluginInterface $productOfferStorageCollectionSorterPlugin,
-        array $productOfferStorageExpanderPlugins,
-        array $productOfferStorageFilterPlugins
+        protected ProductOfferStorageToStorageClientInterface $storageClient,
+        protected ProductOfferMapperInterface $productOfferMapper,
+        protected ProductOfferStorageToUtilEncodingServiceInterface $utilEncodingService,
+        protected ProductOfferStorageKeyGeneratorInterface $productOfferStorageKeyGenerator,
+        protected ProductOfferStorageCollectionSorterPluginInterface $productOfferStorageCollectionSorterPlugin,
+        protected array $productOfferStorageExpanderPlugins,
+        protected array $productOfferStorageFilterPlugins,
+        protected array $productOfferStorageBulkExpanderPlugins,
     ) {
-        $this->storageClient = $storageClient;
-        $this->productOfferMapper = $productOfferMapper;
-        $this->utilEncodingService = $utilEncodingService;
-        $this->productOfferStorageKeyGenerator = $productOfferStorageKeyGenerator;
-        $this->productOfferStorageCollectionSorterPlugin = $productOfferStorageCollectionSorterPlugin;
-        $this->productOfferStorageExpanderPlugins = $productOfferStorageExpanderPlugins;
-        $this->productOfferStorageFilterPlugins = $productOfferStorageFilterPlugins;
     }
 
     /**
@@ -271,6 +216,10 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
             foreach ($this->productOfferStorageExpanderPlugins as $productOfferStorageExpanderPlugin) {
                 $productOfferStorageTransfers[$key] = $productOfferStorageExpanderPlugin->expand($productOfferStorageTransfer);
             }
+        }
+
+        foreach ($this->productOfferStorageBulkExpanderPlugins as $productOfferStorageBulkExpanderPlugin) {
+            $productOfferStorageTransfers = $productOfferStorageBulkExpanderPlugin->expand($productOfferStorageTransfers);
         }
 
         return $productOfferStorageTransfers;

@@ -39,6 +39,7 @@ class ProductOfferStorageFactory extends AbstractFactory
             $this->getProductOfferStorageCollectionSorterPlugin(),
             $this->getProductOfferStorageExpanderPlugins(),
             $this->getProductOfferStorageFilterPlugins(),
+            $this->getProductOfferStorageBulkExpanderPlugins(),
         );
     }
 
@@ -104,11 +105,21 @@ class ProductOfferStorageFactory extends AbstractFactory
     }
 
     /**
+     * @deprecated Use {@link getProductOfferStorageBulkExpanderPlugins()} instead.
+     *
      * @return array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageExpanderPluginInterface>
      */
     public function getProductOfferStorageExpanderPlugins(): array
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::PLUGINS_PRODUCT_OFFER_STORAGE_EXPANDER);
+    }
+
+    /**
+     * @return array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageBulkExpanderPluginInterface>
+     */
+    public function getProductOfferStorageBulkExpanderPlugins(): array
+    {
+        return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER);
     }
 
     /**
