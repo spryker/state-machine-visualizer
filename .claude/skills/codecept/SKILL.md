@@ -1,8 +1,7 @@
 ---
-paths: "src/**/tests/**, tests/**"
+name: codecept
+description: Use the skill to create, update, fix, edit or run functional, unit, api, codecept tests in "src/**/tests/**, tests/**"
 ---
-
-CRITICAL: SAY YOU READ IT if you read it
 
 **Testing rule**
 Codeception tests MUST follow Spryker conventions: expressive naming, AAA structure, entry point focus, fixtures for API tests, and helpers for reusable logic.
@@ -345,32 +344,136 @@ class OrdersRestApiCest
 
 **Key methods**: `$I->sendGET/POST/PATCH/DELETE()`, `$I->seeResponseCodeIs()`, `$I->seeResponseMatchesOpenApiSchema()`
 
-## Running Tests
+## Directory Structure
 
-```bash
-docker/sdk testing codecept run -c path/to/codeception.yml [-g Business]
-docker/sdk testing codecept build -c path/to/codeception.yml  # After adding helpers
+```
+tests/{PyzTest,SrykerTest}/
+├── Zed/Module/
+│   ├── Business/        # Facade/Business tests
+│   ├── Communication/   # Controller/Plugin tests
+│   ├── Persistence/     # Repository/EntityManager tests
+│   ├── _support/        # Helpers and tester
+│   └── codeception.yml
+├── Yves/Module/
+│   ├── Presentation/    # UI/JavaScript tests
+│   └── codeception.yml
+└── Glue/Module/
+    ├── RestApi/         # API E2E tests
+    └── codeception.yml
 ```
 
-## Review Checklist
+## Testing Console Commands
 
-1. ✅ Expressive test names (given/when/then)
-2. ✅ AAA structure, max 3 lines per section
-3. ✅ Test entry points, not flows
-4. ✅ DataBuilders for transfers
-5. ✅ Constants for test data
-6. ✅ Per-test setup only
-7. ✅ Mock external dependencies only
-8. ✅ Access via `$this->tester->getFacade/getFactory()`
-9. ✅ API: Cest, fixtures, `@depends`, OpenAPI
-10. ✅ Assert outcomes, not implementation
+Enable `ConsoleHelper` in codeception.yml:
+```yaml
+- \SprykerTest\Zed\Console\Helper\ConsoleHelper
+```
 
-WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
-- Rule in [Spryker Testing Guidelines](https://docs.spryker.com/docs/dg/dev/guidelines/testing-guidelines/testing-guidelines)
-- Tests serve as living documentation of system behavior and API contracts
-- Expressive naming and AAA structure improve maintainability and readability
-- Integration focus tests real module interactions rather than isolated units
-- DataBuilders enable test data reuse and reduce duplication across test suites
-- Entry point testing ensures API compliance without testing implementation details
-- Per-test setup prevents test interdependencies and flaky tests
+**Test**:
+```php
+$command = new MyConsoleCommand();
+$commandTester = $this->tester->getConsoleTester($command);
+$commandTester->execute([
+    MyConsoleCommand::ARGUMENT_FOO => 'value',
+    '--' . MyConsoleCommand::OPTION_BAR => 'value',
+]);
+
+$this->assertSame(MyConsoleCommand::CODE_SUCCESS, $commandTester->getStatusCode());
+$this->assertStringContainsString('Expected output', $commandTester->getDisplay());
+```
+
+## Key Test Helpers
+
+**Enable in codeception.yml** `modules.enabled`:
+
+**Testify helpers** (Shared):
+- `ConfigHelper` - Mock configs: `$this->tester->getModuleConfig()`, `mockConfigMethod()`
+- `DependencyHelper` - Mock dependencies: `$this->tester->setDependency()`
+- `LocatorHelper` - Access modules: `$this->tester->getLocator()->module()->facade()`
+- `DataCleanupHelper` - Auto cleanup test data
+
+**P&S helpers** (Zed):
+- `PublishAndSynchronizeHelper` - `assertEntityIsPublished()`, `assertEntityIsSynchronizedToStorage()`
+- `EventBehaviorHelper` - `triggerRuntimeEvents()`
+- `QueueHelper` - `assertMessagesConsumedFromEventQueue()`, `cleanupInMemoryQueue()`
+- `StorageHelper` - `assertStorageHasKey()`, `cleanupInMemoryStorage()`
+- `SearchHelper` - `assertSearchHasKey()`, `cleanupInMemorySearch()`
+
+**Business/Communication** (Zed):
+- `BusinessHelper` - Mock facade: `$this->tester->mockFacadeMethod()`
+- `CommunicationHelper` - Mock communication layer
+- `ConsoleHelper` - Test console commands: `$this->tester->getConsoleTester()`
+
+**API helpers** (Glue):
+- `GlueRest` - Test Storefront API: `$I->sendGET()`, `$I->seeResponseMatchesOpenApiSchema()`
+- `GlueBackendApiJsonApiHelper` - Test Backend API
+- `OpenApi3` - Validate OpenAPI schema
+- `JsonPath` - Navigate JSON responses
+
+**Database**:
+- `TransactionHelper` - Wrap tests in transactions, auto rollback
+
+## P&S Testing (Storage/Search)
+
+**Enable helpers**: PublishAndSynchronizeHelper, EventBehaviorHelper, QueueHelper, StorageHelper, SearchHelper
+
+**Test flow**:
+```php
+// Save entity
+$entity = $this->tester->haveEntity();
+$this->tester->assertEntityIsPublished('event.name', 'publish.queue');
+$this->tester->assertEntityIsSynchronizedToStorage('sync.queue');
+$this->tester->assertStorageHasKey('storage:key');
+
+// Update entity
+$this->tester->updateEntity($entity);
+$this->tester->assertEntityIsPublished('event.name', 'publish.queue');
+$this->tester->assertEntityIsUpdatedInStorage('sync.queue');
+
+// Delete entity
+$this->tester->deleteEntity($entity);
+$this->tester->assertEntityIsPublished('event.name', 'publish.queue');
+$this->tester->assertEntityIsRemovedFromStorage('sync.queue');
+$this->tester->assertStorageNotHasKey('storage:key');
+```
+
+**Troubleshooting**: Add `@disableTransaction` if `PropelException` about transactions
+
+## AsyncAPI Testing
+
+**Prerequisites**: `spryker/testify-async-api:^0.1.1`
+
+**Config** (codeception.yml):
+```yaml
+\Spryker\Zed\TestifyAsyncApi\Business\Codeception\Helper\AsyncApiHelper:
+    asyncapi: resources/api/asyncapi.yml
+    handlers:
+        - \Pyz\Zed\Module\Communication\Plugin\MessageBroker\MessageHandlerPlugin
+```
+
+**Test handling**:
+```php
+$messageTransfer = $this->tester->haveMessageTransfer();
+$this->tester->runMessageReceiveTest($messageTransfer, 'channel-name');
+$this->tester->assertDatabaseChange();
+```
+
+**Test publishing**:
+```php
+$expectedMessage = $this->tester->haveExpectedMessage();
+$this->tester->getFacade()->doBusinessLogic();
+$this->tester->assertMessageWasEmittedOnChannel($expectedMessage, 'channel-name');
+```
+
+## Running Tests
+
+**Build tests** (after adding helpers/changes):
+```bash
+docker/sdk testing codecept build -c path/to/codeception.yml
+docker/sdk testing codecept run -c path/to/codeception.yml
+docker/sdk testing codecept run -c path/to/codeception.yml -g Business
+docker/sdk testing codecept fixtures
+docker/sdk testing codecept run -c path/to/codeception.yml -vvv
+
+```
 
