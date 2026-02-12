@@ -44,6 +44,8 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
     public const PLUGINS_PRODUCT_OFFER_REFERENCE_STRATEGY = 'PLUGINS_PRODUCT_OFFER_REFERENCE_STRATEGY';
 
     /**
+     * @deprecated Use {@link PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER} instead.
+     *
      * @var string
      */
     public const PLUGINS_PRODUCT_OFFER_STORAGE_EXPANDER = 'PLUGINS_PRODUCT_OFFER_STORAGE_EXPANDER';
@@ -57,6 +59,8 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
      * @var string
      */
     public const PLUGINS_PRODUCT_OFFER_STORAGE_FILTER = 'PLUGINS_PRODUCT_OFFER_STORAGE_FILTER';
+
+    public const string PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER = 'PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER';
 
     /**
      * @param \Spryker\Client\Kernel\Container $container
@@ -75,6 +79,7 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         $container = $this->addProductOfferStorageExpanderPlugins($container);
         $container = $this->addProductOfferStorageCollectionSorterPlugin($container);
         $container = $this->addProductOfferStorageFilterPlugins($container);
+        $container = $this->addProductOfferStorageBulkExpanderPlugins($container);
 
         return $container;
     }
@@ -116,9 +121,28 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @deprecated Use {@link getProductOfferStorageBulkExpanderPlugins()} instead.
+     *
      * @return array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageExpanderPluginInterface>
      */
     protected function getProductOfferStorageExpanderPlugins(): array
+    {
+        return [];
+    }
+
+    protected function addProductOfferStorageBulkExpanderPlugins(Container $container): Container
+    {
+        $container->set(static::PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER, function () {
+            return $this->getProductOfferStorageBulkExpanderPlugins();
+        });
+
+        return $container;
+    }
+
+    /**
+     * @return array<\Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageBulkExpanderPluginInterface>
+     */
+    protected function getProductOfferStorageBulkExpanderPlugins(): array
     {
         return [];
     }

@@ -23360,7 +23360,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "625de2f44750d4eb8ade3dcefe52aa198f198de5"
+                "reference": "a189534abe25dae410f3d176209a3f8a1fdf1ad7"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -23368,7 +23368,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-02-09T09:40:08+00:00"
+            "time": "2026-02-12T08:39:16+00:00"
         },
         {
             "name": "spryker/development-core",
@@ -23540,7 +23540,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/robotframework-suite-tests.git",
-                "reference": "e0a9a1439f671eba017848e0ba4a1ce1c3c66412"
+                "reference": "16c8e9bea59a55de7d3d839cdded8066b751054e"
             },
             "default-branch": true,
             "bin": [
@@ -23551,7 +23551,7 @@
                 "MIT"
             ],
             "description": "Automated tests for the Robot Framework",
-            "time": "2026-02-11T09:05:23+00:00"
+            "time": "2026-02-12T08:39:19+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
