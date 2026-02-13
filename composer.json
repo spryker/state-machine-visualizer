@@ -5,13 +5,14 @@
     "require": {
         "spryker/install": "dev-master",
         "spryker/rabbit-mq": "dev-master as 2.1.0",
-        "spryker/event-behavior": "dev-master",
+        "spryker/event-behavior": "dev-master as 1.32.0",
         "spryker/synchronization-behavior": "dev-master",
         "spryker/uuid-behavior": "dev-master",
         "spryker/silexphp": "dev-master",
         "spryker/checksum-generator": "dev-master",
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
+        "spryker-eco/algolia": "dev-feature/cc-36876-acp-migration",
         "spryker/decimal-object": "^1.0.2",
         "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
         "spryker/tax-app-vertex": "dev-master",
@@ -239,8 +240,10 @@
     "replace": {
         "spryker/application-extension": "*",
         "spryker/checkout": "*",
+        "spryker/cms": "*",
         "spryker/config": "*",
         "spryker/container": "*",
+        "spryker/customer": "*",
         "spryker/development": "*",
         "spryker/elastica": "*",
         "spryker/event": "*",
@@ -250,21 +253,29 @@
         "spryker/graph": "*",
         "spryker/graphviz": "*",
         "spryker/guzzle": "*",
+        "spryker/http": "*",
         "spryker/kernel": "*",
         "spryker/laminas": "*",
+        "spryker/locale": "*",
         "spryker/log": "*",
         "spryker/module-finder": "*",
         "spryker/monolog": "*",
         "spryker/monitoring": "*",
         "spryker/monitoring-extension": "*",
+        "spryker/product": "*",
+        "spryker/product-category": "*",
+        "spryker/product-image": "*",
         "spryker/propel": "*",
         "spryker/propel-orm": "*",
+        "spryker/publisher-extension": "*",
         "spryker/queue": "*",
         "spryker/queue-extension": "*",
         "spryker/quote": "*",
         "spryker/oms": "*",
         "spryker/sales": "*",
         "spryker/redis": "*",
+        "spryker/search-extension": "*",
+        "spryker/search-http": "*",
         "spryker/store": "*",
         "spryker/symfony": "*",
         "spryker/synchronization": "*",
@@ -276,7 +287,8 @@
         "spryker/util-encoding": "*",
         "spryker/util-text": "*",
         "spryker/util-uuid-generator": "*",
-        "spryker/web-profiler-extension": "*"
+        "spryker/web-profiler-extension": "*",
+        "spryker-shop/traceable-event-widget": "*"
     },
     "repositories": [
         {
@@ -298,6 +310,10 @@
         {
             "type": "git",
             "url": "git@github.com:spryker-sdk/spryker-ci.git"
+        },
+        {
+            "type": "git",
+            "url": "git@github.com:spryker-eco/algolia.git"
         }
     ],
     "extra": {

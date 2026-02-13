@@ -4,8 +4,82 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bdc631263a6ac6bf1d42d9adb2881a3a",
+    "content-hash": "9f4e5798451bafb2581d4b70a12f30b6",
     "packages": [
+        {
+            "name": "algolia/algoliasearch-client-php",
+            "version": "3.4.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/algolia/algoliasearch-client-php.git",
+                "reference": "7505959737f7944507be7ef476752ad761873c4a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/algolia/algoliasearch-client-php/zipball/7505959737f7944507be7ef476752ad761873c4a",
+                "reference": "7505959737f7944507be7ef476752ad761873c4a",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "php": "^7.3 || ^8.0",
+                "psr/http-message": "^1.1 || ^2.0",
+                "psr/log": "^1.0 || ^2.0 || ^3.0",
+                "psr/simple-cache": "^1.0 || ^2.0 || ^3.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^2.0",
+                "fzaninotto/faker": "^1.8",
+                "phpunit/phpunit": "^8.0 || ^9.0",
+                "symfony/yaml": "^2.0 || ^4.0"
+            },
+            "suggest": {
+                "guzzlehttp/guzzle": "If you prefer to use Guzzle HTTP client instead of the Http Client implementation provided by the package"
+            },
+            "bin": [
+                "bin/algolia-doctor"
+            ],
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-2.0": "2.0.x-dev"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/Http/Psr7/functions.php",
+                    "src/functions.php"
+                ],
+                "psr-4": {
+                    "Algolia\\AlgoliaSearch\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Algolia Team",
+                    "email": "contact@algolia.com"
+                }
+            ],
+            "description": "Algolia Search API Client for PHP",
+            "keywords": [
+                "algolia",
+                "api",
+                "client",
+                "php",
+                "search"
+            ],
+            "support": {
+                "issues": "https://github.com/algolia/algoliasearch-client-php/issues",
+                "source": "https://github.com/algolia/algoliasearch-client-php/tree/3.4.2"
+            },
+            "time": "2025-01-22T11:13:54+00:00"
+        },
         {
             "name": "api-platform/api-pack",
             "version": "v1.4.0",
@@ -1595,16 +1669,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.369.32",
+            "version": "3.369.33",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "4779292a30aa2d4a7ddfd519f80a94c2706ee64e"
+                "reference": "27a14b3822c253cb98465c2e43f4e68b153a63f4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/4779292a30aa2d4a7ddfd519f80a94c2706ee64e",
-                "reference": "4779292a30aa2d4a7ddfd519f80a94c2706ee64e",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/27a14b3822c253cb98465c2e43f4e68b153a63f4",
+                "reference": "27a14b3822c253cb98465c2e43f4e68b153a63f4",
                 "shasum": ""
             },
             "require": {
@@ -1686,9 +1760,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.369.32"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.369.33"
             },
-            "time": "2026-02-11T19:29:10+00:00"
+            "time": "2026-02-12T19:07:01+00:00"
         },
         {
             "name": "brick/math",
@@ -4596,31 +4670,30 @@
         },
         {
             "name": "laminas/laminas-barcode",
-            "version": "2.15.0",
+            "version": "2.16.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-barcode.git",
-                "reference": "6550e03050c893d761f4b41b32ed814531dd73f2"
+                "reference": "efc581c7d6b140a36c6ba7fc496e3e647c24642c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-barcode/zipball/6550e03050c893d761f4b41b32ed814531dd73f2",
-                "reference": "6550e03050c893d761f4b41b32ed814531dd73f2",
+                "url": "https://api.github.com/repos/laminas/laminas-barcode/zipball/efc581c7d6b140a36c6ba7fc496e3e647c24642c",
+                "reference": "efc581c7d6b140a36c6ba7fc496e3e647c24642c",
                 "shasum": ""
             },
             "require": {
                 "laminas/laminas-servicemanager": "^3.22",
                 "laminas/laminas-stdlib": "^3.6.0",
                 "laminas/laminas-validator": "^2.15.1",
-                "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0"
+                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
             },
             "conflict": {
                 "zendframework/zend-barcode": "*"
             },
             "require-dev": {
                 "laminas/laminas-coding-standard": "~2.5.0",
-                "laminas/laminas-config": "^3.7.0",
-                "phpunit/phpunit": "^10.5"
+                "phpunit/phpunit": "^11.0"
             },
             "type": "library",
             "autoload": {
@@ -4652,7 +4725,7 @@
                     "type": "community_bridge"
                 }
             ],
-            "time": "2025-08-28T15:49:08+00:00"
+            "time": "2026-02-13T11:07:33+00:00"
         },
         {
             "name": "laminas/laminas-code",
@@ -6807,16 +6880,16 @@
         },
         {
             "name": "nette/utils",
-            "version": "v4.1.2",
+            "version": "v4.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "f76b5dc3d6c6d3043c8d937df2698515b99cbaf5"
+                "reference": "bb3ea637e3d131d72acc033cfc2746ee893349fe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/f76b5dc3d6c6d3043c8d937df2698515b99cbaf5",
-                "reference": "f76b5dc3d6c6d3043c8d937df2698515b99cbaf5",
+                "url": "https://api.github.com/repos/nette/utils/zipball/bb3ea637e3d131d72acc033cfc2746ee893349fe",
+                "reference": "bb3ea637e3d131d72acc033cfc2746ee893349fe",
                 "shasum": ""
             },
             "require": {
@@ -6828,8 +6901,10 @@
             },
             "require-dev": {
                 "jetbrains/phpstorm-attributes": "^1.2",
+                "nette/phpstan-rules": "^1.0",
                 "nette/tester": "^2.5",
-                "phpstan/phpstan": "^2.0@stable",
+                "phpstan/extension-installer": "^1.4@stable",
+                "phpstan/phpstan": "^2.1@stable",
                 "tracy/tracy": "^2.9"
             },
             "suggest": {
@@ -6890,22 +6965,22 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/utils/issues",
-                "source": "https://github.com/nette/utils/tree/v4.1.2"
+                "source": "https://github.com/nette/utils/tree/v4.1.3"
             },
-            "time": "2026-02-03T17:21:09+00:00"
+            "time": "2026-02-13T03:05:33+00:00"
         },
         {
             "name": "neuron-core/neuron-ai",
-            "version": "2.12.3",
+            "version": "2.12.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neuron-core/neuron-ai.git",
-                "reference": "18416e8497105916a82bfc9de3b87e8d6efddd1e"
+                "reference": "c45f6d34cd68438bb0b7bb0721da3bda87c0684b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/18416e8497105916a82bfc9de3b87e8d6efddd1e",
-                "reference": "18416e8497105916a82bfc9de3b87e8d6efddd1e",
+                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/c45f6d34cd68438bb0b7bb0721da3bda87c0684b",
+                "reference": "c45f6d34cd68438bb0b7bb0721da3bda87c0684b",
                 "shasum": ""
             },
             "require": {
@@ -6952,7 +7027,7 @@
             "description": "The PHP Agentic Framework.",
             "support": {
                 "issues": "https://github.com/neuron-core/neuron-ai/issues",
-                "source": "https://github.com/neuron-core/neuron-ai/tree/2.12.3"
+                "source": "https://github.com/neuron-core/neuron-ai/tree/2.12.4"
             },
             "funding": [
                 {
@@ -6960,7 +7035,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-10T09:17:59+00:00"
+            "time": "2026-02-13T11:14:26+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -9029,6 +9104,57 @@
             "time": "2024-09-11T13:17:53+00:00"
         },
         {
+            "name": "psr/simple-cache",
+            "version": "3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/simple-cache.git",
+                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/simple-cache/zipball/764e0b3939f5ca87cb904f570ef9be2d78a07865",
+                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "3.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Psr\\SimpleCache\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "PHP-FIG",
+                    "homepage": "https://www.php-fig.org/"
+                }
+            ],
+            "description": "Common interfaces for simple caching",
+            "keywords": [
+                "cache",
+                "caching",
+                "psr",
+                "psr-16",
+                "simple-cache"
+            ],
+            "support": {
+                "source": "https://github.com/php-fig/simple-cache/tree/3.0.0"
+            },
+            "time": "2021-10-29T13:26:27+00:00"
+        },
+        {
             "name": "ralouphie/getallheaders",
             "version": "3.0.3",
             "source": {
@@ -9657,6 +9783,88 @@
             "time": "2025-12-20T12:57:40+00:00"
         },
         {
+            "name": "spryker-eco/algolia",
+            "version": "dev-feature/cc-36876-acp-migration",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:spryker-eco/algolia.git",
+                "reference": "cca7396a66256d18ceccef9b5f746ea5f0345394"
+            },
+            "require": {
+                "algolia/algoliasearch-client-php": "^3.4.2",
+                "ext-curl": "*",
+                "ext-intl": "*",
+                "ext-json": "*",
+                "php": ">=8.3",
+                "spryker-shop/traceable-event-widget": "^1.0.0",
+                "spryker/cms": "^7.18.0",
+                "spryker/customer": "^7.70.0",
+                "spryker/event-behavior": "^1.32.0",
+                "spryker/http": "^1.15.0",
+                "spryker/kernel": "^3.76.0",
+                "spryker/locale": "^4.12.0",
+                "spryker/log": "^3.18.0",
+                "spryker/product": "^6.52.0",
+                "spryker/product-category": "^4.28.1",
+                "spryker/product-image": "^3.20.0",
+                "spryker/publisher-extension": "^1.0.0",
+                "spryker/search-extension": "^1.4.0",
+                "spryker/search-http": "^0.5.8",
+                "spryker/store": "^1.30.0",
+                "spryker/symfony": "^3.19.2"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.1",
+                "psr/http-message": "^1.1.0 || ^2.0.0",
+                "spryker/code-sniffer": "^0.17.30",
+                "spryker/guzzle": "*",
+                "spryker/propel": "*",
+                "spryker/testify": "^3.62.0"
+            },
+            "suggest": {
+                "spryker/merchant-product": "Optional for merchants in search.",
+                "spryker/merchant-product-offer": "Optional for offers in search.",
+                "spryker/price-product": "Optional for Price search.",
+                "spryker/product-bundle-storage": "Optional for product Bundle in search.",
+                "spryker/product-label": "Optional for product Label in search.",
+                "spryker/product-review": "Optional for product rating search."
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SprykerEco\\": "src/SprykerEco/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "SprykerEcoTest\\": "tests/SprykerEcoTest/",
+                    "SprykerEcoTest\\Zed\\Algolia\\Helper\\": "tests/SprykerEcoTest/Zed/Algolia/_support/Helper/",
+                    "SprykerEcoTest\\Client\\Algolia\\Helper\\": "tests/SprykerEcoTest/Client/Algolia/_support/Helper/"
+                }
+            },
+            "scripts": {
+                "cs-check": [
+                    "phpcs -p -s src/ tests/"
+                ],
+                "cs-fix": [
+                    "phpcbf -p src/ tests/"
+                ],
+                "phpstan": [
+                    "vendor/bin/phpstan analyse"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Algolia module",
+            "time": "2026-02-13T10:56:54+00:00"
+        },
+        {
             "name": "spryker-eco/loggly",
             "version": "dev-master",
             "source": {
@@ -9771,12 +9979,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/evaluator.git",
-                "reference": "8fb3f078c3e4b396ce9556cbbf0bf4886c731b72"
+                "reference": "60af5d08af48ef167b631eba10a97f1bb951e503"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/evaluator/zipball/8fb3f078c3e4b396ce9556cbbf0bf4886c731b72",
-                "reference": "8fb3f078c3e4b396ce9556cbbf0bf4886c731b72",
+                "url": "https://api.github.com/repos/spryker-sdk/evaluator/zipball/60af5d08af48ef167b631eba10a97f1bb951e503",
+                "reference": "60af5d08af48ef167b631eba10a97f1bb951e503",
                 "shasum": ""
             },
             "require": {
@@ -9811,7 +10019,7 @@
             },
             "require-dev": {
                 "phpstan/phpstan": "^1.10",
-                "phpunit/phpunit": "^11.4.0",
+                "phpunit/phpunit": "^12.1.0",
                 "spryker/code-sniffer": "^0.17.18"
             },
             "default-branch": true,
@@ -9839,7 +10047,7 @@
                 "issues": "https://github.com/spryker-sdk/evaluator/issues",
                 "source": "https://github.com/spryker-sdk/evaluator/tree/master"
             },
-            "time": "2025-10-02T13:20:05+00:00"
+            "time": "2026-02-12T14:33:23+00:00"
         },
         {
             "name": "spryker-sdk/utils",
@@ -20808,57 +21016,6 @@
             "time": "2026-02-10T12:28:25+00:00"
         },
         {
-            "name": "psr/simple-cache",
-            "version": "3.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/php-fig/simple-cache.git",
-                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/simple-cache/zipball/764e0b3939f5ca87cb904f570ef9be2d78a07865",
-                "reference": "764e0b3939f5ca87cb904f570ef9be2d78a07865",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.0.0"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Psr\\SimpleCache\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "PHP-FIG",
-                    "homepage": "https://www.php-fig.org/"
-                }
-            ],
-            "description": "Common interfaces for simple caching",
-            "keywords": [
-                "cache",
-                "caching",
-                "psr",
-                "psr-16",
-                "simple-cache"
-            ],
-            "support": {
-                "source": "https://github.com/php-fig/simple-cache/tree/3.0.0"
-            },
-            "time": "2021-10-29T13:26:27+00:00"
-        },
-        {
             "name": "psy/psysh",
             "version": "v0.12.20",
             "source": {
@@ -22724,18 +22881,19 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/ai-dev.git",
-                "reference": "1df4daf5be205823d38e561a629dcdbf286966ed"
+                "reference": "5d8752c41f9cb9cc98b9465f57be5b80f6857c0f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/1df4daf5be205823d38e561a629dcdbf286966ed",
-                "reference": "1df4daf5be205823d38e561a629dcdbf286966ed",
+                "url": "https://api.github.com/repos/spryker-sdk/ai-dev/zipball/5d8752c41f9cb9cc98b9465f57be5b80f6857c0f",
+                "reference": "5d8752c41f9cb9cc98b9465f57be5b80f6857c0f",
                 "shasum": ""
             },
             "require": {
                 "nikic/php-parser": ">=5.0",
                 "php": ">=8.3",
                 "php-mcp/server": "^3.3",
+                "spryker/csv": "^3.0",
                 "spryker/guzzle": ">=2.0.0",
                 "spryker/kernel": ">=3.30.0",
                 "spryker/module-finder": ">=1.0.0",
@@ -22749,7 +22907,8 @@
                 "phpstan/phpstan": ">=1.12.29",
                 "spryker-sdk/phpstan-spryker": ">=0.4.3",
                 "spryker/code-sniffer": ">=0.17.30",
-                "spryker/development": "*"
+                "spryker/development": "*",
+                "spryker/testify": "*"
             },
             "default-branch": true,
             "type": "library",
@@ -22772,7 +22931,7 @@
                 "issues": "https://github.com/spryker-sdk/ai-dev/issues",
                 "source": "https://github.com/spryker-sdk/ai-dev/tree/master"
             },
-            "time": "2026-02-11T18:14:41+00:00"
+            "time": "2026-02-13T07:25:25+00:00"
         },
         {
             "name": "spryker-sdk/async-api",
@@ -23353,6 +23512,40 @@
             ],
             "description": "K6 performance tests",
             "time": "2025-09-05T13:35:42+00:00"
+        },
+        {
+            "name": "spryker/csv",
+            "version": "3.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/spryker/csv.git",
+                "reference": "5321bf3bce8754fbef11ed8335ebba57f7512073"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spryker/csv/zipball/5321bf3bce8754fbef11ed8335ebba57f7512073",
+                "reference": "5321bf3bce8754fbef11ed8335ebba57f7512073",
+                "shasum": ""
+            },
+            "require": {
+                "league/csv": "^9.2",
+                "php": ">=7.2"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "3.0.x-dev"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "description": "Csv module",
+            "support": {
+                "source": "https://github.com/spryker/csv/tree/master"
+            },
+            "time": "2020-08-04T04:52:39+00:00"
         },
         {
             "name": "spryker/cypress-tests",
@@ -24035,6 +24228,12 @@
             "alias_normalized": "0.7.1.0"
         },
         {
+            "package": "spryker/event-behavior",
+            "version": "9999999-dev",
+            "alias": "1.32.0",
+            "alias_normalized": "1.32.0.0"
+        },
+        {
             "package": "spryker/rabbit-mq",
             "version": "9999999-dev",
             "alias": "2.1.0",
@@ -24043,6 +24242,7 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
+        "spryker-eco/algolia": 20,
         "spryker-eco/loggly": 20,
         "spryker-eco/new-relic": 20,
         "spryker-sdk/ai-dev": 20,
