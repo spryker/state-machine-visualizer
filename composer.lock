@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9f4e5798451bafb2581d4b70a12f30b6",
+    "content-hash": "2483ab09e56bfa328c7ea975ee4755ec",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -22877,7 +22877,7 @@
         },
         {
             "name": "spryker-sdk/ai-dev",
-            "version": "dev-master",
+            "version": "0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/ai-dev.git",
@@ -22910,7 +22910,6 @@
                 "spryker/development": "*",
                 "spryker/testify": "*"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -22929,7 +22928,7 @@
             "description": "AiDev module",
             "support": {
                 "issues": "https://github.com/spryker-sdk/ai-dev/issues",
-                "source": "https://github.com/spryker-sdk/ai-dev/tree/master"
+                "source": "https://github.com/spryker-sdk/ai-dev/tree/0.3.0"
             },
             "time": "2026-02-13T07:25:25+00:00"
         },
@@ -23512,40 +23511,6 @@
             ],
             "description": "K6 performance tests",
             "time": "2025-09-05T13:35:42+00:00"
-        },
-        {
-            "name": "spryker/csv",
-            "version": "3.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spryker/csv.git",
-                "reference": "5321bf3bce8754fbef11ed8335ebba57f7512073"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spryker/csv/zipball/5321bf3bce8754fbef11ed8335ebba57f7512073",
-                "reference": "5321bf3bce8754fbef11ed8335ebba57f7512073",
-                "shasum": ""
-            },
-            "require": {
-                "league/csv": "^9.2",
-                "php": ">=7.2"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.0.x-dev"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "proprietary"
-            ],
-            "description": "Csv module",
-            "support": {
-                "source": "https://github.com/spryker/csv/tree/master"
-            },
-            "time": "2020-08-04T04:52:39+00:00"
         },
         {
             "name": "spryker/cypress-tests",
@@ -24245,7 +24210,6 @@
         "spryker-eco/algolia": 20,
         "spryker-eco/loggly": 20,
         "spryker-eco/new-relic": 20,
-        "spryker-sdk/ai-dev": 20,
         "spryker-sdk/benchmark": 20,
         "spryker-sdk/codeception-phantoman": 20,
         "spryker-sdk/composer-constrainer": 20,
