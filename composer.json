@@ -12,7 +12,7 @@
         "spryker/checksum-generator": "dev-master",
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
-        "spryker-eco/algolia": "dev-feature/cc-36876-acp-migration",
+        "spryker-eco/algolia": "^1.0.0",
         "spryker/decimal-object": "^1.0.2",
         "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
         "spryker/tax-app-vertex": "dev-master",
@@ -311,10 +311,6 @@
         {
             "type": "git",
             "url": "git@github.com:spryker-sdk/spryker-ci.git"
-        },
-        {
-            "type": "git",
-            "url": "git@github.com:spryker-eco/algolia.git"
         }
     ],
     "extra": {

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2483ab09e56bfa328c7ea975ee4755ec",
+    "content-hash": "6e39db03bd440ef39add09db32c5bb6d",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -9784,11 +9784,17 @@
         },
         {
             "name": "spryker-eco/algolia",
-            "version": "dev-feature/cc-36876-acp-migration",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
-                "url": "git@github.com:spryker-eco/algolia.git",
-                "reference": "cca7396a66256d18ceccef9b5f746ea5f0345394"
+                "url": "https://github.com/spryker-eco/algolia.git",
+                "reference": "b27e8145de4908412e18aa054e926b800794d943"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/spryker-eco/algolia/zipball/b27e8145de4908412e18aa054e926b800794d943",
+                "reference": "b27e8145de4908412e18aa054e926b800794d943",
+                "shasum": ""
             },
             "require": {
                 "algolia/algoliasearch-client-php": "^3.4.2",
@@ -9796,7 +9802,7 @@
                 "ext-intl": "*",
                 "ext-json": "*",
                 "php": ">=8.3",
-                "spryker-shop/traceable-event-widget": "^1.0.0",
+                "spryker-shop/traceable-event-widget": "^1.1.0",
                 "spryker/cms": "^7.18.0",
                 "spryker/customer": "^7.70.0",
                 "spryker/event-behavior": "^1.32.0",
@@ -9804,12 +9810,12 @@
                 "spryker/kernel": "^3.76.0",
                 "spryker/locale": "^4.12.0",
                 "spryker/log": "^3.18.0",
-                "spryker/product": "^6.52.0",
+                "spryker/product": "^6.53.0",
                 "spryker/product-category": "^4.28.1",
                 "spryker/product-image": "^3.20.0",
                 "spryker/publisher-extension": "^1.0.0",
                 "spryker/search-extension": "^1.4.0",
-                "spryker/search-http": "^0.5.8",
+                "spryker/search-http": "^0.5.9",
                 "spryker/store": "^1.30.0",
                 "spryker/symfony": "^3.19.2"
             },
@@ -9840,29 +9846,16 @@
                     "SprykerEco\\": "src/SprykerEco/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "SprykerEcoTest\\": "tests/SprykerEcoTest/",
-                    "SprykerEcoTest\\Zed\\Algolia\\Helper\\": "tests/SprykerEcoTest/Zed/Algolia/_support/Helper/",
-                    "SprykerEcoTest\\Client\\Algolia\\Helper\\": "tests/SprykerEcoTest/Client/Algolia/_support/Helper/"
-                }
-            },
-            "scripts": {
-                "cs-check": [
-                    "phpcs -p -s src/ tests/"
-                ],
-                "cs-fix": [
-                    "phpcbf -p src/ tests/"
-                ],
-                "phpstan": [
-                    "vendor/bin/phpstan analyse"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "proprietary"
             ],
             "description": "Algolia module",
-            "time": "2026-02-13T10:56:54+00:00"
+            "support": {
+                "issues": "https://github.com/spryker-eco/algolia/issues",
+                "source": "https://github.com/spryker-eco/algolia/tree/1.0.0"
+            },
+            "time": "2026-02-15T17:07:44+00:00"
         },
         {
             "name": "spryker-eco/loggly",
@@ -24207,7 +24200,6 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
-        "spryker-eco/algolia": 20,
         "spryker-eco/loggly": 20,
         "spryker-eco/new-relic": 20,
         "spryker-sdk/benchmark": 20,
