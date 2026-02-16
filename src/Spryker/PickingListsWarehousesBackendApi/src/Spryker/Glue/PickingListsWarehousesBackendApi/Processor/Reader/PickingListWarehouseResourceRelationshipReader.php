@@ -98,7 +98,7 @@ class PickingListWarehouseResourceRelationshipReader implements PickingListWareh
     }
 
     /**
-     * @param list<string> $stockUuids
+     * @param array<string> $stockUuids
      *
      * @return array<string, \Generated\Shared\Transfer\GlueResourceTransfer>
      */

@@ -12,9 +12,6 @@ use Spryker\Zed\Kernel\Container;
 use Spryker\Zed\ProductOfferShipmentTypeAvailability\Dependency\Facade\ProductOfferShipmentTypeAvailabilityToProductOfferFacadeBridge;
 use Spryker\Zed\ProductOfferShipmentTypeAvailability\Dependency\Facade\ProductOfferShipmentTypeAvailabilityToProductOfferShipmentTypeFacadeBridge;
 
-/**
- * @method \Spryker\Zed\ProductOfferShipmentTypeAvailability\ProductOfferShipmentTypeAvailabilityConfig getConfig()
- */
 class ProductOfferShipmentTypeAvailabilityDependencyProvider extends AbstractBundleDependencyProvider
 {
     /**

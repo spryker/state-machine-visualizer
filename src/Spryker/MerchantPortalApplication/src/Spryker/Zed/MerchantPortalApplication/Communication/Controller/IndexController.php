@@ -11,7 +11,6 @@ use Spryker\Zed\Kernel\Communication\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
 /**
- * @method \Spryker\Zed\MerchantPortalApplication\Business\MerchantPortalApplicationFacadeInterface getFacade()
  * @method \Spryker\Zed\MerchantPortalApplication\Communication\MerchantPortalApplicationCommunicationFactory getFactory()
  */
 class IndexController extends AbstractController

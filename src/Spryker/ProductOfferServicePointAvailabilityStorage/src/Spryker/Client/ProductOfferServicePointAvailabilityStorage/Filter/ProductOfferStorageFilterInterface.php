@@ -13,7 +13,7 @@ interface ProductOfferStorageFilterInterface
 {
     /**
      * @param \ArrayObject<array-key, \Generated\Shared\Transfer\ProductOfferStorageTransfer> $productOfferStorageTransfers
-     * @param list<string> $servicePointUuids
+     * @param array<string> $servicePointUuids
      *
      * @return \ArrayObject<array-key, \Generated\Shared\Transfer\ProductOfferStorageTransfer>
      */

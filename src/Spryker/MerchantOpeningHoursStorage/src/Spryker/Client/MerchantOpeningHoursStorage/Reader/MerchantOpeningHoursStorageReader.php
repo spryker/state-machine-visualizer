@@ -39,7 +39,7 @@ class MerchantOpeningHoursStorageReader implements MerchantOpeningHoursStorageRe
     protected $utilEncodingService;
 
     /**
-     * @var \Spryker\Client\MerchantOpeningHoursStorage\Reader\Filter\DateScheduleFilterInterface;
+     * @var \Spryker\Client\MerchantOpeningHoursStorage\Reader\Filter\DateScheduleFilterInterface
      */
     protected $dateScheduleFilter;
 

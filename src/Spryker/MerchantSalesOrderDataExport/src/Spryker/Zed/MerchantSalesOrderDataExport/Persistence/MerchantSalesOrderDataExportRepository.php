@@ -486,7 +486,7 @@ class MerchantSalesOrderDataExportRepository extends AbstractRepository implemen
     /**
      * @param array<int> $salesOrderIds
      *
-     * @return array<\Generated\Shared\Transfer\CommentTransfer>
+     * @return array<int, array<\Generated\Shared\Transfer\CommentTransfer>>
      */
     public function getCommentsByOrderIds(array $salesOrderIds): array
     {

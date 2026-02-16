@@ -383,7 +383,7 @@ class SalesDataExportRepository extends AbstractRepository implements SalesDataE
     /**
      * @param array<int> $salesOrderIds
      *
-     * @return array<\Generated\Shared\Transfer\CommentTransfer>
+     * @return array<array<\Generated\Shared\Transfer\CommentTransfer>>
      */
     public function getCommentsByOrderId(array $salesOrderIds): array
     {

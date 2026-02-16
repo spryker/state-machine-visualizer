@@ -13,7 +13,6 @@ use Spryker\Zed\Kernel\Business\AbstractFacade;
 /**
  * @method \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Business\PublishAndSynchronizeHealthCheckSearchBusinessFactory getFactory()
  * @method \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Persistence\PublishAndSynchronizeHealthCheckSearchRepositoryInterface getRepository()
- * @method \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Persistence\PublishAndSynchronizeHealthCheckSearchEntityManagerInterface getEntityManager()
  */
 class PublishAndSynchronizeHealthCheckSearchFacade extends AbstractFacade implements PublishAndSynchronizeHealthCheckSearchFacadeInterface
 {

@@ -83,7 +83,7 @@ class RestErrorMessageCreator implements RestErrorMessageCreatorInterface
     }
 
     /**
-     * @param list<string> $itemGroupKeys
+     * @param array<string> $itemGroupKeys
      *
      * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
      */

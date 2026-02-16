@@ -17,8 +17,6 @@ use Spryker\Zed\OauthWarehouseUser\OauthWarehouseUserDependencyProvider;
 
 /**
  * @method \Spryker\Zed\OauthWarehouseUser\OauthWarehouseUserConfig getConfig()
- * @method \Spryker\Zed\OauthWarehouseUser\Persistence\OauthWarehouseUserEntityManagerInterface getEntityManager()
- * @method \Spryker\Zed\OauthWarehouseUser\Persistence\OauthWarehouseUserRepositoryInterface getRepository()
  */
 class OauthWarehouseUserBusinessFactory extends AbstractBusinessFactory
 {

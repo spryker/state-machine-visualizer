@@ -37,7 +37,7 @@ interface SalesReclamationEntityManagerInterface
     public function saveReclamationItems(ReclamationTransfer $reclamationTransfer): array;
 
     /**
-     * @param list<int> $salesOrderItemIds
+     * @param array<int> $salesOrderItemIds
      *
      * @return void
      */

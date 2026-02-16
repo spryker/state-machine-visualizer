@@ -42,7 +42,7 @@ interface PickingListReaderInterface
     ): GlueResponseTransfer;
 
     /**
-     * @param list<string> $pickingListUuids
+     * @param array<string> $pickingListUuids
      *
      * @return \Generated\Shared\Transfer\PickingListCollectionTransfer
      */

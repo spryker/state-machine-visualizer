@@ -11,9 +11,7 @@ use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 
 /**
  * @method \Spryker\Zed\PickingListPushNotification\PickingListPushNotificationConfig getConfig()
- * @method \Spryker\Zed\PickingListPushNotification\Persistence\PickingListPushNotificationEntityManagerInterface getEntityManager()
  * @method \Spryker\Zed\PickingListPushNotification\Business\PickingListPushNotificationFacadeInterface getFacade()
- * @method \Spryker\Zed\PickingListPushNotification\Persistence\PickingListPushNotificationRepositoryInterface getRepository()
  */
 class PickingListPushNotificationCommunicationFactory extends AbstractCommunicationFactory
 {

@@ -13,7 +13,6 @@ use Spryker\Zed\ProductOfferPackagingUnit\ProductOfferPackagingUnitDependencyPro
 
 /**
  * @method \Spryker\Zed\ProductOfferPackagingUnit\ProductOfferPackagingUnitConfig getConfig()
- * @method \Spryker\Zed\ProductOfferPackagingUnit\Persistence\ProductOfferPackagingUnitQueryContainerInterface getQueryContainer()
  * @method \Spryker\Zed\ProductOfferPackagingUnit\Persistence\ProductOfferPackagingUnitRepositoryInterface getRepository()
  */
 class ProductOfferPackagingUnitPersistenceFactory extends AbstractPersistenceFactory

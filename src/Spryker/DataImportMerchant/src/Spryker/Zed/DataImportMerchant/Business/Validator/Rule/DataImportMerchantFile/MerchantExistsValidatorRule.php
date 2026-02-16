@@ -57,7 +57,7 @@ class MerchantExistsValidatorRule implements DataImportMerchantFileValidatorRule
     /**
      * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
      *
-     * @return list<string>
+     * @return array<string>
      */
     protected function extractMerchantReferences(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
@@ -71,9 +71,9 @@ class MerchantExistsValidatorRule implements DataImportMerchantFileValidatorRule
     }
 
     /**
-     * @param list<string> $merchantReferences
+     * @param array<string> $merchantReferences
      *
-     * @return list<string>
+     * @return array<string>
      */
     protected function getExistingMerchantReferences(array $merchantReferences): array
     {

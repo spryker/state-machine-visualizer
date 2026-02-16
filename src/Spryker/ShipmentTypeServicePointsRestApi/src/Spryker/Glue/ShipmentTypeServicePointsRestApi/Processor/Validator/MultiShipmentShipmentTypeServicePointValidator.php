@@ -20,7 +20,7 @@ class MultiShipmentShipmentTypeServicePointValidator extends AbstractShipmentTyp
 
     /**
      * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Extractor\RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor
-     * @param list<\Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface> $shipmentTypeServicePointValidatorRules
+     * @param array<\Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface> $shipmentTypeServicePointValidatorRules
      * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
      */
     public function __construct(
@@ -36,7 +36,7 @@ class MultiShipmentShipmentTypeServicePointValidator extends AbstractShipmentTyp
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
      *
-     * @return list<int>
+     * @return array<int>
      */
     protected function extractShipmentMethodIds(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): array
     {

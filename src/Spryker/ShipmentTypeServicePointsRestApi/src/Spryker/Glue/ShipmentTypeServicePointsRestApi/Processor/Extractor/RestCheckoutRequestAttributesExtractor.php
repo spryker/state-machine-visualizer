@@ -14,7 +14,7 @@ class RestCheckoutRequestAttributesExtractor implements RestCheckoutRequestAttri
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
      *
-     * @return list<int>
+     * @return array<int>
      */
     public function extractShipmentMethodIdsFromRestCheckoutRequestAttributesTransfer(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer

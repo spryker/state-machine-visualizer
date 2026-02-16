@@ -10,7 +10,7 @@ namespace Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader;
 interface ShipmentTypeStorageReaderInterface
 {
     /**
-     * @param list<int> $shipmentMethodIds
+     * @param array<int> $shipmentMethodIds
      *
      * @return array<int, \Generated\Shared\Transfer\ShipmentTypeStorageTransfer>
      */

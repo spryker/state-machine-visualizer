@@ -70,7 +70,7 @@ class DefaultProductOfferServicePointAvailabilityCalculatorStrategy implements P
 
     /**
      * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityRequestItemTransfer $productOfferServicePointAvailabilityRequestItemTransfer
-     * @param list<string> $servicePointUuids
+     * @param array<string> $servicePointUuids
      * @param array<string, array<string, \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer>> $productOfferServicePointAvailabilityResponseItemTransfersMap
      * @param array<string, list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer>> $productOfferServicePointAvailabilityResponseItemTransfersGroupedByServicePointUuid
      *
@@ -130,7 +130,7 @@ class DefaultProductOfferServicePointAvailabilityCalculatorStrategy implements P
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityRequestItemTransfer> $productOfferServicePointAvailabilityRequestItemTransfers
+     * @param array<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityRequestItemTransfer> $productOfferServicePointAvailabilityRequestItemTransfers
      *
      * @return list<list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityRequestItemTransfer>>
      */
@@ -174,7 +174,7 @@ class DefaultProductOfferServicePointAvailabilityCalculatorStrategy implements P
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer> $productOfferServicePointAvailabilityResponseItemTransfers
+     * @param array<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer> $productOfferServicePointAvailabilityResponseItemTransfers
      * @param list<string> $productOfferReferences
      *
      * @return list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer>
@@ -224,7 +224,7 @@ class DefaultProductOfferServicePointAvailabilityCalculatorStrategy implements P
     /**
      * @param array<string, list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer>> $productOfferServicePointAvailabilityResponseItemTransfersGroupedByServicePointUuid
      * @param list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityRequestItemTransfer> $productOfferServicePointAvailabilityRequestItemTransfersWithoutProductOfferReference
-     * @param list<string> $servicePointUuids
+     * @param array<string> $servicePointUuids
      *
      * @return array<string, list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer>>
      */
