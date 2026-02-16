@@ -3,5 +3,3 @@ parameters:
     ignoreErrors:
         -
             identifier: phpDoc.parseError
-        -
-            identifier: return.type

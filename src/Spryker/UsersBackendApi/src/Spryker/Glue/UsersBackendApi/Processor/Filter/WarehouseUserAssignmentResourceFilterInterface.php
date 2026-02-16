@@ -10,9 +10,9 @@ namespace Spryker\Glue\UsersBackendApi\Processor\Filter;
 interface WarehouseUserAssignmentResourceFilterInterface
 {
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
-     * @return list<\Generated\Shared\Transfer\GlueResourceTransfer>
+     * @return array<\Generated\Shared\Transfer\GlueResourceTransfer>
      */
     public function filterWarehouseUserAssignmentResources(array $glueResourceTransfers): array;
 }

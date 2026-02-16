@@ -20,9 +20,9 @@ interface MerchantAclRuleExpanderPluginInterface
      *
      * @api
      *
-     * @param array<\Generated\Shared\Transfer\RuleTransfer> $ruleTransfers
+     * @param list<\Generated\Shared\Transfer\RuleTransfer> $ruleTransfers
      *
-     * @return array<\Generated\Shared\Transfer\RuleTransfer>
+     * @return list<\Generated\Shared\Transfer\RuleTransfer>
      */
     public function expand(array $ruleTransfers): array;
 }
