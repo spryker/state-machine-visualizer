@@ -7,6 +7,8 @@
 
 namespace Spryker\Client\AiFoundation;
 
+use Generated\Shared\Transfer\ConversationHistoryCollectionTransfer;
+use Generated\Shared\Transfer\ConversationHistoryCriteriaTransfer;
 use Generated\Shared\Transfer\PromptRequestTransfer;
 use Generated\Shared\Transfer\PromptResponseTransfer;
 use Spryker\Client\Kernel\AbstractClient;
@@ -20,11 +22,32 @@ class AiFoundationClient extends AbstractClient implements AiFoundationClientInt
      * {@inheritDoc}
      *
      * @api
+     *
+     * @param \Generated\Shared\Transfer\PromptRequestTransfer $promptRequest
+     *
+     * @return \Generated\Shared\Transfer\PromptResponseTransfer
      */
     public function prompt(PromptRequestTransfer $promptRequest): PromptResponseTransfer
     {
         return $this->getFactory()
-            ->createVendorAdapter()
+            ->createZedAiFoundationStub()
             ->prompt($promptRequest);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     *
+     * @param \Generated\Shared\Transfer\ConversationHistoryCriteriaTransfer $conversationHistoryCriteriaTransfer
+     *
+     * @return \Generated\Shared\Transfer\ConversationHistoryCollectionTransfer
+     */
+    public function getConversationHistoryCollection(
+        ConversationHistoryCriteriaTransfer $conversationHistoryCriteriaTransfer
+    ): ConversationHistoryCollectionTransfer {
+        return $this->getFactory()
+            ->createZedAiFoundationStub()
+            ->getConversationHistoryCollection($conversationHistoryCriteriaTransfer);
     }
 }
