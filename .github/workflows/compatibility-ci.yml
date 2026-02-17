@@ -34,11 +34,8 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   name: Setup PHP
                 uses: shivammathur/setup-php@v2
@@ -117,11 +114,8 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   name: Configure sysctl limits
                 run: |
@@ -277,11 +271,8 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   name: Configure sysctl limits
                 run: |
@@ -355,11 +346,8 @@ jobs:
         steps:
             -   uses: actions/checkout@v4
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   name: Configure sysctl limits
                 run: |

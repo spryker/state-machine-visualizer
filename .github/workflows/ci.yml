@@ -140,7 +140,9 @@ jobs:
                     echo "vendor/bin/console rest-api:generate:documentation" && vendor/bin/console rest-api:generate:documentation # 1s
                     echo "vendor/bin/console rest-api:build-request-validation-cache" && vendor/bin/console rest-api:build-request-validation-cache # 1s
                     echo "vendor/bin/console dev:composer:validate-json-files" && vendor/bin/console dev:composer:validate-json-files # 1s
-                    echo "vendor/bin/console dev:composer:update-json-files -d -v" && vendor/bin/console dev:composer:update-json-files -d -v # 2s
+                    echo "vendor/bin/console dev:composer:update-json-files -d -v"
+                    vendor/bin/console dev:composer:update-json-files -d -v Spryker.all
+                    vendor/bin/console dev:composer:update-json-files -d -v SprykerShop.all
                     echo "vendor/bin/console propel:schema:validate-xml-names" && vendor/bin/console propel:schema:validate-xml-names # 1s
                     echo "vendor/bin/console propel:schema:validate" && vendor/bin/console propel:schema:validate # 1s
                     echo "vendor/bin/spryker-dev-console dev:validate-module-schemas" && vendor/bin/spryker-dev-console dev:validate-module-schemas # 1s
@@ -582,6 +584,7 @@ jobs:
                 if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
                     docker/sdk testing codecept run -c codeception.functional.project.yml
+                    docker/sdk testing codecept run -c vendor/spryker-eco/algolia
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
 
             # 30 sec
@@ -604,6 +607,7 @@ jobs:
                         echo "codecept run -c codeception.functional.yml" && codecept run -c codeception.functional.yml || EXIT_CODE=1
                         echo "codecept run -c codeception.functional2.yml" && codecept run -c codeception.functional2.yml || EXIT_CODE=1
                         echo "codecept run -c codeception.functional.stage2.yml" && codecept run -c codeception.functional.stage2.yml || EXIT_CODE=1
+                        echo "codecept run -c vendor/spryker-eco/algolia" && codecept run -c vendor/spryker-eco/algolia || EXIT_CODE=1
                         exit $EXIT_CODE
                     '
 
@@ -627,11 +631,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   name: Install robotframework-suite-tests folder
                 run: |
@@ -709,11 +710,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   uses: actions/download-artifact@v5
                 with:
@@ -839,11 +837,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   uses: actions/download-artifact@v5
                 with:
