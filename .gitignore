@@ -32,7 +32,7 @@ config/accumulated-config.json
 
 /src/Generated/
 /src/Spryker/**/node_modules/*
-#/vendor/
+/vendor/
 FOSS.md
 /public/*/maintenance/maintenance.marker
 
