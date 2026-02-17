@@ -89,10 +89,10 @@ class PriceProductOfferReader implements PriceProductOfferReaderInterface
     }
 
     /**
+     * @phpstan-return array<string, array<string, array<string, array<string, \Generated\Shared\Transfer\PriceProductTransfer>>>>
+     *
      * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
      * @param array<string, array<string, array<string, array<string, \Generated\Shared\Transfer\PriceProductTransfer>>>> $priceTable
-     *
-     * @phpstan-return array<string, array<string, array<string, array<string, \Generated\Shared\Transfer\PriceProductTransfer>>>>
      */
     protected function getPriceTable(
         PriceProductTransfer $priceProductTransfer,
