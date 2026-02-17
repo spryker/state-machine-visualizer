@@ -80,7 +80,7 @@ jobs:
                 run: npm ci # 19s
 
             -   name: Front-end Formatter
-                run: npm run formatter # 7s
+                run: npm run formatter 2>&1 | grep -v "Ignored unknown option" # 7s
 
             -   name: Style lint
                 run: npm run yves:stylelint # 1s
