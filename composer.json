@@ -5,7 +5,7 @@
     "require": {
         "spryker/install": "dev-master",
         "spryker/rabbit-mq": "dev-master as 2.1.0",
-        "spryker/event-behavior": "dev-master as 1.32.0",
+        "spryker/event-behavior": "dev-frw-11561-duplications-and-dead-lock-fix as 1.32.0",
         "spryker/synchronization-behavior": "dev-master",
         "spryker/uuid-behavior": "dev-master",
         "spryker/silexphp": "dev-master",
