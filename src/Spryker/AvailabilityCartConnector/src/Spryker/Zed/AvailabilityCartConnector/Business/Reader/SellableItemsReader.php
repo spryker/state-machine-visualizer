@@ -12,7 +12,7 @@ use Generated\Shared\Transfer\ProductAvailabilityCriteriaTransfer;
 use Generated\Shared\Transfer\SellableItemRequestTransfer;
 use Generated\Shared\Transfer\SellableItemsRequestTransfer;
 use Generated\Shared\Transfer\SellableItemsResponseTransfer;
-use Spryker\DecimalObject\Decimal;
+use Spryker\Zed\AvailabilityCartConnector\AvailabilityCartConnectorConfig;
 use Spryker\Zed\AvailabilityCartConnector\Business\Calculator\ItemQuantityCalculatorInterface;
 use Spryker\Zed\AvailabilityCartConnector\Dependency\Facade\AvailabilityCartConnectorToAvailabilityInterface;
 
@@ -34,15 +34,23 @@ class SellableItemsReader implements SellableItemsReaderInterface
     protected AvailabilityCartConnectorToAvailabilityInterface $availabilityFacade;
 
     /**
+     * @var \Spryker\Zed\AvailabilityCartConnector\AvailabilityCartConnectorConfig
+     */
+    protected AvailabilityCartConnectorConfig $availabilityCartConnectorConfig;
+
+    /**
      * @param \Spryker\Zed\AvailabilityCartConnector\Business\Calculator\ItemQuantityCalculatorInterface $itemQuantityCalculator
      * @param \Spryker\Zed\AvailabilityCartConnector\Dependency\Facade\AvailabilityCartConnectorToAvailabilityInterface $availabilityFacade
+     * @param \Spryker\Zed\AvailabilityCartConnector\AvailabilityCartConnectorConfig $availabilityCartConnectorConfig
      */
     public function __construct(
         ItemQuantityCalculatorInterface $itemQuantityCalculator,
-        AvailabilityCartConnectorToAvailabilityInterface $availabilityFacade
+        AvailabilityCartConnectorToAvailabilityInterface $availabilityFacade,
+        AvailabilityCartConnectorConfig $availabilityCartConnectorConfig
     ) {
         $this->itemQuantityCalculator = $itemQuantityCalculator;
         $this->availabilityFacade = $availabilityFacade;
+        $this->availabilityCartConnectorConfig = $availabilityCartConnectorConfig;
     }
 
     public function getSellableItems(CartChangeTransfer $cartChangeTransfer, bool $skipItemsWithAmount = true): SellableItemsResponseTransfer
@@ -91,25 +99,18 @@ class SellableItemsReader implements SellableItemsReaderInterface
         return $sellableItemsRequestTransfer;
     }
 
-    protected function generateCacheKey(string $sku, string $storeIdentifier, Decimal $quantity): string
-    {
-        return sprintf('%s-%s-%s', $sku, $storeIdentifier, $quantity->toString());
-    }
-
     protected function filterCachedRequests(SellableItemsRequestTransfer $sellableItemsRequestTransfer): SellableItemsRequestTransfer
     {
+        if (!$this->availabilityCartConnectorConfig->isSellableItemsCacheEnabled()) {
+            return $sellableItemsRequestTransfer;
+        }
+
         $filteredSellableItemsRequestTransfer = (new SellableItemsRequestTransfer())
             ->setStore($sellableItemsRequestTransfer->getStoreOrFail())
             ->setQuote($sellableItemsRequestTransfer->getQuoteOrFail());
 
-        $storeIdentifier = $sellableItemsRequestTransfer->getStoreOrFail()->getNameOrFail();
-
         foreach ($sellableItemsRequestTransfer->getSellableItemRequests() as $sellableItemRequestTransfer) {
-            $cacheKey = $this->generateCacheKey(
-                $sellableItemRequestTransfer->getSkuOrFail(),
-                $storeIdentifier,
-                $sellableItemRequestTransfer->getQuantityOrFail(),
-            );
+            $cacheKey = $this->availabilityCartConnectorConfig->generateSellableItemsCacheKey($sellableItemRequestTransfer);
 
             if (isset(static::$sellableItemsCache[$cacheKey])) {
                 continue;
@@ -125,19 +126,17 @@ class SellableItemsReader implements SellableItemsReaderInterface
         SellableItemsRequestTransfer $sellableItemsRequestTransfer,
         SellableItemsResponseTransfer $fetchedSellableItemsResponseTransfer
     ): SellableItemsResponseTransfer {
-        $mergedSellableItemsResponseTransfer = new SellableItemsResponseTransfer();
-        $storeIdentifier = $sellableItemsRequestTransfer->getStoreOrFail()->getNameOrFail();
+        if (!$this->availabilityCartConnectorConfig->isSellableItemsCacheEnabled()) {
+            return $fetchedSellableItemsResponseTransfer;
+        }
 
+        $mergedSellableItemsResponseTransfer = new SellableItemsResponseTransfer();
         $sellableItemResponsesIndexedByEntityIdentifier = $this->getSellableItemResponsesIndexedByEntityIdentifier(
             $fetchedSellableItemsResponseTransfer,
         );
 
         foreach ($sellableItemsRequestTransfer->getSellableItemRequests() as $sellableItemRequestTransfer) {
-            $cacheKey = $this->generateCacheKey(
-                $sellableItemRequestTransfer->getSkuOrFail(),
-                $storeIdentifier,
-                $sellableItemRequestTransfer->getQuantityOrFail(),
-            );
+            $cacheKey = $this->availabilityCartConnectorConfig->generateSellableItemsCacheKey($sellableItemRequestTransfer);
 
             if (isset(static::$sellableItemsCache[$cacheKey])) {
                 $mergedSellableItemsResponseTransfer->addSellableItemResponse(static::$sellableItemsCache[$cacheKey]);
