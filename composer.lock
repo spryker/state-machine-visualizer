@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "40d0840a16b79b6b3d7adad930ee20f3",
+    "content-hash": "210801cf4b159e87270cd8e990b46a6e",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
