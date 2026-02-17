@@ -49,7 +49,6 @@ use Spryker\Shared\PublishAndSynchronizeHealthCheck\PublishAndSynchronizeHealthC
 use Spryker\Shared\PublishAndSynchronizeHealthCheckSearch\PublishAndSynchronizeHealthCheckSearchConfig;
 use Spryker\Shared\PublishAndSynchronizeHealthCheckStorage\PublishAndSynchronizeHealthCheckStorageConfig;
 use Spryker\Shared\Publisher\PublisherConfig;
-use Spryker\Shared\RabbitMq\RabbitMqEnv;
 use Spryker\Shared\SalesReturnSearch\SalesReturnSearchConfig;
 use Spryker\Shared\SearchHttp\SearchHttpConfig;
 use Spryker\Shared\ServicePointSearch\ServicePointSearchConfig;
@@ -65,27 +64,6 @@ use SprykerFeature\Shared\SelfServicePortal\SelfServicePortalConfig;
 
 class SymfonyMessengerConfig extends SprykerSymfonyMessengerConfig
 {
-    public function getQueueMessengerDSN(): ?string
-    {
-        $connection = $this->get(RabbitMqEnv::RABBITMQ_CONNECTIONS);
-        foreach ($connection as $connectionConfig) {
-            if ($connectionConfig[RabbitMqEnv::RABBITMQ_DEFAULT_CONNECTION] !== true) {
-                continue;
-            }
-
-            return sprintf(
-                'amqp://%s:%s@%s:%s/%s',
-                $connectionConfig[RabbitMqEnv::RABBITMQ_USERNAME],
-                $connectionConfig[RabbitMqEnv::RABBITMQ_PASSWORD],
-                $connectionConfig[RabbitMqEnv::RABBITMQ_HOST],
-                $connectionConfig[RabbitMqEnv::RABBITMQ_PORT],
-                $connectionConfig[RabbitMqEnv::RABBITMQ_VIRTUAL_HOST],
-            );
-        }
-
-        return null;
-    }
-
     /**
      * @return array<mixed>
      */
