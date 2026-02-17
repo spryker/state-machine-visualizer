@@ -37,4 +37,4 @@ $config[SecurityBlockerStorefrontCustomerConstants::CUSTOMER_BLOCKING_NUMBER_OF_
 $config[SecurityBlockerBackofficeConstants::BACKOFFICE_USER_BLOCKING_NUMBER_OF_ATTEMPTS] = 1000;
 $config[SecurityBlockerMerchantPortalConstants::MERCHANT_PORTAL_USER_BLOCKING_NUMBER_OF_ATTEMPTS] = 1000;
 $config[AgentSecurityBlockerMerchantPortalConstants::AGENT_MERCHANT_PORTAL_BLOCKING_NUMBER_OF_ATTEMPTS] = 1000;
-$config[QueueConstants::QUEUE_WORKER_MAX_THRESHOLD_SECONDS] = 1;
+$config[QueueConstants::QUEUE_WORKER_MAX_THRESHOLD_SECONDS] = 1.5;
