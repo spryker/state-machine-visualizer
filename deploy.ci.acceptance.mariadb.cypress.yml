@@ -27,8 +27,8 @@ image:
         version: 20
         npm: 10
 composer:
-    mode: ''
-    autoload: ''
+    mode: '--quiet'
+    autoload: '-a'
 
 regions:
     EU:
@@ -154,14 +154,6 @@ docker:
         native:
             platforms:
                 - linux
-
-        docker-sync:
-            platforms:
-                - windows
-
-        mutagen:
-            platforms:
-                - macos
 
     compose:
         yamls:

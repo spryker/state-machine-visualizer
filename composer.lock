@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "210801cf4b159e87270cd8e990b46a6e",
+    "content-hash": "40d0840a16b79b6b3d7adad930ee20f3",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -23655,18 +23655,19 @@
         },
         {
             "name": "spryker/cypress-tests",
-            "version": "dev-bugfix/cc-37044/master-fix-queue-timeout",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "b231ee1bdb1776d8acdbad197a71387eee988a9e"
+                "reference": "05d6fd2248eb2c5223cd3eb3b4748746cce02f4d"
             },
+            "default-branch": true,
             "type": "spryker-test",
             "license": [
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-02-18T19:43:40+00:00"
+            "time": "2026-02-19T10:05:03+00:00"
         },
         {
             "name": "spryker/development-core",
