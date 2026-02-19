@@ -33,6 +33,22 @@ class AiFoundationBusinessTester extends Actor
     use _generated\AiFoundationBusinessTesterActions;
 
     /**
-     * Define custom actions here
+     * Creates a test state machine process and state for AI Workflow testing.
+     *
+     * @return int The ID of the created state machine item state
      */
+    public function haveAiWorkflowStateMachineState(): int
+    {
+        $stateMachineProcessEntity = $this->haveStateMachineProcess([
+            'stateMachineName' => 'AiWorkflow',
+            'processName' => sprintf('TestProcess_%s', uniqid()),
+        ]);
+
+        $stateMachineItemStateTransfer = $this->haveStateMachineItemState([
+            'name' => sprintf('test_state_%s', uniqid()),
+            'fkStateMachineProcess' => $stateMachineProcessEntity->getIdStateMachineProcess(),
+        ]);
+
+        return (int)$stateMachineItemStateTransfer->getIdStateMachineItemState();
+    }
 }

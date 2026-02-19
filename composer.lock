@@ -1669,16 +1669,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.369.35",
+            "version": "3.369.37",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "0f3e296342fe965271b5dd0bded4a18bdab8aba5"
+                "reference": "bc599ce989b101ee630d5e1a1aeda387632df47b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/0f3e296342fe965271b5dd0bded4a18bdab8aba5",
-                "reference": "0f3e296342fe965271b5dd0bded4a18bdab8aba5",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/bc599ce989b101ee630d5e1a1aeda387632df47b",
+                "reference": "bc599ce989b101ee630d5e1a1aeda387632df47b",
                 "shasum": ""
             },
             "require": {
@@ -1760,9 +1760,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.369.35"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.369.37"
             },
-            "time": "2026-02-16T19:15:41+00:00"
+            "time": "2026-02-18T19:16:34+00:00"
         },
         {
             "name": "brick/math",
@@ -7035,16 +7035,16 @@
         },
         {
             "name": "neuron-core/neuron-ai",
-            "version": "2.12.5",
+            "version": "2.12.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/neuron-core/neuron-ai.git",
-                "reference": "40629a3c7412b3989ee76a525feb7e212272192c"
+                "reference": "1b4a7337dee0a1cab7b8994eb587bf768faab140"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/40629a3c7412b3989ee76a525feb7e212272192c",
-                "reference": "40629a3c7412b3989ee76a525feb7e212272192c",
+                "url": "https://api.github.com/repos/neuron-core/neuron-ai/zipball/1b4a7337dee0a1cab7b8994eb587bf768faab140",
+                "reference": "1b4a7337dee0a1cab7b8994eb587bf768faab140",
                 "shasum": ""
             },
             "require": {
@@ -7091,7 +7091,7 @@
             "description": "The PHP Agentic Framework.",
             "support": {
                 "issues": "https://github.com/neuron-core/neuron-ai/issues",
-                "source": "https://github.com/neuron-core/neuron-ai/tree/2.12.5"
+                "source": "https://github.com/neuron-core/neuron-ai/tree/2.12.6"
             },
             "funding": [
                 {
@@ -7099,7 +7099,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-15T10:01:42+00:00"
+            "time": "2026-02-18T16:33:06+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -9848,16 +9848,16 @@
         },
         {
             "name": "spryker-eco/algolia",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-eco/algolia.git",
-                "reference": "b27e8145de4908412e18aa054e926b800794d943"
+                "reference": "de82e2637af81db08e34bc31d6a69dff65eb01f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-eco/algolia/zipball/b27e8145de4908412e18aa054e926b800794d943",
-                "reference": "b27e8145de4908412e18aa054e926b800794d943",
+                "url": "https://api.github.com/repos/spryker-eco/algolia/zipball/de82e2637af81db08e34bc31d6a69dff65eb01f6",
+                "reference": "de82e2637af81db08e34bc31d6a69dff65eb01f6",
                 "shasum": ""
             },
             "require": {
@@ -9917,9 +9917,9 @@
             "description": "Algolia module",
             "support": {
                 "issues": "https://github.com/spryker-eco/algolia/issues",
-                "source": "https://github.com/spryker-eco/algolia/tree/1.0.0"
+                "source": "https://github.com/spryker-eco/algolia/tree/1.0.1"
             },
-            "time": "2026-02-15T17:07:44+00:00"
+            "time": "2026-02-18T12:55:25+00:00"
         },
         {
             "name": "spryker-eco/loggly",
@@ -10108,22 +10108,22 @@
         },
         {
             "name": "spryker-sdk/utils",
-            "version": "0.2.4",
+            "version": "0.2.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/utils.git",
-                "reference": "f767c7918ee8232736e17935f4ff67bfa72349f9"
+                "reference": "cf6d696376c7acbcfe1d71c6259fcb9692d02742"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/utils/zipball/f767c7918ee8232736e17935f4ff67bfa72349f9",
-                "reference": "f767c7918ee8232736e17935f4ff67bfa72349f9",
+                "url": "https://api.github.com/repos/spryker-sdk/utils/zipball/cf6d696376c7acbcfe1d71c6259fcb9692d02742",
+                "reference": "cf6d696376c7acbcfe1d71c6259fcb9692d02742",
                 "shasum": ""
             },
             "require": {
                 "composer/semver": "^3.4",
                 "ext-mbstring": "*",
-                "php": ">=8.1",
+                "php": ">=8.3",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
                 "symfony/filesystem": "^6.0.0",
                 "symfony/finder": "^6.0.0",
@@ -10132,7 +10132,7 @@
             "require-dev": {
                 "ext-zip": "*",
                 "phpstan/phpstan": "^1.0.0",
-                "phpunit/phpunit": "^9.5.0",
+                "phpunit/phpunit": "^12.1.0",
                 "spryker/code-sniffer": "^0.17.20"
             },
             "type": "library",
@@ -10148,9 +10148,9 @@
             "description": "Spryker SDK Utils Module",
             "support": {
                 "issues": "https://github.com/spryker-sdk/utils/issues",
-                "source": "https://github.com/spryker-sdk/utils/tree/0.2.4"
+                "source": "https://github.com/spryker-sdk/utils/tree/0.2.5"
             },
-            "time": "2024-09-20T10:06:39+00:00"
+            "time": "2026-02-18T08:57:44+00:00"
         },
         {
             "name": "spryker/checksum-generator",
@@ -10252,26 +10252,26 @@
         },
         {
             "name": "spryker/decimal-object",
-            "version": "1.0.2",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/decimal-object.git",
-                "reference": "782d76da687c5f54d2f235bdb6efe0fa1377d090"
+                "reference": "51a8704ed71da7ae78efcd553acea466d9742fbd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/decimal-object/zipball/782d76da687c5f54d2f235bdb6efe0fa1377d090",
-                "reference": "782d76da687c5f54d2f235bdb6efe0fa1377d090",
+                "url": "https://api.github.com/repos/spryker/decimal-object/zipball/51a8704ed71da7ae78efcd553acea466d9742fbd",
+                "reference": "51a8704ed71da7ae78efcd553acea466d9742fbd",
                 "shasum": ""
             },
             "require": {
                 "ext-bcmath": "*",
                 "ext-json": "*",
-                "php": ">=7.2"
+                "php": ">=8.3"
             },
             "require-dev": {
-                "phpstan/phpstan": "^0.12",
-                "phpunit/phpunit": "^8.0.0 || ^9.0.0",
+                "phpstan/phpstan": "^1.0.0",
+                "phpunit/phpunit": "^12.1.0",
                 "spryker/code-sniffer": "@stable"
             },
             "type": "library",
@@ -10298,9 +10298,9 @@
             "description": "PHP decimal handling as value object",
             "support": {
                 "issues": "https://github.com/spryker/decimal-object/issues",
-                "source": "https://github.com/spryker/decimal-object/tree/1.0.2"
+                "source": "https://github.com/spryker/decimal-object/tree/1.2.0"
             },
-            "time": "2021-07-30T15:32:04+00:00"
+            "time": "2026-02-18T09:02:11+00:00"
         },
         {
             "name": "spryker/event-behavior",
@@ -10308,12 +10308,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/event-behavior.git",
-                "reference": "dcfa538e25ee25d3c49995510badb8be6e0c72b5"
+                "reference": "14d5e9adc12fe7d079d11ffeed48d3bd683d9bd3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/event-behavior/zipball/dcfa538e25ee25d3c49995510badb8be6e0c72b5",
-                "reference": "dcfa538e25ee25d3c49995510badb8be6e0c72b5",
+                "url": "https://api.github.com/repos/spryker/event-behavior/zipball/14d5e9adc12fe7d079d11ffeed48d3bd683d9bd3",
+                "reference": "14d5e9adc12fe7d079d11ffeed48d3bd683d9bd3",
                 "shasum": ""
             },
             "require": {
@@ -10330,7 +10330,7 @@
             },
             "require-dev": {
                 "codeception/module-asserts": "^3.0.0",
-                "phpunit/phpunit": "^9.0.0",
+                "phpunit/phpunit": "^12.1.0",
                 "spryker/application": "*",
                 "spryker/code-sniffer": "^0.17.1",
                 "spryker/config": "^3.5.0",
@@ -10376,7 +10376,7 @@
             "support": {
                 "source": "https://github.com/spryker/event-behavior"
             },
-            "time": "2025-10-02T10:50:03+00:00"
+            "time": "2026-02-18T13:06:53+00:00"
         },
         {
             "name": "spryker/install",
@@ -17938,16 +17938,16 @@
         },
         {
             "name": "webmozart/assert",
-            "version": "2.1.4",
+            "version": "2.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webmozarts/assert.git",
-                "reference": "b39f1870fc7c3e9e4a26106df5053354b9260a33"
+                "reference": "79155f94852fa27e2f73b459f6503f5e87e2c188"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webmozarts/assert/zipball/b39f1870fc7c3e9e4a26106df5053354b9260a33",
-                "reference": "b39f1870fc7c3e9e4a26106df5053354b9260a33",
+                "url": "https://api.github.com/repos/webmozarts/assert/zipball/79155f94852fa27e2f73b459f6503f5e87e2c188",
+                "reference": "79155f94852fa27e2f73b459f6503f5e87e2c188",
                 "shasum": ""
             },
             "require": {
@@ -17994,9 +17994,9 @@
             ],
             "support": {
                 "issues": "https://github.com/webmozarts/assert/issues",
-                "source": "https://github.com/webmozarts/assert/tree/2.1.4"
+                "source": "https://github.com/webmozarts/assert/tree/2.1.5"
             },
-            "time": "2026-02-17T12:17:51+00:00"
+            "time": "2026-02-18T14:09:36+00:00"
         },
         {
             "name": "webmozart/glob",
@@ -18422,16 +18422,16 @@
         },
         {
             "name": "codeception/lib-innerbrowser",
-            "version": "4.0.8",
+            "version": "4.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Codeception/lib-innerbrowser.git",
-                "reference": "ea25ea6745941781861eb4509d134c97685fc833"
+                "reference": "8af7f8402f976b32f67a83dfd4e31f8f5b1f7db3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Codeception/lib-innerbrowser/zipball/ea25ea6745941781861eb4509d134c97685fc833",
-                "reference": "ea25ea6745941781861eb4509d134c97685fc833",
+                "url": "https://api.github.com/repos/Codeception/lib-innerbrowser/zipball/8af7f8402f976b32f67a83dfd4e31f8f5b1f7db3",
+                "reference": "8af7f8402f976b32f67a83dfd4e31f8f5b1f7db3",
                 "shasum": ""
             },
             "require": {
@@ -18441,7 +18441,7 @@
                 "ext-json": "*",
                 "ext-mbstring": "*",
                 "php": "^8.1",
-                "phpunit/phpunit": "^10.0 || ^11.0 || ^12.0",
+                "phpunit/phpunit": "^10.0 || ^11.0 || ^12.0 || ^13.0",
                 "symfony/browser-kit": "^4.4.24 || ^5.4 || ^6.0 || ^7.0 || ^8.0",
                 "symfony/dom-crawler": "^4.4.30 || ^5.4 || ^6.0 || ^7.0 || ^8.0"
             },
@@ -18475,9 +18475,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Codeception/lib-innerbrowser/issues",
-                "source": "https://github.com/Codeception/lib-innerbrowser/tree/4.0.8"
+                "source": "https://github.com/Codeception/lib-innerbrowser/tree/4.1.0"
             },
-            "time": "2025-12-15T13:07:50+00:00"
+            "time": "2026-02-07T10:09:13+00:00"
         },
         {
             "name": "codeception/lib-web",
@@ -18957,16 +18957,16 @@
         },
         {
             "name": "codeception/module-webdriver",
-            "version": "4.0.4",
+            "version": "4.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Codeception/module-webdriver.git",
-                "reference": "4a87a8a5eb0f07d421fc8b6bb0decd7b20948c04"
+                "reference": "af40affda67d631ba58fd68361db9eacaa2828f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Codeception/module-webdriver/zipball/4a87a8a5eb0f07d421fc8b6bb0decd7b20948c04",
-                "reference": "4a87a8a5eb0f07d421fc8b6bb0decd7b20948c04",
+                "url": "https://api.github.com/repos/Codeception/module-webdriver/zipball/af40affda67d631ba58fd68361db9eacaa2828f5",
+                "reference": "af40affda67d631ba58fd68361db9eacaa2828f5",
                 "shasum": ""
             },
             "require": {
@@ -18977,7 +18977,7 @@
                 "ext-mbstring": "*",
                 "php": "^8.1",
                 "php-webdriver/webdriver": "^1.14.0",
-                "phpunit/phpunit": "^10.0 || ^11.0 || ^12.0"
+                "phpunit/phpunit": "^10.0 || ^11.0 || ^12.0 || ^13.0"
             },
             "suggest": {
                 "codeception/phpbuiltinserver": "Start and stop PHP built-in web server for your tests"
@@ -19012,9 +19012,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Codeception/module-webdriver/issues",
-                "source": "https://github.com/Codeception/module-webdriver/tree/4.0.4"
+                "source": "https://github.com/Codeception/module-webdriver/tree/4.0.5"
             },
-            "time": "2025-11-28T06:40:36+00:00"
+            "time": "2026-02-18T06:28:45+00:00"
         },
         {
             "name": "codeception/stub",
@@ -21048,16 +21048,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "11.5.53",
+            "version": "11.5.55",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "a997a653a82845f1240d73ee73a8a4e97e4b0607"
+                "reference": "adc7262fccc12de2b30f12a8aa0b33775d814f00"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/a997a653a82845f1240d73ee73a8a4e97e4b0607",
-                "reference": "a997a653a82845f1240d73ee73a8a4e97e4b0607",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/adc7262fccc12de2b30f12a8aa0b33775d814f00",
+                "reference": "adc7262fccc12de2b30f12a8aa0b33775d814f00",
                 "shasum": ""
             },
             "require": {
@@ -21130,7 +21130,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
                 "security": "https://github.com/sebastianbergmann/phpunit/security/policy",
-                "source": "https://github.com/sebastianbergmann/phpunit/tree/11.5.53"
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/11.5.55"
             },
             "funding": [
                 {
@@ -21154,7 +21154,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-02-10T12:28:25+00:00"
+            "time": "2026-02-18T12:37:06+00:00"
         },
         {
             "name": "psy/psysh",
