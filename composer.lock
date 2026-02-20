@@ -10036,12 +10036,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/evaluator.git",
-                "reference": "60af5d08af48ef167b631eba10a97f1bb951e503"
+                "reference": "534ad4bc2ef18ee7aa387b8be60b281c025b9c87"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/evaluator/zipball/60af5d08af48ef167b631eba10a97f1bb951e503",
-                "reference": "60af5d08af48ef167b631eba10a97f1bb951e503",
+                "url": "https://api.github.com/repos/spryker-sdk/evaluator/zipball/534ad4bc2ef18ee7aa387b8be60b281c025b9c87",
+                "reference": "534ad4bc2ef18ee7aa387b8be60b281c025b9c87",
                 "shasum": ""
             },
             "require": {
@@ -10075,7 +10075,7 @@
                 "symfony/polyfill-php72": "*"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.10",
+                "phpstan/phpstan": "^2.1.0",
                 "phpunit/phpunit": "^12.1.0",
                 "spryker/code-sniffer": "^0.17.18"
             },
@@ -10104,7 +10104,7 @@
                 "issues": "https://github.com/spryker-sdk/evaluator/issues",
                 "source": "https://github.com/spryker-sdk/evaluator/tree/master"
             },
-            "time": "2026-02-12T14:33:23+00:00"
+            "time": "2026-02-20T11:01:42+00:00"
         },
         {
             "name": "spryker-sdk/utils",
@@ -10252,16 +10252,16 @@
         },
         {
             "name": "spryker/decimal-object",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/decimal-object.git",
-                "reference": "51a8704ed71da7ae78efcd553acea466d9742fbd"
+                "reference": "b0e7245379eab01d6b10645a6549d8664b24e8be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/decimal-object/zipball/51a8704ed71da7ae78efcd553acea466d9742fbd",
-                "reference": "51a8704ed71da7ae78efcd553acea466d9742fbd",
+                "url": "https://api.github.com/repos/spryker/decimal-object/zipball/b0e7245379eab01d6b10645a6549d8664b24e8be",
+                "reference": "b0e7245379eab01d6b10645a6549d8664b24e8be",
                 "shasum": ""
             },
             "require": {
@@ -10270,7 +10270,7 @@
                 "php": ">=8.3"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.0.0",
+                "phpstan/phpstan": "^2.1.0",
                 "phpunit/phpunit": "^12.1.0",
                 "spryker/code-sniffer": "@stable"
             },
@@ -10298,9 +10298,9 @@
             "description": "PHP decimal handling as value object",
             "support": {
                 "issues": "https://github.com/spryker/decimal-object/issues",
-                "source": "https://github.com/spryker/decimal-object/tree/1.2.0"
+                "source": "https://github.com/spryker/decimal-object/tree/1.2.1"
             },
-            "time": "2026-02-18T09:02:11+00:00"
+            "time": "2026-02-20T11:25:14+00:00"
         },
         {
             "name": "spryker/event-behavior",
@@ -23443,7 +23443,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker-sdk/spryker-ci.git",
-                "reference": "37f86fd0e93a1e3b2f44f4b8d44149ef4ea0e8b6"
+                "reference": "425f275f26cafd52c1c1a6e215bd6617228178ca"
             },
             "require": {
                 "php": ">=8.1",
@@ -23459,7 +23459,7 @@
                 "codeception/codeception": "^5.0",
                 "codeception/module-asserts": "^3.0",
                 "codeception/module-symfony": "^3.7",
-                "phpstan/phpstan": "^1.0",
+                "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^10.0",
                 "squizlabs/php_codesniffer": "^3.7"
             },
@@ -23513,7 +23513,7 @@
                 "MIT"
             ],
             "description": "Spryker CI tool for running code quality checks on changed modules",
-            "time": "2026-02-11T13:56:11+00:00"
+            "time": "2026-02-20T10:52:44+00:00"
         },
         {
             "name": "spryker/architecture-sniffer",
@@ -23675,7 +23675,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/development-core.git",
-                "reference": "9b29a999fc45ae2d689aebf3570763a6ef513d7a"
+                "reference": "db365f62203b0773e48511671a669a36ee9e5882"
             },
             "require": {
                 "composer/semver": "^1.0.0 || ^2.0.0 || ^3.0.0",
@@ -23729,7 +23729,7 @@
                     "phpcbf -p --standard=vendor/spryker/code-sniffer/Spryker/ruleset.xml src/ tests/"
                 ],
                 "stan-setup": [
-                    "cp composer.json composer.backup && composer require --dev phpstan/phpstan:^1.0.0 && mv composer.backup composer.json"
+                    "cp composer.json composer.backup && composer require --dev phpstan/phpstan:^2.1.0 && mv composer.backup composer.json"
                 ],
                 "stan": [
                     "./vendor/bin/phpstan analyse"
@@ -23739,7 +23739,7 @@
                 "proprietary"
             ],
             "description": "DevelopmentCore module",
-            "time": "2026-02-17T11:24:06+00:00"
+            "time": "2026-02-20T11:24:49+00:00"
         },
         {
             "name": "spryker/docker-chromedriver",
