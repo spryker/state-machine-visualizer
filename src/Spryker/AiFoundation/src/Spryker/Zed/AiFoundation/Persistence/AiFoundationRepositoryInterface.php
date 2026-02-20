@@ -7,6 +7,8 @@
 
 namespace Spryker\Zed\AiFoundation\Persistence;
 
+use Generated\Shared\Transfer\AiWorkflowItemCollectionTransfer;
+use Generated\Shared\Transfer\AiWorkflowItemCriteriaTransfer;
 use Generated\Shared\Transfer\ConversationHistoryCollectionTransfer;
 use Generated\Shared\Transfer\ConversationHistoryCriteriaTransfer;
 
@@ -20,4 +22,13 @@ interface AiFoundationRepositoryInterface
     public function getConversationHistoryCollection(
         ConversationHistoryCriteriaTransfer $conversationHistoryCriteriaTransfer
     ): ConversationHistoryCollectionTransfer;
+
+    /**
+     * @param \Generated\Shared\Transfer\AiWorkflowItemCriteriaTransfer $aiWorkflowItemCriteriaTransfer
+     *
+     * @return \Generated\Shared\Transfer\AiWorkflowItemCollectionTransfer
+     */
+    public function getAiWorkflowItemCollection(
+        AiWorkflowItemCriteriaTransfer $aiWorkflowItemCriteriaTransfer
+    ): AiWorkflowItemCollectionTransfer;
 }

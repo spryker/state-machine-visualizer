@@ -180,8 +180,7 @@
             "Orm\\": "src/Orm/",
             "SprykerConfig\\": "src/SprykerConfig/",
             "Propel\\": "src/Spryker/PropelOrm/src/Spryker/Zed/PropelOrm/Business/Polyfill/",
-            "SprykerShop\\Configurator\\": "src/SprykerShop/DateTimeConfiguratorPageExample/src/SprykerShop/Configurator/",
-            "SprykerFeature\\Zed\\CustomerRelationManagement\\": "src/SprykerFeature/CustomerRelationManagement/src/SprykerFeature/"
+            "SprykerShop\\Configurator\\": "src/SprykerShop/DateTimeConfiguratorPageExample/src/SprykerShop/Configurator/"
         },
         "psr-0": {
             "Pimple": "src/Spryker/Container/src/Spryker/"
