@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "115885a0aefab6acf3370bf1727b5e7c",
+    "content-hash": "72ffa7d537e93f18e5bf6d987b6a03b8",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -23329,16 +23329,16 @@
         },
         {
             "name": "spryker-sdk/phpstan-spryker",
-            "version": "dev-feature/frw-10644/master-upgraded-phpstan",
+            "version": "0.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/phpstan-spryker.git",
-                "reference": "f3915be0383086f034a664f1858fd91e5dc0d650"
+                "reference": "29aeb5d199d418752c80c5fe2c3ef2c86f54935b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-sdk/phpstan-spryker/zipball/f3915be0383086f034a664f1858fd91e5dc0d650",
-                "reference": "f3915be0383086f034a664f1858fd91e5dc0d650",
+                "url": "https://api.github.com/repos/spryker-sdk/phpstan-spryker/zipball/29aeb5d199d418752c80c5fe2c3ef2c86f54935b",
+                "reference": "29aeb5d199d418752c80c5fe2c3ef2c86f54935b",
                 "shasum": ""
             },
             "require": {
@@ -23390,7 +23390,7 @@
                 "issues": "https://github.com/spryker-sdk/phpstan-spryker/issues",
                 "source": "https://github.com/spryker-sdk/phpstan-spryker"
             },
-            "time": "2026-02-17T16:39:33+00:00"
+            "time": "2026-02-20T10:53:28+00:00"
         },
         {
             "name": "spryker-sdk/spryk",
@@ -24351,7 +24351,6 @@
         "spryker-sdk/composer-constrainer": 20,
         "spryker-sdk/evaluator": 20,
         "spryker-sdk/load-testing": 20,
-        "spryker-sdk/phpstan-spryker": 20,
         "spryker-sdk/spryk": 20,
         "spryker-sdk/spryker-ci": 20,
         "spryker/architecture-sniffer": 20,

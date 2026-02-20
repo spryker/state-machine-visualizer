@@ -142,7 +142,7 @@
         "spryker-sdk/codeception-phantoman": "dev-master",
         "fakerphp/faker": "^1.16.0",
         "filp/whoops": "^2.7",
-        "spryker-sdk/phpstan-spryker": "dev-feature/frw-10644/master-upgraded-phpstan",
+        "spryker-sdk/phpstan-spryker": "^0.5.1",
         "spryker-sdk/composer-constrainer": "dev-master",
         "spryker-sdk/spryk": "dev-master as 0.7.1",
         "codeception/phpunit-wrapper": "^9.0.0",
