@@ -89,6 +89,7 @@ use Spryker\Zed\PriceProductOfferDataImport\Communication\Plugin\PriceProductOff
 use Spryker\Zed\PriceProductScheduleDataImport\Communication\Plugin\PriceProductScheduleDataImportPlugin;
 use Spryker\Zed\ProductAlternativeDataImport\Communication\Plugin\ProductAlternativeDataImportPlugin;
 use Spryker\Zed\ProductApprovalDataImport\Communication\Plugin\DataImport\ProductAbstractApprovalStatusDataImportPlugin;
+use Spryker\Zed\ProductAttachment\Communication\Plugin\DataImport\ProductAttachmentDataImportPlugin;
 use Spryker\Zed\ProductConfigurationDataImport\Communication\Plugin\ProductConfigurationDataImportPlugin;
 use Spryker\Zed\ProductDiscontinuedDataImport\Communication\Plugin\ProductDiscontinuedDataImportPlugin;
 use Spryker\Zed\ProductLabelDataImport\Communication\Plugin\ProductLabelDataImportPlugin;
@@ -464,6 +465,7 @@ class DataImportDependencyProvider extends SprykerDataImportDependencyProvider
             new ProductToProductClassDataImportPlugin(),
             new MerchantCombinedProductDataImportPlugin(),
             new MerchantCombinedProductOfferDataImportPlugin(),
+            new ProductAttachmentDataImportPlugin(),
         ];
     }
 
