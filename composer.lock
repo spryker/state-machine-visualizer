@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "40d0840a16b79b6b3d7adad930ee20f3",
+    "content-hash": "50ece27ad93c4be587ca45906c3b432a",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10308,12 +10308,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/event-behavior.git",
-                "reference": "6e2513867b7a3959ba7fac1459fc873f051bd75e"
+                "reference": "a1048daa32e8bf4b50d0afc8d04861b77c13a13b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/event-behavior/zipball/6e2513867b7a3959ba7fac1459fc873f051bd75e",
-                "reference": "6e2513867b7a3959ba7fac1459fc873f051bd75e",
+                "url": "https://api.github.com/repos/spryker/event-behavior/zipball/a1048daa32e8bf4b50d0afc8d04861b77c13a13b",
+                "reference": "a1048daa32e8bf4b50d0afc8d04861b77c13a13b",
                 "shasum": ""
             },
             "require": {
@@ -10322,7 +10322,7 @@
                 "spryker/event-dispatcher-extension": "^1.0.0",
                 "spryker/kernel": "^3.72.0",
                 "spryker/laminas": "^1.0.0",
-                "spryker/propel": "^3.45.0",
+                "spryker/propel": "^3.47.0",
                 "spryker/propel-orm": "^1.16.0",
                 "spryker/symfony": "^3.1.0",
                 "spryker/transfer": "^3.39.0",
@@ -10376,7 +10376,7 @@
             "support": {
                 "source": "https://github.com/spryker/event-behavior"
             },
-            "time": "2026-02-20T13:11:57+00:00"
+            "time": "2026-02-23T07:41:19+00:00"
         },
         {
             "name": "spryker/install",
@@ -24336,8 +24336,8 @@
         {
             "package": "spryker/event-behavior",
             "version": "9999999-dev",
-            "alias": "1.32.0",
-            "alias_normalized": "1.32.0.0"
+            "alias": "1.34.0",
+            "alias_normalized": "1.34.0.0"
         },
         {
             "package": "spryker/rabbit-mq",
