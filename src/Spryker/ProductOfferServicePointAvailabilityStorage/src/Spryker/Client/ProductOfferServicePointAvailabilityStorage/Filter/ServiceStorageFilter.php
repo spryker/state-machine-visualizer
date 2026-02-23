@@ -13,7 +13,7 @@ class ServiceStorageFilter implements ServiceStorageFilterInterface
 {
     /**
      * @param \ArrayObject<array-key, \Generated\Shared\Transfer\ServiceStorageTransfer> $serviceStorageTransfers
-     * @param list<string> $servicePointUuids
+     * @param array<string> $servicePointUuids
      *
      * @return list<\Generated\Shared\Transfer\ServiceStorageTransfer>
      */

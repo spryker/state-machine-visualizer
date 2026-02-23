@@ -41,7 +41,7 @@ interface RestErrorMessageCreatorInterface
     public function createCustomerDataMissingErrorMessage(): RestErrorMessageTransfer;
 
     /**
-     * @param list<string> $itemGroupKeys
+     * @param array<string> $itemGroupKeys
      *
      * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
      */

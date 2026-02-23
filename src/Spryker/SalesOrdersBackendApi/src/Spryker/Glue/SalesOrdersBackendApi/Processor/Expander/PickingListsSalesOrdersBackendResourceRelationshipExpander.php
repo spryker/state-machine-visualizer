@@ -36,7 +36,7 @@ class PickingListsSalesOrdersBackendResourceRelationshipExpander implements Pick
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
      *
      * @return void
@@ -58,7 +58,7 @@ class PickingListsSalesOrdersBackendResourceRelationshipExpander implements Pick
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
      * @return list<string>
      */
@@ -75,7 +75,7 @@ class PickingListsSalesOrdersBackendResourceRelationshipExpander implements Pick
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      * @param array<string, \Generated\Shared\Transfer\GlueRelationshipTransfer> $glueRelationshipTransfers
      *
      * @return void

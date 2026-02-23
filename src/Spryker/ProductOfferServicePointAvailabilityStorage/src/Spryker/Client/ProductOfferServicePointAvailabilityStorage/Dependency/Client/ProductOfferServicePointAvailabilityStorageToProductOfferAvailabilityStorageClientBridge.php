@@ -26,7 +26,7 @@ class ProductOfferServicePointAvailabilityStorageToProductOfferAvailabilityStora
      * @param list<string> $productOfferReferences
      * @param string $storeName
      *
-     * @return list<\Generated\Shared\Transfer\ProductOfferAvailabilityStorageTransfer>
+     * @return array<\Generated\Shared\Transfer\ProductOfferAvailabilityStorageTransfer>
      */
     public function getByProductOfferReferences(array $productOfferReferences, string $storeName): array
     {

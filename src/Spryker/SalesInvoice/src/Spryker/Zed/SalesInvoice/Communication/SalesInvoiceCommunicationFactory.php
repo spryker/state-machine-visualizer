@@ -10,7 +10,6 @@ namespace Spryker\Zed\SalesInvoice\Communication;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 
 /**
- * @method \Spryker\Zed\SalesInvoice\Persistence\SalesInvoiceQueryContainerInterface getQueryContainer()
  * @method \Spryker\Zed\SalesInvoice\SalesInvoiceConfig getConfig()
  * @method \Spryker\Zed\SalesInvoice\Persistence\SalesInvoiceEntityManagerInterface getEntityManager()
  * @method \Spryker\Zed\SalesInvoice\Persistence\SalesInvoiceRepositoryInterface getRepository()

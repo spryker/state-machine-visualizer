@@ -13,7 +13,6 @@ use Spryker\Zed\SalesOms\Business\OrderItem\OrderItemExpanderInterface;
 
 /**
  * @method \Spryker\Zed\SalesOms\SalesOmsConfig getConfig()
- * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsEntityManagerInterface getEntityManager()
  * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsRepositoryInterface getRepository()
  */
 class SalesOmsBusinessFactory extends AbstractBusinessFactory

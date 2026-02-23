@@ -10,7 +10,7 @@ namespace Spryker\Glue\UsersBackendApi\Processor\Expander;
 interface UserByWarehouseUserAssignmentResourceRelationshipExpanderInterface
 {
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
      * @return void
      */
@@ -19,7 +19,7 @@ interface UserByWarehouseUserAssignmentResourceRelationshipExpanderInterface
     /**
      * @deprecated Use {@link \Spryker\Glue\UsersBackendApi\Processor\Expander\UserByWarehouseUserAssignmentResourceRelationshipExpanderInterface::addUserRelationships()} instead.
      *
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
      * @return void
      */

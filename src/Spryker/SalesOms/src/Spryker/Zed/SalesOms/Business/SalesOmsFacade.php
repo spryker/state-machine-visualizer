@@ -15,7 +15,6 @@ use Spryker\Zed\Kernel\Business\AbstractFacade;
 /**
  * @method \Spryker\Zed\SalesOms\Business\SalesOmsBusinessFactory getFactory()
  * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsRepositoryInterface getRepository()
- * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsEntityManagerInterface getEntityManager()
  */
 class SalesOmsFacade extends AbstractFacade implements SalesOmsFacadeInterface
 {

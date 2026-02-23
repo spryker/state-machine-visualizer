@@ -18,9 +18,9 @@ interface FilterMessageChannelPluginInterface
      *
      * @api
      *
-     * @param list<string> $messageChannelNames
+     * @param array<string> $messageChannelNames
      *
-     * @return list<string>
+     * @return array<string>
      */
     public function filter(array $messageChannelNames): array;
 }

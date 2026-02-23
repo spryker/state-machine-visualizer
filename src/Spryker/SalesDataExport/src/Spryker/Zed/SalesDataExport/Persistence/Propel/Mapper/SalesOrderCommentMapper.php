@@ -28,9 +28,9 @@ class SalesOrderCommentMapper
 
     /**
      * @param \Propel\Runtime\Collection\Collection<\Orm\Zed\Sales\Persistence\Base\SpySalesOrderComment> $salesOrderCommentEntities
-     * @param array<\Generated\Shared\Transfer\CommentTransfer> $commentTransfers
+     * @param array<array<\Generated\Shared\Transfer\CommentTransfer>> $commentTransfers
      *
-     * @return array<\Generated\Shared\Transfer\CommentTransfer>
+     * @return array<array<\Generated\Shared\Transfer\CommentTransfer>>
      */
     public function mapSalesOrderCommentEntitiesToCommentTransfersByIdSalesOrder(
         Collection $salesOrderCommentEntities,

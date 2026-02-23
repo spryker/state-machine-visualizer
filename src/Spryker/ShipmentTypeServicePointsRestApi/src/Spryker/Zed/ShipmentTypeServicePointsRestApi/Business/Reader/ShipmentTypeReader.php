@@ -39,7 +39,7 @@ class ShipmentTypeReader implements ShipmentTypeReaderInterface
     /**
      * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
      *
-     * @return list<\Generated\Shared\Transfer\ShipmentTypeTransfer>
+     * @return array<\Generated\Shared\Transfer\ShipmentTypeTransfer>
      */
     public function getApplicableShipmentTypeTransfersIndexedByIdShipmentMethod(QuoteTransfer $quoteTransfer): array
     {
@@ -75,7 +75,7 @@ class ShipmentTypeReader implements ShipmentTypeReaderInterface
 
     /**
      * @param array<int, \Generated\Shared\Transfer\ShipmentTypeTransfer> $shipmentTypeTransfersIndexedByIdShipmentMethod
-     * @param list<string> $applicableShipmentTypeKeys
+     * @param array<string> $applicableShipmentTypeKeys
      *
      * @return array<int, \Generated\Shared\Transfer\ShipmentTypeTransfer>
      */

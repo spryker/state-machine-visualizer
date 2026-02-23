@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace SprykerTest\HealthCheck\Communication\Controller;
+namespace SprykerTest\Zed\HealthCheck\Communication\Controller;
 
 use SprykerTest\Zed\HealthCheck\HealthCheckCommunicationTester;
 use SprykerTest\Zed\HealthCheck\PageObject\HealthCheckPage;
@@ -14,6 +14,7 @@ use SprykerTest\Zed\HealthCheck\PageObject\HealthCheckPage;
  * Auto-generated group annotations
  *
  * @group SprykerTest
+ * @group Zed
  * @group HealthCheck
  * @group Communication
  * @group Controller

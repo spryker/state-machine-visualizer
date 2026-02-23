@@ -74,8 +74,12 @@ class ApiControllerEventListener implements ApiControllerEventListenerInterface
             return;
         }
 
-        /** @var array $currentController */
         $currentController = $controllerEvent->getController();
+
+        if (!is_array($currentController)) {
+            return;
+        }
+
         [$controller, $action] = $currentController;
 
         if (!$controller instanceof AbstractApiController) {

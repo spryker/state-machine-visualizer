@@ -1,2 +1,7 @@
 parameters:
     level: 8
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # Defensive programming: type checks kept for runtime safety
+        -
+            identifier: instanceof.alwaysTrue

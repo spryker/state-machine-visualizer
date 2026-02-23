@@ -10,9 +10,9 @@ namespace SprykerShop\Yves\SalesServicePointWidget\Sanitizer;
 interface ItemSanitizerInterface
 {
     /**
-     * @param list<\Generated\Shared\Transfer\ItemTransfer> $itemTransfers
+     * @param array<\Generated\Shared\Transfer\ItemTransfer> $itemTransfers
      *
-     * @return list<\Generated\Shared\Transfer\ItemTransfer>
+     * @return array<\Generated\Shared\Transfer\ItemTransfer>
      */
     public function sanitizeServicePoint(array $itemTransfers): array;
 }

@@ -83,6 +83,7 @@ class ShipmentAssigner implements ShipmentAssignerInterface
     protected function assignShipmentToItems(iterable $itemTransfers, ShipmentTransfer $shipmentTransfer): void
     {
         foreach ($itemTransfers as $itemTransfer) {
+            // @phpstan-ignore function.alreadyNarrowedType (Defensive check for open-source framework safety)
             if (!method_exists($itemTransfer, 'setShipment')) {
                 throw new ItemShipmentSetterNotFoundExpressCheckoutException(sprintf('The method "setShipment" does not exist on %s', get_class($itemTransfer)));
             }

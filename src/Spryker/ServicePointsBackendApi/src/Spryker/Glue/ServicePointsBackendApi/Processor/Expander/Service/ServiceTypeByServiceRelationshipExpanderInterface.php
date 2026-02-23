@@ -12,7 +12,7 @@ use Generated\Shared\Transfer\GlueRequestTransfer;
 interface ServiceTypeByServiceRelationshipExpanderInterface
 {
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
      *
      * @return void

@@ -21,8 +21,6 @@ use Spryker\Zed\ModuleFinder\Business\Package\PackageFinder\PackageFinderInterfa
 
 /**
  * @method \Spryker\Zed\ModuleFinder\ModuleFinderConfig getConfig()
- * @method \Spryker\Zed\ModuleFinder\Persistence\ModuleFinderEntityManagerInterface getEntityManager()
- * @method \Spryker\Zed\ModuleFinder\Persistence\ModuleFinderRepositoryInterface getRepository()
  */
 class ModuleFinderBusinessFactory extends AbstractBusinessFactory
 {

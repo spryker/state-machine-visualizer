@@ -362,12 +362,13 @@ class PhpstanRunner implements PhpstanRunnerInterface
         [$namespace, $module] = explode('.', $module, 2);
 
         $pathToInternalNamespace = $this->config->getPathToInternalNamespace($namespace);
-        if ($namespace !== null && $pathToInternalNamespace === null) {
+
+        if ($pathToInternalNamespace === null) {
             return $this->resolveCommonModulePath([], $module, $namespace, $input);
         }
 
         if ($module === 'all') {
-            if ($pathToInternalNamespace === null) {
+            if ($pathToInternalNamespace === null) { // @phpstan-ignore identical.alwaysFalse
                 throw new RuntimeException('Namespace invalid: ' . $namespace);
             }
 
@@ -552,7 +553,6 @@ class PhpstanRunner implements PhpstanRunnerInterface
      */
     protected function getCoreModules($path)
     {
-        /** @var array<\Symfony\Component\Finder\SplFileInfo> $directories */
         $directories = (new Finder())
             ->directories()
             ->in($path)

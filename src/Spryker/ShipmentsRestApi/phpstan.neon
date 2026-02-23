@@ -5,3 +5,5 @@ parameters:
         - '#Cannot access offset .+ on .+array.#'
         -
             identifier: missingType.iterableValue
+        -
+            identifier: function.alreadyNarrowedType

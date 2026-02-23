@@ -17,9 +17,6 @@ use Spryker\Zed\ProductSetCollector\Persistence\Search\Propel\ProductSetCollecto
 use Spryker\Zed\Search\Business\Model\Elasticsearch\DataMapper\PageMapBuilderInterface;
 use Spryker\Zed\Search\Dependency\Plugin\PageMapInterface;
 
-/**
- * @method \Pyz\Zed\Collector\Communication\CollectorCommunicationFactory getFactory()
- */
 class ProductSetPageMapBuilder implements PageMapInterface
 {
     /**

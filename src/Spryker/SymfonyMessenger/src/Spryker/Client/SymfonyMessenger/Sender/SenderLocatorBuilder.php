@@ -38,16 +38,17 @@ class SenderLocatorBuilder implements SenderLocatorBuilderInterface
     }
 
     /**
-     * @return array<string, array<string>>
+     * @return array<string, list<string>>
      */
     protected function mapMessageToTransport(): array
     {
+        /** @var array<string, list<string>> $map */
         $map = $this->messengerConfig->getMessageToTransportMap();
 
         foreach ($this->messageMapProviderPlugins as $messageMapProviderPlugin) {
             foreach ($messageMapProviderPlugin->getMessageToTransportMap() as $message => $transport) {
                 $transport = is_array($transport) ? $transport : [$transport];
-                $map[$message] = $transport;
+                $map[$message] = array_values($transport);
             }
         }
 
