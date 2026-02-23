@@ -162,7 +162,7 @@ class ShoppingListSessionClientTest extends Unit
 
         $shoppingListClientMock->expects($this->any())
             ->method('getCustomerShoppingListCollection')
-            ->will($this->returnValue($shoppingListCollectionTransfer));
+            ->willReturn($shoppingListCollectionTransfer);
 
         return $shoppingListClientMock;
     }
