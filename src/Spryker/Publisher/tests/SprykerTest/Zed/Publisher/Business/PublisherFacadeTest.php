@@ -98,7 +98,7 @@ class PublisherFacadeTest extends Unit
      */
     protected function getPublisherRegistryPlugins(): array
     {
-        $publisherRegistryPluginMockOne = $this->getMockForAbstractClass(
+        $publisherRegistryPluginMockOne = $this->createMock(
             PublisherPluginInterface::class,
         );
 
@@ -109,7 +109,7 @@ class PublisherFacadeTest extends Unit
                 'TestEvent-2',
             ]);
 
-        $publisherRegistryPluginMockTwo = $this->getMockForAbstractClass(
+        $publisherRegistryPluginMockTwo = $this->createMock(
             PublisherPluginInterface::class,
         );
 
@@ -119,7 +119,7 @@ class PublisherFacadeTest extends Unit
                 'TestEvent-2',
             ]);
 
-        $publisherRegistryPluginMockThree = $this->getMockForAbstractClass(
+        $publisherRegistryPluginMockThree = $this->createMock(
             PublisherPluginInterface::class,
         );
 
