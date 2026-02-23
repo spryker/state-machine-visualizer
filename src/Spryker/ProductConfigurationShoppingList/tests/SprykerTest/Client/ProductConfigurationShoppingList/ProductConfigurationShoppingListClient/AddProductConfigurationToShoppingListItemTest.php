@@ -119,9 +119,7 @@ class AddProductConfigurationToShoppingListItemTest extends Unit
             ->onlyMethods(['getProductConfigurationStorageClient'])
             ->getMock();
 
-        $productConfigurationStorageClient = $this->getMockBuilder(ProductConfigurationShoppingListToProductConfigurationStorageClientInterface::class)
-            ->onlyMethods(['getProductConfigurationInstanceCollection'])
-            ->getMockForAbstractClass();
+        $productConfigurationStorageClient = $this->createMock(ProductConfigurationShoppingListToProductConfigurationStorageClientInterface::class);
 
         $productConfigurationStorageClient
             ->method('getProductConfigurationInstanceCollection')

@@ -13,8 +13,6 @@ use Spryker\Zed\Kernel\Business\AbstractFacade;
 
 /**
  * @method \Spryker\Zed\ModuleFinder\Business\ModuleFinderBusinessFactory getFactory()
- * @method \Spryker\Zed\ModuleFinder\Persistence\ModuleFinderRepositoryInterface getRepository()
- * @method \Spryker\Zed\ModuleFinder\Persistence\ModuleFinderEntityManagerInterface getEntityManager()
  */
 class ModuleFinderFacade extends AbstractFacade implements ModuleFinderFacadeInterface
 {

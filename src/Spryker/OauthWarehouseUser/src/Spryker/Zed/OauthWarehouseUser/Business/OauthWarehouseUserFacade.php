@@ -13,8 +13,6 @@ use Spryker\Zed\Kernel\Business\AbstractFacade;
 
 /**
  * @method \Spryker\Zed\OauthWarehouseUser\Business\OauthWarehouseUserBusinessFactory getFactory()
- * @method \Spryker\Zed\OauthWarehouseUser\Persistence\OauthWarehouseUserRepositoryInterface getRepository()
- * @method \Spryker\Zed\OauthWarehouseUser\Persistence\OauthWarehouseUserEntityManagerInterface getEntityManager()
  */
 class OauthWarehouseUserFacade extends AbstractFacade implements OauthWarehouseUserFacadeInterface
 {

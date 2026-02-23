@@ -17,7 +17,6 @@ use Spryker\Zed\SalesOms\Dependency\Service\SalesOmsToUtilDataReaderServiceInter
 use Spryker\Zed\SalesOms\SalesOmsDependencyProvider;
 
 /**
- * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsQueryContainerInterface getQueryContainer()
  * @method \Spryker\Zed\SalesOms\SalesOmsConfig getConfig()
  * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsRepositoryInterface getRepository()
  * @method \Spryker\Zed\SalesOms\Business\SalesOmsFacadeInterface getFacade()

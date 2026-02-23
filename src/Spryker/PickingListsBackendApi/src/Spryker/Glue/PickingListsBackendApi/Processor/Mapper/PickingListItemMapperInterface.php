@@ -26,7 +26,7 @@ interface PickingListItemMapperInterface
     ): PickingListItemTransfer;
 
     /**
-     * @param list<\Generated\Shared\Transfer\PickingListItemTransfer> $pickingListItemTransfers
+     * @param array<\Generated\Shared\Transfer\PickingListItemTransfer> $pickingListItemTransfers
      * @param \Generated\Shared\Transfer\GlueRelationshipTransfer $glueRelationshipTransfer
      *
      * @return \Generated\Shared\Transfer\GlueRelationshipTransfer

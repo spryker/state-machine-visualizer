@@ -14,7 +14,7 @@ use Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeS
 abstract class AbstractShipmentTypeServicePointValidator implements ShipmentTypeServicePointValidatorInterface
 {
     /**
-     * @var list<\Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface>
+     * @var array<\Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface>
      */
     protected array $shipmentTypeServicePointValidatorRules;
 
@@ -24,7 +24,7 @@ abstract class AbstractShipmentTypeServicePointValidator implements ShipmentType
     protected ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader;
 
     /**
-     * @param list<\Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface> $shipmentTypeServicePointValidatorRules
+     * @param array<\Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface> $shipmentTypeServicePointValidatorRules
      * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
      */
     public function __construct(
@@ -38,7 +38,7 @@ abstract class AbstractShipmentTypeServicePointValidator implements ShipmentType
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
      *
-     * @return list<int>
+     * @return array<int>
      */
     abstract protected function extractShipmentMethodIds(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): array;
 

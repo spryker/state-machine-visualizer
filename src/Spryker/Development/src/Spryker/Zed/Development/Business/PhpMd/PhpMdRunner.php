@@ -155,11 +155,12 @@ class PhpMdRunner
         [$namespace, $module] = explode('.', $module, 2);
 
         $pathToInternalNamespace = $this->config->getPathToInternalNamespace($namespace);
-        if ($namespace !== null && $pathToInternalNamespace === null) {
+
+        if ($pathToInternalNamespace === null) {
             return $this->resolveCommonModulePath($module, $namespace);
         }
 
-        if ($pathToInternalNamespace !== null && is_dir($pathToInternalNamespace . $module)) {
+        if ($pathToInternalNamespace !== null && is_dir($pathToInternalNamespace . $module)) { // @phpstan-ignore notIdentical.alwaysTrue
             return $pathToInternalNamespace . $module . DIRECTORY_SEPARATOR;
         }
 

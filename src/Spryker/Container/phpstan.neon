@@ -9,6 +9,11 @@ parameters:
         - '#Parameter \#1 \$service of method Spryker\\Service\\Container\\Container::factory\(\) expects object, class-string\|object given#'
         -
             identifier: missingType.iterableValue
+        # Defensive programming: type checks kept for runtime safety
+        -
+            identifier: function.alreadyNarrowedType
+        -
+            identifier: trait.unused
 
     excludePaths:
         - '%rootDir%/../../../src/Spryker/Container/src/Spryker/Service/Container/ProxyFactory.php'

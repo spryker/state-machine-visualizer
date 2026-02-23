@@ -12,7 +12,6 @@ use Spryker\Zed\MerchantOmsGui\Dependency\Facade\MerchantOmsGuiToMerchantOmsFaca
 use Spryker\Zed\MerchantOmsGui\MerchantOmsGuiDependencyProvider;
 
 /**
- * @method \Spryker\Zed\MerchantOmsGui\Persistence\MerchantOmsGuiQueryContainerInterface getQueryContainer()
  * @method \Spryker\Zed\MerchantOmsGui\MerchantOmsGuiConfig getConfig()
  */
 class MerchantOmsGuiCommunicationFactory extends AbstractCommunicationFactory

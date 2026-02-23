@@ -150,8 +150,8 @@ class GetCollectionTest extends Unit
         $glossaryStorageClientMock = $this->getMockBuilder(ServicePointsBackendApiToGlossaryStorageClientInterface::class)->getMock();
 
         $glossaryStorageClientMock->method('translateBulk')
-            ->will(
-                $this->returnCallback(function (array $keys, string $localeName) {
+            ->willReturnCallback(
+                function (array $keys, string $localeName) {
                     $translations = [];
 
                     foreach ($keys as $key) {
@@ -159,7 +159,7 @@ class GetCollectionTest extends Unit
                     }
 
                     return $translations;
-                }),
+                },
             );
 
         return $glossaryStorageClientMock;

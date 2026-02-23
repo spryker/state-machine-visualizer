@@ -145,7 +145,7 @@ class ProductOfferServicePointAvailabilityCalculator implements ProductOfferServ
 
     /**
      * @param array<string, list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer>> $productOfferServicePointAvailabilityResponseItemTransfersGroupedByServicePointUuid
-     * @param list<string> $servicePointUuids
+     * @param array<string> $servicePointUuids
      *
      * @return array<string, list<\Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer>>
      */

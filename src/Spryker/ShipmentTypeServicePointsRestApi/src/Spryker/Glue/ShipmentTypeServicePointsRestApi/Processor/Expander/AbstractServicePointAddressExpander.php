@@ -15,7 +15,7 @@ abstract class AbstractServicePointAddressExpander implements ServicePointAddres
 {
     /**
      * @param int $idShipmentMethod
-     * @param list<\Generated\Shared\Transfer\ShipmentTypeStorageTransfer> $applicableShipmentTypeStorageTransfers
+     * @param array<\Generated\Shared\Transfer\ShipmentTypeStorageTransfer> $applicableShipmentTypeStorageTransfers
      *
      * @return bool
      */

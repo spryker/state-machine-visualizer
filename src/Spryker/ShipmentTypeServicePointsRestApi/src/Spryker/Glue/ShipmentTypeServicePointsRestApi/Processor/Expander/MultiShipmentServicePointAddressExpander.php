@@ -83,9 +83,9 @@ class MultiShipmentServicePointAddressExpander extends AbstractServicePointAddre
 
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     * @param list<\Generated\Shared\Transfer\ShipmentTypeStorageTransfer> $applicableShipmentTypeTransfers
+     * @param array<\Generated\Shared\Transfer\ShipmentTypeStorageTransfer> $applicableShipmentTypeTransfers
      *
-     * @return list<\Generated\Shared\Transfer\RestShipmentsTransfer>
+     * @return array<\Generated\Shared\Transfer\RestShipmentsTransfer>
      */
     protected function getRestShipmentsTransfersWithApplicableShipmentMethod(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer,
@@ -123,7 +123,7 @@ class MultiShipmentServicePointAddressExpander extends AbstractServicePointAddre
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
      *
-     * @return array<string, list<string>>
+     * @return array<string, array<string>>
      */
     protected function getItemGroupKeysGroupedByServicePointUuid(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
@@ -138,8 +138,8 @@ class MultiShipmentServicePointAddressExpander extends AbstractServicePointAddre
 
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     * @param list<\Generated\Shared\Transfer\RestShipmentsTransfer> $restShipmentsTransfersWithApplicableShipmentMethod
-     * @param array<string, list<string>> $itemGroupKeysGroupedByServicePointUuid
+     * @param array<\Generated\Shared\Transfer\RestShipmentsTransfer> $restShipmentsTransfersWithApplicableShipmentMethod
+     * @param array<string, array<string>> $itemGroupKeysGroupedByServicePointUuid
      * @param array<string, \Generated\Shared\Transfer\ServicePointStorageTransfer> $servicePointStorageTransfersIndexedByUuid
      *
      * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
@@ -167,8 +167,8 @@ class MultiShipmentServicePointAddressExpander extends AbstractServicePointAddre
     }
 
     /**
-     * @param list<string> $itemGroupKeys
-     * @param array<string, list<string>> $itemGroupKeysGroupedByServicePointUuid
+     * @param array<string> $itemGroupKeys
+     * @param array<string, array<string>> $itemGroupKeysGroupedByServicePointUuid
      *
      * @return string|null
      */

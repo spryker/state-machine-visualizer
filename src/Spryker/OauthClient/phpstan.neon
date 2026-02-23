@@ -1,2 +1,6 @@
 parameters:
     level: 8
+    ignoreErrors:
+        # Defensive programming: instanceof check kept for runtime safety
+        -
+            identifier: instanceof.alwaysTrue

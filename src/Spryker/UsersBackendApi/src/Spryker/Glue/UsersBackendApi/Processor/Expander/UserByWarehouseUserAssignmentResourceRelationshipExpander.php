@@ -35,7 +35,7 @@ class UserByWarehouseUserAssignmentResourceRelationshipExpander implements UserB
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
      * @return void
      */
@@ -55,7 +55,7 @@ class UserByWarehouseUserAssignmentResourceRelationshipExpander implements UserB
     /**
      * @deprecated Use {@link \Spryker\Glue\UsersBackendApi\Processor\Expander\UserByWarehouseUserAssignmentResourceRelationshipExpander::addUserRelationships()} instead.
      *
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
      * @return void
      */
@@ -73,7 +73,7 @@ class UserByWarehouseUserAssignmentResourceRelationshipExpander implements UserB
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $warehouseUserAssignmentsResources
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $warehouseUserAssignmentsResources
      *
      * @return list<string>
      */
@@ -92,7 +92,7 @@ class UserByWarehouseUserAssignmentResourceRelationshipExpander implements UserB
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $warehouseUserAssignmentsResources
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $warehouseUserAssignmentsResources
      * @param array<string, \Generated\Shared\Transfer\GlueRelationshipTransfer> $userGlueRelationshipTransfersIndexedByUserUuid
      *
      * @return void

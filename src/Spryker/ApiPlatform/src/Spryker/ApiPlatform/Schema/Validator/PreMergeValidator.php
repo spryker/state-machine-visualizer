@@ -74,7 +74,7 @@ class PreMergeValidator implements PreMergeValidatorInterface
             if (!in_array($type, static::VALID_TYPES, true)) {
                 $codeBucketContext = '';
 
-                if (isset($schema['codeBucket']) && $schema['codeBucket'] !== null) {
+                if (isset($schema['codeBucket'])) {
                     $codeBucketContext = sprintf(' (CodeBucket: %s)', $schema['codeBucket']);
                 }
 

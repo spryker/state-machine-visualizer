@@ -13,7 +13,7 @@ use Generated\Shared\Transfer\OrderResourceCollectionTransfer;
 interface SalesOrdersResourceMapperInterface
 {
     /**
-     * @param list<\Generated\Shared\Transfer\OrdersBackendApiAttributesTransfer> $ordersBackendApiAttributesTransfers
+     * @param array<\Generated\Shared\Transfer\OrdersBackendApiAttributesTransfer> $ordersBackendApiAttributesTransfers
      * @param \Generated\Shared\Transfer\OrderResourceCollectionTransfer $orderResourceCollectionTransfer
      *
      * @return \Generated\Shared\Transfer\OrderResourceCollectionTransfer
@@ -26,7 +26,7 @@ interface SalesOrdersResourceMapperInterface
     /**
      * @param \Generated\Shared\Transfer\OrderListTransfer $orderListTransfer
      *
-     * @return list<\Generated\Shared\Transfer\OrdersBackendApiAttributesTransfer>
+     * @return array<\Generated\Shared\Transfer\OrdersBackendApiAttributesTransfer>
      */
     public function mapOrderListTransferToOrdersBackendApiAttributesTransfers(OrderListTransfer $orderListTransfer): array;
 }

@@ -56,7 +56,7 @@ class UserExistsValidatorRule implements DataImportMerchantFileValidatorRuleInte
     /**
      * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
      *
-     * @return list<int>
+     * @return array<int>
      */
     protected function extractUserIds(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
@@ -70,9 +70,9 @@ class UserExistsValidatorRule implements DataImportMerchantFileValidatorRuleInte
     }
 
     /**
-     * @param list<int> $userIds
+     * @param array<int> $userIds
      *
-     * @return list<int>
+     * @return array<int>
      */
     protected function getExistingUserIds(array $userIds): array
     {

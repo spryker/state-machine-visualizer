@@ -13,7 +13,6 @@ use Spryker\Zed\SalesOms\Persistence\Mapper\SalesOmsMapper;
 
 /**
  * @method \Spryker\Zed\SalesOms\SalesOmsConfig getConfig()
- * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsQueryContainerInterface getQueryContainer()
  * @method \Spryker\Zed\SalesOms\Persistence\SalesOmsRepositoryInterface getRepository()
  */
 class SalesOmsPersistenceFactory extends AbstractPersistenceFactory

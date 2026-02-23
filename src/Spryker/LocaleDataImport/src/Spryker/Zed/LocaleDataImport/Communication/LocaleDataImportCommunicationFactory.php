@@ -10,7 +10,6 @@ namespace Spryker\Zed\LocaleDataImport\Communication;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 
 /**
- * @method \Spryker\Zed\LocaleDataImport\Persistence\LocaleDataImportQueryContainerInterface getQueryContainer()
  * @method \Spryker\Zed\LocaleDataImport\LocaleDataImportConfig getConfig()
  * @method \Spryker\Zed\LocaleDataImport\Business\LocaleDataImportFacadeInterface getFacade()
  */

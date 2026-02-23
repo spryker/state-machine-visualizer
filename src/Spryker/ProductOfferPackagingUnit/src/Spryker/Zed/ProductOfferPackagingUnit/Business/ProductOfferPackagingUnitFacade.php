@@ -13,7 +13,6 @@ use Spryker\Zed\Kernel\Business\AbstractFacade;
 /**
  * @method \Spryker\Zed\ProductOfferPackagingUnit\Business\ProductOfferPackagingUnitBusinessFactory getFactory()
  * @method \Spryker\Zed\ProductOfferPackagingUnit\Persistence\ProductOfferPackagingUnitRepositoryInterface getRepository()
- * @method \Spryker\Zed\ProductOfferPackagingUnit\Persistence\ProductOfferPackagingUnitEntityManagerInterface getEntityManager()
  */
 class ProductOfferPackagingUnitFacade extends AbstractFacade implements ProductOfferPackagingUnitFacadeInterface
 {
