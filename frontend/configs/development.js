@@ -177,6 +177,9 @@ const getConfiguration = async (appSettings) => {
                                             .join('\n');
                                         return `${imports}\n${content}`;
                                     },
+                                    sassOptions: {
+                                        quietDeps: true,
+                                    },
                                 },
                             },
                         ],
