@@ -40,6 +40,7 @@ class ProductDiscontinuedToProductFacadeAdapter implements ProductDiscontinuedTo
     public function deactivateProductConcretesByConcreteSkus(array $productConcreteSkus): void
     {
         //Added for BC reason
+        // @phpstan-ignore function.alreadyNarrowedType
         if (method_exists($this->productFacade, 'deactivateProductConcretesByConcreteSkus')) {
             $this->deactivateProductConcretesByProductConcretes($productConcreteSkus);
 

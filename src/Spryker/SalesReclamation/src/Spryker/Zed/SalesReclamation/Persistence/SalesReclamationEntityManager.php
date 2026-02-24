@@ -77,7 +77,7 @@ class SalesReclamationEntityManager extends AbstractEntityManager implements Sal
     }
 
     /**
-     * @param list<int> $salesOrderItemIds
+     * @param array<int> $salesOrderItemIds
      *
      * @return void
      */

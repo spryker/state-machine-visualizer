@@ -53,7 +53,7 @@ class ShipmentTypeStorageReader implements ShipmentTypeStorageReaderInterface
     }
 
     /**
-     * @param list<int> $shipmentMethodIds
+     * @param array<int> $shipmentMethodIds
      *
      * @return array<int, \Generated\Shared\Transfer\ShipmentTypeStorageTransfer>
      */
@@ -123,7 +123,7 @@ class ShipmentTypeStorageReader implements ShipmentTypeStorageReaderInterface
 
     /**
      * @param \Generated\Shared\Transfer\ShipmentTypeStorageTransfer $shipmentTypeStorageTransfer
-     * @param list<int> $shipmentMethodIds
+     * @param array<int> $shipmentMethodIds
      * @param array<int, \Generated\Shared\Transfer\ShipmentTypeStorageTransfer> $shipmentTypeStorageTransfersIndexedByIdShipmentMethod
      *
      * @return array<int, \Generated\Shared\Transfer\ShipmentTypeStorageTransfer>

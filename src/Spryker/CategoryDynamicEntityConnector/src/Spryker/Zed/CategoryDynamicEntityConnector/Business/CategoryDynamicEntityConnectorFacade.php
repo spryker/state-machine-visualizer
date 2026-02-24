@@ -13,8 +13,6 @@ use Spryker\Zed\Kernel\Business\AbstractFacade;
 
 /**
  * @method \Spryker\Zed\CategoryDynamicEntityConnector\Business\CategoryDynamicEntityConnectorBusinessFactory getFactory()
- * @method \Spryker\Zed\CategoryDynamicEntityConnector\Persistence\CategoryDynamicEntityConnectorRepositoryInterface getRepository()
- * @method \Spryker\Zed\CategoryDynamicEntityConnector\Persistence\CategoryDynamicEntityConnectorEntityManagerInterface getEntityManager()
  */
 class CategoryDynamicEntityConnectorFacade extends AbstractFacade implements CategoryDynamicEntityConnectorFacadeInterface
 {

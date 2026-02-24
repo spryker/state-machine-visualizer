@@ -12,9 +12,6 @@ use Spryker\Client\ProductOfferShoppingList\Mapper\ProductOfferRequestToShopping
 use Spryker\Client\ProductOfferShoppingList\Mapper\ProductOfferRequestToShoppingListItemMapperInterface;
 use Spryker\Client\ProductOfferShoppingList\Mapper\ProductOfferShoppingListItemToItemMapper;
 
-/**
- * @method \Spryker\Client\ProductOfferShoppingList\ProductOfferShoppingListConfig getConfig()
- */
 class ProductOfferShoppingListFactory extends AbstractFactory
 {
     /**

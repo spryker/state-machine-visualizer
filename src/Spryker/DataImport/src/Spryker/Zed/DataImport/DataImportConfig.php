@@ -62,6 +62,8 @@ class DataImportConfig extends AbstractBundleConfig
      */
     protected const BULK_MODE_MEMORY_THRESHOLD_PERCENT = 30;
 
+    protected const int DEFAULT_AMOUNT_OF_ERRORS = 50;
+
     /**
      * @api
      *
@@ -182,6 +184,20 @@ class DataImportConfig extends AbstractBundleConfig
     }
 
     /**
+     * Specification:
+     * - Returns the default amount of errors to log during data import.
+     * - When this limit is reached, further errors will not be logged.
+     *
+     * @api
+     *
+     * @return int
+     */
+    public function getDefaultAmountOfErrors(): int
+    {
+        return $this->get(DataImportConstants::DEFAULT_AMOUNT_OF_ERRORS, static::DEFAULT_AMOUNT_OF_ERRORS);
+    }
+
+    /**
      * @param string $file
      * @param string $importType
      * @param \Generated\Shared\Transfer\DataImporterConfigurationContextTransfer|null $context
@@ -214,10 +230,13 @@ class DataImportConfig extends AbstractBundleConfig
     public function buildImporterConfigurationByDataImportConfigAction(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
     ): DataImporterConfigurationTransfer {
-        $dataImportReaderConfigurationTransfer = new DataImporterReaderConfigurationTransfer();
-        $dataImportReaderConfigurationTransfer
-            ->setFileName($dataImportConfigurationActionTransfer->getSource())
-            ->setFileSystem($dataImportConfigurationActionTransfer->getFilesystem());
+        $dataImportReaderConfigurationTransfer = $dataImportConfigurationActionTransfer->getDataImporterConfiguration()?->getReaderConfiguration();
+        if ($dataImportReaderConfigurationTransfer === null) {
+            $dataImportReaderConfigurationTransfer = new DataImporterReaderConfigurationTransfer();
+            $dataImportReaderConfigurationTransfer
+                ->setFileName($dataImportConfigurationActionTransfer->getSource())
+                ->setFileSystem($dataImportConfigurationActionTransfer->getFilesystem());
+        }
 
         $dataImporterConfigurationTransfer = new DataImporterConfigurationTransfer();
         $dataImporterConfigurationTransfer

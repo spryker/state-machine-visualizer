@@ -215,6 +215,7 @@ class ImportOrderItemsStatusConsole extends Console
                 $this->logOutput(
                     $rowNumber,
                     $rowData,
+                    // @phpstan-ignore notIdentical.alwaysTrue (defensive check for result validation)
                     ($result !== null),
                 );
             } catch (Throwable $exception) {

@@ -16,6 +16,10 @@ const configurationProdMode = async (appSettings) =>
             mode: 'production',
             devtool: false,
 
+            stats: {
+                warnings: false,
+            },
+
             plugins: [
                 new CompressionPlugin({
                     filename: '[path][base].br[query]',

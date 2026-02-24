@@ -24,7 +24,7 @@ CodeSniffer() {
         local RULESET="$path/phpcs.xml"
         if [ -f "$RULESET" ]; then
           output=$(run_command "vendor/bin/phpcs $path --standard=$RULESET $SRC_FOLDER $TESTS_FOLDER")
-          if ! [ $? -ne 0 ]; then
+          if [ $? -ne 0 ]; then
               echo "${output}"
               EXITCODE=1
               FAILED_MODULES+=("$path")

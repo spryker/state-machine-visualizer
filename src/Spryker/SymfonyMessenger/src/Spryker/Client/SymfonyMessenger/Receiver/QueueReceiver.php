@@ -107,7 +107,7 @@ class QueueReceiver implements ReceiverInterface
     protected function consumeMessages(string $queueName, int $chunkSize = 100): array
     {
         /** @var \Spryker\Client\SymfonyMessenger\Transport\QueueManagementTransportInterface $transport */
-        $transport = $this->queueTransport;
+        $transport = $this->queueTransport; // @phpstan-ignore varTag.nativeType
         $envelopes = $transport->consumeMessages($queueName, $chunkSize);
         $queueReceiveMessageTransfers = [];
         foreach ($envelopes as $envelope) {

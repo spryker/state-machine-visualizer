@@ -80,7 +80,7 @@ jobs:
                 run: npm ci # 19s
 
             -   name: Front-end Formatter
-                run: npm run formatter # 7s
+                run: npm run formatter 2>&1 | grep -v "Ignored unknown option" # 7s
 
             -   name: Style lint
                 run: npm run yves:stylelint # 1s
@@ -131,36 +131,73 @@ jobs:
 
             -   name: Run static checks
                 run: |
-                    echo "Run static checks"
-                    tests/ci_check_untracked.sh
-                    echo "vendor/bin/spryker-dev-console dev:sync-composer -d" && vendor/bin/spryker-dev-console dev:sync-composer -d # 2s
-                    echo "vendor/bin/console transfer:validate" && vendor/bin/console transfer:validate # 3s
-                    echo "vendor/bin/yves twig:template:warmer -v" && vendor/bin/yves twig:template:warmer -v # 1s
-                    echo "vendor/bin/console transfer:generate" && vendor/bin/console transfer:generate # 2s
-                    echo "vendor/bin/console rest-api:generate:documentation" && vendor/bin/console rest-api:generate:documentation # 1s
-                    echo "vendor/bin/console rest-api:build-request-validation-cache" && vendor/bin/console rest-api:build-request-validation-cache # 1s
-                    echo "vendor/bin/console dev:composer:validate-json-files" && vendor/bin/console dev:composer:validate-json-files # 1s
-                    echo "vendor/bin/console dev:composer:update-json-files -d -v" && vendor/bin/console dev:composer:update-json-files -d -v # 2s
-                    echo "vendor/bin/console propel:schema:validate-xml-names" && vendor/bin/console propel:schema:validate-xml-names # 1s
-                    echo "vendor/bin/console propel:schema:validate" && vendor/bin/console propel:schema:validate # 1s
-                    echo "vendor/bin/spryker-dev-console dev:validate-module-schemas" && vendor/bin/spryker-dev-console dev:validate-module-schemas # 1s
-                    echo "vendor/bin/spryker-dev-console dev:validate-module-databuilders" && vendor/bin/spryker-dev-console dev:validate-module-databuilders  # 1s
-                    echo "vendor/bin/spryker-dev-console dev:module-meta-files -d -v" && vendor/bin/spryker-dev-console dev:module-meta-files -d -v # 1.5s
-                    echo "vendor/bin/console search:setup:source-map" && vendor/bin/console search:setup:source-map # 1s
-                    echo "vendor/bin/console dev:dependency:find" && vendor/bin/console dev:dependency:find # 8s
-                    echo "vendor/bin/console propel:schema:copy" && vendor/bin/console propel:schema:copy # 0.5s
-                    echo "vendor/bin/console propel:model:build" && vendor/bin/console propel:model:build # 3s
-                    echo "vendor/bin/console transfer:entity:generate" && vendor/bin/console transfer:entity:generate # 1s
-                    echo "vendor/bin/console code:propel:validate-abstract" && vendor/bin/console code:propel:validate-abstract # 1.5
-                    echo "vendor/bin/spryker-dev-console dev:deprecation-links:check" && vendor/bin/spryker-dev-console dev:deprecation-links:check  # 3s
-                    echo "vendor/bin/console transfer:databuilder:generate" && vendor/bin/console transfer:databuilder:generate # 1s
-                    echo "vendor/bin/console dev:ide-auto-completion:generate" && vendor/bin/console dev:ide-auto-completion:generate # 2s
-                    echo "vendor/bin/codecept build" && vendor/bin/codecept build --quiet # 4s
-                    echo "vendor/bin/glue api:generate" && vendor/bin/glue api:generate
-                    echo "GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate
-                    echo "GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate
-                    echo "vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2" && vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2 # 10s
-                    echo "vendor/bin/console code:sniff:style" && vendor/bin/console code:sniff:style # 35s
+                    EXIT_CODE=0
+                    FAILED_DIR=$(mktemp -d)
+                    FAILED_LABELS=()
+                    FAILED_CMDS=()
+
+                    check() {
+                        local label="$1" cmd="$2"
+                        echo ""
+                        echo ">>> ${label}"
+                        bash -c "${cmd}" 2>&1 | tee "${FAILED_DIR}/current.log"
+                        if [[ ${PIPESTATUS[0]} -ne 0 ]]; then
+                            EXIT_CODE=1
+                            cp "${FAILED_DIR}/current.log" "${FAILED_DIR}/failed_${#FAILED_LABELS[@]}.log"
+                            FAILED_LABELS+=("${label}")
+                            FAILED_CMDS+=("${cmd}")
+                        fi
+                    }
+
+                    check "ci_check_untracked" "tests/ci_check_untracked.sh"
+                    check "dev:sync-composer" "vendor/bin/spryker-dev-console dev:sync-composer -d --quiet-meta" # 2s
+                    check "transfer:validate" "vendor/bin/console transfer:validate --quiet-meta" # 3s
+                    check "transfer:generate" "vendor/bin/console transfer:generate --quiet-meta" # 2s
+                    check "twig:cache:warmer" "vendor/bin/console twig:cache:warmer --quiet-meta"
+                    check "twig:template:warmer (yves)" "vendor/bin/yves twig:template:warmer --quiet-meta" # 1s
+                    check "twig:template:warmer (zed)" "vendor/bin/console twig:template:warmer --quiet-meta" # 5s
+                    check "rest-api:generate:documentation" "vendor/bin/console rest-api:generate:documentation --quiet-meta" # 1s
+                    check "rest-api:build-request-validation-cache" "vendor/bin/console rest-api:build-request-validation-cache --quiet-meta" # 1s
+                    check "dev:composer:validate-json-files" "vendor/bin/console dev:composer:validate-json-files --quiet-meta" # 1s
+                    check "dev:composer:update-json-files Spryker" "vendor/bin/console dev:composer:update-json-files -d -v Spryker.all --quiet-meta"
+                    check "dev:composer:update-json-files SprykerShop" "vendor/bin/console dev:composer:update-json-files -d -v SprykerShop.all --quiet-meta"
+                    check "propel:schema:validate-xml-names" "vendor/bin/console propel:schema:validate-xml-names --quiet-meta" # 1s
+                    check "propel:schema:validate" "vendor/bin/console propel:schema:validate --quiet-meta" # 1s
+                    check "dev:validate-module-schemas" "vendor/bin/spryker-dev-console dev:validate-module-schemas --quiet-meta" # 1s
+                    check "dev:validate-module-databuilders" "vendor/bin/spryker-dev-console dev:validate-module-databuilders --quiet-meta" # 1s
+                    check "dev:module-meta-files" "vendor/bin/spryker-dev-console dev:module-meta-files -d -v --quiet-meta" # 1.5s
+                    check "search:setup:source-map" "vendor/bin/console search:setup:source-map --quiet-meta" # 1s
+                    check "dev:dependency:find" "vendor/bin/console dev:dependency:find --quiet-meta" # 8s
+                    check "propel:schema:copy" "vendor/bin/console propel:schema:copy --quiet-meta" # 0.5s
+                    check "propel:model:build" "vendor/bin/console propel:model:build --quiet-meta" # 3s
+                    check "transfer:entity:generate" "vendor/bin/console transfer:entity:generate --quiet-meta" # 1s
+                    check "code:propel:validate-abstract" "vendor/bin/console code:propel:validate-abstract --quiet-meta" # 1.5s
+                    check "dev:deprecation-links:check" "vendor/bin/spryker-dev-console dev:deprecation-links:check --quiet-meta" # 3s
+                    check "transfer:databuilder:generate" "vendor/bin/console transfer:databuilder:generate --quiet-meta" # 1s
+                    check "dev:ide-auto-completion:generate" "vendor/bin/console dev:ide-auto-completion:generate --quiet-meta" # 2s
+                    check "codecept build" "vendor/bin/codecept build --quiet" # 4s
+                    check "glue api:generate" "vendor/bin/glue api:generate --quiet-meta"
+                    check "glue api:generate (GLUE_BACKEND)" "GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate --quiet-meta"
+                    check "glue api:generate (GLUE_STOREFRONT)" "GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate --quiet-meta"
+                    check "phpmd" "vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2" # 10s
+                    check "code:sniff:style" "vendor/bin/console code:sniff:style --quiet-meta" # 35s
+
+                    if [[ ${#FAILED_LABELS[@]} -gt 0 ]]; then
+                        echo ""
+                        echo "════════════════════════════════════════════════════"
+                        echo "             FAILED CHECKS SUMMARY"
+                        echo "════════════════════════════════════════════════════"
+                        for i in "${!FAILED_LABELS[@]}"; do
+                            echo ""
+                            echo "════ ❌ ${FAILED_LABELS[$i]} ════"
+                            echo "  $ ${FAILED_CMDS[$i]}"
+                            echo ""
+                            cat "${FAILED_DIR}/failed_${i}.log"
+                        done
+                    fi
+
+                    rm -rf "${FAILED_DIR}"
+                    exit ${EXIT_CODE}
 
             -   name: Setup Node.js
                 uses: actions/setup-node@v5
@@ -172,8 +209,7 @@ jobs:
                 run: |
                     npm install -g speccy@0.11.0  # 8s
                     speccy lint src/Generated/Glue/Specification/spryker_rest_api.schema.yml --rules=default # 1.5s
-#                    # requires vendor/bin/glue api:generate:documentation and DB running.
-#                    speccy lint src/Generated/GlueStorefront/Specification/spryker_storefront_api.schema.yml --rules=default --skip openapi-tags
+#                    # requires vendor/bin/glue api:generate:documentation and running DB.
 #                    speccy lint src/Generated/GlueBackend/Specification/spryker_backend_api.schema.yml --rules=default --skip openapi-tags
 
             -   name: Check touched modules
@@ -239,26 +275,63 @@ jobs:
 
             -   name: Run static checks
                 run: |
-                    echo "Run static checks"
-                    echo "vendor/bin/yves twig:template:warmer -v" && vendor/bin/yves twig:template:warmer -v
-                    echo "vendor/bin/console transfer:generate" && vendor/bin/console transfer:generate
-                    echo "vendor/bin/console rest-api:generate:documentation" && vendor/bin/console rest-api:generate:documentation
-                    echo "vendor/bin/console rest-api:build-request-validation-cache" && vendor/bin/console rest-api:build-request-validation-cache
-                    echo "vendor/bin/console search:setup:source-map" && vendor/bin/console search:setup:source-map
-                    echo "vendor/bin/console propel:schema:copy" && vendor/bin/console propel:schema:copy
-                    echo "vendor/bin/console propel:model:build" && vendor/bin/console propel:model:build
-                    echo "vendor/bin/console transfer:entity:generate" && vendor/bin/console transfer:entity:generate
-                    echo "vendor/bin/console transfer:databuilder:generate" && vendor/bin/console transfer:databuilder:generate
-                    echo "vendor/bin/console dev:ide-auto-completion:generate" && vendor/bin/console dev:ide-auto-completion:generate
-                    echo "vendor/bin/glue api:generate" && vendor/bin/glue api:generate
-                    echo "GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate
-                    echo "GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate" && GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate
+                    EXIT_CODE=0
+                    FAILED_DIR=$(mktemp -d)
+                    FAILED_LABELS=()
+                    FAILED_CMDS=()
+
+                    check() {
+                        local label="$1" cmd="$2"
+                        echo ""
+                        echo ">>> ${label}"
+                        bash -c "${cmd}" 2>&1 | tee "${FAILED_DIR}/current.log"
+                        if [[ ${PIPESTATUS[0]} -ne 0 ]]; then
+                            EXIT_CODE=1
+                            cp "${FAILED_DIR}/current.log" "${FAILED_DIR}/failed_${#FAILED_LABELS[@]}.log"
+                            FAILED_LABELS+=("${label}")
+                            FAILED_CMDS+=("${cmd}")
+                        fi
+                    }
+
                     vendor/bin/codecept --version
-                    echo "vendor/bin/codecept build" && vendor/bin/codecept build --quiet
                     vendor/bin/phpmd --version
-                    echo "vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2" && vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2
                     vendor/bin/phpcs --version
-                    echo "vendor/bin/console code:sniff:style" && vendor/bin/console code:sniff:style
+
+                    check "transfer:generate" "vendor/bin/console transfer:generate --quiet-meta"
+                    check "twig:cache:warmer" "vendor/bin/console twig:cache:warmer --quiet-meta"
+                    check "twig:template:warmer (yves)" "vendor/bin/yves twig:template:warmer --quiet-meta"
+                    check "twig:template:warmer (zed)" "vendor/bin/console twig:template:warmer --quiet-meta"
+                    check "rest-api:generate:documentation" "vendor/bin/console rest-api:generate:documentation --quiet-meta"
+                    check "rest-api:build-request-validation-cache" "vendor/bin/console rest-api:build-request-validation-cache --quiet-meta"
+                    check "search:setup:source-map" "vendor/bin/console search:setup:source-map --quiet-meta"
+                    check "propel:schema:copy" "vendor/bin/console propel:schema:copy --quiet-meta"
+                    check "propel:model:build" "vendor/bin/console propel:model:build --quiet-meta"
+                    check "transfer:entity:generate" "vendor/bin/console transfer:entity:generate --quiet-meta"
+                    check "transfer:databuilder:generate" "vendor/bin/console transfer:databuilder:generate --quiet-meta"
+                    check "dev:ide-auto-completion:generate" "vendor/bin/console dev:ide-auto-completion:generate --quiet-meta"
+                    check "glue api:generate" "vendor/bin/glue api:generate --quiet-meta"
+                    check "glue api:generate (GLUE_BACKEND)" "GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate --quiet-meta"
+                    check "glue api:generate (GLUE_STOREFRONT)" "GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate --quiet-meta"
+                    check "codecept build" "vendor/bin/codecept build --quiet"
+                    check "phpmd" "vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2"
+                    check "code:sniff:style" "vendor/bin/console code:sniff:style --quiet-meta"
+
+                    if [[ ${#FAILED_LABELS[@]} -gt 0 ]]; then
+                        echo ""
+                        echo "════════════════════════════════════════════════════"
+                        echo "             FAILED CHECKS SUMMARY"
+                        echo "════════════════════════════════════════════════════"
+                        for i in "${!FAILED_LABELS[@]}"; do
+                            echo ""
+                            echo "════ ❌ ${FAILED_LABELS[$i]} ════"
+                            echo "  $ ${FAILED_CMDS[$i]}"
+                            echo ""
+                            cat "${FAILED_DIR}/failed_${i}.log"
+                        done
+                    fi
+
+                    rm -rf "${FAILED_DIR}"
+                    exit ${EXIT_CODE}
 
             -   name: Run PHPStan (spryker/spryker [1/5])
                 run: tests/spryker-ci.sh PhpStan Spryker 0 275
@@ -582,6 +655,7 @@ jobs:
                 if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
                     docker/sdk testing codecept run -c codeception.functional.project.yml
+                    docker/sdk testing codecept run -c vendor/spryker-eco/algolia
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
 
             # 30 sec
@@ -604,6 +678,7 @@ jobs:
                         echo "codecept run -c codeception.functional.yml" && codecept run -c codeception.functional.yml || EXIT_CODE=1
                         echo "codecept run -c codeception.functional2.yml" && codecept run -c codeception.functional2.yml || EXIT_CODE=1
                         echo "codecept run -c codeception.functional.stage2.yml" && codecept run -c codeception.functional.stage2.yml || EXIT_CODE=1
+                        echo "codecept run -c vendor/spryker-eco/algolia" && codecept run -c vendor/spryker-eco/algolia || EXIT_CODE=1
                         exit $EXIT_CODE
                     '
 
@@ -627,11 +702,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   name: Install robotframework-suite-tests folder
                 run: |
@@ -709,11 +781,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   uses: actions/download-artifact@v5
                 with:
@@ -839,11 +908,8 @@ jobs:
                 with:
                     fetch-depth: 0
 
-            - name: Remove unnecessary files to release disk space
-              run: |
-                  df -h /
-                  rm -rf /opt/hostedtoolcache
-                  df -h /
+            -   name: Release disc space
+                uses: ./.github/actions/release-disk-space
 
             -   uses: actions/download-artifact@v5
                 with:

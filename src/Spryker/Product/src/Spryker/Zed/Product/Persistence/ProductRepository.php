@@ -1158,6 +1158,14 @@ class ProductRepository extends AbstractRepository implements ProductRepositoryI
             $productConcreteQuery->filterBySku_In($productConcreteConditionsTransfer->getSkus());
         }
 
+        if ($productConcreteConditionsTransfer->getProductIds()) {
+            $productConcreteQuery->filterByIdProduct_In($productConcreteConditionsTransfer->getProductIds());
+        }
+
+        if ($productConcreteConditionsTransfer->getProductAbstractIds()) {
+            $productConcreteQuery->filterByFkProductAbstract_In($productConcreteConditionsTransfer->getProductAbstractIds());
+        }
+
         if ($productConcreteConditionsTransfer->getLocaleNames()) {
             $productConcreteQuery = $this->filterProductConcretesByLocaleName(
                 $productConcreteQuery,
@@ -1257,7 +1265,7 @@ class ProductRepository extends AbstractRepository implements ProductRepositoryI
      * Provided query can not contain group by, offset, or limit directives otherwise it will alter the results.
      *
      * @param \Orm\Zed\Product\Persistence\SpyProductQuery $productConcreteQuery
-     * @param list<string> $localeNames
+     * @param array<string> $localeNames
      *
      * @return \Orm\Zed\Product\Persistence\SpyProductQuery
      */

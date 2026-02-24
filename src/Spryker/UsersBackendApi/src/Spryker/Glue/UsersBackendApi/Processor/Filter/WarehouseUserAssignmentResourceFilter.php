@@ -19,9 +19,9 @@ class WarehouseUserAssignmentResourceFilter implements WarehouseUserAssignmentRe
     protected const RESOURCE_TYPE_WAREHOUSE_USER_ASSIGNMENTS = 'warehouse-user-assignments';
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
-     * @return list<\Generated\Shared\Transfer\GlueResourceTransfer>
+     * @return array<\Generated\Shared\Transfer\GlueResourceTransfer>
      */
     public function filterWarehouseUserAssignmentResources(array $glueResourceTransfers): array
     {

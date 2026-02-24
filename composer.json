@@ -5,13 +5,14 @@
     "require": {
         "spryker/install": "dev-master",
         "spryker/rabbit-mq": "dev-master as 2.1.0",
-        "spryker/event-behavior": "dev-master",
+        "spryker/event-behavior": "dev-master as 1.34.0",
         "spryker/synchronization-behavior": "dev-master",
         "spryker/uuid-behavior": "dev-master",
         "spryker/silexphp": "dev-master",
         "spryker/checksum-generator": "dev-master",
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "dev-master",
+        "spryker-eco/algolia": "^1.0.0",
         "spryker/decimal-object": "^1.0.2",
         "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
         "spryker/tax-app-vertex": "dev-master",
@@ -122,10 +123,12 @@
         "api-platform/state": "^4.2.0",
         "api-platform/symfony": "^4.2.0",
         "symfony/amqp-messenger": "^6.4.0",
-        "neuron-core/neuron-ai": "^2.9.3"
+        "neuron-core/neuron-ai": "^2.9.3",
+        "symfony/scheduler": "^6.4.0",
+        "dragonmantank/cron-expression": "^3.0.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.5.50",
+        "phpunit/phpunit": "^12.1.0",
         "codeception/codeception": "~5.2.2",
         "codeception/lib-innerbrowser": "^4.0.3",
         "spryker/architecture-sniffer": "dev-master",
@@ -139,7 +142,7 @@
         "spryker-sdk/codeception-phantoman": "dev-master",
         "fakerphp/faker": "^1.16.0",
         "filp/whoops": "^2.7",
-        "spryker-sdk/phpstan-spryker": "^0.4.0",
+        "spryker-sdk/phpstan-spryker": "^0.5.0",
         "spryker-sdk/composer-constrainer": "dev-master",
         "spryker-sdk/spryk": "dev-master as 0.7.1",
         "codeception/phpunit-wrapper": "^9.0.0",
@@ -151,7 +154,7 @@
         "codeception/module-filesystem": "^3.0.0",
         "codeception/stub": "^3.7.0 || ^4.0",
         "sebastian/diff": "*",
-        "phpstan/phpstan": "1.12.29",
+        "phpstan/phpstan": "2.1.39",
         "symfony/browser-kit": "~5.1.8  || ^5.4",
         "nette/neon": "^3.2.1",
         "spryker-sdk/benchmark": "dev-master",
@@ -164,12 +167,12 @@
         "spryker/commerce-k6-performance-tests": "dev-master",
         "spryker/cypress-tests": "dev-master",
         "phpstan/phpdoc-parser": "^1.33",
-        "rector/rector": "^1.2",
+        "rector/rector": "^2.0",
         "spryker-sdk/spryker-ci": "dev-master",
         "nelmio/cors-bundle": "^2.6",
         "codeception/module-symfony": "^3.5",
         "squizlabs/php_codesniffer": "^3.9.0",
-        "spryker-sdk/ai-dev": "dev-master"
+        "spryker-sdk/ai-dev": "~0.3.0"
     },
     "autoload": {
         "psr-4": {
@@ -177,8 +180,7 @@
             "Orm\\": "src/Orm/",
             "SprykerConfig\\": "src/SprykerConfig/",
             "Propel\\": "src/Spryker/PropelOrm/src/Spryker/Zed/PropelOrm/Business/Polyfill/",
-            "SprykerShop\\Configurator\\": "src/SprykerShop/DateTimeConfiguratorPageExample/src/SprykerShop/Configurator/",
-            "SprykerFeature\\Zed\\CustomerRelationManagement\\": "src/SprykerFeature/CustomerRelationManagement/src/SprykerFeature/"
+            "SprykerShop\\Configurator\\": "src/SprykerShop/DateTimeConfiguratorPageExample/src/SprykerShop/Configurator/"
         },
         "psr-0": {
             "Pimple": "src/Spryker/Container/src/Spryker/"
@@ -239,8 +241,11 @@
     "replace": {
         "spryker/application-extension": "*",
         "spryker/checkout": "*",
+        "spryker/cms": "*",
         "spryker/config": "*",
         "spryker/container": "*",
+        "spryker/csv": "*",
+        "spryker/customer": "*",
         "spryker/development": "*",
         "spryker/elastica": "*",
         "spryker/event": "*",
@@ -250,21 +255,29 @@
         "spryker/graph": "*",
         "spryker/graphviz": "*",
         "spryker/guzzle": "*",
+        "spryker/http": "*",
         "spryker/kernel": "*",
         "spryker/laminas": "*",
+        "spryker/locale": "*",
         "spryker/log": "*",
         "spryker/module-finder": "*",
         "spryker/monolog": "*",
         "spryker/monitoring": "*",
         "spryker/monitoring-extension": "*",
+        "spryker/product": "*",
+        "spryker/product-category": "*",
+        "spryker/product-image": "*",
         "spryker/propel": "*",
         "spryker/propel-orm": "*",
+        "spryker/publisher-extension": "*",
         "spryker/queue": "*",
         "spryker/queue-extension": "*",
         "spryker/quote": "*",
         "spryker/oms": "*",
         "spryker/sales": "*",
         "spryker/redis": "*",
+        "spryker/search-extension": "*",
+        "spryker/search-http": "*",
         "spryker/store": "*",
         "spryker/symfony": "*",
         "spryker/synchronization": "*",
@@ -276,7 +289,8 @@
         "spryker/util-encoding": "*",
         "spryker/util-text": "*",
         "spryker/util-uuid-generator": "*",
-        "spryker/web-profiler-extension": "*"
+        "spryker/web-profiler-extension": "*",
+        "spryker-shop/traceable-event-widget": "*"
     },
     "repositories": [
         {

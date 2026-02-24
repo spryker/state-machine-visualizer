@@ -58,7 +58,7 @@ class RestCheckoutRequestAttributesChecker implements RestCheckoutRequestAttribu
      *
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
      *
-     * @return list<int>
+     * @return array<int>
      */
     protected function extractShipmentMethodIdsFromSingleShipmentRequest(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
@@ -69,7 +69,7 @@ class RestCheckoutRequestAttributesChecker implements RestCheckoutRequestAttribu
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
      *
-     * @return list<int>
+     * @return array<int>
      */
     protected function extractShipmentMethodIdsFromMultiShipmentRequest(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer

@@ -47,7 +47,7 @@ class PushNotificationTranslator implements PushNotificationTranslatorInterface
     /**
      * @param \ArrayObject<array-key, \Generated\Shared\Transfer\ErrorTransfer> $errorTransfers
      *
-     * @return list<string>
+     * @return array<string>
      */
     protected function extractUniqueGlossaryKeysFromErrorTransfers(ArrayObject $errorTransfers): array
     {
@@ -63,7 +63,7 @@ class PushNotificationTranslator implements PushNotificationTranslatorInterface
     /**
      * @param \ArrayObject<array-key, \Generated\Shared\Transfer\ErrorTransfer> $errorTransfers
      *
-     * @return array<string, list<mixed>>
+     * @return array<string, array<mixed>>
      */
     protected function getParametersIndexedByGlossaryKeys(ArrayObject $errorTransfers): array
     {

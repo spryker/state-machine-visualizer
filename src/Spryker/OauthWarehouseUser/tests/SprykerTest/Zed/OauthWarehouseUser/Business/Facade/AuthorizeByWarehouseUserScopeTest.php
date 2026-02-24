@@ -250,7 +250,7 @@ class AuthorizeByWarehouseUserScopeTest extends Unit
     protected function createOauthWarehouseUserBusinessFactoryMock(): OauthWarehouseUserBusinessFactory
     {
         return $this->getMockBuilder(OauthWarehouseUserBusinessFactory::class)
-            ->enableProxyingToOriginalMethods()
+            ->onlyMethods([])
             ->getMock();
     }
 

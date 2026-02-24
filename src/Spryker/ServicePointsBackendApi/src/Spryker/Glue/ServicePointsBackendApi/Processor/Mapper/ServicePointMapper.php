@@ -94,7 +94,7 @@ class ServicePointMapper implements ServicePointMapperInterface
     }
 
     /**
-     * @param list<string> $storeNames
+     * @param array<string> $storeNames
      * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
      *
      * @return \Generated\Shared\Transfer\StoreRelationTransfer

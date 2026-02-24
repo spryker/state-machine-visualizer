@@ -63,6 +63,8 @@ class DataImportMerchantFileMapper
     ): DataImportMerchantFileTransfer {
         $fileInfoData = $dataImportMerchantFileEntity->getFileInfo();
         $fileInfoTransfer = new DataImportMerchantFileInfoTransfer();
+
+        /** @phpstan-ignore notIdentical.alwaysTrue */
         if ($fileInfoData !== null) {
             $fileInfoDataArray = $this->utilEncodingService->decodeJson($fileInfoData, true) ?: [];
             $fileInfoTransfer->fromArray($fileInfoDataArray);

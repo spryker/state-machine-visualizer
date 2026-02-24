@@ -18,13 +18,13 @@ use Spryker\Glue\Kernel\Controller\AbstractController;
 class OrderPaymentsResourceController extends AbstractController
 {
     /**
-     * @Glue({
+     * {@Glue({
      *     "post": {
      *          "summary": [
      *              "Updates order payment."
      *          ]
      *     }
-     * })
+     * })}
      *
      * @param \Spryker\Glue\GlueApplication\Rest\Request\Data\RestRequestInterface $restRequest
      * @param \Generated\Shared\Transfer\RestOrderPaymentsAttributesTransfer $restOrderPaymentsAttributesTransfer

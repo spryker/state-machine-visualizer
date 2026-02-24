@@ -66,7 +66,7 @@ class MultiShipmentServicePointShipmentTypeServicePointValidatorRule implements 
     /**
      * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
      *
-     * @return list<\Generated\Shared\Transfer\ShipmentTypeStorageTransfer>
+     * @return array<\Generated\Shared\Transfer\ShipmentTypeStorageTransfer>
      */
     protected function getApplicableShipmentTypeStorageTransfers(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer

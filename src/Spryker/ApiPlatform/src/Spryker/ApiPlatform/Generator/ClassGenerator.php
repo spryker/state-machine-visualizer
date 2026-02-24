@@ -398,17 +398,26 @@ class ClassGenerator implements ClassGeneratorInterface
      */
     protected function generateOperationAttribute(string $type, array $operation): string
     {
-        if (!isset($operation['validationGroups']) || !is_array($operation['validationGroups'])) {
+        $params = [];
+
+        if (!empty($operation['processor'])) {
+            $processorShortName = $this->extractShortClassName($operation['processor']);
+            $params[] = sprintf('processor: %s::class', $processorShortName);
+        }
+
+        if (!empty($operation['validationGroups']) && is_array($operation['validationGroups'])) {
+            $groupsString = "['" . implode("', '", $operation['validationGroups']) . "']";
+            $params[] = sprintf('validationContext: [\'groups\' => %s]', $groupsString);
+        }
+
+        if ($params === []) {
             return sprintf('new %s()', $type);
         }
 
-        $validationGroups = $operation['validationGroups'];
-        $groupsString = "['" . implode("', '", $validationGroups) . "']";
-
         return sprintf(
-            'new %s(validationContext: [\'groups\' => %s])',
+            'new %s(%s)',
             $type,
-            $groupsString,
+            implode(', ', $params),
         );
     }
 
@@ -810,7 +819,7 @@ class ClassGenerator implements ClassGeneratorInterface
     }
 
     /**
-     * @param array<string, array{fqcn: string, shortName: string, alias: string}> $fqcnConstraints
+     * @param array<string, array{fqcn: string, shortName: string, alias: string, namespaceParts: array<string>}> $fqcnConstraints
      */
     protected function extractFqcnFromConstraint(mixed $constraint, array &$fqcnConstraints): void
     {
@@ -943,8 +952,13 @@ class ClassGenerator implements ClassGeneratorInterface
     protected function resolveVendorCollisionAliases(array $vendorFqcns, string $vendor, string $shortName, array &$fqcnConstraints): void
     {
         foreach ($vendorFqcns as $fqcn) {
+            if (!isset($fqcnConstraints[$fqcn]['namespaceParts'])) {
+                continue;
+            }
+
             $namespaceParts = $fqcnConstraints[$fqcn]['namespaceParts'];
             $disambiguatingPart = $this->extractDisambiguatingPart($namespaceParts);
+
             $fqcnConstraints[$fqcn]['alias'] = sprintf('%s%s%s', $vendor, $disambiguatingPart, $shortName);
         }
     }

@@ -70,7 +70,7 @@ class PickingListRelationshipExpander implements PickingListRelationshipExpander
     /**
      * @param \Generated\Shared\Transfer\PickingListCollectionTransfer $pickingListCollectionTransfer
      *
-     * @return array<string, list<\Generated\Shared\Transfer\PickingListItemTransfer>>
+     * @return array<string, array<\Generated\Shared\Transfer\PickingListItemTransfer>>
      */
     protected function getPickingListItemsGroupedByPickingListUuid(PickingListCollectionTransfer $pickingListCollectionTransfer): array
     {
@@ -83,9 +83,9 @@ class PickingListRelationshipExpander implements PickingListRelationshipExpander
     }
 
     /**
-     * @param list<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
+     * @param array<\Generated\Shared\Transfer\GlueResourceTransfer> $glueResourceTransfers
      *
-     * @return list<string>
+     * @return array<string>
      */
     protected function extractPickingListUuidsFromGlueResourceTransfers(array $glueResourceTransfers): array
     {
@@ -114,7 +114,7 @@ class PickingListRelationshipExpander implements PickingListRelationshipExpander
 
     /**
      * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     * @param list<\Generated\Shared\Transfer\PickingListItemTransfer> $pickingListItemTransfers
+     * @param array<\Generated\Shared\Transfer\PickingListItemTransfer> $pickingListItemTransfers
      *
      * @return void
      */

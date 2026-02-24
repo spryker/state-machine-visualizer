@@ -26,8 +26,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
 
 /**
  * @method \Spryker\Zed\CategoryDynamicEntityConnector\CategoryDynamicEntityConnectorConfig getConfig()
- * @method \Spryker\Zed\CategoryDynamicEntityConnector\Persistence\CategoryDynamicEntityConnectorEntityManagerInterface getEntityManager()
- * @method \Spryker\Zed\CategoryDynamicEntityConnector\Persistence\CategoryDynamicEntityConnectorRepositoryInterface getRepository()
  */
 class CategoryDynamicEntityConnectorBusinessFactory extends AbstractBusinessFactory
 {
