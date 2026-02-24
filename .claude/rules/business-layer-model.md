@@ -15,8 +15,8 @@ Critical instructions:
 They are only allowed to:
 - Implement single business capability
 - Use constructor injection for dependencies
-- Use Repository/EntityManager (applicable for Zed Business only) from the same module
-- Use injected Facades for cross-module dependencies
+- Use Repository/EntityManager from the same module
+- Use injected Facades/Bridges for cross-module dependencies
 - Delegate to other Business models in same module
 - Remain stateless with immutable dependencies only
 
