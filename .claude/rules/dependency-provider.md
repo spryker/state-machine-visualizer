@@ -1,7 +1,6 @@
 ---
 paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/*DependencyProvider.php"
 ---
-**CRITICAL: DO NOT USE BRIDGES FOR NEW DEPENDENCIES**
 
 **Architecture rule**
 DependencyProviders MUST use late-binding closures for all dependencies and organize by layer with descriptive constants.
