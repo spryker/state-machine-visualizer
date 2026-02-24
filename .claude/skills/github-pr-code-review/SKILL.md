@@ -1,6 +1,6 @@
 ---
 name: github-pr-code-review
-description: A skill to helps to validate Gihub PR code against defined spryker coding rules and best practices.
+description: A skill to helps to validate GitHub PR code against defined spryker coding rules and best practices.
 user-invocable: true
 agent: general-purpose
 context: fork

@@ -731,7 +731,7 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 run: |
-                    docker/sdk exec robot-framework robot -v env:api_suite -v dms:true -v docker:true -d results --exclude skip-due-to-issueORskip-due-to-refactoring -s '*'.tests.api.suite .
+                    docker/sdk exec robot-framework robot -v env:api_suite -v dms:true -v docker:true -d results --console verbose --exclude skip-due-to-issueORskip-due-to-refactoring -s '*'.tests.api.suite .
 
             -   name: Run Context Api Tests
                 id: tests_only_changed
@@ -740,7 +740,7 @@ jobs:
                     tests/spryker-ci.sh RobotApiSuite all
 
             -   name: Save PHP logs
-                if: steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure'
+                if: always() && (steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure')
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1 || true
@@ -751,7 +751,7 @@ jobs:
                     cp -r .robot/results/* robot-results/ 2>/dev/null || true
 
             -   name: Upload PHP logs & report
-                if: steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure'
+                if: always() && (steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure')
                 uses: actions/upload-artifact@v5
                 with:
                     name: robot-api-failed-artifacts
@@ -824,7 +824,7 @@ jobs:
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 continue-on-error: true
                 run: |
-                    docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --include smoke -s '*'.tests.parallel_ui.suite .
+                    docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --console verbose --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --include smoke -s '*'.tests.parallel_ui.suite .
 
             -   name: Run Static Smoke UI Tests
                 id: static_smoke_ui_tests
@@ -832,7 +832,7 @@ jobs:
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 continue-on-error: true
                 run: |
-                    docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --include static-setANDsmoke -s '*'.tests.parallel_ui.suite .
+                    docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --console verbose --exclude skip-due-to-issueORskip-due-to-refactoring --include static-setANDsmoke -s '*'.tests.parallel_ui.suite .
 
             -   name: Run Context Dynamic Smoke UI Tests
                 id: dynamic_smoke_ui_tests_only_changed
@@ -858,7 +858,7 @@ jobs:
                 id: rerun_failed_tests
                 if: always() && steps.merge_initial_results.outcome != 'success'
                 run: |
-                    docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v dms:true -v headless:true -v ignore_console:false -d results/rerun --runemptysuite --rerunfailed results/output.xml --output rerun.xml -s '*'.tests.parallel_ui.suite .
+                    docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v dms:true -v headless:true -v ignore_console:false -d results/rerun --console verbose --runemptysuite --rerunfailed results/output.xml --output rerun.xml -s '*'.tests.parallel_ui.suite .
 
             -   name: Merge Final Test Results
                 if: always() && steps.rerun_failed_tests.outcome != 'skipped'

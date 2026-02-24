@@ -123,6 +123,9 @@ public/Acp/*
 /src/Spryker/*/src/Spryker/Zed/*/Presentation/Application/.angular
 /src/Spryker/FalconUi/src/Spryker/Zed/FalconUi/Presentation/Application/auto.zed.entries.ts
 
+# Directory for local user files/folders
+.local/*
+
 # Changelog generation
 /pr.diff
 /modules.txt
@@ -131,3 +134,5 @@ public/Acp/*
 /prompt-*.txt
 /temp-outputs/
 /release-table.txt
+
+.phpactor.json

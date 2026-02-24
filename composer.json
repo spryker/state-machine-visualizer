@@ -172,7 +172,7 @@
         "nelmio/cors-bundle": "^2.6",
         "codeception/module-symfony": "^3.5",
         "squizlabs/php_codesniffer": "^3.9.0",
-        "spryker-sdk/ai-dev": "~0.3.0"
+        "spryker-sdk/ai-dev": "dev-master"
     },
     "autoload": {
         "psr-4": {

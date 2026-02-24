@@ -16,7 +16,8 @@ suites:
         actor: CustomerApiTester
         modules:
             enabled:
-                - \PyzTest\Shared\Testify\Helper\Environment
+                - \PyzTest\Shared\Testify\Helper\Environment:
+                      application: GLUE_STOREFRONT
                 - \SprykerTest\Shared\Testify\Helper\LocatorHelper:
                       projectNamespaces: ['Pyz']
                 - \SprykerTest\Shared\Propel\Helper\ConnectionHelper
@@ -36,3 +37,26 @@ suites:
                     part: Json
                 \SprykerTest\Shared\Testify\Helper\DataCleanupHelper:
                     cleanup: false
+
+# Doesn't run correctly on CI ATM wrong application is used, needs deeper investigation why it is different locally.
+#    StorefrontApi:
+#        actor: CustomerApiTester
+#        modules:
+#            enabled:
+#                - \SprykerTest\Shared\Testify\Helper\BootstrapHelper:
+#                      applicationPluginProvider:
+#                          class: Spryker\Glue\GlueStorefrontApiApplication\GlueStorefrontApiApplicationFactory
+#                          method: getApplicationPlugins
+#                - \PyzTest\Shared\Testify\Helper\Environment:
+#                      application: GLUE_STOREFRONT
+#                - \SprykerTest\Shared\Testify\Helper\LocatorHelper:
+#                      projectNamespaces: ['Pyz']
+#                - \SprykerTest\Shared\Propel\Helper\ConnectionHelper
+#                - \SprykerTest\Shared\Customer\Helper\CustomerDataHelper
+#                - \SprykerTest\Shared\Testify\Helper\DependencyHelper
+#                - Asserts
+#                - \SprykerTest\Service\Container\Helper\ContainerHelper
+#                - \SprykerTest\Shared\Store\Helper\StoreDependencyHelper
+#            config:
+#                \SprykerTest\Shared\Testify\Helper\DataCleanupHelper:
+#                    cleanup: false

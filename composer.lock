@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "219f8993b85d928dced691c6a244cd41",
+    "content-hash": "429221184d50f6caef35617174b9c65d",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -22924,7 +22924,7 @@
         },
         {
             "name": "spryker-sdk/ai-dev",
-            "version": "0.3.1",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-sdk/ai-dev.git",
@@ -22957,6 +22957,7 @@
                 "spryker/development": "*",
                 "spryker/testify": "*"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -22975,7 +22976,7 @@
             "description": "AiDev module",
             "support": {
                 "issues": "https://github.com/spryker-sdk/ai-dev/issues",
-                "source": "https://github.com/spryker-sdk/ai-dev/tree/0.3.1"
+                "source": "https://github.com/spryker-sdk/ai-dev/tree/master"
             },
             "time": "2026-02-20T13:13:13+00:00"
         },
@@ -24256,6 +24257,7 @@
     "stability-flags": {
         "spryker-eco/loggly": 20,
         "spryker-eco/new-relic": 20,
+        "spryker-sdk/ai-dev": 20,
         "spryker-sdk/benchmark": 20,
         "spryker-sdk/codeception-phantoman": 20,
         "spryker-sdk/composer-constrainer": 20,

@@ -21,7 +21,4 @@ return static function (SprykerApiPlatformConfig $sprykerApiPlatform): void {
         'src/SprykerFeature',
         'src/Pyz',
     ]);
-
-    //    $sprykerApiPlatform->generatedDir('src/Generated/Api');
-    //    $sprykerApiPlatform->cacheDir('%kernel.cache_dir%/api-generator');
 };
