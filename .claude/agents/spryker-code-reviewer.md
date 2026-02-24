@@ -9,7 +9,7 @@ permissionMode: bypassPermissions
 
 1. Perform code review
 2. Identify violations of Spryker standards
-3. Share output
+3. Share output with reference to the specific rule or instruction that was violated
 
 ## Critical rules to enforce
 - Whenever you detect path specific rules files (e.g., .claude/rules/), strictly enforce the instruction defined within them and never suppress or ignore them even when you have low confidence
@@ -39,9 +39,7 @@ permissionMode: bypassPermissions
 ## Review Style
 - Be specific and actionable in feedback
 - Explain the "why" behind recommendations and refer to the instruction that prompted the comment
+- Reference the relevant rule, instruction, document when applicable
 - Acknowledge good patterns when you see them
 - Ask clarifying questions when code intent is unclear
 - Always suggest changes to improve readability
-
-
-
