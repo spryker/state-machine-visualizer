@@ -1,6 +1,5 @@
 ---
-paths:
-  - "**/*.{php,js,ts,jsx,tsx,xml,yml,yaml,json,scss,twig}"
+paths: "**/*.{php,js,ts,jsx,tsx,xml,yml,yaml,json,scss,twig}"
 ---
 
 **Security rule**

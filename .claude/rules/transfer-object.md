@@ -1,8 +1,5 @@
 ---
-paths:
-  - "src/Spryker/Shared/**/Transfer/*.transfer.xml"
-  - "src/SprykerShop/Shared/**/Transfer/*.transfer.xml"
-  - "src/SprykerFeature/Shared/**/Transfer/*.transfer.xml"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/*.transfer.xml"
 ---
 
 **Architecture rule**

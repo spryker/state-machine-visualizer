@@ -1,6 +1,5 @@
 ---
-path:
-  - "**/*.{php,xml,json,twig,js,ts,scss}"
+path: "**/*.{php,xml,json,twig,js,ts,scss}"
 ---
 # Spryker Architecture Reference
 

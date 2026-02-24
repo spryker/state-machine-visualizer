@@ -1,9 +1,5 @@
 ---
-paths:
-  - "src/Spryker/**/Persistence/Mapper/**/*Mapper.php"
-  - "src/Spryker/**/Business/Mapper/**/*Mapper.php"
-  - "src/SprykerFeature/**/Persistence/Mapper/**/*Mapper.php"
-  - "src/SprykerFeature/**/Business/Mapper/**/*Mapper.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/*Mapper.php"
 ---
 
 **Architecture rule**

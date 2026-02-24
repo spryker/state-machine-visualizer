@@ -1,10 +1,8 @@
 ---
-paths:
-  - "src/Spryker/**/Dependency/**/*Bridge.php"
-  - "src/Spryker/**/Dependency/**/*Interface.php"
-  - "src/SprykerShop/**/Dependency/**/*Bridge.php"
-  - "src/SprykerFeature/**/Dependency/**/*Bridge.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/Dependency/**/*{Bridge,Interface}.php"
 ---
+
+**CRITICAL: DO NOT INTRODUCE NEW BRIDGES AND ITS USAGE IN DEPENDENCIES**
 
 **Architecture rule**
 Bridges MUST encapsulate cross-module dependencies with interface-based contracts for module independence.

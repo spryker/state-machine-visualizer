@@ -1,8 +1,5 @@
 ---
-paths:
-  - "src/Orm/Zed/**/Persistence/Spy*.php"
-  - "src/Spryker/**/Persistence/Propel/AbstractSpy*.php"
-  - "src/SprykerFeature/**/Persistence/Propel/AbstractSpy*.php"
+paths: "src/Orm/Zed/**/Persistence/Spy*.php, src/{Spryker,SprykerFeature}/**/Persistence/Propel/AbstractSpy*.php"
 ---
 
 **Architecture rule**
