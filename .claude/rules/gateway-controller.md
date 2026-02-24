@@ -1,6 +1,5 @@
 ---
-paths:
-  - "src/Spryker/Zed/**/Communication/Controller/GatewayController.php"
+paths: "src/Spryker/Zed/**/Communication/Controller/GatewayController.php"
 ---
 
 **Architecture rule**

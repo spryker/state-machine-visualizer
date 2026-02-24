@@ -1,8 +1,5 @@
 ---
-paths:
-  - "src/Spryker/**/Persistence/*EntityManager.php"
-  - "src/SprykerShop/**/Persistence/*EntityManager.php"
-  - "src/SprykerFeature/**/Persistence/*EntityManager.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/Persistence/*EntityManager.php"
 ---
 
 **Architecture rule**

@@ -1,30 +1,5 @@
 ---
-paths:
-  - "src/Spryker/**/Persistence/Propel/Schema/*.schema.xml"
-  - "src/SprykerFeature/**/Persistence/Propel/Schema/*.schema.xml"
-  - "src/Spryker/Shared/**/Transfer/*.transfer.xml"
-  - "src/SprykerFeature/Shared/**/Transfer/*.transfer.xml"
-  - "src/Spryker/Zed/**/Business/*FacadeInterface.php"
-  - "src/Spryker/Client/**/*ClientInterface.php"
-  - "src/Spryker/Service/**/*ServiceInterface.php"
-  - "src/SprykerFeature/Zed/**/Business/*FacadeInterface.php"
-  - "src/SprykerFeature/Client/**/*ClientInterface.php"
-  - "src/SprykerFeature/Service/**/*ServiceInterface.php"
-  - "src/Spryker/**/Plugin/**/*Interface.php"
-  - "src/SprykerFeature/**/Plugin/**/*Interface.php"
-  - "src/SprykerShop/**/Plugin/**/*Interface.php"
-  - "src/Spryker/Zed/**/Communication/Controller/*Controller.php"
-  - "src/SprykerFeature/Zed/**/Communication/Controller/*Controller.php"
-  - "src/Spryker/Zed/**/Communication/Console/*Console.php"
-  - "src/SprykerFeature/Zed/**/Communication/Console/*Console.php"
-  - "src/Spryker/Glue/**/*Controller.php"
-  - "src/SprykerFeature/Glue/**/*Controller.php"
-  - "src/Spryker/**/DependencyProvider.php"
-  - "src/SprykerFeature/**/DependencyProvider.php"
-  - "src/Spryker/**/*Config.php"
-  - "src/SprykerFeature/**/*Config.php"
-  - "src/SprykerShop/Yves/**/Theme/**/*.twig"
-  - "**/composer.json"
+paths: "src/{Spryker,SprykerFeature}/**/*.{schema,transfer}.xml,src/SprykerShop/**/*.twig,**/composer.json,src/{Spryker,SprykerFeature,SprykerShop}/**/*{FacadeInterface,ClientInterface,ServiceInterface,Controller,Console,DependencyProvider,Config}.php,src/{Spryker,SprykerFeature,SprykerShop}/**/Plugin/**/*Interface.php"
 description: Backward compatibility policy - determines whether a change triggers a major release
 ---
 

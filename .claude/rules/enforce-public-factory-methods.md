@@ -1,8 +1,5 @@
 ---
-paths:
-  - "src/Spryker/**/*Factory.php"
-  - "src/SprykerShop/**/*Factory.php"
-  - "src/SprykerFeature/**/*Factory.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/*Factory.php"
 ---
 
 **Architecture rule**

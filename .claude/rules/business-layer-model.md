@@ -1,14 +1,5 @@
 ---
-paths:
-  - "src/Spryker/Zed/**/Business/**/*.php"
-  - "src/Spryker/Client/**/*.php"
-  - "src/Spryker/Service/**/*.php"
-  - "src/SprykerShop/Zed/**/Business/**/*.php"
-  - "src/SprykerShop/Client/**/*.php"
-  - "src/SprykerShop/Service/**/*.php"
-  - "src/SprykerFeature/Zed/**/Business/**/*.php"
-  - "src/SprykerFeature/Client/**/*.php"
-  - "src/SprykerFeature/Service/**/*.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/Zed/**/Business/**/*.php, src/{Spryker,SprykerShop,SprykerFeature}/{Client,Service}/**/*.php"
 ---
 
 **Architecture rule**

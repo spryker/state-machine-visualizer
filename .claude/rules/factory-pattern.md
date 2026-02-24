@@ -1,10 +1,5 @@
 ---
-paths:
-  - "src/Spryker/Zed/**/Business/*BusinessFactory.php"
-  - "src/Spryker/Zed/**/Communication/*CommunicationFactory.php"
-  - "src/Spryker/Zed/**/Persistence/*PersistenceFactory.php"
-  - "src/Spryker/Client/**/*Factory.php"
-  - "src/Spryker/Service/**/*ServiceFactory.php"
+paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/*Factory.php"
 ---
 
 **Architecture rule**
