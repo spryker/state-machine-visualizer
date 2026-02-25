@@ -9,6 +9,9 @@ Include:
 ## Docker Commands:
 ```bash
 docker/sdk cli console [<command>]           # List/run commands
+docker/sdk cli console cache:clear          # Clear application cache
+docker/sdk cli console navigation:cache:remove  # Removes the navigation cache
+docker/sdk cli console twig:cache:warmer  # Generate a cache file for twig templates
 docker/sdk cli console transfer:generate     # Generate transfers
 docker/sdk cli console propel:install        # Apply DB schema
 docker/sdk cli npm install or run yves:watch            # Run npm commands in Yves from package.json
@@ -19,10 +22,10 @@ docker exec spryker_broker_1 rabbitmqadmin -u spryker -p secret list queues # Li
 docker exec spryker_broker_1 rabbitmqctl list_queues # List queues using rabbitmqctl
 ```
 
-## Validation Commands
+## Static Validation Commands
 ```bash
 # DO NOT USE docker/sdk
-vendor/bin/spryker-ci spryker-ci // Use this command after implementation to run all final QA checks
+vendor/bin/spryker-ci spryker-ci // Use this command for static validation after implementation to run all final QA checks
 ```
 
 # Codebase Organization
