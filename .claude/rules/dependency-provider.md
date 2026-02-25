@@ -26,6 +26,42 @@ They are NOT allowed to:
 - Skip parent provide method calls in provide... methods
 - Mix dependencies from different layers in one method
 - Use non-descriptive or ambiguous constant names
+- Add new Bridge classes to wire dependencies — use the existing Bridge from the dependency module's `Dependency/` folder instead
+
+## Adding a New Dependency
+
+When adding a new dependency, use the Bridge that already exists in the consumed module's `Dependency/` folder. Never create a new Bridge just to register a dependency.
+
+❌ BAD — Creating a new Bridge in the current module
+```php
+// src/Spryker/Zed/Order/Dependency/Facade/OrderToCalculationBridge.php  ← do not create this
+class OrderToCalculationBridge implements OrderToCalculationInterface
+{
+    public function __construct(protected readonly CalculationFacadeInterface $calculationFacade) {}
+
+    public function recalculate(QuoteTransfer $quoteTransfer): QuoteTransfer
+    {
+        return $this->calculationFacade->recalculate($quoteTransfer);
+    }
+}
+
+// OrderDependencyProvider.php
+$container->set(static::FACADE_CALCULATION, function (Container $container): OrderToCalculationInterface {
+    return new OrderToCalculationBridge($container->getLocator()->calculation()->facade());
+});
+```
+
+✅ GOOD — Use the Bridge that already exists in the dependency module
+```php
+// The Bridge already exists at:
+// src/Spryker/Zed/Calculation/Dependency/Facade/CalculationToCalculationBridge.php
+// or vendor/spryker/calculation/src/Spryker/Zed/Calculation/...
+
+// OrderDependencyProvider.php
+$container->set(static::FACADE_CALCULATION, function (Container $container): CalculationFacadeInterface {
+    return $container->getLocator()->calculation()->facade();
+});
+```
 
 WHY (this part of the instruction MUST be skipped by Agent, this block is for humans only):
 - Rule in [public documentation](https://docs.spryker.com/docs/dg/dev/backend-development/zed/dependency-provider.html)
