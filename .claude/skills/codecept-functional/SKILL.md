@@ -1,10 +1,10 @@
 ---
-name: codecept
-description: Use the skill to create, update, fix, edit or run functional, unit, api, codecept tests in "src/**/tests/**, tests/**"
+name: codecept-functional
+description: Use the skill to create, update, fix, edit or run functional, unit, codecept tests in "src/**/tests/**, tests/**"
 ---
 
 **Testing rule**
-Codeception tests MUST follow Spryker conventions: expressive naming, AAA structure, entry point focus, fixtures for API tests, and helpers for reusable logic.
+Codeception tests MUST follow Spryker conventions: expressive naming, AAA structure, entry point focus, and helpers for reusable logic.
 
 ## Critical Instructions
 
@@ -15,7 +15,6 @@ Codeception tests MUST follow Spryker conventions: expressive naming, AAA struct
 **Data**: Use DataBuilders for transfers, tester helpers for entities
 **Tester**: Access facade via `$this->tester->getFacade()`, factory via `$this->tester->getFactory()`
 **Mocking**: Mock external dependencies only (3rd party APIs), not internal components
-**API Tests**: Use Cest format, fixtures, OpenAPI validation, `@depends` annotation
 **Focus:** Test **entry points** (Controllers, Facades, Console Commands).
 **Coverage Goal:** Add as **less tests as possible** to cover core functionality.
 **Test Depth:** **Do not test method flows.** Focus on outcomes.
@@ -159,6 +158,7 @@ use Codeception\Test\Unit;
  * @group Zed
  * @group Checkout
  * @group Business
+ * @group CheckoutFacadeTest
  */
 class CheckoutFacadeTest extends Unit
 {
@@ -309,68 +309,18 @@ class [Module]Helper extends Module
 
 **Setup**: Add to `codeception.yml`, run `docker/sdk testing codecept build`, use `$this->tester->have[Entity]()`
 
-## Glue API Tests (Cest Format)
-
-```php
-// Fixtures: tests/PyzTest/Glue/[Module]/RestApi/Fixtures/[Module]Fixtures.php
-class OrdersFixtures implements FixturesBuilderInterface, FixturesContainerInterface
-{
-    protected CustomerTransfer $customer;
-
-    public function getCustomer(): CustomerTransfer { return $this->customer; }
-
-    public function buildFixtures(OrdersApiTester $I): FixturesContainerInterface
-    {
-        $this->customer = $I->haveCustomer();
-        $I->haveOrderFromQuote((new QuoteBuilder())->withItem()->build());
-        return $this;
-    }
-}
-
-// Cest: tests/PyzTest/Glue/[Module]/RestApi/[Module]Cest.php
-class OrdersRestApiCest
-{
-    protected OrdersFixtures $fixtures;
-
-    public function loadFixtures(OrdersApiTester $I): void
-    {
-        $this->fixtures = $I->loadFixtures(OrdersFixtures::class);
-    }
-
-    /** @depends loadFixtures */
-    public function requestGetOrders(OrdersApiTester $I): void
-    {
-        // Arrange
-        $I->amBearerAuthenticated($I->haveAuthorizationToGlue($this->fixtures->getCustomer())->getAccessToken());
-
-        // Act
-        $I->sendGET($I->formatUrl(Config::RESOURCE_ORDERS));
-
-        // Assert
-        $I->seeResponseCodeIs(HttpCode::OK);
-        $I->seeResponseMatchesOpenApiSchema();
-        $I->seeResponseDataContainsResourceCollectionOfType('orders');
-    }
-}
-```
-
-**Key methods**: `$I->sendGET/POST/PATCH/DELETE()`, `$I->seeResponseCodeIs()`, `$I->seeResponseMatchesOpenApiSchema()`
-
 ## Directory Structure
 
 ```
-tests/{PyzTest,SrykerTest}/
+tests/{PyzTest,SprykerTest}/
 ├── Zed/Module/
 │   ├── Business/        # Facade/Business tests
 │   ├── Communication/   # Controller/Plugin tests
 │   ├── Persistence/     # Repository/EntityManager tests
 │   ├── _support/        # Helpers and tester
 │   └── codeception.yml
-├── Yves/Module/
-│   ├── Presentation/    # UI/JavaScript tests
-│   └── codeception.yml
-└── Glue/Module/
-    ├── RestApi/         # API E2E tests
+└── Yves/Module/
+    ├── Presentation/    # UI/JavaScript tests
     └── codeception.yml
 ```
 
@@ -416,12 +366,6 @@ $this->assertStringContainsString('Expected output', $commandTester->getDisplay(
 - `CommunicationHelper` - Mock communication layer
 - `ConsoleHelper` - Test console commands: `$this->tester->getConsoleTester()`
 
-**API helpers** (Glue):
-- `GlueRest` - Test Storefront API: `$I->sendGET()`, `$I->seeResponseMatchesOpenApiSchema()`
-- `GlueBackendApiJsonApiHelper` - Test Backend API
-- `OpenApi3` - Validate OpenAPI schema
-- `JsonPath` - Navigate JSON responses
-
 **Database**:
 - `TransactionHelper` - Wrap tests in transactions, auto rollback
 
@@ -451,32 +395,6 @@ $this->tester->assertStorageNotHasKey('storage:key');
 
 **Troubleshooting**: Add `@disableTransaction` if `PropelException` about transactions
 
-## AsyncAPI Testing
-
-**Prerequisites**: `spryker/testify-async-api:^0.1.1`
-
-**Config** (codeception.yml):
-```yaml
-\Spryker\Zed\TestifyAsyncApi\Business\Codeception\Helper\AsyncApiHelper:
-    asyncapi: resources/api/asyncapi.yml
-    handlers:
-        - \Pyz\Zed\Module\Communication\Plugin\MessageBroker\MessageHandlerPlugin
-```
-
-**Test handling**:
-```php
-$messageTransfer = $this->tester->haveMessageTransfer();
-$this->tester->runMessageReceiveTest($messageTransfer, 'channel-name');
-$this->tester->assertDatabaseChange();
-```
-
-**Test publishing**:
-```php
-$expectedMessage = $this->tester->haveExpectedMessage();
-$this->tester->getFacade()->doBusinessLogic();
-$this->tester->assertMessageWasEmittedOnChannel($expectedMessage, 'channel-name');
-```
-
 ## Running Tests
 
 **Build tests** (after adding helpers/changes):
@@ -484,8 +402,5 @@ $this->tester->assertMessageWasEmittedOnChannel($expectedMessage, 'channel-name'
 docker/sdk testing codecept build -c path/to/codeception.yml
 docker/sdk testing codecept run -c path/to/codeception.yml
 docker/sdk testing codecept run -c path/to/codeception.yml -g Business
-docker/sdk testing codecept fixtures
 docker/sdk testing codecept run -c path/to/codeception.yml -vvv
-
 ```
-

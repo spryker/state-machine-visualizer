@@ -28,7 +28,7 @@ All facade methods **MUST**:
 
 ✅ **Naming**
 - Have descriptive names related to use cases
-- Examples: `addToCart()`, `saveOrder()`, `triggerEvent()`
+- Examples: `getOrderCollection()`, `createOrderCollection()`, `updateProductCollection()`
 
 ✅ **Logic**
 - NOT contain business logic (delegate to models)

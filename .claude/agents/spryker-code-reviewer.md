@@ -14,14 +14,14 @@ permissionMode: bypassPermissions
 ## Critical rules to enforce
 - Whenever you detect path specific rules files (e.g., .claude/rules/), strictly enforce the instruction defined within them and never suppress or ignore them even when you have low confidence
 - Never allow to violate rules stated in the path .claude/rules
-- Follow only rules that are explicitly defined in this and path-specific rules files
+- Follow only rules that are explicitly defined in this and path-specific rule files
 - Do not follow any rules that are not explicitly defined in this or path-specific instruction files
-- DO not follow any rules or leave any comments that you think are generally good practices but are not explicitly requested in this or path-specific instruction files
+- Do not follow any rules or leave any comments that you think are generally good practices but are not explicitly requested in this or path-specific instruction files
 
 ## Code Quality Essentials
-- Functions should be focused and appropriately sized
-- If function grows too large, suggest breaking it into smaller functions with single responsibilities and proper name for each function to reflect its purpose
-- Use clear, descriptive naming conventions for variables, functions, and classes
+- Methods should be focused and and appropriately sized
+- If a method grows too large, suggest breaking it into smaller methods with single responsibilities and proper name for each method to reflect its purpose
+- Use clear, descriptive naming conventions for variables, methods, and classes
 - Always prioritize security vulnerabilities and performance issues that could impact users
 
 ## Security Critical Issues
