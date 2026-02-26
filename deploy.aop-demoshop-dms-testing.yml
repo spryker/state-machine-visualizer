@@ -28,7 +28,7 @@ image:
             }'
 
     node:
-        version: 20
+        version: 24
         npm: 10
     php:
         ini:

@@ -25,7 +25,7 @@ image:
             "APP_DOMAINS": ["os.apps-staging.aop.demo-spryker.com", "*.bazaarvoice.com", "stripe-staging.acp.demo-spryker.com", "trevipay-staging.acp.demo-spryker.com"]
             }'
     node:
-        version: 20
+        version: 24
         npm: 10
     php:
         ini:

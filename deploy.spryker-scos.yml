@@ -70,7 +70,7 @@ image:
             'upload_max_filesize': '100M'
             'post_max_size': '100M'
     node:
-        version: 20
+        version: 24
         npm: 10
 composer:
     mode: --no-dev

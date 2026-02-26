@@ -44,7 +44,7 @@ image:
         # Application Store Suite
         PUBLIC_APP_STORE_SUITE_FOLDER: ../public/Acp/Apps/
     node:
-        version: 20
+        version: 24
         npm: 10
 composer:
     mode: ''

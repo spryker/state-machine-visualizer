@@ -52,7 +52,7 @@ image:
         OTEL_SDK_DISABLED: 'false'
         OTEL_PHP_DISABLED_INSTRUMENTATIONS: ''
     node:
-        version: 20
+        version: 24
         npm: 10
     php:
         ini:
