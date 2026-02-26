@@ -342,12 +342,6 @@
         "compile": [
             "mkdir -p ./data/DE/logs/ZED"
         ],
-        "post-install-cmd": [
-            "ChromedriverInstaller\\Installer::installChromedriver"
-        ],
-        "post-update-cmd": [
-            "ChromedriverInstaller\\Installer::installChromedriver"
-        ],
         "phpstan": [
             "php -d memory_limit=-1 vendor/bin/phpstan"
         ],
