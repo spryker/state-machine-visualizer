@@ -39,8 +39,6 @@ class CustomerOverviewCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -56,8 +54,6 @@ class CustomerOverviewCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -67,13 +63,12 @@ class CustomerOverviewCest
         $i->amLoggedInCustomer();
         $i->amOnPage(CustomerOverviewPage::URL);
 
-        // $i->see(CustomerOverviewPage::INFO_TEXT_ADD_SHIPPING_ADDRESS);
-        // $i->see(CustomerOverviewPage::INFO_TEXT_ADD_BILLING_ADDRESS);
+        // Address boxes are only shown when addresses are set; a new customer should not see them
+        $i->dontSee(CustomerOverviewPage::BOX_HEADLINE_BILLING_ADDRESS);
+        $i->dontSee(CustomerOverviewPage::BOX_HEADLINE_SHIPPING_ADDRESS);
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -83,12 +78,10 @@ class CustomerOverviewCest
         $i->amLoggedInCustomer();
         $i->amOnPage(CustomerOverviewPage::URL);
         $i->click(CustomerOverviewPage::LINK_TO_PROFILE_PAGE);
-        $i->amOnPage(CustomerProfilePage::URL);
+        $i->seeCurrentUrlEquals(CustomerProfilePage::URL);
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -98,12 +91,10 @@ class CustomerOverviewCest
         $i->amLoggedInCustomer();
         $i->amOnPage(CustomerOverviewPage::URL);
         $i->click(CustomerOverviewPage::LINK_TO_ADDRESSES_PAGE);
-        $i->amOnPage(CustomerAddressesPage::URL);
+        $i->seeCurrentUrlEquals(CustomerAddressesPage::URL);
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -113,12 +104,10 @@ class CustomerOverviewCest
         $i->amLoggedInCustomer();
         $i->amOnPage(CustomerOverviewPage::URL);
         $i->click(CustomerOverviewPage::LINK_TO_ORDERS_PAGE);
-        $i->amOnPage(CustomerOrdersPage::URL);
+        $i->seeCurrentUrlEquals(CustomerOrdersPage::URL);
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -128,6 +117,6 @@ class CustomerOverviewCest
         $i->amLoggedInCustomer();
         $i->amOnPage(CustomerOverviewPage::URL);
         $i->click(CustomerOverviewPage::LINK_TO_NEWSLETTER_PAGE);
-        $i->amOnPage(CustomerNewsletterPage::URL);
+        $i->seeCurrentUrlEquals(CustomerNewsletterPage::URL);
     }
 }

@@ -45,8 +45,8 @@ class NewsletterSubscriptionCest
      */
     public function iCanSubscribeWithAnUnsubscribedEmail(NewsletterPresentationTester $i): void
     {
-        $i->wantTo('Subscribe to the newsletter with an unsubscribed new email.');
-        $i->expect('Success message is displayed.');
+        $i->wantTo('Submit the homepage newsletter form with a fresh email address that has never been subscribed.');
+        $i->expect('A success message confirms the subscription was accepted.');
 
         $i->amOnPage(Homepage::URL_EN);
 
@@ -65,8 +65,8 @@ class NewsletterSubscriptionCest
      */
     public function iCanNotSubscribeWithAnAlreadySubscribedEmail(NewsletterPresentationTester $i): void
     {
-        $i->wantTo('Subscribe to the newsletter with an already subscribed email.');
-        $i->expect('Error message is displayed.');
+        $i->wantTo('Submit the homepage newsletter form with an email address that is already subscribed.');
+        $i->expect('An error message is shown indicating the address is already subscribed.');
 
         $i->amOnPage(Homepage::URL_EN);
 
@@ -87,8 +87,8 @@ class NewsletterSubscriptionCest
      */
     public function subscribedEmailIsLinkedWithCustomerAfterRegistration(NewsletterPresentationTester $i): void
     {
-        $i->wantTo('Subscribe to the newsletter with an unsubscribed email and later on register with that address.');
-        $i->expect('Subscriber email should be linked with registered customer.');
+        $i->wantTo('Subscribe to the newsletter as a guest and then register a customer account with the same email.');
+        $i->expect('The guest subscription is carried over and shown as active on the customer overview page.');
 
         $i->amOnPage(Homepage::URL_EN);
 
@@ -104,18 +104,16 @@ class NewsletterSubscriptionCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Newsletter\NewsletterPresentationTester $i
      *
      * @return void
      */
     public function subscribedEmailCanBeUnsubscribedByCustomerAfterRegistration(NewsletterPresentationTester $i): void
     {
-        $i->wantTo('Subscribe to the newsletter with an unsubscribed email should be able to unsubscribe after registration.');
-        $i->expect('Subscribed email should be unsubscribed after customer unsubscribe.');
+        $i->wantTo('Subscribe to the newsletter as a guest and then unsubscribe as a registered customer.');
+        $i->expect('The subscription is removed and the newsletter checkbox is unchecked.');
 
-        $i->amOnPage(Homepage::URL);
+        $i->amOnPage(Homepage::URL_EN);
 
         $customerTransfer = $this->buildCustomerTransfer();
 
@@ -127,7 +125,6 @@ class NewsletterSubscriptionCest
         $i->amOnPage(CustomerOverviewPage::URL);
         $i->see(CustomerOverviewPage::NEWSLETTER_SUBSCRIBED);
 
-        $i->amOnPage(CustomerNewsletterPage::URL);
         $i->amOnPage(CustomerNewsletterPage::URL);
         $i->click(CustomerNewsletterPage::FORM_FIELD_SELECTOR_NEWSLETTER_SUBSCRIPTION);
         $i->click(CustomerNewsletterPage::BUTTON_SUBMIT);

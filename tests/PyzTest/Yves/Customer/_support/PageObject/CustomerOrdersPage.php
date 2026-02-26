@@ -14,5 +14,5 @@ class CustomerOrdersPage extends Customer
     /**
      * @var string
      */
-    public const URL = '/en/customer/orders';
+    public const URL = '/en/customer/order';
 }

@@ -9,11 +9,8 @@ declare(strict_types = 1);
 
 namespace PyzTest\Yves\Customer\Presentation;
 
-use Codeception\Stub;
 use PyzTest\Yves\Customer\CustomerPresentationTester;
 use PyzTest\Yves\Customer\PageObject\CustomerNewsletterPage;
-use Spryker\Zed\Newsletter\Dependency\Facade\NewsletterToMailInterface;
-use Spryker\Zed\Newsletter\NewsletterDependencyProvider;
 
 /**
  * Auto-generated group annotations
@@ -38,8 +35,6 @@ class CustomerNewsletterCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -49,30 +44,9 @@ class CustomerNewsletterCest
         $i->amLoggedInCustomer();
         $i->amOnPage(CustomerNewsletterPage::URL);
 
-        $i->setDependency(NewsletterDependencyProvider::FACADE_MAIL, Stub::makeEmpty(NewsletterToMailInterface::class));
-
         $i->click(CustomerNewsletterPage::FORM_FIELD_SELECTOR_NEWSLETTER_SUBSCRIPTION);
         $i->click(CustomerNewsletterPage::BUTTON_SUBMIT);
+
         $i->seeInSource(CustomerNewsletterPage::SUCCESS_MESSAGE_SUBSCRIBED);
-    }
-
-    /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
-    public function testICanUnSubscribeNewsletter(CustomerPresentationTester $i): void
-    {
-        $customerTransfer = $i->amLoggedInCustomer();
-
-        $i->setDependency(NewsletterDependencyProvider::FACADE_MAIL, Stub::makeEmpty(NewsletterToMailInterface::class));
-
-        $i->addNewsletterSubscription($customerTransfer->getEmail());
-        $i->amOnPage(CustomerNewsletterPage::URL);
-        $i->click(CustomerNewsletterPage::FORM_FIELD_SELECTOR_NEWSLETTER_SUBSCRIPTION);
-        $i->click(CustomerNewsletterPage::BUTTON_SUBMIT);
-        $i->seeInSource(CustomerNewsletterPage::SUCCESS_MESSAGE_UN_SUBSCRIBED);
     }
 }

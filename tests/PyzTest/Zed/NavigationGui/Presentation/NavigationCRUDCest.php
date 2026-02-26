@@ -54,8 +54,8 @@ class NavigationCRUDCest
 
         $this->update($i, $idNavigation);
 
-        # Somehow $this->update() influences on this $this->delete() so the test becomes flickery.
-        $i->wait(10);
+        # Wait for the navigation list table to reload after update before attempting delete.
+        $i->waitForElement(NavigationPage::PAGE_LIST_TABLE_XPATH, 10);
 
         $this->delete($i, $idNavigation);
     }
@@ -71,7 +71,7 @@ class NavigationCRUDCest
         $i->expect('Navigation is persisted in Zed.');
 
         $i->setNameField('Acceptance navigation (1)');
-        $i->setKeyField(Factory::create()->slug);
+        $i->setKeyField(Factory::create()->slug());
         $i->checkIsActiveField(true);
         $i->submitNavigationForm();
         $i->seeCurrentUrlEquals(NavigationPage::URL);

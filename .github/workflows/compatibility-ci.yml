@@ -8,7 +8,6 @@ on:
 
 env:
     GITHUB_TOKEN: ${{ secrets.SPRYKER_BOT_TOKEN }}
-    SNYK_TOKEN: ${{ secrets.SNYK_CLI_TOKEN }}
     SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
     WEEKLY_CI_SLACK_CHANNEL_ID: ${{ secrets.WEEKLY_CI_SLACK_CHANNEL_ID }}
     JIRA_TICKET_SLACK_USER_GROUP_MAPPING: ${{ secrets.JIRA_TICKET_SLACK_USER_GROUP_MAPPING }}
@@ -69,6 +68,7 @@ jobs:
                     docker/sdk testing console queue:worker:start --stop-when-empty
 
             -   name: Run Acceptance Tests
+                id: run_api_tests
                 run: |
                     docker/sdk testing codecept run -c codeception.acceptance.yml
 
@@ -78,7 +78,7 @@ jobs:
                     docker/sdk testing codecept run -c codeception.api.yml
 
             -   name: Save PHP logs
-                if: failure()
+                if: always() && (steps.run_tests.outcome == 'failure' || steps.run_api_tests.outcome == 'failure')
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1
@@ -87,7 +87,7 @@ jobs:
                     docker logs spryker_ci_merchant_portal_eu_1 > logs/merchant_portal_app.log 2>&1 || true
 
             -   name: Upload Failed Screenshots and HTML
-                if: steps.run_tests.outcome == 'failure'
+                if: always() && (steps.run_tests.outcome == 'failure' || steps.run_api_tests.outcome == 'failure')
                 uses: actions/upload-artifact@v5
                 with:
                     name: codeception-failed-artifacts
@@ -308,7 +308,7 @@ jobs:
                     docker/sdk exec robot-framework robot -v env:api_suite -v dms:false -v docker:true -v db_engine:psycopg2 -v ignore_console:false --exclude skip-due-to-issueORskip-due-to-refactoring -d results -s '*'.tests.api.suite .
 
             -   name: Save PHP logs
-                if: steps.tests.outcome == 'failure'
+                if: always() && steps.tests.outcome == 'failure'
                 run: |
                     mkdir -p logs
                     docker logs spryker_ci_backoffice_eu_1 > logs/backoffice_app.log 2>&1 || true
@@ -319,7 +319,7 @@ jobs:
                     cp -r .robot/results/* robot-results/ 2>/dev/null || true
 
             -   name: Upload PHP logs & report
-                if: steps.tests.outcome == 'failure'
+                if: always() && steps.tests.outcome == 'failure'
                 uses: actions/upload-artifact@v5
                 with:
                     name: robot-api-failed-artifacts

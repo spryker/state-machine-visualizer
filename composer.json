@@ -159,7 +159,6 @@
         "symfony/browser-kit": "~5.1.8  || ^5.4",
         "nette/neon": "^3.2.1",
         "spryker-sdk/benchmark": "dev-master",
-        "spryker/docker-chromedriver": "dev-master",
         "spryker-sdk/load-testing": "dev-master",
         "codeception/c3": "^2.6",
         "spryker-sdk/evaluator": "dev-master",

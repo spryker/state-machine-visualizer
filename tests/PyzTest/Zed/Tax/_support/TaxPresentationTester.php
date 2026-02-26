@@ -127,7 +127,7 @@ class TaxPresentationTester extends Actor
         $i->amLoggedInUser();
         $i->amOnPage(TaxRateCreatePage::URL);
 
-        $i->wait(4);
+        $i->waitForElement(TaxRateCreatePage::SELECTOR_NAME, 10);
 
         $i->fillField(TaxRateCreatePage::SELECTOR_NAME, TaxRateCreatePage::$taxRateData[$taxRateName]['name']);
         $i->selectOption(TaxRateCreatePage::SELECTOR_COUNTRY, TaxRateCreatePage::$taxRateData[$taxRateName]['country']);
@@ -137,7 +137,7 @@ class TaxPresentationTester extends Actor
 
         $i->amOnPage(TaxRateCreatePage::URL);
 
-        $i->wait(2);
+        $i->waitForElement(TaxRateCreatePage::SELECTOR_NAME, 10);
 
         $i->fillField(TaxRateCreatePage::SELECTOR_NAME, TaxRateCreatePage::$taxRateData[$taxRateName]['name']);
         $i->selectOption(TaxRateCreatePage::SELECTOR_COUNTRY, TaxRateCreatePage::$taxRateData[$taxRateName]['country']);

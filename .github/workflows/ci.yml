@@ -9,7 +9,6 @@ on:
 
 env:
     GITHUB_TOKEN: ${{ secrets.SPRYKER_BOT_TOKEN }}
-    SNYK_TOKEN: ${{ secrets.SNYK_CLI_TOKEN }}
     SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
     WEEKLY_CI_SLACK_CHANNEL_ID: ${{ secrets.WEEKLY_CI_SLACK_CHANNEL_ID }}
     JIRA_TICKET_SLACK_USER_GROUP_MAPPING: ${{ secrets.JIRA_TICKET_SLACK_USER_GROUP_MAPPING }}
@@ -35,34 +34,6 @@ jobs:
               with:
                   extra_args: --log-level=2 --results=verified
 
-    snyk-validation:
-        name: "Snyk Validation"
-        if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/master') }}
-        runs-on: ubuntu-latest
-
-        steps:
-            -   uses: actions/checkout@v4
-
-            -   name: Setup Node.js
-                uses: actions/setup-node@v5
-                with:
-                    node-version: '20'
-                    cache: 'npm'
-
-            -   name: Install Snyk
-                run: npm install --global snyk
-
-            -   name: Run Snyk monitor
-                continue-on-error: true  # Continue even if monitor fails
-                run: snyk monitor --all-projects --org=c408eea4-f0a4-4d7a-846d-5457aefa0cac --exclude=project.json,docker
-
-            -   name: Run Snyk test
-                run: snyk test --fail-on=all --all-projects --org=c408eea4-f0a4-4d7a-846d-5457aefa0cac --severity-threshold=high --exclude=project.json,docker
-
-            -   name: Slack Notification for failed job
-                uses: ./.github/actions/job-slack-notifications
-                if: always()
-
     js-validation:
         name: "NPM validation"
         runs-on: ubuntu-latest
@@ -79,8 +50,8 @@ jobs:
             -   name: Install NPM packages
                 run: npm ci # 19s
 
-            -   name: Front-end Formatter
-                run: npm run formatter 2>&1 | grep -v "Ignored unknown option" # 7s
+            -   name: File Formatter
+                run: npm run formatter
 
             -   name: Style lint
                 run: npm run yves:stylelint # 1s

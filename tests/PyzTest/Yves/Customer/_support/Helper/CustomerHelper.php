@@ -24,6 +24,8 @@ use Orm\Zed\Customer\Persistence\SpyCustomerQuery;
 use PyzTest\Yves\Customer\PageObject\Customer;
 use PyzTest\Yves\Customer\PageObject\CustomerAddressesPage;
 use PyzTest\Yves\Customer\PageObject\CustomerLoginPage;
+use PyzTest\Yves\Customer\PageObject\CustomerLogoutPage;
+use PyzTest\Yves\Customer\PageObject\CustomerOverviewPage;
 use Spryker\Client\Session\SessionClient;
 use Spryker\Shared\Newsletter\NewsletterConstants;
 use Spryker\Zed\Customer\Business\CustomerFacadeInterface;
@@ -235,13 +237,14 @@ class CustomerHelper extends Module
         $customerTransfer = $this->haveRegisteredCustomer($seed);
 
         $tester = $this->getWebDriver();
+        $tester->amOnPage(CustomerLogoutPage::URL);
         $tester->amOnPage(CustomerLoginPage::URL);
         $tester->submitForm(['name' => 'loginForm'], [
             CustomerLoginPage::FORM_FIELD_SELECTOR_EMAIL => $customerTransfer->getEmail(),
             CustomerLoginPage::FORM_FIELD_SELECTOR_PASSWORD => $customerTransfer->getPassword(),
         ]);
 
-        $tester->wait(2);
+        $tester->waitForElement(CustomerOverviewPage::LINK_TO_PROFILE_PAGE, 10);
 
         return $customerTransfer;
     }

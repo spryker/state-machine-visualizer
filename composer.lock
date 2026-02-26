@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4905c8bb7d4fb47be44247e40ee6420e",
+    "content-hash": "e34d6f0ab3b8ddf6dc71278cf35a0941",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -23960,44 +23960,6 @@
             "time": "2026-02-20T11:24:49+00:00"
         },
         {
-            "name": "spryker/docker-chromedriver",
-            "version": "dev-master",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spryker/docker-chromedriver.git",
-                "reference": "aae995b6e6c207fcfb79cda0cfadcece43b2fcb4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spryker/docker-chromedriver/zipball/aae995b6e6c207fcfb79cda0cfadcece43b2fcb4",
-                "reference": "aae995b6e6c207fcfb79cda0cfadcece43b2fcb4",
-                "shasum": ""
-            },
-            "default-branch": true,
-            "type": "custom-installer",
-            "autoload": {
-                "psr-4": {
-                    "ChromedriverInstaller\\": "src/ChromedriverInstaller/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Aleksandr Bezpiatov",
-                    "email": "aleksandr.bezpiatov@spryker.com"
-                }
-            ],
-            "description": "Source of Chromedriver with Chromium for building Docker containers and integrated usage.",
-            "support": {
-                "issues": "https://github.com/spryker/docker-chromedriver/issues",
-                "source": "https://github.com/spryker/docker-chromedriver/tree/master"
-            },
-            "time": "2024-10-08T00:49:04+00:00"
-        },
-        {
             "name": "spryker/profiler",
             "version": "dev-master",
             "source": {
@@ -24583,7 +24545,6 @@
         "spryker/composer-merge-plugin": 20,
         "spryker/cypress-tests": 20,
         "spryker/development-core": 20,
-        "spryker/docker-chromedriver": 20,
         "spryker/event-behavior": 20,
         "spryker/install": 20,
         "spryker/profiler": 20,

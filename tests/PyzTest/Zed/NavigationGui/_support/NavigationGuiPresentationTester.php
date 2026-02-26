@@ -272,6 +272,7 @@ class NavigationGuiPresentationTester extends Actor
     public function waitForNavigationTree(): void
     {
         $this->waitForElement(self::NAVIGATION_TREE_SELECTOR);
+        // jstree initializes asynchronously after the container appears — no DOM signal marks completion
         $this->wait(5);
     }
 
@@ -345,7 +346,7 @@ class NavigationGuiPresentationTester extends Actor
     public function seeSuccessfulOrderSaveMessage(string $message): void
     {
         $this->waitForElement(self::SWEET_ALERT_SELECTOR, 5);
-        $this->wait(1);
+        $this->waitForText($message, 5);
         $this->see($message);
         $this->click(self::SWEET_ALERT_CONFIRM_SELECTOR);
     }

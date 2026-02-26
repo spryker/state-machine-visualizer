@@ -10,6 +10,8 @@ declare(strict_types = 1);
 namespace PyzTest\Zed\ProductRelation;
 
 use Codeception\Actor;
+use PyzTest\Zed\ProductRelation\PageObject\ProductRelationDeletePage;
+use PyzTest\Zed\ProductRelation\PageObject\ProductRelationListPage;
 
 /**
  * Inherited Methods
@@ -125,5 +127,22 @@ class ProductRelationPresentationTester extends Actor
         $this->click('//*[@id="activate-relation"]');
 
         return $this;
+    }
+
+    /**
+     * @param string $key
+     *
+     * @return void
+     */
+    public function cleanUpProductRelation(string $key): void
+    {
+        $this->amOnPage(ProductRelationListPage::URL);
+        $this->fillField(ProductRelationListPage::SELECTOR_SEARCH_INPUT, $key);
+        $this->waitForElement(sprintf('//*[@id="product-relation-table"]//td[normalize-space()="%s"]', $key), 10);
+
+        $id = (int)$this->grabTextFrom(ProductRelationListPage::SELECTOR_FIRST_ID_CELL);
+
+        $this->amOnPage(sprintf(ProductRelationDeletePage::URL, $id));
+        $this->click(ProductRelationDeletePage::BUTTON_DELETE_CONFIRM);
     }
 }

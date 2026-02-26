@@ -209,8 +209,8 @@ class CmsGuiPresentationTester extends Actor
             foreach ($locales as $country => $locale) {
                 $faker = Factory::create($locale);
                 $this->localizedFakeData[$country] = [
-                    'name' => $faker->name,
-                    'url' => sprintf('/%s/%s', $country, $faker->slug),
+                    'name' => $faker->name(),
+                    'url' => sprintf('/%s/%s', $country, $faker->slug()),
                 ];
             }
         }

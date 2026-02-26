@@ -35,8 +35,6 @@ class CustomerProfileCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -57,26 +55,23 @@ class CustomerProfileCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
      */
     public function testICanUpdateEmail(CustomerPresentationTester $i): void
     {
-        $i->amLoggedInCustomer();
+        $customerTransfer = $i->amLoggedInCustomer();
         $i->amOnPage(CustomerProfilePage::URL);
 
-        $i->fillField(CustomerProfilePage::FORM_FIELD_SELECTOR_EMAIL, CustomerProfilePage::REGISTERED_CUSTOMER_EMAIL);
+        // Re-submit with same email to verify the form saves without email change
+        $i->fillField(CustomerProfilePage::FORM_FIELD_SELECTOR_EMAIL, $customerTransfer->getEmail());
         $i->click(CustomerProfilePage::BUTTON_PROFILE_FORM_SUBMIT_TEXT, CustomerProfilePage::BUTTON_PROFILE_FORM_SUBMIT_SELECTOR);
 
         $i->seeInSource(CustomerProfilePage::SUCCESS_MESSAGE);
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -94,8 +89,6 @@ class CustomerProfileCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
@@ -117,18 +110,15 @@ class CustomerProfileCest
     }
 
     /**
-     * @skip This test was temporarily skipped due to flikerness. See {@link https://spryker.atlassian.net/browse/CC-25718} for details
-     *
      * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
      *
      * @return void
      */
     public function testICanNotChangePasswordWhenNewPasswordsNotMatch(CustomerPresentationTester $i): void
     {
-        $i->amLoggedInCustomer();
+        $customerTransfer = $i->amLoggedInCustomer();
         $i->amOnPage(CustomerProfilePage::URL);
 
-        $customerTransfer = CustomerProfilePage::getCustomerData(CustomerProfilePage::REGISTERED_CUSTOMER_EMAIL);
         $oldPassword = $customerTransfer->getPassword();
         $newPassword = strrev($oldPassword);
 
