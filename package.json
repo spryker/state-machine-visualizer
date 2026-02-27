@@ -40,7 +40,7 @@
         "postinstall": "npm run mp:update:paths"
     },
     "engines": {
-        "node": ">=20.19.0",
+        "node": ">=24.14.0",
         "npm": ">=10.0.0"
     },
     "dependencies": {

@@ -37,7 +37,7 @@ image:
             "AT": {"queue_name":"AOP_Demo_Testing-AT.fifo"}
             }}'
     node:
-        version: 20
+        version: 24
         npm: 10
     php:
         ini:
