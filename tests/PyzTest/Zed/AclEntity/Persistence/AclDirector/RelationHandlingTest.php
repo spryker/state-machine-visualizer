@@ -58,6 +58,7 @@ class RelationHandlingTest extends Unit
         $this->tester->setDependency(MerchantDependencyProvider::PLUGINS_MERCHANT_POST_CREATE, []);
 
         $this->tester->deleteTestData();
+        $this->tester->clearAclQueryScopeResolverCache();
     }
 
     /**

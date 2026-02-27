@@ -52,6 +52,7 @@ class CompositeEntityTest extends Unit
         parent::setUp();
 
         $this->tester->deleteTestData();
+        $this->tester->clearAclQueryScopeResolverCache();
     }
 
     /**

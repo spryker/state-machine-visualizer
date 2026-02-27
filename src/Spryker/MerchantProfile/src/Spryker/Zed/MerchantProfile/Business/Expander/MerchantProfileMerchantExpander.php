@@ -8,7 +8,6 @@
 namespace Spryker\Zed\MerchantProfile\Business\Expander;
 
 use ArrayObject;
-use Generated\Shared\Transfer\LocaleTransfer;
 use Generated\Shared\Transfer\MerchantCollectionTransfer;
 use Generated\Shared\Transfer\MerchantProfileCollectionTransfer;
 use Generated\Shared\Transfer\MerchantProfileCriteriaTransfer;
@@ -130,17 +129,15 @@ class MerchantProfileMerchantExpander implements MerchantProfileMerchantExpander
     protected function expandWithLocalizedGlossaryAttributes(
         MerchantProfileCollectionTransfer $merchantProfileCollectionTransfer
     ): MerchantProfileCollectionTransfer {
-        $merchantProfileGlossaryAttributeValues = new ArrayObject();
         $localeTransfers = $this->localeFacade->getLocaleCollection();
 
         foreach ($merchantProfileCollectionTransfer->getMerchantProfiles() as $merchantProfileTransfer) {
-            foreach ($localeTransfers as $localeTransfer) {
-                $merchantProfileGlossaryAttributeValues->append(
-                    $this->getMerchantProfileLocalizedGlossaryAttributesTransfer($merchantProfileTransfer, $localeTransfer),
-                );
-            }
+            $localizedGlossaryAttributes = $this->getLocalizedGlossaryAttributesForMerchantProfile(
+                $merchantProfileTransfer,
+                $localeTransfers,
+            );
 
-            $merchantProfileTransfer->setMerchantProfileLocalizedGlossaryAttributes($merchantProfileGlossaryAttributeValues);
+            $merchantProfileTransfer->setMerchantProfileLocalizedGlossaryAttributes($localizedGlossaryAttributes);
         }
 
         return $merchantProfileCollectionTransfer;
@@ -148,66 +145,103 @@ class MerchantProfileMerchantExpander implements MerchantProfileMerchantExpander
 
     /**
      * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
+     * @param array<\Generated\Shared\Transfer\LocaleTransfer> $localeTransfers
      *
-     * @return \Generated\Shared\Transfer\MerchantProfileLocalizedGlossaryAttributesTransfer
+     * @return \ArrayObject<int, \Generated\Shared\Transfer\MerchantProfileLocalizedGlossaryAttributesTransfer>
      */
-    protected function getMerchantProfileLocalizedGlossaryAttributesTransfer(
+    protected function getLocalizedGlossaryAttributesForMerchantProfile(
         MerchantProfileTransfer $merchantProfileTransfer,
-        LocaleTransfer $localeTransfer
-    ): MerchantProfileLocalizedGlossaryAttributesTransfer {
-        $merchantProfileLocalizedGlossaryAttributesTransfer = new MerchantProfileLocalizedGlossaryAttributesTransfer();
-        $merchantProfileLocalizedGlossaryAttributesTransfer->setLocale($localeTransfer);
-        $merchantProfileLocalizedGlossaryAttributesTransfer->setMerchantProfileGlossaryAttributeValues(
-            $this->getGlossaryAttributeTranslations($merchantProfileTransfer, $localeTransfer),
+        array $localeTransfers
+    ): ArrayObject {
+        $glossaryKeys = $this->extractGlossaryKeysFromMerchantProfile($merchantProfileTransfer);
+
+        if ($glossaryKeys === []) {
+            return new ArrayObject();
+        }
+
+        $translationTransfers = $this->glossaryFacade->getTranslationsByGlossaryKeysAndLocaleTransfers(
+            array_keys($glossaryKeys),
+            $localeTransfers,
         );
 
-        return $merchantProfileLocalizedGlossaryAttributesTransfer;
+        $translationsByLocaleId = $this->indexTranslationsByLocaleId($translationTransfers, $glossaryKeys);
+
+        return $this->buildLocalizedGlossaryAttributesCollection($translationsByLocaleId, $localeTransfers);
     }
 
     /**
      * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
      *
-     * @return \Generated\Shared\Transfer\MerchantProfileGlossaryAttributeValuesTransfer
+     * @return array<string, string>
      */
-    protected function getGlossaryAttributeTranslations(
-        MerchantProfileTransfer $merchantProfileTransfer,
-        LocaleTransfer $localeTransfer
-    ): MerchantProfileGlossaryAttributeValuesTransfer {
+    protected function extractGlossaryKeysFromMerchantProfile(
+        MerchantProfileTransfer $merchantProfileTransfer
+    ): array {
         $merchantProfileGlossaryAttributeValuesTransfer = new MerchantProfileGlossaryAttributeValuesTransfer();
-
-        $merchantProfileGlossaryAttributeValuesData = $merchantProfileGlossaryAttributeValuesTransfer->toArray(true, true);
+        $glossaryAttributeFieldNames = $merchantProfileGlossaryAttributeValuesTransfer->toArray(true, true);
         $merchantProfileData = $merchantProfileTransfer->toArray(true, true);
 
-        foreach ($merchantProfileGlossaryAttributeValuesData as $merchantProfileGlossaryAttributeFieldName => $glossaryAttributeValue) {
-            $merchantProfileGlossaryKey = $merchantProfileData[$merchantProfileGlossaryAttributeFieldName];
-            if ($merchantProfileGlossaryKey === null) {
-                continue;
+        $glossaryKeys = [];
+        foreach ($glossaryAttributeFieldNames as $fieldName => $value) {
+            $glossaryKey = $merchantProfileData[$fieldName] ?? null;
+            if ($glossaryKey !== null) {
+                $glossaryKeys[$glossaryKey] = $fieldName;
             }
-
-            $merchantProfileGlossaryAttributeValuesData[$merchantProfileGlossaryAttributeFieldName] = $this->findLocalizedTranslationValue($merchantProfileGlossaryKey, $localeTransfer);
         }
 
-        $merchantProfileGlossaryAttributeValuesTransfer->fromArray($merchantProfileGlossaryAttributeValuesData);
-
-        return $merchantProfileGlossaryAttributeValuesTransfer;
+        return $glossaryKeys;
     }
 
     /**
-     * @param string $key
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
+     * @param array<\Generated\Shared\Transfer\TranslationTransfer> $translationTransfers
+     * @param array<string, string> $glossaryKeys
      *
-     * @return string|null
+     * @return array<int|string, array<string, string|null>>
      */
-    protected function findLocalizedTranslationValue(string $key, LocaleTransfer $localeTransfer): ?string
+    protected function indexTranslationsByLocaleId(array $translationTransfers, array $glossaryKeys): array
     {
-        if ($this->glossaryFacade->hasTranslation($key, $localeTransfer) === false) {
-            return null;
+        $translationsByLocaleId = [];
+
+        foreach ($translationTransfers as $translationTransfer) {
+            $glossaryKey = $translationTransfer->getGlossaryKey()?->getKey();
+            $fieldName = $glossaryKeys[$glossaryKey] ?? null;
+
+            if ($fieldName === null) {
+                continue;
+            }
+
+            $translationsByLocaleId[$translationTransfer->getFkLocale()][$fieldName] = $translationTransfer->getValue();
         }
 
-        $translationTransfer = $this->glossaryFacade->getTranslation($key, $localeTransfer);
+        return $translationsByLocaleId;
+    }
 
-        return $translationTransfer->getIsActive() ? $translationTransfer->getValue() : null;
+    /**
+     * @param array<int|string, array<string, string|null>> $translationsByLocaleId
+     * @param array<\Generated\Shared\Transfer\LocaleTransfer> $localeTransfers
+     *
+     * @return \ArrayObject<int, \Generated\Shared\Transfer\MerchantProfileLocalizedGlossaryAttributesTransfer>
+     */
+    protected function buildLocalizedGlossaryAttributesCollection(
+        array $translationsByLocaleId,
+        array $localeTransfers
+    ): ArrayObject {
+        $localizedGlossaryAttributesCollection = new ArrayObject();
+
+        foreach ($localeTransfers as $localeTransfer) {
+            $localeId = $localeTransfer->getIdLocale();
+            $attributeValues = $translationsByLocaleId[$localeId] ?? [];
+
+            $merchantProfileGlossaryAttributeValuesTransfer = new MerchantProfileGlossaryAttributeValuesTransfer();
+            $merchantProfileGlossaryAttributeValuesTransfer->fromArray($attributeValues);
+
+            $merchantProfileLocalizedGlossaryAttributesTransfer = (new MerchantProfileLocalizedGlossaryAttributesTransfer())
+                ->setLocale($localeTransfer)
+                ->setMerchantProfileGlossaryAttributeValues($merchantProfileGlossaryAttributeValuesTransfer);
+
+            $localizedGlossaryAttributesCollection->append($merchantProfileLocalizedGlossaryAttributesTransfer);
+        }
+
+        return $localizedGlossaryAttributesCollection;
     }
 }
