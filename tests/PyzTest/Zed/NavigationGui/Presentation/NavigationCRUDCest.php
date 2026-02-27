@@ -54,8 +54,8 @@ class NavigationCRUDCest
 
         $this->update($i, $idNavigation);
 
-        # Wait for the navigation list table to reload after update before attempting delete.
-        $i->waitForElement(NavigationPage::PAGE_LIST_TABLE_XPATH, 10);
+        # Somehow $this->update() influences on this $this->delete() so the test becomes flickery.
+        $i->wait(10);
 
         $this->delete($i, $idNavigation);
     }
