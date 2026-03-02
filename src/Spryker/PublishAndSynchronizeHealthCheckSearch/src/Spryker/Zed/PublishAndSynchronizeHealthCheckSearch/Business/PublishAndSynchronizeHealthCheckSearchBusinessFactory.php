@@ -22,9 +22,6 @@ use Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\PublishAndSynchronizeHeal
  */
 class PublishAndSynchronizeHealthCheckSearchBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Business\Writer\PublishAndSynchronizeHealthCheckSearchWriterInterface
-     */
     public function createPublishAndSynchronizeHealthCheckSearchWriter(): PublishAndSynchronizeHealthCheckSearchWriterInterface
     {
         return new PublishAndSynchronizeHealthCheckSearchWriter(
@@ -33,17 +30,11 @@ class PublishAndSynchronizeHealthCheckSearchBusinessFactory extends AbstractBusi
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Dependency\Facade\PublishAndSynchronizeHealthCheckSearchToEventBehaviorFacadeInterface
-     */
     public function getEventBehaviorFacade(): PublishAndSynchronizeHealthCheckSearchToEventBehaviorFacadeInterface
     {
         return $this->getProvidedDependency(PublishAndSynchronizeHealthCheckSearchDependencyProvider::FACADE_EVENT_BEHAVIOR);
     }
 
-    /**
-     * @return \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Business\HealthCheck\HealthCheckInterface
-     */
     public function createHealthCheck(): HealthCheckInterface
     {
         return new HealthCheck(
@@ -52,9 +43,6 @@ class PublishAndSynchronizeHealthCheckSearchBusinessFactory extends AbstractBusi
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Dependency\Client\PublishAndSynchronizeHealthCheckSearchToSearchClientInterface
-     */
     public function getSearchClient(): PublishAndSynchronizeHealthCheckSearchToSearchClientInterface
     {
         return $this->getProvidedDependency(PublishAndSynchronizeHealthCheckSearchDependencyProvider::CLIENT_SEARCH);

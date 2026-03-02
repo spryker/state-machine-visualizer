@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\DataExportReportTransfer;
 
 interface ExporterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportReportTransfer
-     */
     public function export(DataExportConfigurationTransfer $dataExportConfigurationTransfer): DataExportReportTransfer;
 }

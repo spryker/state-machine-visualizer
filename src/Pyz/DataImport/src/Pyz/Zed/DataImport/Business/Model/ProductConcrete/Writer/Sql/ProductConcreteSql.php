@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductConcrete\Writer\Sql;
 
 class ProductConcreteSql implements ProductConcreteSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createConcreteProductSQL(): string
     {
         return "WITH records AS (
@@ -81,9 +78,6 @@ class ProductConcreteSql implements ProductConcreteSqlInterface
 SELECT updated.id_product,sku FROM updated UNION ALL SELECT inserted.id_product,sku FROM inserted;";
     }
 
-    /**
-     * @return string
-     */
     public function createConcreteProductLocalizedAttributesSQL(): string
     {
         return "WITH records AS (
@@ -151,9 +145,6 @@ SELECT updated.id_product,sku FROM updated UNION ALL SELECT inserted.id_product,
 SELECT updated.id_product_attributes FROM updated UNION ALL SELECT inserted.id_product_attributes FROM inserted;";
     }
 
-    /**
-     * @return string
-     */
     public function createConcreteProductSearchSQL(): string
     {
         return "WITH records AS (
@@ -201,9 +192,6 @@ SELECT updated.id_product_attributes FROM updated UNION ALL SELECT inserted.id_p
 SELECT updated.id_product_search FROM updated UNION ALL SELECT inserted.id_product_search FROM inserted;";
     }
 
-    /**
-     * @return string
-     */
     public function createConcreteProductBundleSQL(): string
     {
         return "WITH records AS (

@@ -19,19 +19,11 @@ class WishlistAddItemPreCheck implements WishlistAddItemPreCheckInterface
      */
     protected $productDiscontinuedRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinued\Persistence\ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository
-     */
     public function __construct(ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository)
     {
         $this->productDiscontinuedRepository = $productDiscontinuedRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistPreAddItemCheckResponseTransfer
-     */
     public function checkWishlistItemProductIsNotDiscontinued(WishlistItemTransfer $wishlistItemTransfer): WishlistPreAddItemCheckResponseTransfer
     {
         $cartPreCheckResponseTransfer = new WishlistPreAddItemCheckResponseTransfer();
@@ -44,11 +36,6 @@ class WishlistAddItemPreCheck implements WishlistAddItemPreCheckInterface
         return $cartPreCheckResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistPreUpdateItemCheckResponseTransfer
-     */
     public function checkUpdateWishlistItemProductIsNotDiscontinued(
         WishlistItemTransfer $wishlistItemTransfer
     ): WishlistPreUpdateItemCheckResponseTransfer {
@@ -56,11 +43,6 @@ class WishlistAddItemPreCheck implements WishlistAddItemPreCheckInterface
             ->setIsSuccess(!$this->isProductDiscontinued($wishlistItemTransfer->getSku()));
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return bool
-     */
     protected function isProductDiscontinued(string $sku): bool
     {
         return in_array(

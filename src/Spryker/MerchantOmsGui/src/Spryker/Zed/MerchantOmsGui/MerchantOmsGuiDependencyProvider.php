@@ -21,11 +21,6 @@ class MerchantOmsGuiDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const FACADE_MERCHANT_OMS = 'FACADE_MERCHANT_OMS';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         $container = parent::provideCommunicationLayerDependencies($container);
@@ -35,11 +30,6 @@ class MerchantOmsGuiDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantOmsFacade(Container $container): Container
     {
         $container->set(static::FACADE_MERCHANT_OMS, function (Container $container) {

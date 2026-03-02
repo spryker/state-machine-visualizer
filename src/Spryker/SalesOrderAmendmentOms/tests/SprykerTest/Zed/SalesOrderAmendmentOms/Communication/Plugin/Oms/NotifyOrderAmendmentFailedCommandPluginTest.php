@@ -57,9 +57,6 @@ class NotifyOrderAmendmentFailedCommandPluginTest extends Unit
      */
     protected SalesOrderAmendmentOmsCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testRunDoesNothingWhenSalesOrderAmendmentQuoteIsNotFound(): void
     {
         // Arrange
@@ -74,9 +71,6 @@ class NotifyOrderAmendmentFailedCommandPluginTest extends Unit
         $plugin->run([], $this->createSalesOrderMock(), new ReadOnlyArrayObject());
     }
 
-    /**
-     * @return void
-     */
     public function testRunSendsNotificationWhenSalesOrderAmendmentQuoteExists(): void
     {
         // Arrange
@@ -136,12 +130,6 @@ class NotifyOrderAmendmentFailedCommandPluginTest extends Unit
         return $salesOrderAmendmentFacadeMock;
     }
 
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToMailFacadeInterface $mailFacadeMock
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacadeMock
-     *
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Communication\Plugin\Oms\NotifyOrderAmendmentFailedCommandPlugin
-     */
     protected function createNotifyOrderAmendmentFailedCommandPlugin(
         SalesOrderAmendmentOmsToMailFacadeInterface $mailFacadeMock,
         SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacadeMock

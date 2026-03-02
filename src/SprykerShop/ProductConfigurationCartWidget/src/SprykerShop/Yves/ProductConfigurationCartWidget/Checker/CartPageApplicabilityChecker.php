@@ -18,19 +18,11 @@ class CartPageApplicabilityChecker implements CartPageApplicabilityCheckerInterf
      */
     protected $productConfiguratorGatewayPageConfig;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfigurationCartWidget\ProductConfigurationCartWidgetConfig $productConfiguratorGatewayPageConfig
-     */
     public function __construct(ProductConfigurationCartWidgetConfig $productConfiguratorGatewayPageConfig)
     {
         $this->productConfiguratorGatewayPageConfig = $productConfiguratorGatewayPageConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return bool
-     */
     public function isRequestApplicable(ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer): bool
     {
         $isConfiguratorKeySupported = in_array(
@@ -43,11 +35,6 @@ class CartPageApplicabilityChecker implements CartPageApplicabilityCheckerInterf
             === $this->productConfiguratorGatewayPageConfig->getCartSourceType();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer
-     *
-     * @return bool
-     */
     public function isResponseApplicable(ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer): bool
     {
         $isConfiguratorKeySupported = in_array(

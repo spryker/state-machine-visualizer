@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\SessionEntityRequestTransfer;
 
 interface SessionEntityFileNameBuilderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SessionEntityRequestTransfer $sessionEntityRequestTransfer
-     *
-     * @return string
-     */
     public function build(SessionEntityRequestTransfer $sessionEntityRequestTransfer): string;
 }

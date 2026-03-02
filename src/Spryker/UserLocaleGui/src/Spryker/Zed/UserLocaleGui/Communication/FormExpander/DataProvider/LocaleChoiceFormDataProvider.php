@@ -19,9 +19,6 @@ class LocaleChoiceFormDataProvider
      */
     protected $localeFacade;
 
-    /**
-     * @param \Spryker\Zed\UserLocaleGui\Dependency\Facade\UserLocaleGuiToLocaleFacadeBridgeInterface $localeFacade
-     */
     public function __construct(UserLocaleGuiToLocaleFacadeBridgeInterface $localeFacade)
     {
         $this->localeFacade = $localeFacade;
@@ -37,9 +34,6 @@ class LocaleChoiceFormDataProvider
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getLocales(): array
     {
         $localeCriteriaTransfer = (new LocaleCriteriaTransfer())

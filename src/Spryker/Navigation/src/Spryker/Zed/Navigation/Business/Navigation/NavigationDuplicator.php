@@ -53,12 +53,6 @@ class NavigationDuplicator implements NavigationDuplicatorInterface
      */
     protected $navigationNodeCreator;
 
-    /**
-     * @param \Spryker\Zed\Navigation\Business\Tree\NavigationTreeReaderInterface $navigationTreeReader
-     * @param \Spryker\Zed\Navigation\Persistence\NavigationRepositoryInterface $navigationRepository
-     * @param \Spryker\Zed\Navigation\Business\Navigation\NavigationCreatorInterface $navigationCreator
-     * @param \Spryker\Zed\Navigation\Business\Node\NavigationNodeCreatorInterface $navigationNodeCreator
-     */
     public function __construct(
         NavigationTreeReaderInterface $navigationTreeReader,
         NavigationRepositoryInterface $navigationRepository,
@@ -71,11 +65,6 @@ class NavigationDuplicator implements NavigationDuplicatorInterface
         $this->navigationNodeCreator = $navigationNodeCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DuplicateNavigationTransfer $duplicateNavigationTransfer
-     *
-     * @return \Generated\Shared\Transfer\NavigationResponseTransfer
-     */
     public function duplicateNavigation(DuplicateNavigationTransfer $duplicateNavigationTransfer): NavigationResponseTransfer
     {
         $duplicateNavigationTransfer
@@ -108,12 +97,6 @@ class NavigationDuplicator implements NavigationDuplicatorInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\NavigationTransfer $navigationTransfer
-     * @param \Generated\Shared\Transfer\NavigationTreeTransfer $navigationTreeTransfer
-     *
-     * @return \Generated\Shared\Transfer\NavigationResponseTransfer
-     */
     protected function executeDuplicateNavigationTransaction(
         NavigationTransfer $navigationTransfer,
         NavigationTreeTransfer $navigationTreeTransfer
@@ -183,12 +166,6 @@ class NavigationDuplicator implements NavigationDuplicatorInterface
         return new ArrayObject($newNavigationNodeLocalizedAttributesTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DuplicateNavigationTransfer $duplicateNavigationTransfer
-     * @param bool $isActive
-     *
-     * @return \Generated\Shared\Transfer\NavigationTransfer
-     */
     protected function createNavigationTransfer(DuplicateNavigationTransfer $duplicateNavigationTransfer, bool $isActive): NavigationTransfer
     {
         return (new NavigationTransfer())

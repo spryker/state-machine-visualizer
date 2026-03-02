@@ -47,11 +47,6 @@ class ProductOfferServicePointAvailabilitiesRestApiCest
      */
     protected ProductOfferServicePointAvailabilitiesRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\ProductOfferServicePointAvailabilities\ProductOfferServicePointAvailabilitiesApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(ProductOfferServicePointAvailabilitiesApiTester $I): void
     {
         /** @var \PyzTest\Glue\ProductOfferServicePointAvailabilities\RestApi\Fixtures\ProductOfferServicePointAvailabilitiesRestApiFixtures $fixtures */

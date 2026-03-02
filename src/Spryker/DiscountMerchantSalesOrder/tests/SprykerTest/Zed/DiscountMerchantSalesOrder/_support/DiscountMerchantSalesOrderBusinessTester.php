@@ -30,9 +30,6 @@ class DiscountMerchantSalesOrderBusinessTester extends Actor
 {
     use _generated\DiscountMerchantSalesOrderBusinessTesterActions;
 
-    /**
-     * @return \Spryker\Zed\Sales\Business\SalesFacadeInterface
-     */
     public function getSalesFacade(): SalesFacadeInterface
     {
         return $this->getLocator()->sales()->facade();

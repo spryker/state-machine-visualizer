@@ -9,8 +9,5 @@ namespace Spryker\Zed\IndexGenerator\Business\IndexGenerator;
 
 interface PostgresIndexGeneratorInterface
 {
-    /**
-     * @return void
-     */
     public function generateIndexes(): void;
 }

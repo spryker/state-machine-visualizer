@@ -16,29 +16,14 @@ use Generated\Shared\Transfer\MerchantCommissionGroupCriteriaTransfer;
 
 interface MerchantCommissionRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function getMerchantCommissionCollection(
         MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
     ): MerchantCommissionCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountCriteriaTransfer $merchantCommissionAmountCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountCollectionTransfer
-     */
     public function getMerchantCommissionAmountCollection(
         MerchantCommissionAmountCriteriaTransfer $merchantCommissionAmountCriteriaTransfer
     ): MerchantCommissionAmountCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionGroupCriteriaTransfer $merchantCommissionGroupCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionGroupCollectionTransfer
-     */
     public function getMerchantCommissionGroupCollection(
         MerchantCommissionGroupCriteriaTransfer $merchantCommissionGroupCriteriaTransfer
     ): MerchantCommissionGroupCollectionTransfer;

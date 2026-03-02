@@ -53,11 +53,6 @@ class MerchantOrderCreator implements MerchantOrderCreatorInterface
         $this->merchantOrderPostCreatePlugins = $merchantOrderPostCreatePlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     public function createMerchantOrderCollection(OrderTransfer $orderTransfer): MerchantOrderCollectionTransfer
     {
         $orderTransfer->requireIdSalesOrder()
@@ -78,11 +73,6 @@ class MerchantOrderCreator implements MerchantOrderCreatorInterface
         return $merchantOrderCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer
-     *
-     * @return void
-     */
     protected function executeMerchantOrderPostCreatePlugins(MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer): void
     {
         foreach ($merchantOrderCollectionTransfer->getMerchantOrders() as $merchantOrderTransfer) {
@@ -185,12 +175,6 @@ class MerchantOrderCreator implements MerchantOrderCreatorInterface
         return $merchantOrderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param string $merchantReference
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function createMerchantOrder(OrderTransfer $orderTransfer, string $merchantReference): MerchantOrderTransfer
     {
         /** @var string $orderReference */

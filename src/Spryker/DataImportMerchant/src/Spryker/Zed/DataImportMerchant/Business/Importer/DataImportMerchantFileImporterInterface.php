@@ -11,8 +11,5 @@ namespace Spryker\Zed\DataImportMerchant\Business\Importer;
 
 interface DataImportMerchantFileImporterInterface
 {
-    /**
-     * @return void
-     */
     public function import(): void;
 }

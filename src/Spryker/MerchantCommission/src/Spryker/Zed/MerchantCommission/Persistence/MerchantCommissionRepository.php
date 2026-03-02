@@ -101,11 +101,6 @@ class MerchantCommissionRepository extends AbstractRepository implements Merchan
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountCriteriaTransfer $merchantCommissionAmountCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountCollectionTransfer
-     */
     public function getMerchantCommissionAmountCollection(
         MerchantCommissionAmountCriteriaTransfer $merchantCommissionAmountCriteriaTransfer
     ): MerchantCommissionAmountCollectionTransfer {
@@ -134,11 +129,6 @@ class MerchantCommissionRepository extends AbstractRepository implements Merchan
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionGroupCriteriaTransfer $merchantCommissionGroupCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionGroupCollectionTransfer
-     */
     public function getMerchantCommissionGroupCollection(
         MerchantCommissionGroupCriteriaTransfer $merchantCommissionGroupCriteriaTransfer
     ): MerchantCommissionGroupCollectionTransfer {
@@ -208,12 +198,6 @@ class MerchantCommissionRepository extends AbstractRepository implements Merchan
             ->getData();
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery $merchantCommissionQuery
-     * @param \Generated\Shared\Transfer\MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
-     *
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery
-     */
     protected function applyMerchantCommissionFilters(
         SpyMerchantCommissionQuery $merchantCommissionQuery,
         MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
@@ -289,12 +273,6 @@ class MerchantCommissionRepository extends AbstractRepository implements Merchan
         return $merchantCommissionQuery;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmountQuery $merchantCommissionAmountQuery
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountCriteriaTransfer $merchantCommissionAmountCriteriaTransfer
-     *
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmountQuery
-     */
     protected function applyMerchantCommissionAmountFilters(
         SpyMerchantCommissionAmountQuery $merchantCommissionAmountQuery,
         MerchantCommissionAmountCriteriaTransfer $merchantCommissionAmountCriteriaTransfer
@@ -313,12 +291,6 @@ class MerchantCommissionRepository extends AbstractRepository implements Merchan
         return $merchantCommissionAmountQuery;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionGroupQuery $merchantCommissionGroupQuery
-     * @param \Generated\Shared\Transfer\MerchantCommissionGroupCriteriaTransfer $merchantCommissionGroupCriteriaTransfer
-     *
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionGroupQuery
-     */
     protected function applyMerchantCommissionGroupFilters(
         SpyMerchantCommissionGroupQuery $merchantCommissionGroupQuery,
         MerchantCommissionGroupCriteriaTransfer $merchantCommissionGroupCriteriaTransfer
@@ -363,12 +335,6 @@ class MerchantCommissionRepository extends AbstractRepository implements Merchan
         return $modelCriteria;
     }
 
-    /**
-     * @param \Propel\Runtime\ActiveQuery\ModelCriteria $modelCriteria
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     *
-     * @return \Propel\Runtime\ActiveQuery\ModelCriteria
-     */
     protected function applyPagination(
         ModelCriteria $modelCriteria,
         PaginationTransfer $paginationTransfer

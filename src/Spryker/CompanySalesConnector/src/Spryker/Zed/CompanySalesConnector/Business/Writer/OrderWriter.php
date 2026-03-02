@@ -18,20 +18,11 @@ class OrderWriter implements OrderWriterInterface
      */
     protected $companySalesConnectorEntityManager;
 
-    /**
-     * @param \Spryker\Zed\CompanySalesConnector\Persistence\CompanySalesConnectorEntityManagerInterface $companySalesConnectorEntityManager
-     */
     public function __construct(CompanySalesConnectorEntityManagerInterface $companySalesConnectorEntityManager)
     {
         $this->companySalesConnectorEntityManager = $companySalesConnectorEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function updateOrderCompanyUuid(SaveOrderTransfer $saveOrderTransfer, QuoteTransfer $quoteTransfer): void
     {
         $saveOrderTransfer->requireIdSalesOrder();
@@ -48,11 +39,6 @@ class OrderWriter implements OrderWriterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return string|null
-     */
     protected function extractCompanyUuidFromQuote(QuoteTransfer $quoteTransfer): ?string
     {
         if (!$quoteTransfer->getCustomer()) {

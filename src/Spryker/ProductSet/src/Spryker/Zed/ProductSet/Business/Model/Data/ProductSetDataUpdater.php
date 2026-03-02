@@ -28,10 +28,6 @@ class ProductSetDataUpdater implements ProductSetDataUpdaterInterface
      */
     protected $productSetUrlUpdater;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Persistence\ProductSetQueryContainerInterface $productSetQueryContainer
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\Url\ProductSetUrlUpdaterInterface $productSetUrlUpdater
-     */
     public function __construct(ProductSetQueryContainerInterface $productSetQueryContainer, ProductSetUrlUpdaterInterface $productSetUrlUpdater)
     {
         $this->productSetQueryContainer = $productSetQueryContainer;

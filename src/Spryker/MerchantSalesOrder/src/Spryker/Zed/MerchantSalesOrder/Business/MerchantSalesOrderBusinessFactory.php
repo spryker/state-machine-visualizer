@@ -38,9 +38,6 @@ use Spryker\Zed\MerchantSalesOrder\MerchantSalesOrderDependencyProvider;
  */
 class MerchantSalesOrderBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Creator\MerchantOrderCreatorInterface
-     */
     public function createMerchantOrderCreator(): MerchantOrderCreatorInterface
     {
         return new MerchantOrderCreator(
@@ -51,33 +48,21 @@ class MerchantSalesOrderBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Expense\ExpenseExpanderInterface
-     */
     public function createExpenseExpander(): ExpenseExpanderInterface
     {
         return new ExpenseExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Creator\MerchantOrderItemCreatorInterface
-     */
     public function createMerchantOrderItemCreator(): MerchantOrderItemCreatorInterface
     {
         return new MerchantOrderItemCreator($this->getEntityManager());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Expander\OrderExpanderInterface
-     */
     public function createOrderExpander(): OrderExpanderInterface
     {
         return new OrderExpander($this->createMerchantSalesOrderReader());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Creator\MerchantOrderTotalsCreatorInterface
-     */
     public function createMerchantOrderTotalsCreator(): MerchantOrderTotalsCreatorInterface
     {
         return new MerchantOrderTotalsCreator(
@@ -87,25 +72,16 @@ class MerchantSalesOrderBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Writer\MerchantOrderItemWriterInterface
-     */
     public function createMerchantOrderItemWriter(): MerchantOrderItemWriterInterface
     {
         return new MerchantOrderItemWriter($this->getEntityManager(), $this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Expander\OrderItemExpanderInterface
-     */
     public function createOrderItemExpander(): OrderItemExpanderInterface
     {
         return new OrderItemExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Reader\MerchantSalesOrderReaderInterface
-     */
     public function createMerchantSalesOrderReader(): MerchantSalesOrderReaderInterface
     {
         return new MerchantSalesOrderReader(
@@ -117,9 +93,6 @@ class MerchantSalesOrderBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\Writer\MerchantOrderTotalsWriterInterface
-     */
     public function createMerchantOrderTotalsWriter(): MerchantOrderTotalsWriterInterface
     {
         return new MerchantOrderTotalsWriter(
@@ -128,25 +101,16 @@ class MerchantSalesOrderBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Dependency\Facade\MerchantSalesOrderToCalculationFacadeInterface
-     */
     public function getCalculationFacade(): MerchantSalesOrderToCalculationFacadeInterface
     {
         return $this->getProvidedDependency(MerchantSalesOrderDependencyProvider::FACADE_CALCULATION);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Dependency\Facade\MerchantSalesOrderToMerchantFacadeInterface
-     */
     public function getMerchantFacade(): MerchantSalesOrderToMerchantFacadeInterface
     {
         return $this->getProvidedDependency(MerchantSalesOrderDependencyProvider::FACADE_MERCHANT);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Dependency\Facade\MerchantSalesOrderToSalesFacadeInterface
-     */
     public function getSalesFacade(): MerchantSalesOrderToSalesFacadeInterface
     {
         return $this->getProvidedDependency(MerchantSalesOrderDependencyProvider::FACADE_SALES);

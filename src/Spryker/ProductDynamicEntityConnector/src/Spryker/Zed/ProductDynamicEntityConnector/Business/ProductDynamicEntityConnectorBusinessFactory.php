@@ -18,9 +18,6 @@ use Spryker\Zed\ProductDynamicEntityConnector\ProductDynamicEntityConnectorDepen
  */
 class ProductDynamicEntityConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductDynamicEntityConnector\Business\Updater\UrlUpdaterInterface
-     */
     public function createUrlUpdater(): UrlUpdaterInterface
     {
         return new UrlUpdater(
@@ -28,9 +25,6 @@ class ProductDynamicEntityConnectorBusinessFactory extends AbstractBusinessFacto
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDynamicEntityConnector\Dependency\Facade\ProductDynamicEntityConnectorToProductFacadeInterface
-     */
     public function getProductFacade(): ProductDynamicEntityConnectorToProductFacadeInterface
     {
         return $this->getProvidedDependency(ProductDynamicEntityConnectorDependencyProvider::FACADE_PRODUCT);

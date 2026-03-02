@@ -29,9 +29,6 @@ class GetReturnReasonsTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -39,9 +36,6 @@ class GetReturnReasonsTest extends Unit
         $this->tester->ensureReturnReasonTablesIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnReasonsRetrievesReturnReasons(): void
     {
         // Arrange
@@ -65,9 +59,6 @@ class GetReturnReasonsTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnReasonsRetrievesReturnReasonsWithFilter(): void
     {
         // Arrange
@@ -88,9 +79,6 @@ class GetReturnReasonsTest extends Unit
         $this->assertCount(1, $returnReasonCollectionTransfer->getReturnReasons());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnReasonsEnsureThatPaginationNbResultsExists(): void
     {
         // Arrange
@@ -115,9 +103,6 @@ class GetReturnReasonsTest extends Unit
         $this->assertSame(5, $returnReasonCollectionTransfer->getPagination()->getNbResults());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnReasonsInCaseEmptyTable(): void
     {
         // Arrange

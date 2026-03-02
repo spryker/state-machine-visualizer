@@ -50,11 +50,6 @@ class AvailabilityNotificationPageController extends AbstractController
         $this->removeAvailabilityNotificationSubscriptionFromCustomer($availabilityNotificationSubscriptionResponseTransfer->getAvailabilityNotificationSubscription()->getSku());
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return void
-     */
     protected function removeAvailabilityNotificationSubscriptionFromCustomer(string $sku): void
     {
         $customerTransfer = $this->getFactory()->getCustomerClient()->getCustomer();

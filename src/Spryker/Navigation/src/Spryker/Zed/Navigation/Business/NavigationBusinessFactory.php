@@ -40,9 +40,6 @@ class NavigationBusinessFactory extends AbstractBusinessFactory
         return new NavigationCreator($this->getQueryContainer(), $this->createNavigationTouch());
     }
 
-    /**
-     * @return \Spryker\Zed\Navigation\Business\Navigation\NavigationDuplicatorInterface
-     */
     public function createNavigationDuplicator(): NavigationDuplicatorInterface
     {
         return new NavigationDuplicator(

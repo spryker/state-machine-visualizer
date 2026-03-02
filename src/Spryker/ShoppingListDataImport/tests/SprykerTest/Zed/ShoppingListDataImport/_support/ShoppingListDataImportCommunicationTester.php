@@ -37,47 +37,26 @@ class ShoppingListDataImportCommunicationTester extends Actor
 {
     use _generated\ShoppingListDataImportCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureShoppingListDatabaseTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getShoppingListQuery());
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingList\Business\ShoppingListFacadeInterface
-     */
     public function getShoppingListFacade(): ShoppingListFacadeInterface
     {
         return $this->getLocator()->shoppingList()->facade();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListTransfer $shoppingListTransfer
-     *
-     * @return void
-     */
     public function deleteShoppingList(ShoppingListTransfer $shoppingListTransfer): void
     {
         $this->getShoppingListFacade()->removeShoppingList($shoppingListTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return void
-     */
     public function deleteCompanyUser(CompanyUserTransfer $companyUserTransfer): void
     {
         $this->getLocator()->companyUser()->facade()->delete($companyUserTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function createCompanyUser(CustomerTransfer $customerTransfer): CompanyUserTransfer
     {
         $companyTransfer = $this->createCompany();
@@ -93,9 +72,6 @@ class ShoppingListDataImportCommunicationTester extends Actor
         );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CompanyTransfer
-     */
     public function createCompany(): CompanyTransfer
     {
         return $this->haveCompany(
@@ -106,11 +82,6 @@ class ShoppingListDataImportCommunicationTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyTransfer $companyTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyBusinessUnitTransfer
-     */
     public function createCompanyBusinessUnit(CompanyTransfer $companyTransfer): CompanyBusinessUnitTransfer
     {
         return $this->haveCompanyBusinessUnit(
@@ -120,11 +91,6 @@ class ShoppingListDataImportCommunicationTester extends Actor
         );
     }
 
-    /**
-     * @param array $seeds
-     *
-     * @return \Generated\Shared\Transfer\CustomerResponseTransfer
-     */
     public function createCustomer(array $seeds = []): CustomerResponseTransfer
     {
         $customerTransfer = $this->haveCustomer()
@@ -133,17 +99,11 @@ class ShoppingListDataImportCommunicationTester extends Actor
         return $this->getCustomerFacade()->updateCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Spryker\Zed\Customer\Business\CustomerFacadeInterface
-     */
     protected function getCustomerFacade(): CustomerFacadeInterface
     {
         return $this->getLocator()->customer()->facade();
     }
 
-    /**
-     * @return \Orm\Zed\ShoppingList\Persistence\SpyShoppingListQuery
-     */
     protected function getShoppingListQuery(): SpyShoppingListQuery
     {
         return SpyShoppingListQuery::create();

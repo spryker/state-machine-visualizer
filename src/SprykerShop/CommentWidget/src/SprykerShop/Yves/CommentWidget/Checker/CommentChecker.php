@@ -25,11 +25,6 @@ class CommentChecker implements CommentCheckerInterface
      */
     protected const COMMENT_MESSAGE_MAX_LENGTH = 5000;
 
-    /**
-     * @param \Generated\Shared\Transfer\CommentTransfer $commentTransfer
-     *
-     * @return bool
-     */
     public function checkCommentMessageLength(CommentTransfer $commentTransfer): bool
     {
         $messageLength = mb_strlen($commentTransfer->getMessage());

@@ -34,11 +34,6 @@ class MerchantProfileWriter implements MerchantProfileWriterInterface
      */
     protected $merchantProfileAddressWriter;
 
-    /**
-     * @param \Spryker\Zed\MerchantProfile\Persistence\MerchantProfileEntityManagerInterface $merchantProfileEntityManager
-     * @param \Spryker\Zed\MerchantProfile\Business\MerchantProfileGlossary\MerchantProfileGlossaryWriterInterface $merchantProfileGlossaryWriter
-     * @param \Spryker\Zed\MerchantProfile\Business\MerchantProfileAddress\MerchantProfileAddressWriterInterface $merchantProfileAddressWriter
-     */
     public function __construct(
         MerchantProfileEntityManagerInterface $merchantProfileEntityManager,
         MerchantProfileGlossaryWriterInterface $merchantProfileGlossaryWriter,
@@ -49,11 +44,6 @@ class MerchantProfileWriter implements MerchantProfileWriterInterface
         $this->merchantProfileAddressWriter = $merchantProfileAddressWriter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function create(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer
     {
         $merchantProfileTransfer = $this->getTransactionHandler()->handleTransaction(function () use ($merchantProfileTransfer) {
@@ -63,11 +53,6 @@ class MerchantProfileWriter implements MerchantProfileWriterInterface
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function update(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer
     {
         $merchantProfileTransfer = $this->getTransactionHandler()->handleTransaction(function () use ($merchantProfileTransfer) {
@@ -77,11 +62,6 @@ class MerchantProfileWriter implements MerchantProfileWriterInterface
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantResponseTransfer
-     */
     public function postUpdateMerchant(MerchantTransfer $merchantTransfer): MerchantResponseTransfer
     {
         $merchantProfileTransfer = $merchantTransfer->getMerchantProfile();
@@ -104,11 +84,6 @@ class MerchantProfileWriter implements MerchantProfileWriterInterface
         return $merchantResponseTransfer->setMerchant($merchantTransfer->setMerchantProfile($merchantProfileTransfer));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     protected function executeCreateTransaction(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer
     {
         $merchantProfileTransfer = $this->merchantProfileGlossaryWriter->saveMerchantProfileGlossaryAttributes($merchantProfileTransfer);
@@ -118,11 +93,6 @@ class MerchantProfileWriter implements MerchantProfileWriterInterface
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     protected function executeUpdateTransaction(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer
     {
         $merchantProfileTransfer = $this->merchantProfileGlossaryWriter->saveMerchantProfileGlossaryAttributes($merchantProfileTransfer);
@@ -132,11 +102,6 @@ class MerchantProfileWriter implements MerchantProfileWriterInterface
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     protected function saveMerchantProfileAddress(
         MerchantProfileTransfer $merchantProfileTransfer
     ): MerchantProfileTransfer {

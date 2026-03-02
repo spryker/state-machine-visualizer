@@ -26,9 +26,6 @@ use Spryker\Zed\ProductConfigurationShoppingList\ProductConfigurationShoppingLis
  */
 class ProductConfigurationShoppingListBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductConfigurationShoppingList\Business\Writer\ProductConfigurationWriterInterface
-     */
     public function createProductConfigurationWriter(): ProductConfigurationWriterInterface
     {
         return new ProductConfigurationWriter(
@@ -37,41 +34,26 @@ class ProductConfigurationShoppingListBusinessFactory extends AbstractBusinessFa
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductConfigurationShoppingList\Business\Replicator\ProductConfigurationReplicatorInterface
-     */
     public function createProductConfigurationReplicator(): ProductConfigurationReplicatorInterface
     {
         return new ProductConfigurationReplicator();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductConfigurationShoppingList\Business\Checker\ProductConfigurationCheckerInterface
-     */
     public function createProductConfigurationChecker(): ProductConfigurationCheckerInterface
     {
         return new ProductConfigurationChecker($this->getProductConfigurationFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductConfigurationShoppingList\Business\Expander\ProductConfigurationExpanderInterface
-     */
     public function createProductConfigurationExpander(): ProductConfigurationExpanderInterface
     {
         return new ProductConfigurationExpander($this->getUtilEncodingService());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductConfigurationShoppingList\Dependency\Facade\ProductConfigurationShoppingListToProductConfigurationFacadeInterface
-     */
     public function getProductConfigurationFacade(): ProductConfigurationShoppingListToProductConfigurationFacadeInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::FACADE_PRODUCT_CONFIGURATION);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductConfigurationShoppingList\Dependency\Service\ProductConfigurationShoppingListToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): ProductConfigurationShoppingListToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::SERVICE_UTIL_ENCODING);

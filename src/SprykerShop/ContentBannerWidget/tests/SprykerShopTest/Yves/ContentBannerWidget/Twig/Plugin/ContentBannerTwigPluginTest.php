@@ -79,9 +79,6 @@ class ContentBannerTwigPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testContentBannerNotFound(): void
     {
         // Arrange
@@ -94,9 +91,6 @@ class ContentBannerTwigPluginTest extends Unit
         $this->assertSame(static::MESSAGE_BANNER_NOT_FOUND, $bannerContent);
     }
 
-    /**
-     * @return void
-     */
     public function testContentBannerWrongType(): void
     {
         // Assign
@@ -117,9 +111,6 @@ class ContentBannerTwigPluginTest extends Unit
         $this->assertSame(static::MESSAGE_BANNER_WRONG_TYPE, $bannerContent);
     }
 
-    /**
-     * @return void
-     */
     public function testContentBannerWrongTemplate(): void
     {
         // Assign
@@ -137,9 +128,6 @@ class ContentBannerTwigPluginTest extends Unit
         $this->assertSame(static::MESSAGE_BANNER_WRONG_TEMPLATE, $bannerContent);
     }
 
-    /**
-     * @return void
-     */
     public function testContentBannerRendering(): void
     {
         // Assign
@@ -153,11 +141,6 @@ class ContentBannerTwigPluginTest extends Unit
         $this->assertSame(static::RENDERED_STRING, $bannerContent);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentBannerTypeTransfer|null $contentBannerTypeTransfer
-     *
-     * @return void
-     */
     protected function setContentBannerWidgetToContentBannerClientReturn(?ContentBannerTypeTransfer $contentBannerTypeTransfer = null): void
     {
         $contentBannerWidgetToContentBannerClientBridge = $this->getMockBuilder(ContentBannerWidgetToContentBannerClientInterface::class)->getMock();
@@ -165,11 +148,6 @@ class ContentBannerTwigPluginTest extends Unit
         $this->tester->setDependency(ContentBannerWidgetDependencyProvider::CLIENT_CONTENT_BANNER, $contentBannerWidgetToContentBannerClientBridge);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentTypeContextTransfer|null $contentTypeContextTransfer
-     *
-     * @return void
-     */
     protected function setContentBannerToContentStorageClientReturn(?ContentTypeContextTransfer $contentTypeContextTransfer = null): void
     {
         $contentBannerWidgetToContentStorageClientBridge = $this->getMockBuilder(ContentBannerToContentStorageClientInterface::class)->getMock();
@@ -187,17 +165,11 @@ class ContentBannerTwigPluginTest extends Unit
         return $this->getTwig()->getFunction($functionName->getValue());
     }
 
-    /**
-     * @return \SprykerShop\Yves\ContentBannerWidget\Plugin\Twig\ContentBannerTwigPlugin
-     */
     protected function createTwigPlugin(): ContentBannerTwigPlugin
     {
         return new ContentBannerTwigPlugin();
     }
 
-    /**
-     * @return \Twig\Environment
-     */
     protected function getTwig(): Environment
     {
         $twigMock = $this->getMockBuilder(Environment::class)->setConstructorArgs([new FilesystemLoader()])

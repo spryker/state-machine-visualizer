@@ -32,19 +32,11 @@ class QuoteOperationChecker implements QuoteOperationCheckerInterface
      */
     protected const GLOSSARY_KEY_LOCKED_CART_CHANGE_DENIED = 'cart.locked.change_denied';
 
-    /**
-     * @param \Spryker\Client\CartCode\Dependency\Client\CartCodeToQuoteClientInterface $quoteClient
-     */
     public function __construct(CartCodeToQuoteClientInterface $quoteClient)
     {
         $this->quoteClient = $quoteClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeOperationResultTransfer|null
-     */
     public function checkLockedQuoteResponse(QuoteTransfer $quoteTransfer): ?CartCodeOperationResultTransfer
     {
         if (!$this->quoteClient->isQuoteLocked($quoteTransfer)) {

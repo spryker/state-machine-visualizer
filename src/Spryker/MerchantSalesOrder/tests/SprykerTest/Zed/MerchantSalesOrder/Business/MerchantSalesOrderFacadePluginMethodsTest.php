@@ -53,9 +53,6 @@ class MerchantSalesOrderFacadePluginMethodsTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandOrderItemWithMerchantReturnsUpdatedTransferWithCorrectData(): void
     {
         // Arrange
@@ -73,9 +70,6 @@ class MerchantSalesOrderFacadePluginMethodsTest extends Unit
         $this->assertSame(static::TEST_MERCHANT_REFERENCE, $newSalesOrderItemEntityTransfer->getMerchantReference());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderItemWithMerchantDoesNothingWithIncorrectData(): void
     {
         // Arrange
@@ -91,9 +85,6 @@ class MerchantSalesOrderFacadePluginMethodsTest extends Unit
         $this->assertNull($newSalesOrderItemEntityTransfer->getMerchantReference());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShipmentExpenseWithMerchantReferenceReturnsUpdatedTransfer(): void
     {
         // Arrange
@@ -138,9 +129,6 @@ class MerchantSalesOrderFacadePluginMethodsTest extends Unit
         $this->assertNull($expenseTransfer->getMerchantReference());
     }
 
-    /**
-     * @return array
-     */
     public function getExpandShipmentExpenseWithMerchantReferenceNegativeScenarioDataProvider(): array
     {
         return [

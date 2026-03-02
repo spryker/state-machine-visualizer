@@ -76,9 +76,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
      */
     protected ProductConcreteTransfer $productConcreteTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -87,9 +84,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
         $this->productConcreteTransfer = $this->tester->haveProduct();
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -98,9 +92,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
         $this->tester->cleanUpData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsValidProductOfferShipmentTypeDataSet(): void
     {
         // Arrange
@@ -181,9 +172,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportDoesntImportDataWithAnEmptyShipmentTypeKey(): void
     {
         // Arrange
@@ -222,9 +210,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportDoesntImportDataWithNotExistingProductOfferReference(): void
     {
         // Arrange
@@ -264,9 +249,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportDoesntImportDataWithNotExistingShipmentTypeKey(): void
     {
         // Arrange
@@ -306,9 +288,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsExpectedType(): void
     {
         // Act
@@ -318,11 +297,6 @@ class ProductOfferShipmentTypeDataImportPluginTest extends Unit
         $this->assertSame(static::IMPORT_TYPE_PRODUCT_OFFER_SHIPMENT_TYPE, $importType);
     }
 
-    /**
-     * @param string $importFileName
-     *
-     * @return \Generated\Shared\Transfer\DataImporterConfigurationTransfer
-     */
     protected function createDataImporterConfigurationTransfer(string $importFileName): DataImporterConfigurationTransfer
     {
         return (new DataImporterConfigurationTransfer())

@@ -36,9 +36,6 @@ use Spryker\Zed\ProductRelation\ProductRelationDependencyProvider;
  */
 class ProductRelationBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\Relation\Reader\RelatedProductReaderInterface
-     */
     public function createRelatedProductReader(): RelatedProductReaderInterface
     {
         return new RelatedProductReader(
@@ -47,9 +44,6 @@ class ProductRelationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\Relation\Updater\RelatedProductUpdaterInterface
-     */
     public function createRelatedProductUpdater(): RelatedProductUpdaterInterface
     {
         return new RelatedProductUpdater(
@@ -58,9 +52,6 @@ class ProductRelationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\Relation\Creator\ProductRelationCreatorInterface
-     */
     public function createProductRelationCreator(): ProductRelationCreatorInterface
     {
         return new ProductRelationCreator(
@@ -71,9 +62,6 @@ class ProductRelationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\Relation\Updater\ProductRelationUpdaterInterface
-     */
     public function createProductRelationUpdater(): ProductRelationUpdaterInterface
     {
         return new ProductRelationUpdater(
@@ -84,9 +72,6 @@ class ProductRelationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\Relation\Deleter\ProductRelationDeleterInterface
-     */
     public function createProductRelationDeleter(): ProductRelationDeleterInterface
     {
         return new ProductRelationDeleter(
@@ -96,9 +81,6 @@ class ProductRelationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\Relation\Updater\ProductRelationStoreRelationUpdaterInterface
-     */
     public function createProductRelationStoreRelationUpdater(): ProductRelationStoreRelationUpdaterInterface
     {
         return new ProductRelationStoreRelationUpdater(
@@ -125,9 +107,6 @@ class ProductRelationBusinessFactory extends AbstractBusinessFactory
         return new ProductRelationActivator($this->getQueryContainer(), $this->getTouchFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\Builder\ProductRelationBuilderInterface
-     */
     public function createProductRelationBuilder(): ProductRelationBuilderInterface
     {
         return new ProductRelationBuilder(
@@ -137,17 +116,11 @@ class ProductRelationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Dependency\Facade\ProductRelationToTouchInterface
-     */
     protected function getTouchFacade(): ProductRelationToTouchInterface
     {
         return $this->getProvidedDependency(ProductRelationDependencyProvider::FACADE_TOUCH);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Dependency\Service\ProductRelationToUtilEncodingInterface
-     */
     protected function getUtilEncodingService(): ProductRelationToUtilEncodingInterface
     {
         return $this->getProvidedDependency(ProductRelationDependencyProvider::SERVICE_UTIL_ENCODING);

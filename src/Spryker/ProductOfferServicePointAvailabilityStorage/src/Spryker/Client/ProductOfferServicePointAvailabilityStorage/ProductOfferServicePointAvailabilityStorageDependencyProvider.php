@@ -29,11 +29,6 @@ class ProductOfferServicePointAvailabilityStorageDependencyProvider extends Abst
      */
     public const PLUGINS_PRODUCT_OFFER_SERVICE_POINT_AVAILABILITY_FILTER = 'PLUGINS_PRODUCT_OFFER_SERVICE_POINT_AVAILABILITY_FILTER';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -45,11 +40,6 @@ class ProductOfferServicePointAvailabilityStorageDependencyProvider extends Abst
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductOfferAvailabilityStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_PRODUCT_OFFER_AVAILABILITY_STORAGE, function (Container $container) {
@@ -61,11 +51,6 @@ class ProductOfferServicePointAvailabilityStorageDependencyProvider extends Abst
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductOfferStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_PRODUCT_OFFER_STORAGE, function (Container $container) {
@@ -77,11 +62,6 @@ class ProductOfferServicePointAvailabilityStorageDependencyProvider extends Abst
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductOfferServicePointAvailabilityFilterPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PRODUCT_OFFER_SERVICE_POINT_AVAILABILITY_FILTER, function () {

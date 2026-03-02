@@ -32,11 +32,6 @@ class ServicePointAddressWriteDataImportStep extends PublishAwareStep implements
         ServicePointAddressDataSetInterface::COLUMN_REGION_ISO2_CODE,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->assertDataSet($dataSet);
@@ -55,11 +50,6 @@ class ServicePointAddressWriteDataImportStep extends PublishAwareStep implements
         $this->addPublishEvents(static::SERVICE_POINT_PUBLISH, $dataSet[ServicePointAddressDataSetInterface::COLUMN_ID_SERVICE_POINT]);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface
-     */
     protected function formatDataSet(DataSetInterface $dataSet): DataSetInterface
     {
         foreach ($dataSet as $column => $value) {
@@ -91,9 +81,6 @@ class ServicePointAddressWriteDataImportStep extends PublishAwareStep implements
         }
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\Base\SpyServicePointAddressQuery
-     */
     protected function getServicePointAddressQuery(): SpyServicePointAddressQuery
     {
         return SpyServicePointAddressQuery::create();

@@ -35,9 +35,6 @@ class ItemProductOfferChecker implements ItemProductOfferCheckerInterface
      */
     protected $productOfferRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductOffer\Persistence\ProductOfferRepositoryInterface $productOfferRepository
-     */
     public function __construct(
         ProductOfferRepositoryInterface $productOfferRepository
     ) {
@@ -102,11 +99,6 @@ class ItemProductOfferChecker implements ItemProductOfferCheckerInterface
         return $cartPreCheckResponseTransfer;
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function createErrorMessage(string $sku): MessageTransfer
     {
         return (new MessageTransfer())

@@ -22,18 +22,12 @@ class ProductAbstractStoreBulkPdoMariaDbDataSetWriter extends AbstractProductAbs
      */
     public const COLUMN_ABSTRACT_SKU = 'product_abstract_sku';
 
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_MYSQL
             && $this->checkIsMariaDBSupportsBulkImport($this->propelExecutor);
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductStoreEntities(): void
     {
         $rawAbstractSku = $this->dataFormatter->getCollectionDataByKey(static::$productAbstractStoreCollection, static::COLUMN_ABSTRACT_SKU);

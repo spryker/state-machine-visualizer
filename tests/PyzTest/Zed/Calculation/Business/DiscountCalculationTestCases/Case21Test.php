@@ -126,9 +126,6 @@ class Case21Test extends Unit
      */
     protected CalculationBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -136,9 +133,6 @@ class Case21Test extends Unit
         $this->tester->resetCurrentDiscounts();
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -146,9 +140,6 @@ class Case21Test extends Unit
         $this->tester->cleanCategoryDecisionRuleCheckerStaticProperties();
     }
 
-    /**
-     * @return void
-     */
     public function testQuoteTotalsWhenDiscountAppliedToCartWithItemAssignedToTwoCategoriesAndDiscountAppliedToOneOfThem(): void
     {
         // Arrange
@@ -200,12 +191,6 @@ class Case21Test extends Unit
         $this->tester->assertQuoteItemsHaveExpectedDiscountAmount($quoteTransfer, static::EXPECTED_ITEM_DISCOUNT_AMOUNT);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcreteTransfer $productConcreteTransfer1
-     * @param \Generated\Shared\Transfer\ProductConcreteTransfer $productConcreteTransfer2
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function createQuoteTransfer(
         ProductConcreteTransfer $productConcreteTransfer1,
         ProductConcreteTransfer $productConcreteTransfer2,

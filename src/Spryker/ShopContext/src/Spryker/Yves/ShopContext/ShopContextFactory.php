@@ -13,9 +13,6 @@ use Spryker\Yves\ShopContext\Communication\Provider\ShopContextProviderInterface
 
 class ShopContextFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Yves\ShopContext\Communication\Provider\ShopContextProviderInterface
-     */
     public function createShopContextProvider(): ShopContextProviderInterface
     {
         return new ShopContextProvider(

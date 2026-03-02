@@ -68,9 +68,6 @@ class CompanyUserRoleWriterStep extends AbstractCompanyRoleWriterStep implements
         return $this->idCompanyUserListCache[$companyUserKey];
     }
 
-    /**
-     * @return \Orm\Zed\CompanyUser\Persistence\SpyCompanyUserQuery
-     */
     protected function getCompanyUserQuery(): SpyCompanyUserQuery
     {
         return SpyCompanyUserQuery::create();

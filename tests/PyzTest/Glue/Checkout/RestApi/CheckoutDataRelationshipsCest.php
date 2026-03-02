@@ -40,11 +40,6 @@ class CheckoutDataRelationshipsCest
      */
     protected CheckoutDataServicePointRelationshipsFixtures $checkoutDataServicePointRelationshipsFixtures;
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
-     */
     public function loadShipmentFixtures(CheckoutApiTester $I): void
     {
         /** @var \PyzTest\Glue\Checkout\RestApi\Fixtures\CheckoutDataShipmentRelationshipsFixtures $fixtures */
@@ -52,11 +47,6 @@ class CheckoutDataRelationshipsCest
         $this->checkoutDataShipmentRelationshipsFixtures = $fixtures;
     }
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
-     */
     public function loadServicePointFixtures(CheckoutApiTester $I): void
     {
         /** @var \PyzTest\Glue\Checkout\RestApi\Fixtures\CheckoutDataServicePointRelationshipsFixtures $fixtures */

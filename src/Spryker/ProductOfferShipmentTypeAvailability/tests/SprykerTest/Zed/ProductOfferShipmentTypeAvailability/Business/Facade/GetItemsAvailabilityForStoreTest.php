@@ -73,9 +73,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
      */
     protected ProductOfferShipmentTypeAvailabilityBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testValidateShipmentTypeWithValidRequest(): void
     {
         // Arrange
@@ -113,9 +110,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->assertCount(0, $sellableItemsResponseTransfer->getSellableItemResponses());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateShipmentTypeWithInvalidRequest(): void
     {
         // Arrange
@@ -144,9 +138,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testValidateShipmentTypeWithInvalidRequestAndDeliveryShipmentTypeWhenProductOfferHasAnotherShipmentTypeShouldReturnNotSellableItem(): void
     {
         // Arrange
@@ -172,9 +163,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->assertSame(0, $sellableItemResponseTransfer->getAvailableQuantityOrFail()->toInt());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateShipmentTypeWithInvalidRequestAndDeliveryShipmentTypeWhenProductOfferHasNoOtherShipmentTypeShouldNotReturnNotSellableItem(): void
     {
         // Arrange
@@ -208,9 +196,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->assertCount(0, $sellableItemsResponseTransfer->getSellableItemResponses());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateShipmentTypeWithInvalidRequestWhenResponseAlreadyHasNotSellableItem(): void
     {
         // Arrange
@@ -234,9 +219,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->assertCount(1, $sellableItemsResponseTransfer->getSellableItemResponses());
     }
 
-    /**
-     * @return void
-     */
     public function testSkipValidationForRequestWithoutProductOfferReference(): void
     {
         // Arrange
@@ -262,9 +244,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->assertCount(0, $sellableItemsResponseTransfer->getSellableItemResponses());
     }
 
-    /**
-     * @return void
-     */
     public function testSkipValidationForRequestWithoutShipmentType(): void
     {
         // Arrange
@@ -288,12 +267,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->assertCount(0, $sellableItemsResponseTransfer->getSellableItemResponses());
     }
 
-    /**
-     * @param int $callCount
-     * @param \Generated\Shared\Transfer\ProductOfferCollectionTransfer $productOfferCollectionTransfer
-     *
-     * @return void
-     */
     protected function mockProductOfferFacade(int $callCount, ProductOfferCollectionTransfer $productOfferCollectionTransfer): void
     {
         $productOfferFacadeMock = $this->createMock(ProductOfferShipmentTypeAvailabilityToProductOfferFacadeBridge::class);
@@ -305,12 +278,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->tester->setDependency(ProductOfferShipmentTypeAvailabilityDependencyProvider::FACADE_PRODUCT_OFFER, $productOfferFacadeMock);
     }
 
-    /**
-     * @param int $callCount
-     * @param \Generated\Shared\Transfer\ProductOfferShipmentTypeCollectionTransfer $productOfferShipmentTypeCollectionTransfer
-     *
-     * @return void
-     */
     protected function mockProductOfferShipmentTypeFacade(
         int $callCount,
         ProductOfferShipmentTypeCollectionTransfer $productOfferShipmentTypeCollectionTransfer
@@ -324,9 +291,6 @@ class GetItemsAvailabilityForStoreTest extends Unit
         $this->tester->setDependency(ProductOfferShipmentTypeAvailabilityDependencyProvider::FACADE_PRODUCT_OFFER_SHIPMENT_TYPE, $productOfferShipmentTypeFacadeMock);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductAvailabilityCriteriaTransfer
-     */
     protected function getInvalidProductAvailabilityCriteriaTransfer(): ProductAvailabilityCriteriaTransfer
     {
         $productOfferTransfer = (new ProductOfferTransfer())

@@ -31,9 +31,6 @@ class MerchantOpeningHoursDataImportCommunicationTester extends Actor
 {
     use _generated\MerchantOpeningHoursDataImportCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureMerchantOpeningHoursTablesIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getDateSchedulePropelQuery());
@@ -42,33 +39,21 @@ class MerchantOpeningHoursDataImportCommunicationTester extends Actor
         $this->ensureDatabaseTableIsEmpty($this->getMerchantOpeningHoursWeekdaySchedulePropelQuery());
     }
 
-    /**
-     * @return \Orm\Zed\WeekdaySchedule\Persistence\SpyDateScheduleQuery
-     */
     public function getDateSchedulePropelQuery(): SpyDateScheduleQuery
     {
         return SpyDateScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\WeekdaySchedule\Persistence\SpyWeekdayScheduleQuery
-     */
     public function getWeekdaySchedulePropelQuery(): SpyWeekdayScheduleQuery
     {
         return SpyWeekdayScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursDateScheduleQuery
-     */
     public function getMerchantOpeningHoursDateSchedulePropelQuery(): SpyMerchantOpeningHoursDateScheduleQuery
     {
         return SpyMerchantOpeningHoursDateScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursWeekdayScheduleQuery
-     */
     public function getMerchantOpeningHoursWeekdaySchedulePropelQuery(): SpyMerchantOpeningHoursWeekdayScheduleQuery
     {
         return SpyMerchantOpeningHoursWeekdayScheduleQuery::create();

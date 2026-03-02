@@ -74,9 +74,6 @@ class ServicePointKeyToIdServicePointStep implements DataImportStepInterface
         return $idServicePoint;
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServicePointQuery
-     */
     protected function getServicePointStoreQuery(): SpyServicePointQuery
     {
         return SpyServicePointQuery::create();

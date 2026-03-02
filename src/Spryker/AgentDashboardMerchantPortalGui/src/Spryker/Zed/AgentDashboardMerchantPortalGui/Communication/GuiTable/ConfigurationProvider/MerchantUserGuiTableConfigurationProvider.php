@@ -163,11 +163,6 @@ class MerchantUserGuiTableConfigurationProvider implements MerchantUserGuiTableC
      */
     protected AgentDashboardMerchantPortalGuiConfig $agentDashboardMerchantPortalGuiConfig;
 
-    /**
-     * @param \Spryker\Shared\GuiTable\GuiTableFactoryInterface $guiTableFactory
-     * @param \Spryker\Zed\AgentDashboardMerchantPortalGui\Dependency\Facade\AgentDashboardMerchantPortalGuiToTranslatorFacadeInterface $translatorFacade
-     * @param \Spryker\Zed\AgentDashboardMerchantPortalGui\AgentDashboardMerchantPortalGuiConfig $agentDashboardMerchantPortalGuiConfig
-     */
     public function __construct(
         GuiTableFactoryInterface $guiTableFactory,
         AgentDashboardMerchantPortalGuiToTranslatorFacadeInterface $translatorFacade,
@@ -178,9 +173,6 @@ class MerchantUserGuiTableConfigurationProvider implements MerchantUserGuiTableC
         $this->agentDashboardMerchantPortalGuiConfig = $agentDashboardMerchantPortalGuiConfig;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\GuiTableConfigurationTransfer
-     */
     public function getConfiguration(): GuiTableConfigurationTransfer
     {
         $guiTableConfigurationBuilder = $this->guiTableFactory->createConfigurationBuilder();
@@ -195,11 +187,6 @@ class MerchantUserGuiTableConfigurationProvider implements MerchantUserGuiTableC
         return $guiTableConfigurationBuilder->createConfiguration();
     }
 
-    /**
-     * @param \Spryker\Shared\GuiTable\Configuration\Builder\GuiTableConfigurationBuilderInterface $guiTableConfigurationBuilder
-     *
-     * @return \Spryker\Shared\GuiTable\Configuration\Builder\GuiTableConfigurationBuilderInterface
-     */
     protected function addColumns(GuiTableConfigurationBuilderInterface $guiTableConfigurationBuilder): GuiTableConfigurationBuilderInterface
     {
         $guiTableConfigurationBuilder->addColumnText(static::COL_KEY_MERCHANT_NAME, static::COL_TITLE_MERCHANT, true, true)

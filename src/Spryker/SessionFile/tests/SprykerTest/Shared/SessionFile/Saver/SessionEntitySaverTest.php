@@ -46,9 +46,6 @@ class SessionEntitySaverTest extends Unit
      */
     protected SessionFileSharedTester $tester;
 
-    /**
-     * @return void
-     */
     public function testSaveShouldSaveSessionData(): void
     {
         // Arrange

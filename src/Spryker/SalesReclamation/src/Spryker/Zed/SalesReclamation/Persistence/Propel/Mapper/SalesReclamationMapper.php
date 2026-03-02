@@ -16,12 +16,6 @@ use Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationItem;
 
 class SalesReclamationMapper implements SalesReclamationMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     * @param \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamation $salesReclamationEntity
-     *
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamation
-     */
     public function mapReclamationTransferToEntity(
         ReclamationTransfer $reclamationTransfer,
         SpySalesReclamation $salesReclamationEntity
@@ -38,12 +32,6 @@ class SalesReclamationMapper implements SalesReclamationMapperInterface
         return $salesReclamationEntity;
     }
 
-    /**
-     * @param \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamation $reclamationEntity
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function mapReclamationEntityToTransfer(
         SpySalesReclamation $reclamationEntity,
         ReclamationTransfer $reclamationTransfer
@@ -62,12 +50,6 @@ class SalesReclamationMapper implements SalesReclamationMapperInterface
         return $reclamationTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationItemTransfer $reclamationItemTransfer
-     * @param \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationItem $salesReclamationItemEntity
-     *
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationItem
-     */
     public function mapReclamationItemTransferToEntity(
         ReclamationItemTransfer $reclamationItemTransfer,
         SpySalesReclamationItem $salesReclamationItemEntity
@@ -84,12 +66,6 @@ class SalesReclamationMapper implements SalesReclamationMapperInterface
         return $salesReclamationItemEntity;
     }
 
-    /**
-     * @param \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationItem $reclamationItemEntity
-     * @param \Generated\Shared\Transfer\ReclamationItemTransfer $reclamationItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationItemTransfer
-     */
     public function mapReclamationItemEntityToTransfer(
         SpySalesReclamationItem $reclamationItemEntity,
         ReclamationItemTransfer $reclamationItemTransfer
@@ -104,32 +80,16 @@ class SalesReclamationMapper implements SalesReclamationMapperInterface
         return $reclamationItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return bool
-     */
     protected function isReclamationNew(ReclamationTransfer $reclamationTransfer): bool
     {
         return $reclamationTransfer->getIdSalesReclamation() === null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationItemTransfer $reclamationItemTransfer
-     *
-     * @return bool
-     */
     protected function isReclamationItemNew(ReclamationItemTransfer $reclamationItemTransfer): bool
     {
         return $reclamationItemTransfer->getIdSalesReclamationItem() === null;
     }
 
-    /**
-     * @param \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamation $salesReclamationEntity
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     protected function addReclamationItemsToReclamationTransfer(
         SpySalesReclamation $salesReclamationEntity,
         ReclamationTransfer $reclamationTransfer

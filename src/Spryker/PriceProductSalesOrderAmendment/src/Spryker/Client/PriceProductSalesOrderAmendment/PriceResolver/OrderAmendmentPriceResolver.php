@@ -15,19 +15,10 @@ use Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendm
 
 class OrderAmendmentPriceResolver implements OrderAmendmentPriceResolverInterface
 {
-    /**
-     * @param \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService
-     */
     public function __construct(protected PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     * @param \Generated\Shared\Transfer\PriceProductFilterTransfer $priceProductFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     public function resolve(
         PriceProductTransfer $priceProductTransfer,
         PriceProductFilterTransfer $priceProductFilterTransfer
@@ -73,11 +64,6 @@ class OrderAmendmentPriceResolver implements OrderAmendmentPriceResolverInterfac
         return $priceProductTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductFilterTransfer $priceProductFilterTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteInOrderAmendmentProcess(PriceProductFilterTransfer $priceProductFilterTransfer): bool
     {
         $quoteTransfer = $priceProductFilterTransfer->getQuote();
@@ -88,12 +74,6 @@ class OrderAmendmentPriceResolver implements OrderAmendmentPriceResolverInterfac
         return true;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\PriceProductFilterTransfer $priceProductFilterTransfer
-     *
-     * @return int|null
-     */
     protected function findOriginalSalesOrderItemUnitPrice(
         QuoteTransfer $quoteTransfer,
         PriceProductFilterTransfer $priceProductFilterTransfer

@@ -29,11 +29,6 @@ class ProductOfferShipmentTypeDataSetValidationStep implements DataImportStepInt
         ProductOfferShipmentTypeDataSetInterface::COLUMN_SHIPMENT_TYPE_KEY,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->validateRequiredColumns($dataSet);
@@ -83,9 +78,6 @@ class ProductOfferShipmentTypeDataSetValidationStep implements DataImportStepInt
         static::$productOfferReferenceCache[$productOfferReference] = $productOfferReference;
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     protected function getProductOfferQuery(): SpyProductOfferQuery
     {
         return SpyProductOfferQuery::create();

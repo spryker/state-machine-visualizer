@@ -28,9 +28,6 @@ class UtilSanitizeServiceTest extends Unit
     use ServiceHelperTrait;
     use DependencyProviderHelperTrait;
 
-    /**
-     * @return void
-     */
     public function testSanitizeHtmlShouldEscapeGivenHtmlTags(): void
     {
         $utilSanitizeService = $this->createUtilSanitizeService();
@@ -40,9 +37,6 @@ class UtilSanitizeServiceTest extends Unit
         $this->assertSame('&lt;b&gt;&lt;/b&gt;', $escapedHtml);
     }
 
-    /**
-     * @return void
-     */
     public function testSanitizeStringReturnsSanitizedString(): void
     {
         // Arrange
@@ -50,12 +44,6 @@ class UtilSanitizeServiceTest extends Unit
             UtilSanitizeDependencyProvider::PLUGINS_STRING_SANITIZER,
             function () {
                 $sanitizer = new class implements StringSanitizerPluginInterface {
-                    /**
-                     * @param string $value
-                     * @param string $replacement
-                     *
-                     * @return string
-                     */
                     public function sanitize(string $value, string $replacement): string
                     {
                         return str_replace('data to sanitize', $replacement, $value);
@@ -74,9 +62,6 @@ class UtilSanitizeServiceTest extends Unit
         $this->assertSame('My string with "***".', $sanitizedString);
     }
 
-    /**
-     * @return \Spryker\Service\UtilSanitize\UtilSanitizeService
-     */
     protected function createUtilSanitizeService(): UtilSanitizeService
     {
         /** @var \Spryker\Service\UtilSanitize\UtilSanitizeService $utilSanitizeService */

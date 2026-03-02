@@ -19,19 +19,11 @@ class ProductEventTrigger implements ProductEventTriggerInterface
      */
     protected $eventFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOffer\Dependency\Facade\ProductOfferToEventInterface $eventFacade
-     */
     public function __construct(ProductOfferToEventInterface $eventFacade)
     {
         $this->eventFacade = $eventFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return void
-     */
     public function triggerProductUpdateEvent(ProductOfferTransfer $productOfferTransfer): void
     {
         if ($productOfferTransfer->getIdProductConcrete()) {

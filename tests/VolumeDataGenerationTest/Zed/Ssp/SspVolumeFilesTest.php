@@ -52,9 +52,6 @@ class SspVolumeFilesTest extends Unit
      */
     protected const BATCH_SIZE = 1000;
 
-    /**
-     * @return void
-     */
     public function testGenerateFiles(): void
     {
         $existingFileCount = SpyFileQuery::create()->count();

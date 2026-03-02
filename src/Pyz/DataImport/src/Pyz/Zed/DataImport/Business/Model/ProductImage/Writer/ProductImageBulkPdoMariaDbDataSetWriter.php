@@ -20,18 +20,12 @@ class ProductImageBulkPdoMariaDbDataSetWriter extends AbstractProductImageBulkDa
 {
     use PropelMariaDbVersionConstraintTrait;
 
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_MYSQL
             && $this->checkIsMariaDBSupportsBulkImport($this->propelExecutor);
     }
 
-    /**
-     * @return void
-     */
     protected function persistProductImageSets(): void
     {
         $productImageSetNames = $this->dataFormatter->getCollectionDataByKey(static::$productImageDataCollection, ProductImageHydratorStep::KEY_IMAGE_SET_DB_NAME_COLUMN);
@@ -86,9 +80,6 @@ class ProductImageBulkPdoMariaDbDataSetWriter extends AbstractProductImageBulkDa
         return $this->dataFormatter->getCollectionDataByKey($result, ProductImageHydratorStep::KEY_IMAGE_SET_RELATION_ID_PRODUCT_IMAGE);
     }
 
-    /**
-     * @return void
-     */
     protected function persistProductImageSetRelations(): void
     {
         $productImageSetNames = $this->dataFormatter->getCollectionDataByKey(static::$productImageDataCollection, ProductImageHydratorStep::KEY_IMAGE_SET_DB_NAME_COLUMN);

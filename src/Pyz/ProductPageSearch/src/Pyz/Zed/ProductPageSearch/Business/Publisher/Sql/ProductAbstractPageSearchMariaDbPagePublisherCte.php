@@ -53,9 +53,6 @@ class ProductAbstractPageSearchMariaDbPagePublisherCte implements ProductPagePub
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

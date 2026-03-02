@@ -31,9 +31,6 @@ use Twig\Environment;
  */
 class SalesInvoiceBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Business\ReferenceGenerator\OrderInvoiceReferenceGeneratorInterface
-     */
     public function createOrderInvoiceReferenceGenerator(): OrderInvoiceReferenceGeneratorInterface
     {
         return new OrderInvoiceReferenceGenerator(
@@ -42,9 +39,6 @@ class SalesInvoiceBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Business\Writer\OrderInvoiceWriterInterface
-     */
     public function createOrderInvoiceWriter(): OrderInvoiceWriterInterface
     {
         return new OrderInvoiceWriter(
@@ -56,9 +50,6 @@ class SalesInvoiceBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Business\Reader\OrderInvoiceReaderInterface
-     */
     public function createOrderInvoiceReader(): OrderInvoiceReaderInterface
     {
         return new OrderInvoiceReader(
@@ -69,9 +60,6 @@ class SalesInvoiceBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Business\Renderer\OrderInvoiceRendererInterface
-     */
     public function createOrderInvoiceRenderer(): OrderInvoiceRendererInterface
     {
         return new OrderInvoiceRenderer(
@@ -79,9 +67,6 @@ class SalesInvoiceBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Business\EmailSender\OrderInvoiceEmailSenderInterface
-     */
     public function createOrderInvoiceEmailSender(): OrderInvoiceEmailSenderInterface
     {
         return new OrderInvoiceEmailSender(
@@ -92,33 +77,21 @@ class SalesInvoiceBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Dependency\Facade\SalesInvoiceToSequenceNumberFacadeInterface
-     */
     public function getSequenceNumberFacade(): SalesInvoiceToSequenceNumberFacadeInterface
     {
         return $this->getProvidedDependency(SalesInvoiceDependencyProvider::FACADE_SEQUENCE_NUMBER);
     }
 
-    /**
-     * @return \Twig\Environment
-     */
     public function getTwigEnvironment(): Environment
     {
         return $this->getProvidedDependency(SalesInvoiceDependencyProvider::TWIG_ENVIRONMENT);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Dependency\Facade\SalesInvoiceToMailFacadeInterface
-     */
     public function getMailFacade(): SalesInvoiceToMailFacadeInterface
     {
         return $this->getProvidedDependency(SalesInvoiceDependencyProvider::FACADE_MAIL);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Dependency\Facade\SalesInvoiceToSalesFacadeInterface
-     */
     public function getSalesFacade(): SalesInvoiceToSalesFacadeInterface
     {
         return $this->getProvidedDependency(SalesInvoiceDependencyProvider::FACADE_SALES);

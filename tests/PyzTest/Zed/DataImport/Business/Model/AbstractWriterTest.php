@@ -49,9 +49,6 @@ abstract class AbstractWriterTest extends Unit
 {
     use PropelMariaDbVersionConstraintTrait;
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\DataImportBusinessFactory
-     */
     protected function getDataImportBusinessFactoryStub(): DataImportBusinessFactory
     {
         /** @var \Pyz\Zed\DataImport\Business\DataImportBusinessFactory $dataImportBusinessFactory */
@@ -70,9 +67,6 @@ abstract class AbstractWriterTest extends Unit
         return $dataImportBusinessFactory;
     }
 
-    /**
-     * @return void
-     */
     protected function markTestSkippedOnDatabaseConstraintsMismatch(): void
     {
         $dataImportBusinessFactory = $this->getDataImportBusinessFactoryStub();
@@ -90,9 +84,6 @@ abstract class AbstractWriterTest extends Unit
         }
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\DataImportConfig
-     */
     public function getDataImportConfigStub(): DataImportConfig
     {
         /** @var \Pyz\Zed\DataImport\DataImportConfig $dataImportConfig */
@@ -101,65 +92,41 @@ abstract class AbstractWriterTest extends Unit
         return $dataImportConfig;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Dependency\Propel\DataImportToPropelConnectionBridge
-     */
     public function getPropelConnection(): DataImportToPropelConnectionBridge
     {
         return new DataImportToPropelConnectionBridge(Propel::getConnection());
     }
 
-    /**
-     * @return \Spryker\Zed\Store\Business\StoreFacadeInterface
-     */
     protected function getStoreFacade(): StoreFacadeInterface
     {
         return new StoreFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\Currency\Business\CurrencyFacadeInterface
-     */
     protected function getCurrencyFacade(): CurrencyFacadeInterface
     {
         return new CurrencyFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\Stock\Business\StockFacadeInterface
-     */
     protected function getStockFacade(): StockFacadeInterface
     {
         return new StockFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundle\Business\ProductBundleFacadeInterface
-     */
     protected function getProductBundleFacade(): ProductBundleFacadeInterface
     {
         return new ProductBundleFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\Availability\Business\AvailabilityFacadeInterface
-     */
     protected function getAvailabilityFacade(): AvailabilityFacadeInterface
     {
         return new AvailabilityFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProduct\Business\PriceProductFacadeInterface
-     */
     protected function getPriceProductFacade(): PriceProductFacadeInterface
     {
         return new PriceProductFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Dependency\Service\DataImportToUtilEncodingServiceInterface
-     */
     protected function getUtilEncodingService(): DataImportToUtilEncodingServiceInterface
     {
         return new DataImportToUtilEncodingServiceBridge(

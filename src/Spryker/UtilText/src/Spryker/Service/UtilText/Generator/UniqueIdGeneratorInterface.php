@@ -9,11 +9,5 @@ namespace Spryker\Service\UtilText\Generator;
 
 interface UniqueIdGeneratorInterface
 {
-    /**
-     * @param string $prefix
-     * @param bool $moreEntropy
-     *
-     * @return string
-     */
     public function generateUniqueId(string $prefix = '', bool $moreEntropy = false): string;
 }

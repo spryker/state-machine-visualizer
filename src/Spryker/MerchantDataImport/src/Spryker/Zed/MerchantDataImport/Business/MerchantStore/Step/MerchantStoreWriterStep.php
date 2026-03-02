@@ -16,11 +16,6 @@ use Spryker\Zed\MerchantDataImport\Business\MerchantStore\DataSet\MerchantStoreD
 
 class MerchantStoreWriterStep extends PublishAwareStep implements DataImportStepInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $merchantStoreEntity = SpyMerchantStoreQuery::create()

@@ -109,9 +109,6 @@ class PickingListPushNotificationBusinessTester extends Actor
      */
     protected const PUSH_NOTIFICATION_GROUP_IDENTIFIER = '1';
 
-    /**
-     * @return \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer
-     */
     public function createPushNotificationSubscriptionTransfer(): PushNotificationSubscriptionTransfer
     {
         $pushNotificationUserTransfer = (new PushNotificationUserTransfer())
@@ -129,11 +126,6 @@ class PickingListPushNotificationBusinessTester extends Actor
         return $pushNotificationSubscriptionTransfer;
     }
 
-    /**
-     * @param string $action
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationCollectionRequestTransfer
-     */
     public function createPushNotificationCollectionRequestTransferWithNotifiablePickingList(
         string $action
     ): PushNotificationCollectionRequestTransfer {
@@ -151,11 +143,6 @@ class PickingListPushNotificationBusinessTester extends Actor
             ->setAction($action);
     }
 
-    /**
-     * @param string $action
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationCollectionRequestTransfer
-     */
     public function createPushNotificationCollectionRequestTransferWithNotNotifiablePickingList(
         string $action
     ): PushNotificationCollectionRequestTransfer {
@@ -173,11 +160,6 @@ class PickingListPushNotificationBusinessTester extends Actor
             ->setAction($action);
     }
 
-    /**
-     * @param string $action
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationCollectionRequestTransfer
-     */
     public function createPushNotificationCollectionTransferWithThreeNotifiablePickingList(
         string $action
     ): PushNotificationCollectionRequestTransfer {
@@ -209,11 +191,6 @@ class PickingListPushNotificationBusinessTester extends Actor
             ->setAction($action);
     }
 
-    /**
-     * @param string $action
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationCollectionRequestTransfer
-     */
     public function createPushNotificationCollectionRequestTransferWithNotifiableAndNotNotifiablePickingList(
         string $action
     ): PushNotificationCollectionRequestTransfer {
@@ -242,9 +219,6 @@ class PickingListPushNotificationBusinessTester extends Actor
             ->setAction($action);
     }
 
-    /**
-     * @return void
-     */
     public function mockGetPushNotificationFacadeFactoryMethodWithOnePushNotification(): void
     {
         $pushNotificationGroupTransfer = (new PushNotificationGroupTransfer())
@@ -285,9 +259,6 @@ class PickingListPushNotificationBusinessTester extends Actor
         );
     }
 
-    /**
-     * @return void
-     */
     public function mockGetPushNotificationFacadeFactoryMethodWithTwoPushNotifications(): void
     {
         $pushNotificationGroup1Transfer = (new PushNotificationGroupTransfer())
@@ -343,9 +314,6 @@ class PickingListPushNotificationBusinessTester extends Actor
         );
     }
 
-    /**
-     * @return void
-     */
     public function mockGetPushNotificationFacadeFactoryMethodWhichShouldntBeCalled(): void
     {
         $pushNotificationFacadeBridgeStub = Stub::makeEmpty(
@@ -360,11 +328,6 @@ class PickingListPushNotificationBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
-     *
-     * @return void
-     */
     public function mockGetWarehouseUserFacadeFactoryMethodWithActiveWarehouseUserAssignmentMock(
         PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
     ): void {
@@ -396,9 +359,6 @@ class PickingListPushNotificationBusinessTester extends Actor
         );
     }
 
-    /**
-     * @return void
-     */
     public function mockGetWarehouseUserFacadeFactoryMethodWithEmptyWarehouseUserAssignmentCollectionMock(): void
     {
         $warehouseUserFacadeBridgeStub = Stub::makeEmpty(
@@ -415,9 +375,6 @@ class PickingListPushNotificationBusinessTester extends Actor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\PickingListPushNotificationConfig
-     */
     protected function mockGetPushNotificationProviderNameConfigMethod(): PickingListPushNotificationConfig
     {
         return Stub::make(

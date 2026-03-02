@@ -107,11 +107,6 @@ class ProductConcreteProductOffersSynchronizationDataBulkRepositoryPlugin extend
             ->getProductOfferSynchronizationPoolName();
     }
 
-    /**
-     * @param \Orm\Zed\ProductOfferStorage\Persistence\SpyProductConcreteProductOffersStorage $productConcreteProductOffersStorageEntity
-     *
-     * @return \Generated\Shared\Transfer\SynchronizationDataTransfer
-     */
     protected function createSynchronizationDataTransfer(
         SpyProductConcreteProductOffersStorage $productConcreteProductOffersStorageEntity
     ): SynchronizationDataTransfer {
@@ -119,13 +114,6 @@ class ProductConcreteProductOffersSynchronizationDataBulkRepositoryPlugin extend
             ->fromArray($productConcreteProductOffersStorageEntity->toArray(), true);
     }
 
-    /**
-     * @param int $offset
-     * @param int $limit
-     * @param array $ids
-     *
-     * @return \Propel\Runtime\Collection\Collection
-     */
     protected function getProductConcreteProductOffersStorageEntities(int $offset, int $limit, array $ids): Collection
     {
         $productConcreteProductOffersStorageQuery = SpyProductConcreteProductOffersStorageQuery::create();

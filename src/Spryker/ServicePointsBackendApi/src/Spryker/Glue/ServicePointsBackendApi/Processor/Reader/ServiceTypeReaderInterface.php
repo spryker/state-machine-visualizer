@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\GlueResponseTransfer;
 
 interface ServiceTypeReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getServiceTypeCollection(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getServiceType(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer;
 }

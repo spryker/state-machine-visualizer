@@ -31,11 +31,6 @@ class SalesDataExportBusinessTester extends Actor
 {
     use _generated\SalesDataExportBusinessTesterActions;
 
-    /**
-     * @param int $idSalesOrder
-     *
-     * @return void
-     */
     public function haveOrderExpense(int $idSalesOrder): void
     {
         $expenseTransfer = (new ExpenseBuilder([
@@ -57,11 +52,6 @@ class SalesDataExportBusinessTester extends Actor
         $salesExpenseEntity->save();
     }
 
-    /**
-     * @param string $filePath
-     *
-     * @return void
-     */
     public function removeGeneratedFile(string $filePath): void
     {
         unlink($filePath);

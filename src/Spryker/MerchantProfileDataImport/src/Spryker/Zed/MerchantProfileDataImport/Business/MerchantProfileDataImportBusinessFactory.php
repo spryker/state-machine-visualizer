@@ -23,11 +23,6 @@ use Spryker\Zed\MerchantProfileDataImport\Business\MerchantProfile\Step\Merchant
  */
 class MerchantProfileDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantProfileDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -78,41 +73,26 @@ class MerchantProfileDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantProfileWriterStep(): DataImportStepInterface
     {
         return new MerchantProfileWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantReferenceToIdMerchantStep(): DataImportStepInterface
     {
         return new MerchantReferenceToIdMerchantStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantReferenceToIdMerchantProfileStep(): DataImportStepInterface
     {
         return new MerchantReferenceToIdMerchantProfileStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCountryIsoCodeToIdCountryStep(): DataImportStepInterface
     {
         return new CountryIsoCodeToIdCountryStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantProfileAddressWriterStep(): DataImportStepInterface
     {
         return new MerchantProfileAddressWriterStep();

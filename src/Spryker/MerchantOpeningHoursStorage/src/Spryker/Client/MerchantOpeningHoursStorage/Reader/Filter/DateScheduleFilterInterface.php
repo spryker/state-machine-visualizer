@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer;
 
 interface DateScheduleFilterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer $merchantOpeningHoursStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer
-     */
     public function filter(MerchantOpeningHoursStorageTransfer $merchantOpeningHoursStorageTransfer): MerchantOpeningHoursStorageTransfer;
 }

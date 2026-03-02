@@ -71,11 +71,6 @@ class UrlCollectorDependencyProvider extends AbstractBundleDependencyProvider
         });
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return void
-     */
     protected function addStoreFacade(Container $container): void
     {
         $container->set(static::FACADE_STORE, function (Container $container) {

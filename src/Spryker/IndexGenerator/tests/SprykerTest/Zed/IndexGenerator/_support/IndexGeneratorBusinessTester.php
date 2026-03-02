@@ -74,41 +74,26 @@ class IndexGeneratorBusinessTester extends Actor
         return $configMock;
     }
 
-    /**
-     * @return string
-     */
     protected function getTargetDirectory(): string
     {
         return Configuration::dataDir() . 'GeneratedSchemas';
     }
 
-    /**
-     * @return string
-     */
     public function getPathToGeneratedSchema(): string
     {
         return $this->getTargetDirectory() . DIRECTORY_SEPARATOR . 'test.schema.xml';
     }
 
-    /**
-     * @return void
-     */
     public function assertSchemaFileExists(): void
     {
         $this->assertFileExists($this->getPathToGeneratedSchema(), 'Schema file was not created as expected.');
     }
 
-    /**
-     * @return void
-     */
     public function assertSchemaFileNotExists(): void
     {
         $this->assertFileNotExists($this->getPathToGeneratedSchema(), 'Schema file was not expected to be created but was.');
     }
 
-    /**
-     * @return void
-     */
     public function assertSchemaHasIndex(): void
     {
         $this->assertSchemaFileExists();

@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\WarehouseUserAssignmentCollectionTransfer;
 
 interface WarehouseUserAssignmentReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentCollectionTransfer
-     */
     public function getWarehouseUserAssignmentCollection(UserTransfer $userTransfer): WarehouseUserAssignmentCollectionTransfer;
 }

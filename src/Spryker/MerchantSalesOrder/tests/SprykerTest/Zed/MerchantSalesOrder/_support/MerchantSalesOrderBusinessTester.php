@@ -43,22 +43,11 @@ class MerchantSalesOrderBusinessTester extends Actor
      */
     protected const DEFAULT_OMS_PROCESS_NAME = 'Test01';
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function getItemTransfer(array $seedData = []): ItemTransfer
     {
         return (new ItemBuilder($seedData))->build();
     }
 
-    /**
-     * @param string $orderReference
-     * @param string $merchantReference
-     *
-     * @return string
-     */
     public function getMerchantOrderReference(string $orderReference, string $merchantReference): string
     {
         return sprintf(
@@ -68,12 +57,6 @@ class MerchantSalesOrderBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     * @param string $stateMachine
-     *
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function getSaveOrderTransfer(MerchantTransfer $merchantTransfer, string $stateMachine): SaveOrderTransfer
     {
         $this->configureTestStateMachine([$stateMachine]);
@@ -85,14 +68,6 @@ class MerchantSalesOrderBusinessTester extends Actor
         ], $stateMachine);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param string $merchantOrderReference
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function createMerchantOrderWithRelatedData(
         SaveOrderTransfer $saveOrderTransfer,
         MerchantTransfer $merchantTransfer,
@@ -132,11 +107,6 @@ class MerchantSalesOrderBusinessTester extends Actor
         return count(array_unique($itemSkus));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return int
-     */
     public function getPersistedMerchantOrderGrandTotal(MerchantOrderTransfer $merchantOrderTransfer): int
     {
         $merchantOrderCriteriaTransfer = (new MerchantOrderCriteriaTransfer())
@@ -148,9 +118,6 @@ class MerchantSalesOrderBusinessTester extends Actor
             ->getGrandTotal();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function createMerchantOrder(): MerchantOrderTransfer
     {
         $merchantTransfer = $this->haveMerchant();

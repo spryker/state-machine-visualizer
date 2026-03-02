@@ -25,9 +25,6 @@ class ProductRelationDataHelper extends Module
     use DataCleanupHelperTrait;
     use LocatorHelperTrait;
 
-    /**
-     * @return void
-     */
     public function ensureProductRelationTableIsEmpty(): void
     {
         $this->ensureProductRelationStoreTableIsEmpty();
@@ -35,31 +32,16 @@ class ProductRelationDataHelper extends Module
         SpyProductRelationQuery::create()->deleteAll();
     }
 
-    /**
-     * @return void
-     */
     public function ensureProductRelationProductAbstractTableIsEmpty(): void
     {
         SpyProductRelationProductAbstractQuery::create()->deleteAll();
     }
 
-    /**
-     * @return void
-     */
     public function ensureProductRelationStoreTableIsEmpty(): void
     {
         SpyProductRelationStoreQuery::create()->deleteAll();
     }
 
-    /**
-     * @param string $productAbstractSku
-     * @param int $idProductAbstract
-     * @param string $productRelationKey
-     * @param string $productRelationType
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer|null $storeRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer
-     */
     public function haveProductRelation(
         string $productAbstractSku,
         int $idProductAbstract,
@@ -95,11 +77,6 @@ class ProductRelationDataHelper extends Module
         return $productRelationTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     private function cleanupProductRelation(ProductRelationTransfer $productRelationTransfer): void
     {
         $idProductRelation = $productRelationTransfer->getIdProductRelation();
@@ -109,15 +86,6 @@ class ProductRelationDataHelper extends Module
         $this->getProductRelationFacade()->deleteProductRelation($idProductRelation);
     }
 
-    /**
-     * @param string $productAbstractSku
-     * @param int $idProductAbstractRelated
-     * @param string $productRelationKey
-     * @param string $productRelationType
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer
-     */
     protected function createProductRelationTransfer(
         string $productAbstractSku,
         int $idProductAbstractRelated,
@@ -144,11 +112,6 @@ class ProductRelationDataHelper extends Module
         return $productRelationTransfer;
     }
 
-    /**
-     * @param string $skuValueForFilter
-     *
-     * @return \Generated\Shared\Transfer\PropelQueryBuilderRuleSetTransfer
-     */
     protected function createProductAbstractSkuRuleTransfer(string $skuValueForFilter): PropelQueryBuilderRuleSetTransfer
     {
         $ruleQuerySetTransfer = new PropelQueryBuilderRuleSetTransfer();
@@ -162,9 +125,6 @@ class ProductRelationDataHelper extends Module
         return $ruleQuerySetTransfer;
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\ProductRelationFacadeInterface
-     */
     protected function getProductRelationFacade(): ProductRelationFacadeInterface
     {
         return $this->getLocator()->productRelation()->facade();

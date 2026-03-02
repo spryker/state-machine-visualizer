@@ -17,12 +17,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 class OrderAmendmentHandler implements OrderAmendmentHandlerInterface
 {
-    /**
-     * @param \SprykerShop\Yves\SalesOrderAmendmentWidget\Dependency\Client\SalesOrderAmendmentWidgetToCustomerClientInterface $customerClient
-     * @param \SprykerShop\Yves\SalesOrderAmendmentWidget\Dependency\Client\SalesOrderAmendmentWidgetToCartReorderClientInterface $cartReorderClient
-     * @param \SprykerShop\Yves\SalesOrderAmendmentWidget\Dependency\Client\SalesOrderAmendmentWidgetToZedRequestClientInterface $zedRequestClient
-     * @param \SprykerShop\Yves\SalesOrderAmendmentWidget\SalesOrderAmendmentWidgetConfig $salesOrderAmendmentWidgetConfig
-     */
     public function __construct(
         protected SalesOrderAmendmentWidgetToCustomerClientInterface $customerClient,
         protected SalesOrderAmendmentWidgetToCartReorderClientInterface $cartReorderClient,
@@ -31,12 +25,6 @@ class OrderAmendmentHandler implements OrderAmendmentHandlerInterface
     ) {
     }
 
-    /**
-     * @param string $orderReference
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Generated\Shared\Transfer\CartReorderResponseTransfer
-     */
     public function amendOrder(string $orderReference, Request $request): CartReorderResponseTransfer
     {
         /** @var \Generated\Shared\Transfer\CustomerTransfer $customerTransfer */

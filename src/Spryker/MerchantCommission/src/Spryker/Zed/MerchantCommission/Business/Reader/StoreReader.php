@@ -20,9 +20,6 @@ class StoreReader implements StoreReaderInterface
      */
     protected MerchantCommissionToStoreFacadeInterface $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToStoreFacadeInterface $storeFacade
-     */
     public function __construct(MerchantCommissionToStoreFacadeInterface $storeFacade)
     {
         $this->storeFacade = $storeFacade;

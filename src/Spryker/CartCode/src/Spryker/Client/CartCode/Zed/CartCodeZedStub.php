@@ -18,9 +18,6 @@ class CartCodeZedStub implements CartCodeZedStubInterface
      */
     protected $zedRequestClient;
 
-    /**
-     * @param \Spryker\Client\CartCode\Dependency\Client\CartCodeToZedRequestClientInterface $zedRequestClient
-     */
     public function __construct(CartCodeToZedRequestClientInterface $zedRequestClient)
     {
         $this->zedRequestClient = $zedRequestClient;

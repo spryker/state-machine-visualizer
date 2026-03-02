@@ -28,9 +28,6 @@ use Spryker\Zed\DataImport\Business\Exception\DataImportException;
  */
 class CompanyRoleDataImportPluginTest extends AbstractCompanyRoleDataImportMock
 {
-    /**
-     * @return void
-     */
     public function testImportCompanyRoleData(): void
     {
         $this->tester->truncateCompanyRoles();
@@ -51,9 +48,6 @@ class CompanyRoleDataImportPluginTest extends AbstractCompanyRoleDataImportMock
         $this->tester->assertCompanyRoleTableHasRecords();
     }
 
-    /**
-     * @return void
-     */
     public function testImportCompanyRoleWithInvalidCompany(): void
     {
         // Arrange
@@ -74,9 +68,6 @@ class CompanyRoleDataImportPluginTest extends AbstractCompanyRoleDataImportMock
         $this->getCompanyRoleDataImportPlugin()->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $this->assertSame(
@@ -85,9 +76,6 @@ class CompanyRoleDataImportPluginTest extends AbstractCompanyRoleDataImportMock
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyRoleDataImport\Communication\Plugin\DataImport\CompanyRoleDataImportPlugin
-     */
     protected function getCompanyRoleDataImportPlugin(): CompanyRoleDataImportPlugin
     {
         return new CompanyRoleDataImportPlugin();

@@ -68,9 +68,6 @@ class CategoryRepository implements CategoryRepositoryInterface
         return $this->categoryKeys[$categoryKey][static::ID_CATEGORY];
     }
 
-    /**
-     * @return void
-     */
     private function loadCategoryKeys(): void
     {
         $categoryEntityCollection = SpyCategoryQuery::create()

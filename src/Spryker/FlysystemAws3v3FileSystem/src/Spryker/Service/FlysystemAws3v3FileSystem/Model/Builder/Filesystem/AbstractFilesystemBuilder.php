@@ -18,27 +18,15 @@ abstract class AbstractFilesystemBuilder implements FilesystemBuilderInterface
      */
     protected $config;
 
-    /**
-     * @param \Generated\Shared\Transfer\FlysystemConfigTransfer $configTransfer
-     */
     public function __construct(FlysystemConfigTransfer $configTransfer)
     {
         $this->config = $configTransfer;
     }
 
-    /**
-     * @return void
-     */
     abstract protected function assertAdapterConfig(): void;
 
-    /**
-     * @return \Spryker\Service\FlysystemAws3v3FileSystem\Model\Builder\Adapter\AdapterBuilderInterface
-     */
     abstract protected function createAdapterBuilder(): AdapterBuilderInterface;
 
-    /**
-     * @return \League\Flysystem\Filesystem
-     */
     public function build(): Filesystem
     {
         $this->assertAdapterConfig();
@@ -47,9 +35,6 @@ abstract class AbstractFilesystemBuilder implements FilesystemBuilderInterface
         return $filesystem;
     }
 
-    /**
-     * @return \League\Flysystem\Filesystem
-     */
     protected function buildFilesystem(): Filesystem
     {
         $adapter = $this->createAdapterBuilder()->build();

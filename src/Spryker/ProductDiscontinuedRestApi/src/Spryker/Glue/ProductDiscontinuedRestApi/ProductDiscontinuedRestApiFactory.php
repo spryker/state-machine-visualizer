@@ -14,17 +14,11 @@ use Spryker\Glue\ProductDiscontinuedRestApi\Processor\Expander\ConcreteProductsR
 
 class ProductDiscontinuedRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\ProductDiscontinuedRestApi\Processor\Expander\ConcreteProductsResourceExpanderInterface
-     */
     public function createConcreteProductsResourceExpander(): ConcreteProductsResourceExpanderInterface
     {
         return new ConcreteProductsResourceExpander($this->getProductDiscontinuedStorageClient());
     }
 
-    /**
-     * @return \Spryker\Glue\ProductDiscontinuedRestApi\Dependency\Client\ProductDiscontinuedRestApiToProductDiscontinuedStorageClientInterface
-     */
     public function getProductDiscontinuedStorageClient(): ProductDiscontinuedRestApiToProductDiscontinuedStorageClientInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedRestApiDependencyProvider::CLIENT_PRODUCT_DISCONTINUED_STORAGE);

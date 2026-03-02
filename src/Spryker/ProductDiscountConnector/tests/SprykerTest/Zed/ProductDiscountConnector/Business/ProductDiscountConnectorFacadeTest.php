@@ -41,9 +41,6 @@ use Spryker\Zed\ProductDiscountConnector\ProductDiscountConnectorDependencyProvi
  */
 class ProductDiscountConnectorFacadeTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testIsProductAttributeSatisfiedByShouldReturnTrueWhenAttributePresent(): void
     {
         $abstractProductEntity = $this->createAbstractProductWithAttributes();
@@ -63,9 +60,6 @@ class ProductDiscountConnectorFacadeTest extends Unit
         $this->assertTrue($isSatisfied);
     }
 
-    /**
-     * @return void
-     */
     public function testIsProductAttributeSatisfiedByShouldReturnFalseWhenAttributeIsNotSet(): void
     {
         $abstractProductEntity = $this->createAbstractProductWithAttributes();
@@ -85,9 +79,6 @@ class ProductDiscountConnectorFacadeTest extends Unit
         $this->assertFalse($isSatisfied);
     }
 
-    /**
-     * @return void
-     */
     public function testCollectByProductAttributeShouldCollectAllItemsMatchingAttribute(): void
     {
         $abstractProductEntity = $this->createAbstractProductWithAttributes();
@@ -102,9 +93,6 @@ class ProductDiscountConnectorFacadeTest extends Unit
         $this->assertCount(1, $collected);
     }
 
-    /**
-     * @return void
-     */
     public function testCollectByProductAttributeWhenNoItemsMatchedShouldReturnEmptySet(): void
     {
         $abstractProductEntity = $this->createAbstractProductWithAttributes();
@@ -119,9 +107,6 @@ class ProductDiscountConnectorFacadeTest extends Unit
         $this->assertCount(0, $collected);
     }
 
-    /**
-     * @return \Orm\Zed\Product\Persistence\SpyProductAbstract
-     */
     protected function createAbstractProductWithAttributes(): SpyProductAbstract
     {
         $taxSet = new SpyTaxSet();
@@ -169,9 +154,6 @@ class ProductDiscountConnectorFacadeTest extends Unit
         return $abstractProductEntity;
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscountConnector\Business\ProductDiscountConnectorFacade
-     */
     protected function createProductDiscountConnectorFacade(): ProductDiscountConnectorFacade
     {
         $productDiscountConnectorFacade = new ProductDiscountConnectorFacade();
@@ -203,11 +185,6 @@ class ProductDiscountConnectorFacadeTest extends Unit
         return $productDiscountConnectorFacade;
     }
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProductAbstract $abstractProductEntity
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function createQuoteTransfer(SpyProductAbstract $abstractProductEntity): QuoteTransfer
     {
         $quoteTransfer = new QuoteTransfer();
@@ -221,11 +198,6 @@ class ProductDiscountConnectorFacadeTest extends Unit
         return $quoteTransfer;
     }
 
-    /**
-     * @param string $value
-     *
-     * @return \Generated\Shared\Transfer\ClauseTransfer
-     */
     protected function createClauseTransfer(string $value): ClauseTransfer
     {
         $clauseTransfer = new ClauseTransfer();

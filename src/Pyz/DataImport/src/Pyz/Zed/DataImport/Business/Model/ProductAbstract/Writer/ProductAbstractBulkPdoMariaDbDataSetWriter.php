@@ -23,18 +23,12 @@ class ProductAbstractBulkPdoMariaDbDataSetWriter extends AbstractProductAbstract
 {
     use PropelMariaDbVersionConstraintTrait;
 
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_MYSQL
             && $this->checkIsMariaDBSupportsBulkImport($this->propelExecutor);
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductEntities(): void
     {
         if (!static::$productAbstractCollection) {
@@ -85,9 +79,6 @@ class ProductAbstractBulkPdoMariaDbDataSetWriter extends AbstractProductAbstract
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductLocalizedAttributesEntities(): void
     {
         if (!static::$productAbstractLocalizedAttributesCollection) {
@@ -182,9 +173,6 @@ class ProductAbstractBulkPdoMariaDbDataSetWriter extends AbstractProductAbstract
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductUrlEntities(): void
     {
         if (!static::$productUrlCollection) {

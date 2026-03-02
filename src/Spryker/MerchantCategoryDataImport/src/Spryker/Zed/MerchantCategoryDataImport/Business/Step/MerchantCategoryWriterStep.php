@@ -25,11 +25,6 @@ class MerchantCategoryWriterStep extends PublishAwareStep implements DataImportS
         MerchantCategoryDataSetInterface::ID_CATEGORY,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->validateDataSet($dataSet);
@@ -61,9 +56,6 @@ class MerchantCategoryWriterStep extends PublishAwareStep implements DataImportS
         }
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCategory\Persistence\SpyMerchantCategoryQuery
-     */
     protected function createMerchantCategoryPropelQuery(): SpyMerchantCategoryQuery
     {
         return SpyMerchantCategoryQuery::create();

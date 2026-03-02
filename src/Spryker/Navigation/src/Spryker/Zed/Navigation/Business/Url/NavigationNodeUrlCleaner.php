@@ -29,10 +29,6 @@ class NavigationNodeUrlCleaner implements NavigationNodeUrlCleanerInterface
      */
     protected $nodeUpdater;
 
-    /**
-     * @param \Spryker\Zed\Navigation\Persistence\NavigationQueryContainerInterface $navigationQueryContainer
-     * @param \Spryker\Zed\Navigation\Business\Node\NavigationNodeUpdaterInterface $nodeUpdater
-     */
     public function __construct(NavigationQueryContainerInterface $navigationQueryContainer, NavigationNodeUpdaterInterface $nodeUpdater)
     {
         $this->navigationQueryContainer = $navigationQueryContainer;

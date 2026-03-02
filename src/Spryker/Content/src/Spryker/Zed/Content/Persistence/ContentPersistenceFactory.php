@@ -20,25 +20,16 @@ use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
  */
 class ContentPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Content\Persistence\SpyContentQuery
-     */
     public function createContentQuery(): SpyContentQuery
     {
         return SpyContentQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Content\Persistence\SpyContentLocalizedQuery
-     */
     public function createContentLocalizedQuery(): SpyContentLocalizedQuery
     {
         return SpyContentLocalizedQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\Content\Persistence\Propel\Mapper\ContentMapperInterface
-     */
     public function createContentMapper(): ContentMapperInterface
     {
         return new ContentMapper();

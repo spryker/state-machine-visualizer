@@ -68,9 +68,6 @@ class CategoryKeyToIdCategoryStep implements DataImportStepInterface
         return $this->idCategoryCache[$categoryKey];
     }
 
-    /**
-     * @return \Orm\Zed\Category\Persistence\SpyCategoryQuery
-     */
     protected function createCategoryPropelQuery(): SpyCategoryQuery
     {
         return SpyCategoryQuery::create();

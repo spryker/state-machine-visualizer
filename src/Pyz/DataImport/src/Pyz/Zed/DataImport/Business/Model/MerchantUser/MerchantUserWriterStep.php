@@ -28,9 +28,6 @@ class MerchantUserWriterStep implements DataImportStepInterface
      */
     protected $merchantUserFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantUser\Business\MerchantUserFacadeInterface $merchantUserFacade
-     */
     public function __construct(MerchantUserFacadeInterface $merchantUserFacade)
     {
         $this->merchantUserFacade = $merchantUserFacade;
@@ -46,9 +43,6 @@ class MerchantUserWriterStep implements DataImportStepInterface
      */
     protected const USERNAME = 'username';
 
-    /**
-     * @inheritDoc
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $idMerchant = $this->getIdMerchantByReference($dataSet[static::MERCHANT_REFERENCE]);
@@ -126,11 +120,6 @@ class MerchantUserWriterStep implements DataImportStepInterface
         return $userCollectionTransfer->getUsers()->getIterator()->current();
     }
 
-    /**
-     * @param int $idUser
-     *
-     * @return \Generated\Shared\Transfer\UserCriteriaTransfer
-     */
     protected function createUserCriteriaTransfer(int $idUser): UserCriteriaTransfer
     {
         $userConditionsTransfer = (new UserConditionsTransfer())->addIdUser($idUser);

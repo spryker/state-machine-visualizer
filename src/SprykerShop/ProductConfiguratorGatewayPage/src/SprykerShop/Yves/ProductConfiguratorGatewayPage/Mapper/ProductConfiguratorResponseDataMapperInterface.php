@@ -12,12 +12,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 interface ProductConfiguratorResponseDataMapperInterface
 {
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorResponseTransfer
-     */
     public function mapRequestToProductConfiguratorResponse(
         Request $request,
         ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer

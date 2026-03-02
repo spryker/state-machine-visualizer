@@ -16,11 +16,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ProductDiscontinuedEntityManager extends AbstractEntityManager implements ProductDiscontinuedEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedTransfer
-     */
     public function saveProductDiscontinued(ProductDiscontinuedTransfer $productDiscontinuedTransfer): ProductDiscontinuedTransfer
     {
         $productDiscontinuedEntity = $this->getFactory()
@@ -40,11 +35,6 @@ class ProductDiscontinuedEntityManager extends AbstractEntityManager implements 
         return $productDiscontinuedTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return void
-     */
     public function deleteProductDiscontinued(ProductDiscontinuedTransfer $productDiscontinuedTransfer): void
     {
         $this->getFactory()
@@ -53,11 +43,6 @@ class ProductDiscontinuedEntityManager extends AbstractEntityManager implements 
             ->delete();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedNoteTransfer $discontinuedNoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedNoteTransfer
-     */
     public function saveProductDiscontinuedNote(
         ProductDiscontinuedNoteTransfer $discontinuedNoteTransfer
     ): ProductDiscontinuedNoteTransfer {
@@ -73,11 +58,6 @@ class ProductDiscontinuedEntityManager extends AbstractEntityManager implements 
         return $discontinuedNoteTransfer->fromArray($discontinuedNoteEntity->toArray(), true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return void
-     */
     public function deleteProductDiscontinuedNotes(ProductDiscontinuedTransfer $productDiscontinuedTransfer): void
     {
         $this->getFactory()

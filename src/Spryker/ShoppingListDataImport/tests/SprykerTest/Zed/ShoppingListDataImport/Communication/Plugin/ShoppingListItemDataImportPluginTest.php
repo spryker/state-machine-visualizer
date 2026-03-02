@@ -51,9 +51,6 @@ class ShoppingListItemDataImportPluginTest extends Unit
      */
     protected $shoppingListTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -66,9 +63,6 @@ class ShoppingListItemDataImportPluginTest extends Unit
         ]);
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::setUp();
@@ -76,9 +70,6 @@ class ShoppingListItemDataImportPluginTest extends Unit
         $this->tester->deleteShoppingList($this->shoppingListTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -104,9 +95,6 @@ class ShoppingListItemDataImportPluginTest extends Unit
         $this->tester->assertShoppingListItemDatabaseTablesContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenShoppingListNotFoundByKey(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -129,9 +117,6 @@ class ShoppingListItemDataImportPluginTest extends Unit
         $shoppingListItemDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenProductConcreteNotFoundBySku(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -154,9 +139,6 @@ class ShoppingListItemDataImportPluginTest extends Unit
         $shoppingListItemDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Act

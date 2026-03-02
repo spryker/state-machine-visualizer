@@ -34,11 +34,6 @@ class OrdersRelationshipsCest
      */
     protected OrdersOrderAmendmentsRelationshipsFixtures $ordersOrderAmendmentsRelationshipsFixtures;
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     *
-     * @return void
-     */
     public function loadSalesOrderAmendmentFixtures(OrdersApiTester $I): void
     {
         /** @var \PyzTest\Glue\Orders\RestApi\Fixtures\OrdersOrderAmendmentsRelationshipsFixtures $fixtures */
@@ -104,12 +99,6 @@ class OrdersRelationshipsCest
             ]);
     }
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return void
-     */
     protected function authorizeCustomer(OrdersApiTester $I, CustomerTransfer $customerTransfer): void
     {
         $token = $I->haveAuthorizationToGlue($customerTransfer)->getAccessToken();

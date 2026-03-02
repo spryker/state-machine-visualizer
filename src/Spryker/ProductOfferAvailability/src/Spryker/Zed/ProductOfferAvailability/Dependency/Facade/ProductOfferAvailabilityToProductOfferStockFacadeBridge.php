@@ -26,11 +26,6 @@ class ProductOfferAvailabilityToProductOfferStockFacadeBridge implements Product
         $this->productOfferStockFacade = $productOfferStockFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStockRequestTransfer $productOfferStockRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStockResultTransfer
-     */
     public function getProductOfferStockResult(ProductOfferStockRequestTransfer $productOfferStockRequestTransfer): ProductOfferStockResultTransfer
     {
         return $this->productOfferStockFacade->getProductOfferStockResult($productOfferStockRequestTransfer);

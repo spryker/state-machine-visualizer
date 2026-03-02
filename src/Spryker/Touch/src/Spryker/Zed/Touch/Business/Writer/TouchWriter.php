@@ -53,12 +53,6 @@ class TouchWriter implements TouchWriterInterface
      */
     protected $touchConfig;
 
-    /**
-     * @param \Spryker\Zed\Touch\Persistence\TouchQueryContainerInterface $touchQueryContainer
-     * @param \Spryker\Zed\Touch\Persistence\TouchEntityManagerInterface $touchEntityManager
-     * @param \Spryker\Service\UtilDataReader\UtilDataReaderServiceInterface $utilDataReaderService
-     * @param \Spryker\Zed\Touch\TouchConfig $touchConfig
-     */
     public function __construct(
         TouchQueryContainerInterface $touchQueryContainer,
         TouchEntityManagerInterface $touchEntityManager,
@@ -71,9 +65,6 @@ class TouchWriter implements TouchWriterInterface
         $this->touchConfig = $touchConfig;
     }
 
-    /**
-     * @return int
-     */
     public function cleanTouchEntitiesForDeletedItemEvent(): int
     {
         if (!$this->touchConfig->isTouchEnabled()) {
@@ -85,9 +76,6 @@ class TouchWriter implements TouchWriterInterface
         });
     }
 
-    /**
-     * @return int
-     */
     protected function executeCleanTouchEntitiesForDeletedItemEventTransaction(): int
     {
         $touchEntityIds = $this->getTouchEntityIdsForDeletedItemEvent(
@@ -121,11 +109,6 @@ class TouchWriter implements TouchWriterInterface
         return array_merge(...$touchIds);
     }
 
-    /**
-     * @param \Orm\Zed\Touch\Persistence\SpyTouchQuery $touchQuery
-     *
-     * @return \Spryker\Service\UtilDataReader\Model\BatchIterator\CountableIteratorInterface
-     */
     protected function getTouchIdsToRemoveBatchCollection(SpyTouchQuery $touchQuery): CountableIteratorInterface
     {
         $touchIdsToRemoveQuery = $touchQuery->select(static::COL_ID_TOUCH);

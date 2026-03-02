@@ -80,11 +80,6 @@ class AsyncApiHelper extends Module
      */
     protected bool $hasFailed = false;
 
-    /**
-     * @param \Codeception\TestInterface $test
-     *
-     * @return void
-     */
     public function _before(TestInterface $test): void
     {
         // When we test this Helper we want to load a specific schema file from within the test. This will skip loading of the default schema file.
@@ -103,11 +98,6 @@ class AsyncApiHelper extends Module
         parent::_before($test);
     }
 
-    /**
-     * @param string $asyncApiSchemaFilePath
-     *
-     * @return void
-     */
     public function setAsyncApi(string $asyncApiSchemaFilePath): void
     {
         $this->initAsyncApiTests($asyncApiSchemaFilePath);
@@ -139,9 +129,6 @@ class AsyncApiHelper extends Module
         $this->isInitialized = true;
     }
 
-    /**
-     * @return void
-     */
     public function _afterSuite(): void
     {
         if (!$this->channelMessagesToBeValidated || $this->hasFailed) {
@@ -162,12 +149,6 @@ class AsyncApiHelper extends Module
         parent::_afterSuite();
     }
 
-    /**
-     * @param \Codeception\TestInterface $test
-     * @param \Exception $fail
-     *
-     * @return void
-     */
     public function _failed(TestInterface $test, Exception $fail): void
     {
         $this->hasFailed = true;
@@ -278,11 +259,6 @@ class AsyncApiHelper extends Module
         throw new Exception(sprintf('Could not find the message "%s" inside the channel "%s" in the current AsyncAPI schema file.', $messageNameToTest, $channelNameToTest));
     }
 
-    /**
-     * @param \Spryker\Shared\Kernel\Transfer\AbstractTransfer $messageTransfer
-     *
-     * @return string
-     */
     protected function getMessageNameToTestFromTransferClass(AbstractTransfer $messageTransfer): string
     {
         $messageNameToTest = explode('\\', $messageTransfer::class);
@@ -393,11 +369,6 @@ class AsyncApiHelper extends Module
         ));
     }
 
-    /**
-     * @param string $message
-     *
-     * @return void
-     */
     protected function failWithMessage(string $message): void
     {
         // Set as failed to not run the _afterSuite checks. When this is not set the error would not be shown but the one
@@ -407,12 +378,6 @@ class AsyncApiHelper extends Module
         $this->fail($message);
     }
 
-    /**
-     * @param string $channelName
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Channel\AsyncApiChannelInterface $channel
-     *
-     * @return void
-     */
     protected function validateChannel(string $channelName, AsyncApiChannelInterface $channel): void
     {
         foreach ($channel->getPublishMessages() as $publishMessageName => $publishMessage) {
@@ -424,36 +389,18 @@ class AsyncApiHelper extends Module
         }
     }
 
-    /**
-     * @param string $channelName
-     * @param string $messageName
-     *
-     * @return void
-     */
     protected function addMessageInChannelToBeValidated(string $channelName, string $messageName): void
     {
         $channelMessageKey = $this->getChannelMessageKey($channelName, $messageName);
         $this->channelMessagesToBeValidated[$channelMessageKey] = $channelMessageKey;
     }
 
-    /**
-     * @param string $channelName
-     * @param string $messageName
-     *
-     * @return void
-     */
     protected function markMessageInChannelHandled(string $channelName, string $messageName): void
     {
         $channelMessageKey = $this->getChannelMessageKey($channelName, $messageName);
         unset($this->channelMessagesToBeValidated[$channelMessageKey]);
     }
 
-    /**
-     * @param string $channelName
-     * @param string $messageName
-     *
-     * @return string
-     */
     protected function getChannelMessageKey(string $channelName, string $messageName): string
     {
         return sprintf('%s::%s', $channelName, $messageName);

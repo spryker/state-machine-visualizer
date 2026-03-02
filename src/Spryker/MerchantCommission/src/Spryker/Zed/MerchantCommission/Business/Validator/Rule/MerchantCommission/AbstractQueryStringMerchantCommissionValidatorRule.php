@@ -49,9 +49,6 @@ abstract class AbstractQueryStringMerchantCommissionValidatorRule implements Mer
         self::GLOSSARY_KEY_RULE_ENGINE_VALIDATION_INVALID_COMPARE_OPERATOR_VALUE => self::GLOSSARY_KEY_VALIDATION_MERCHANT_COMMISSION_INVALID_COMPARE_OPERATOR,
     ];
 
-    /**
-     * @return string
-     */
     abstract protected function getFieldName(): string;
 
     /**

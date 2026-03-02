@@ -39,11 +39,6 @@ interface ProductRepositoryInterface
      */
     public function getSkuProductConcreteList(): array;
 
-    /**
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     *
-     * @return \Propel\Runtime\Collection\Collection
-     */
     public function getProductConcreteAttributesCollection(PaginationTransfer $paginationTransfer): Collection;
 
     public function addProductAbstract(SpyProductAbstract $productAbstractEntity): void;

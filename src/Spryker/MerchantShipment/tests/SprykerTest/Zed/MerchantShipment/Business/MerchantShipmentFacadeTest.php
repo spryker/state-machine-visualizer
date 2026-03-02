@@ -39,9 +39,6 @@ class MerchantShipmentFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFindShipmentByIdShipmentReturnsShipmentTransfer(): void
     {
         // Arrange
@@ -59,9 +56,6 @@ class MerchantShipmentFacadeTest extends Unit
         $this->assertEquals($merchantShipmentCriteriaTransfer->getIdShipment(), $shipmentTransfer->getIdSalesShipment());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShipmentByIdShipmentReturnsNull(): void
     {
         // Arrange
@@ -78,9 +72,6 @@ class MerchantShipmentFacadeTest extends Unit
         $this->assertNull($shipmentTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testFindShipmentByMerchantReferenceReturnsShipmentTransfer(): void
     {
         // Arrange
@@ -100,9 +91,6 @@ class MerchantShipmentFacadeTest extends Unit
         $this->assertEquals($merchantShipmentCriteriaTransfer->getMerchantReference(), $shipmentTransfer->getMerchantReference());
     }
 
-    /**
-     * @return void
-     */
     public function testFindShipmentByMerchantReferenceReturnsNull(): void
     {
         // Arrange

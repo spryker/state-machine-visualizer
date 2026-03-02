@@ -40,9 +40,6 @@ class DeleteOrderAmendmentQuoteCommandByOrderPluginTest extends Unit
      */
     protected SalesOrderAmendmentOmsCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testRunShouldCallDeleteSalesOrderAmendmentQuoteCollection(): void
     {
         // Arrange

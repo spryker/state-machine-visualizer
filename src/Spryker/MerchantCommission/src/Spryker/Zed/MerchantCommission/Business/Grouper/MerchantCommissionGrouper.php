@@ -31,11 +31,6 @@ class MerchantCommissionGrouper implements MerchantCommissionGrouperInterface
      */
     protected ErrorExtractorInterface $errorExtractor;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionRepositoryInterface $merchantCommissionRepository
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantCommissionDataExtractorInterface $merchantCommissionDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\ErrorExtractorInterface $errorExtractor
-     */
     public function __construct(
         MerchantCommissionRepositoryInterface $merchantCommissionRepository,
         MerchantCommissionDataExtractorInterface $merchantCommissionDataExtractor,

@@ -57,12 +57,6 @@ class ProductReviewWidgetToProductReviewClientBridge implements ProductReviewWid
         return $this->productReviewClient->submitCustomerReview($productReviewRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     * @param \Generated\Shared\Transfer\ProductReviewSearchRequestTransfer $productReviewSearchRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
-     */
     public function expandProductViewWithProductReviewData(
         ProductViewTransfer $productViewTransfer,
         ProductReviewSearchRequestTransfer $productReviewSearchRequestTransfer
@@ -85,11 +79,6 @@ class ProductReviewWidgetToProductReviewClientBridge implements ProductReviewWid
             ->expandProductViewBulkWithProductReviewData($productViewTransfers, $bulkProductReviewSearchRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RatingAggregationTransfer $ratingAggregationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductReviewSummaryTransfer
-     */
     public function calculateProductReviewSummary(RatingAggregationTransfer $ratingAggregationTransfer): ProductReviewSummaryTransfer
     {
         return $this->productReviewClient->calculateProductReviewSummary($ratingAggregationTransfer);

@@ -15,18 +15,8 @@ use Generated\Shared\Transfer\ReturnResponseTransfer;
 
 interface ReturnReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     public function getReturn(ReturnFilterTransfer $returnFilterTransfer): ReturnResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     public function getReturnCollection(ReturnFilterTransfer $returnFilterTransfer): ReturnCollectionTransfer;
 
     /**

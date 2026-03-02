@@ -18,21 +18,11 @@ class ProductConfigurationWishlistMoveToCartExpander implements ProductConfigura
      */
     protected $productConfigurationService;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationWishlist\Dependency\Service\ProductConfigurationWishlistToProductConfigurationServiceInterface $productConfigurationService
-     */
     public function __construct(ProductConfigurationWishlistToProductConfigurationServiceInterface $productConfigurationService)
     {
         $this->productConfigurationService = $productConfigurationService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistMoveToCartRequestCollectionTransfer $wishlistMoveToCartRequestCollectionTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\WishlistMoveToCartRequestCollectionTransfer $wishlistMoveToCartRequestCollectionDiffTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistMoveToCartRequestCollectionTransfer
-     */
     public function expandWishlistMoveToCartRequestCollection(
         WishlistMoveToCartRequestCollectionTransfer $wishlistMoveToCartRequestCollectionTransfer,
         QuoteTransfer $quoteTransfer,

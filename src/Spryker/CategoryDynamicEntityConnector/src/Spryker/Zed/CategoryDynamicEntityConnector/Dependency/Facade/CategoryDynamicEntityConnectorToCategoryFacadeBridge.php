@@ -29,54 +29,29 @@ class CategoryDynamicEntityConnectorToCategoryFacadeBridge implements CategoryDy
         $this->categoryFacade = $categoryFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryCriteriaTransfer $categoryCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryCollectionTransfer
-     */
     public function getCategoryCollection(CategoryCriteriaTransfer $categoryCriteriaTransfer): CategoryCollectionTransfer
     {
         return $this->categoryFacade->getCategoryCollection($categoryCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryUrlCollectionRequestTransfer $categoryUrlCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryUrlCollectionResponseTransfer
-     */
     public function createCategoryUrlCollection(
         CategoryUrlCollectionRequestTransfer $categoryUrlCollectionRequestTransfer
     ): CategoryUrlCollectionResponseTransfer {
         return $this->categoryFacade->createCategoryUrlCollection($categoryUrlCollectionRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryUrlCollectionRequestTransfer $categoryUrlCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryUrlCollectionResponseTransfer
-     */
     public function updateCategoryUrlCollection(
         CategoryUrlCollectionRequestTransfer $categoryUrlCollectionRequestTransfer
     ): CategoryUrlCollectionResponseTransfer {
         return $this->categoryFacade->updateCategoryUrlCollection($categoryUrlCollectionRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryClosureTableCollectionRequestTransfer $categoryClosureTableCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryClosureTableCollectionResponseTransfer
-     */
     public function createCategoryClosureTableCollection(
         CategoryClosureTableCollectionRequestTransfer $categoryClosureTableCollectionRequestTransfer
     ): CategoryClosureTableCollectionResponseTransfer {
         return $this->categoryFacade->createCategoryClosureTableCollection($categoryClosureTableCollectionRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryClosureTableCollectionRequestTransfer $categoryClosureTableCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryClosureTableCollectionResponseTransfer
-     */
     public function updateCategoryClosureTableCollection(
         CategoryClosureTableCollectionRequestTransfer $categoryClosureTableCollectionRequestTransfer
     ): CategoryClosureTableCollectionResponseTransfer {

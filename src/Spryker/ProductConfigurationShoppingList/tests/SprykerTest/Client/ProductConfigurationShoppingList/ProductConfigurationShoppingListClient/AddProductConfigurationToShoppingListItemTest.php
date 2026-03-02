@@ -39,9 +39,6 @@ class AddProductConfigurationToShoppingListItemTest extends Unit
      */
     protected ProductConfigurationShoppingListClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testAddProductConfigurationToShoppingListItemAddsProductConfigurationToItem(): void
     {
         // Arrange
@@ -68,9 +65,6 @@ class AddProductConfigurationToShoppingListItemTest extends Unit
         $this->assertEquals($productConfigurationInstanceTransfer, $shoppingListItemTransfer->getProductConfigurationInstance());
     }
 
-    /**
-     * @return void
-     */
     public function testAddProductConfigurationToShoppingListItemAddsItemWithoutProductConfiguration(): void
     {
         // Arrange
@@ -87,9 +81,6 @@ class AddProductConfigurationToShoppingListItemTest extends Unit
         $this->assertNull($shoppingListItemTransfer->getProductConfigurationInstance());
     }
 
-    /**
-     * @return void
-     */
     public function testAddProductConfigurationToShoppingListItemThrowsExceptionWhenItemWithoutSku(): void
     {
         // Arrange

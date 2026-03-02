@@ -42,10 +42,6 @@ class ProductLabelListDecisionRule implements ProductLabelDecisionRuleInterface
      */
     protected ProductLabelDiscountConnectorToDiscountInterface $discountFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductLabelDiscountConnector\Dependency\Facade\ProductLabelDiscountConnectorToProductLabelFacadeInterface $productLabelFacade
-     * @param \Spryker\Zed\ProductLabelDiscountConnector\Dependency\Facade\ProductLabelDiscountConnectorToDiscountInterface $discountFacade
-     */
     public function __construct(
         ProductLabelDiscountConnectorToProductLabelFacadeInterface $productLabelFacade,
         ProductLabelDiscountConnectorToDiscountInterface $discountFacade
@@ -54,12 +50,6 @@ class ProductLabelListDecisionRule implements ProductLabelDecisionRuleInterface
         $this->discountFacade = $discountFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $currentItemTransfer
-     * @param \Generated\Shared\Transfer\ClauseTransfer $clauseTransfer
-     *
-     * @return bool
-     */
     public function isSatisfiedBy(ItemTransfer $currentItemTransfer, ClauseTransfer $clauseTransfer): bool
     {
         $productLabelCollectionTransfer = $this->getProductLabelCollection($currentItemTransfer);
@@ -76,11 +66,6 @@ class ProductLabelListDecisionRule implements ProductLabelDecisionRuleInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductLabelCollectionTransfer
-     */
     protected function getProductLabelCollection(ItemTransfer $itemTransfer): ProductLabelCollectionTransfer
     {
         $productLabelCriteriaTransfer = (new ProductLabelCriteriaTransfer())

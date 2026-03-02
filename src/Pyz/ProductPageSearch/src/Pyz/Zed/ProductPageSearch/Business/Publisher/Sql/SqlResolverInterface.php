@@ -11,8 +11,5 @@ namespace Pyz\Zed\ProductPageSearch\Business\Publisher\Sql;
 
 interface SqlResolverInterface
 {
-    /**
-     * @return \Pyz\Zed\ProductPageSearch\Business\Publisher\Sql\ProductPagePublisherCteInterface
-     */
     public function resolve(): ProductPagePublisherCteInterface;
 }

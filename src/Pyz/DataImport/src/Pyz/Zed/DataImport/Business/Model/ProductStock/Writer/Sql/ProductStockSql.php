@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductStock\Writer\Sql;
 
 class ProductStockSql implements ProductStockSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createStockSQL(): string
     {
         return "WITH records AS (
@@ -50,9 +47,6 @@ class ProductStockSql implements ProductStockSqlInterface
 SELECT updated.idStock FROM updated UNION ALL SELECT inserted.id_stock FROM inserted;";
     }
 
-    /**
-     * @return string
-     */
     public function createStockProductSQL(): string
     {
         return "WITH records AS (
@@ -108,9 +102,6 @@ SELECT updated.idStock FROM updated UNION ALL SELECT inserted.id_stock FROM inse
 SELECT updated.idStockProduct FROM updated UNION ALL SELECT inserted.id_stock_product FROM inserted;";
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractAvailabilitySQL(): string
     {
         return "WITH records AS (
@@ -155,9 +146,6 @@ SELECT updated.idStockProduct FROM updated UNION ALL SELECT inserted.id_stock_pr
 SELECT updated.idAvailabilityAbstract FROM updated UNION ALL SELECT inserted.id_availability_abstract FROM inserted;";
     }
 
-    /**
-     * @return string
-     */
     public function createAvailabilitySQL(): string
     {
         return "WITH records AS (

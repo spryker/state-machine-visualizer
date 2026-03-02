@@ -26,11 +26,6 @@ use PyzTest\Yves\Product\PageObject\ProductDetailPage;
  */
 class CartUpSellingProductsCest
 {
-    /**
-     * @param \PyzTest\Yves\CartUpSellingProducts\CartUpSellingProductsPresentationTester $i
-     *
-     * @return void
-     */
     public function _before(CartUpSellingProductsPresentationTester $i): void
     {
         $i->amYves();

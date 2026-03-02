@@ -16,9 +16,6 @@ class ProductOfferStorageFilter implements ProductOfferStorageFilterInterface
      */
     protected ServiceStorageFilterInterface $serviceStorageFilter;
 
-    /**
-     * @param \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Filter\ServiceStorageFilterInterface $serviceStorageFilter
-     */
     public function __construct(ServiceStorageFilterInterface $serviceStorageFilter)
     {
         $this->serviceStorageFilter = $serviceStorageFilter;

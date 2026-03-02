@@ -82,9 +82,6 @@ class CompanyUserGuiDependencyProvider extends SprykerCompanyUserGuiDependencyPr
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyUserGuiExtension\Dependency\Plugin\CompanyUserTableDeleteActionPluginInterface|null
-     */
     protected function getCompanyUserTableDeleteActionPlugin(): ?CompanyUserTableDeleteActionPluginInterface
     {
         return new BusinessOnBehalfCompanyUserTableDeleteActionPlugin();

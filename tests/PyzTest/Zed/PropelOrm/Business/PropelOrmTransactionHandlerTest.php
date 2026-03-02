@@ -55,9 +55,6 @@ class PropelOrmTransactionHandlerTest extends Unit
      */
     protected $outsideConnection;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -69,9 +66,6 @@ class PropelOrmTransactionHandlerTest extends Unit
         $this->outsideConnection = clone $this->productQueryContainer->getConnection();
     }
 
-    /**
-     * @return void
-     */
     public function testAddProductWithoutTransactionHandling(): void
     {
         self::markTestSkipped();
@@ -148,11 +142,6 @@ class PropelOrmTransactionHandlerTest extends Unit
         $this->assertSame($localizedAttributeEntity->getName(), static::TEST_NAME);
     }
 
-    /**
-     * @param int $idProductAbstract
-     *
-     * @return \Orm\Zed\Product\Persistence\SpyProductAbstract
-     */
     protected function getProductAbstractToAssert(int $idProductAbstract): SpyProductAbstract
     {
         return $this->productQueryContainer
@@ -161,11 +150,6 @@ class PropelOrmTransactionHandlerTest extends Unit
             ->findOne();
     }
 
-    /**
-     * @param int $idProductAbstract
-     *
-     * @return \Orm\Zed\Product\Persistence\SpyProductAbstractLocalizedAttributes
-     */
     protected function getLocalizedAttributesToAssert(int $idProductAbstract): SpyProductAbstractLocalizedAttributes
     {
         return $this->productQueryContainer
@@ -174,9 +158,6 @@ class PropelOrmTransactionHandlerTest extends Unit
             ->findOne();
     }
 
-    /**
-     * @return void
-     */
     protected function assertEntityNotCreatedOutsideTransaction(): void
     {
         $this->outsideConnection->forceRollBack();
@@ -189,9 +170,6 @@ class PropelOrmTransactionHandlerTest extends Unit
         $this->assertNull($entityToAssert);
     }
 
-    /**
-     * @return void
-     */
     protected function assertEntityNotCreatedWithinTransaction(): void
     {
         $entityToAssert = $this->productQueryContainer
@@ -202,9 +180,6 @@ class PropelOrmTransactionHandlerTest extends Unit
         $this->assertNull($entityToAssert);
     }
 
-    /**
-     * @return void
-     */
     protected function assertEntityCreatedWithinTransaction(): void
     {
         $entityToAssert = $this->productQueryContainer

@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\MerchantProfileTransfer;
 
 interface MerchantProfileGlossaryWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function saveMerchantProfileGlossaryAttributes(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer;
 }

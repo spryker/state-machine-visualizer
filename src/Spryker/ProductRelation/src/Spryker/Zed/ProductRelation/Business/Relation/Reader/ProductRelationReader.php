@@ -23,20 +23,12 @@ class ProductRelationReader implements ProductRelationReaderInterface
      */
     protected $productRelationRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationRepositoryInterface $productRelationRepository
-     */
     public function __construct(
         ProductRelationRepositoryInterface $productRelationRepository
     ) {
         $this->productRelationRepository = $productRelationRepository;
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     public function findProductRelationById(int $idProductRelation): ProductRelationResponseTransfer
     {
         $productRelationResponseTransfer = $this->createProductRelationResponseTransfer();
@@ -54,20 +46,12 @@ class ProductRelationReader implements ProductRelationReaderInterface
             ->setProductRelation($productRelationTransfer);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function createErrorMessageTransfer(string $message): MessageTransfer
     {
         return (new MessageTransfer())
             ->setValue($message);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     protected function createProductRelationResponseTransfer(): ProductRelationResponseTransfer
     {
         return (new ProductRelationResponseTransfer())

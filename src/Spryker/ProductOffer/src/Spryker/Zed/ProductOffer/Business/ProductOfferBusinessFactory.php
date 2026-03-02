@@ -42,17 +42,11 @@ use Spryker\Zed\ProductOffer\ProductOfferDependencyProvider;
  */
 class ProductOfferBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Trigger\ProductEventTriggerInterface
-     */
     public function createProductEventTrigger(): ProductEventTriggerInterface
     {
         return new ProductEventTrigger($this->getEventFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Writer\ProductOfferWriterInterface
-     */
     public function createProductOfferWriter(): ProductOfferWriterInterface
     {
         return new ProductOfferWriter(
@@ -66,9 +60,6 @@ class ProductOfferBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\InactiveProductOfferItemsFilter\InactiveProductOfferItemsFilterInterface
-     */
     public function createInactiveProductOfferItemsFilter(): InactiveProductOfferItemsFilterInterface
     {
         return new InactiveProductOfferItemsFilter(
@@ -78,57 +69,36 @@ class ProductOfferBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Checker\ItemProductOfferCheckerInterface
-     */
     public function createItemProductOfferChecker(): ItemProductOfferCheckerInterface
     {
         return new ItemProductOfferChecker($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Reader\ProductOfferStatusReaderInterface
-     */
     public function createProductOfferStatusReader(): ProductOfferStatusReaderInterface
     {
         return new ProductOfferStatusReader($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Hydrator\CartReorderItemHydratorInterface
-     */
     public function createCartReorderItemHydrator(): CartReorderItemHydratorInterface
     {
         return new CartReorderItemHydrator();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Dependency\Facade\ProductOfferToEventInterface
-     */
     protected function getEventFacade(): ProductOfferToEventInterface
     {
         return $this->getProvidedDependency(ProductOfferDependencyProvider::FACADE_EVENT);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Dependency\Facade\ProductOfferToMessengerFacadeInterface
-     */
     public function getMessengerFacade(): ProductOfferToMessengerFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferDependencyProvider::FACADE_MESSENGER);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Dependency\Facade\ProductOfferToStoreFacadeInterface
-     */
     public function getStoreFacade(): ProductOfferToStoreFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Reader\ProductOfferReaderInterface
-     */
     public function createProductOfferReader(): ProductOfferReaderInterface
     {
         return new ProductOfferReader(
@@ -138,17 +108,11 @@ class ProductOfferBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Generator\ProductOfferReferenceGeneratorInterface
-     */
     public function createProductOfferReferenceGenerator(): ProductOfferReferenceGeneratorInterface
     {
         return new ProductOfferReferenceGenerator();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Extractor\QuoteOriginalSalesOrderItemExtractorInterface
-     */
     public function createQuoteOriginalSalesOrderItemExtractor(): QuoteOriginalSalesOrderItemExtractorInterface
     {
         return new QuoteOriginalSalesOrderItemExtractor();
@@ -178,17 +142,11 @@ class ProductOfferBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(ProductOfferDependencyProvider::PLUGINS_PRODUCT_OFFER_EXPANDER);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Validator\ProductOfferCheckoutValidatorInterface
-     */
     public function createProductOfferCheckoutValidator(): ProductOfferCheckoutValidatorInterface
     {
         return new ProductOfferCheckoutValidator($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\Counter\ProductOfferCartItemQuantityCounterInterface
-     */
     public function createProductOfferCartItemQuantityCounter(): ProductOfferCartItemQuantityCounterInterface
     {
         return new ProductOfferCartItemQuantityCounter();

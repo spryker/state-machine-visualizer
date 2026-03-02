@@ -86,9 +86,6 @@ class OauthClientFacadeTest extends Unit
      */
     protected $expiresAt;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -120,9 +117,6 @@ class OauthClientFacadeTest extends Unit
         ]);
     }
 
-    /**
-     * @return void
-     */
     public function testGetNotCachedAccessTokenReturnsValidToken(): void
     {
         // Arrange
@@ -151,9 +145,6 @@ class OauthClientFacadeTest extends Unit
         $this->assertNotNull($spyOauthClientAccessTokenCacheEntityAfterRequest);
     }
 
-    /**
-     * @return void
-     */
     public function testGetCachedAccessTokenReturnsValidToken(): void
     {
         // Arrange
@@ -192,9 +183,6 @@ class OauthClientFacadeTest extends Unit
         $this->assertNotNull($spyOauthClientAccessTokenCacheEntityAfterRequest);
     }
 
-    /**
-     * @return void
-     */
     public function testGetCachedButExpiredAccessTokenReturnsValidTokenAndUpdateCache(): void
     {
         // Arrange
@@ -237,9 +225,6 @@ class OauthClientFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetAccessTokenButCacheDisabledReturnsValidToken(): void
     {
         // Arrange
@@ -268,9 +253,6 @@ class OauthClientFacadeTest extends Unit
         $this->assertNull($spyOauthClientAccessTokenCacheEntityAfterRequest);
     }
 
-    /**
-     * @return void
-     */
     public function testGetCachedAccessTokenButCacheDisabledReturnsValidToken(): void
     {
         // Arrange
@@ -313,9 +295,6 @@ class OauthClientFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetAccessTokenReturnsErrorWhenPluginReturnsError(): void
     {
         // Arrange
@@ -338,9 +317,6 @@ class OauthClientFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetAccessTokenReturnsErrorWhenPluginNotFound(): void
     {
         // Arrange
@@ -354,9 +330,6 @@ class OauthClientFacadeTest extends Unit
         $this->tester->getFacade()->getAccessToken($accessTokenRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testAccessTokenRequestOptionsExpandedWithStoreReferenceTakenFromMessageAttributes(): void
     {
         // Arrange
@@ -393,9 +366,6 @@ class OauthClientFacadeTest extends Unit
         $expandedMessageAttributes = $this->tester->getFacade()->expandMessageAttributes($mesageAttributes);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandHttpRequestReturnsExpandedTransferWhenRequestIsCorrect(): void
     {
         // Arrange
@@ -420,9 +390,6 @@ class OauthClientFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testAccessTokenRequestOptionsExpandedWithCurrentStoreStoreReference(): void
     {
         // Arrange
@@ -457,9 +424,6 @@ class OauthClientFacadeTest extends Unit
         $expandedMessageAttributes = $this->tester->getFacade()->expandMessageAttributes($mesageAttributes);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandAccessTokenRequestWithTenantIdentifierSuccessfullyEndsWhenTenantIdentifierExists(): void
     {
         // Arrange
@@ -476,9 +440,6 @@ class OauthClientFacadeTest extends Unit
         $this->assertSame($tenantIdentifier, $accessTokenRequestOptionsTransfer->getTenantIdentifier());
     }
 
-    /**
-     * @return void
-     */
     public function testAccessTokenRequestWithTenantIdentifierDoesNothingWhenTenantIdentifierIsEmpty(): void
     {
         // Arrange

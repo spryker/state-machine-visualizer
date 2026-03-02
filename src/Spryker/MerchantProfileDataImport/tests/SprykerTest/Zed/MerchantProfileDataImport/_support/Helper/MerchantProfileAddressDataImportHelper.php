@@ -15,9 +15,6 @@ class MerchantProfileAddressDataImportHelper extends Module
 {
     use LocatorHelperTrait;
 
-    /**
-     * @return void
-     */
     public function assertMerchantProfileAddressDatabaseTableIsEmpty(): void
     {
         $query = $this->getMerchantProfileAddressQuery();
@@ -25,9 +22,6 @@ class MerchantProfileAddressDataImportHelper extends Module
         $this->assertSame(0, $query->count(), 'Found at least one entry in the database table but database table was expected to be empty.');
     }
 
-    /**
-     * @return void
-     */
     public function assertMerchantProfileAddressDatabaseTableContainsData(): void
     {
         $query = $this->getMerchantProfileAddressQuery();
@@ -35,9 +29,6 @@ class MerchantProfileAddressDataImportHelper extends Module
         $this->assertTrue($query->count() > 0, 'Expected at least one entry in the database table but database table is empty.');
     }
 
-    /**
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddressQuery
-     */
     protected function getMerchantProfileAddressQuery(): SpyMerchantProfileAddressQuery
     {
         return SpyMerchantProfileAddressQuery::create();

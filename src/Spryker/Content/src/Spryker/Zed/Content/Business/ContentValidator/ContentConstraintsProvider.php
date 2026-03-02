@@ -15,9 +15,6 @@ use Symfony\Component\Validator\Constraints\Regex;
 
 class ContentConstraintsProvider implements ContentConstraintsProviderInterface
 {
-    /**
-     * @return array
-     */
     public function getConstraintsMap(): array
     {
         return [

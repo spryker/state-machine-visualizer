@@ -65,11 +65,6 @@ class MerchantUserGuiTableDataProvider extends AbstractGuiTableDataProvider
         $this->merchantUserTableDataExpanderPlugins = $merchantUserTableDataExpanderPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GuiTableDataRequestTransfer $guiTableDataRequestTransfer
-     *
-     * @return \Spryker\Shared\Kernel\Transfer\AbstractTransfer
-     */
     protected function createCriteria(GuiTableDataRequestTransfer $guiTableDataRequestTransfer): AbstractTransfer
     {
         return new MerchantUserTableCriteriaTransfer();
@@ -104,11 +99,6 @@ class MerchantUserGuiTableDataProvider extends AbstractGuiTableDataProvider
         return $this->executeMerchantUserTableDataExpanderPlugins($guiTableDataResponseTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantUserTransfer $merchantUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\GuiTableRowDataResponseTransfer
-     */
     protected function getRowData(MerchantUserTransfer $merchantUserTransfer): GuiTableRowDataResponseTransfer
     {
         $merchantTransfer = $merchantUserTransfer->getMerchantOrFail();
@@ -132,11 +122,6 @@ class MerchantUserGuiTableDataProvider extends AbstractGuiTableDataProvider
         return (new GuiTableRowDataResponseTransfer())->setResponseData($rowData);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GuiTableDataResponseTransfer $guiTableDataResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\GuiTableDataResponseTransfer
-     */
     protected function executeMerchantUserTableDataExpanderPlugins(
         GuiTableDataResponseTransfer $guiTableDataResponseTransfer
     ): GuiTableDataResponseTransfer {

@@ -49,11 +49,6 @@ class SessionHandlerFile implements SessionHandlerInterface
      */
     protected $monitoringService;
 
-    /**
-     * @param string $savePath
-     * @param int $lifetime
-     * @param \Spryker\Shared\SessionFile\Dependency\Service\SessionFileToMonitoringServiceInterface $monitoringService
-     */
     public function __construct(string $savePath, int $lifetime, SessionFileToMonitoringServiceInterface $monitoringService)
     {
         $this->savePath = $savePath;
@@ -61,20 +56,11 @@ class SessionHandlerFile implements SessionHandlerInterface
         $this->monitoringService = $monitoringService;
     }
 
-    /**
-     * @return bool
-     */
     public function close(): bool
     {
         return true;
     }
 
-    /**
-     * @param string $savePath
-     * @param string $sessionName
-     *
-     * @return bool
-     */
     protected function executeOpen(string $savePath, string $sessionName): bool
     {
         if (!is_dir($this->savePath)) {
@@ -84,11 +70,6 @@ class SessionHandlerFile implements SessionHandlerInterface
         return true;
     }
 
-    /**
-     * @param string $sessionId
-     *
-     * @return string
-     */
     protected function executeRead(string $sessionId): string
     {
         $startTime = microtime(true);
@@ -105,12 +86,6 @@ class SessionHandlerFile implements SessionHandlerInterface
         return $content === false ? '' : $content;
     }
 
-    /**
-     * @param string $sessionId
-     * @param string $sessionData
-     *
-     * @return bool
-     */
     protected function executeWrite(string $sessionId, string $sessionData): bool
     {
         $sessionKey = $this->buildSessionKey($sessionId);
@@ -126,11 +101,6 @@ class SessionHandlerFile implements SessionHandlerInterface
         return $result > 0;
     }
 
-    /**
-     * @param string $sessionId
-     *
-     * @return bool
-     */
     protected function executeDestroy(string $sessionId): bool
     {
         $sessionKey = $this->buildSessionKey($sessionId);
@@ -144,11 +114,6 @@ class SessionHandlerFile implements SessionHandlerInterface
         return true;
     }
 
-    /**
-     * @param int $maxLifetime
-     *
-     * @return int|false
-     */
     protected function executeGc(int $maxLifetime): int|false
     {
         $deletedSessionsCount = 0;
@@ -167,9 +132,6 @@ class SessionHandlerFile implements SessionHandlerInterface
         return $deletedSessionsCount;
     }
 
-    /**
-     * @return string
-     */
     protected function buildSessionFilePattern(): string
     {
         return sprintf(
@@ -180,11 +142,6 @@ class SessionHandlerFile implements SessionHandlerInterface
         );
     }
 
-    /**
-     * @param string $sessionId
-     *
-     * @return string
-     */
     protected function buildSessionKey(string $sessionId): string
     {
         return $this->keyPrefix . $sessionId;

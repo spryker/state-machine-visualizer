@@ -19,18 +19,10 @@ class UserExistsValidatorRule implements DataImportMerchantFileValidatorRuleInte
      */
     protected const GLOSSARY_KEY_VALIDATION_USER_NOT_FOUND = 'data_import_merchant.validation.user_not_found';
 
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\Business\Reader\UserReaderInterface $userReader
-     */
     public function __construct(protected UserReaderInterface $userReader)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function validate(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {

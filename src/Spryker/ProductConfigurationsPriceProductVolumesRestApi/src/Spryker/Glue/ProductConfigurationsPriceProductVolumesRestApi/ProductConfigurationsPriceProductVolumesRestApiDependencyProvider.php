@@ -27,11 +27,6 @@ class ProductConfigurationsPriceProductVolumesRestApiDependencyProvider extends 
      */
     public const SERVICE_UTIL_ENCODING = 'SERVICE_UTIL_ENCODING';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -41,11 +36,6 @@ class ProductConfigurationsPriceProductVolumesRestApiDependencyProvider extends 
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addProductConfigurationService(Container $container): Container
     {
         $container->set(static::SERVICE_PRODUCT_CONFIGURATION, function (Container $container) {
@@ -57,11 +47,6 @@ class ProductConfigurationsPriceProductVolumesRestApiDependencyProvider extends 
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container) {

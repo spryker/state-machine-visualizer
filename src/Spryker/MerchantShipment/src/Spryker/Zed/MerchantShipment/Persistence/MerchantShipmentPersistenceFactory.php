@@ -25,9 +25,6 @@ class MerchantShipmentPersistenceFactory extends AbstractPersistenceFactory
         return SpySalesShipmentQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantShipment\Persistence\Mapper\MerchantShipmentMapper
-     */
     public function createMerchantShipmentMapper(): MerchantShipmentMapper
     {
         return new MerchantShipmentMapper();

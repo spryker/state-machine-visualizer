@@ -39,11 +39,6 @@ class QuoteRequestsRestApiCest
      */
     protected QuoteRequestsRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(QuoteRequestsApiTester $I): void
     {
         /** @var \PyzTest\Glue\QuoteRequests\RestApi\Fixtures\QuoteRequestsRestApiFixtures $fixtures */
@@ -240,12 +235,6 @@ class QuoteRequestsRestApiCest
         $I->assertEquals($quoteRequestUuid1, $I->grabDataFromResponseByJsonPath('$.data[1].id')[0]);
     }
 
-    /**
-     * @param string $cartName
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return string
-     */
     protected function createNewCartAndReturnCartUuid(string $cartName, QuoteRequestsApiTester $I): string
     {
         $I->sendPOST('/carts', [
@@ -263,14 +252,6 @@ class QuoteRequestsRestApiCest
         return $I->grabDataFromResponseByJsonPath('$.data.id')[0];
     }
 
-    /**
-     * @param string $cartUuid
-     * @param string $sku
-     * @param int $quantity
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     protected function addProductToCart(string $cartUuid, string $sku, int $quantity, QuoteRequestsApiTester $I): void
     {
         $I->sendPOST('/carts/' . $cartUuid . '/items', [
@@ -284,12 +265,6 @@ class QuoteRequestsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $cartUuid
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return string
-     */
     protected function createQuoteRequestAndReturnRequestUuid(string $cartUuid, QuoteRequestsApiTester $I): string
     {
         $I->sendPOST('/quote-requests', [
@@ -305,13 +280,6 @@ class QuoteRequestsRestApiCest
         return $I->grabDataFromResponseByJsonPath('$.data.id')[0];
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param string $cartUuid
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     protected function updateQuoteRequest(string $quoteRequestUuid, string $cartUuid, QuoteRequestsApiTester $I): void
     {
         $I->sendPatch('/quote-requests/' . $quoteRequestUuid, [
@@ -325,12 +293,6 @@ class QuoteRequestsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     protected function cancelQuoteRequest(string $quoteRequestUuid, QuoteRequestsApiTester $I): void
     {
         $I->sendPost('/quote-requests/' . $quoteRequestUuid . '/quote-request-cancel', [
@@ -341,12 +303,6 @@ class QuoteRequestsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     protected function sendQuoteRequestToAgent(string $quoteRequestUuid, QuoteRequestsApiTester $I): void
     {
         $I->sendPost('/quote-requests/' . $quoteRequestUuid . '/quote-request-send-to-user', [
@@ -357,12 +313,6 @@ class QuoteRequestsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     protected function reviseQuoteRequest(string $quoteRequestUuid, QuoteRequestsApiTester $I): void
     {
         $I->sendPost('/quote-requests/' . $quoteRequestUuid . '/quote-request-revise', [
@@ -373,23 +323,11 @@ class QuoteRequestsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     protected function getQuoteRequest(string $quoteRequestUuid, QuoteRequestsApiTester $I): void
     {
         $I->sendGet('/quote-requests/' . $quoteRequestUuid);
     }
 
-    /**
-     * @param string $query
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return void
-     */
     protected function getQuoteRequests(string $query, QuoteRequestsApiTester $I): void
     {
         $I->sendGet('/quote-requests?' . $query);

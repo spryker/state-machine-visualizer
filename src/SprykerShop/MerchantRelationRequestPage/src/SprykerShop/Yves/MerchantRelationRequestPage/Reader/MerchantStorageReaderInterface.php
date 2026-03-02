@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\MerchantStorageTransfer;
 
 interface MerchantStorageReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationRequestTransfer $merchantRelationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantStorageTransfer|null
-     */
     public function findMerchantByMerchantRelationRequest(
         MerchantRelationRequestTransfer $merchantRelationRequestTransfer
     ): ?MerchantStorageTransfer;

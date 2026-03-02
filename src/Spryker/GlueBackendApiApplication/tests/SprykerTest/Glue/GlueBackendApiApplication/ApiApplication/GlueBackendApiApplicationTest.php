@@ -28,9 +28,6 @@ use Spryker\Glue\GlueBackendApiApplication\GlueBackendApiApplicationFactory;
  */
 class GlueBackendApiApplicationTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testBuildRequestRunsPluginsAndReturnsGlueRequestTransfer(): void
     {
         $requestBuilderPluginMock = $this->createMock(RequestBuilderPluginInterface::class);
@@ -52,9 +49,6 @@ class GlueBackendApiApplicationTest extends Unit
         $this->assertEquals($this->createRequestValidatorPluginMocks(), $actualRequestValidatorPlugins);
     }
 
-    /**
-     * @return void
-     */
     public function testValidateRequestAfterRoutingRunsPluginsTillFirstFailingAndReturnsGlueRequestValidationTransfer(): void
     {
         $glueBackendApiApplicationMock = $this->createGlueBackendApiApplicationMock('getRequestAfterRoutingValidatorPlugins', $this->createRequestValidatorAfterRoutingPluginMocks());
@@ -63,9 +57,6 @@ class GlueBackendApiApplicationTest extends Unit
         $this->assertEquals($this->createRequestValidatorAfterRoutingPluginMocks(), $actualRequestValidatorAfterRoutingPlugins);
     }
 
-    /**
-     * @return void
-     */
     public function testFormatResponseRunsPluginsAndReturnsGlueRequestTransfer(): void
     {
         $responseFormatterPluginMock = $this->createMock(ResponseFormatterPluginInterface::class);

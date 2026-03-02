@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\QuoteRequestResponseTransfer;
 
 interface QuoteRequestAgentCreateHandlerInterface
 {
-    /**
-     * @param int|null $idCompanyUser
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function createQuoteRequest(?int $idCompanyUser): QuoteRequestResponseTransfer;
 }

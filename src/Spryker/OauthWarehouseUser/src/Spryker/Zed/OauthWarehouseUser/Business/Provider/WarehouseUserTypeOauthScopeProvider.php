@@ -27,10 +27,6 @@ class WarehouseUserTypeOauthScopeProvider implements WarehouseUserTypeOauthScope
      */
     protected OauthWarehouseUserConfig $oauthWarehouseUserConfig;
 
-    /**
-     * @param \Spryker\Zed\OauthWarehouseUser\Dependency\Facade\OauthWarehouseUserToUserFacadeInterface $userFacade
-     * @param \Spryker\Zed\OauthWarehouseUser\OauthWarehouseUserConfig $oauthWarehouseUserConfig
-     */
     public function __construct(
         OauthWarehouseUserToUserFacadeInterface $userFacade,
         OauthWarehouseUserConfig $oauthWarehouseUserConfig
@@ -57,11 +53,6 @@ class WarehouseUserTypeOauthScopeProvider implements WarehouseUserTypeOauthScope
         ];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserIdentifierTransfer $userIdentifierTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserTransfer|null
-     */
     protected function findUserTransfer(UserIdentifierTransfer $userIdentifierTransfer): ?UserTransfer
     {
         $idUser = $userIdentifierTransfer->getIdUserOrFail();
@@ -72,9 +63,6 @@ class WarehouseUserTypeOauthScopeProvider implements WarehouseUserTypeOauthScope
         return $userCollectionTransfer->getUsers()->getIterator()->current();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OauthScopeTransfer
-     */
     protected function createWarehouseUserOauthScopeTransfer(): OauthScopeTransfer
     {
         return (new OauthScopeTransfer())

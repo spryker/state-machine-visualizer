@@ -34,9 +34,6 @@ class AbstractSessionAccountHandlerFileTest extends Unit
      */
     public const ACCOUNT_TYPE = 'account_type';
 
-    /**
-     * @return void
-     */
     public function testSaveCustomerSessionSuccessful(): void
     {
         // Arrange
@@ -63,9 +60,6 @@ class AbstractSessionAccountHandlerFileTest extends Unit
         $this->clearSessionIfExists($idAccount);
     }
 
-    /**
-     * @return void
-     */
     public function testIsSessionAccountValidReturnsTrueWhenIdAccountNotFound(): void
     {
         // Arrange
@@ -83,9 +77,6 @@ class AbstractSessionAccountHandlerFileTest extends Unit
         $this->clearSessionIfExists($idAccount);
     }
 
-    /**
-     * @return void
-     */
     public function testIsSessionAccountValidReturnsFalseWhenSessionIdIsInvalid(): void
     {
         // Arrange
@@ -104,9 +95,6 @@ class AbstractSessionAccountHandlerFileTest extends Unit
         $this->clearSessionIfExists($idAccount);
     }
 
-    /**
-     * @return void
-     */
     public function testIsSessionAccountValidReturnsTrueWhenSessionIdIsValid(): void
     {
         // Arrange
@@ -128,26 +116,15 @@ class AbstractSessionAccountHandlerFileTest extends Unit
         $this->clearSessionIfExists($idAccount);
     }
 
-    /**
-     * @param \Spryker\Shared\SessionFile\Hasher\HasherInterface $hasher
-     *
-     * @return \Spryker\Shared\SessionFile\Handler\AbstractSessionAccountHandlerFile
-     */
     protected function createSessionAccountHandler(
         HasherInterface $hasher
     ): AbstractSessionAccountHandlerFile {
         return new class ($hasher) extends AbstractSessionAccountHandlerFile {
-            /**
-             * @return string
-             */
             protected function getAccountType(): string
             {
                 return AbstractSessionAccountHandlerFileTest::ACCOUNT_TYPE;
             }
 
-            /**
-             * @return string
-             */
             protected function getActiveSessionFilePath(): string
             {
                 return AbstractSessionAccountHandlerFileTest::ACTIVE_SESSION_FILE_PATH;
@@ -155,11 +132,6 @@ class AbstractSessionAccountHandlerFileTest extends Unit
         };
     }
 
-    /**
-     * @param int $accountId
-     *
-     * @return void
-     */
     protected function clearSessionIfExists(int $accountId): void
     {
         $filePath = $this->getFilePath($accountId);
@@ -169,11 +141,6 @@ class AbstractSessionAccountHandlerFileTest extends Unit
         }
     }
 
-    /**
-     * @param int $accountId
-     *
-     * @return string
-     */
     protected function getFilePath(int $accountId): string
     {
         return static::ACTIVE_SESSION_FILE_PATH .

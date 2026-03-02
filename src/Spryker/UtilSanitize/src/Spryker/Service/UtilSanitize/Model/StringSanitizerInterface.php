@@ -9,10 +9,5 @@ namespace Spryker\Service\UtilSanitize\Model;
 
 interface StringSanitizerInterface
 {
-    /**
-     * @param string $value
-     *
-     * @return string
-     */
     public function sanitize(string $value): string;
 }

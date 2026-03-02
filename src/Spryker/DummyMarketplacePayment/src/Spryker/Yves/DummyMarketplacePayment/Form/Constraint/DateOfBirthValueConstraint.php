@@ -21,17 +21,11 @@ class DateOfBirthValueConstraint extends SymfonyConstraint
      */
     protected const MINIMAL_DATE = '-18 years';
 
-    /**
-     * @return string
-     */
     public function getMessage(): string
     {
         return static::ERROR_MESSAGE;
     }
 
-    /**
-     * @return string
-     */
     public function getMinimalDate(): string
     {
         return static::MINIMAL_DATE;

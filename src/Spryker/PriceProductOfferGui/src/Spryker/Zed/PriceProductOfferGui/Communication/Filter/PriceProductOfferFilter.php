@@ -35,11 +35,6 @@ class PriceProductOfferFilter implements PriceProductOfferFilterInterface
         return $filteredPriceProductTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     *
-     * @return bool
-     */
     protected function isPriceProductOfferPrice(PriceProductTransfer $priceProductTransfer): bool
     {
         return $priceProductTransfer->getPriceDimension()

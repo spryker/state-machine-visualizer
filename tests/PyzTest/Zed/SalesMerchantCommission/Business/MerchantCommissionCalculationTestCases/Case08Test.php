@@ -186,9 +186,6 @@ class Case08Test extends Unit
      */
     protected SalesMerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -197,9 +194,6 @@ class Case08Test extends Unit
         $this->tester->configureDefaultTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testGlobalCommissionShouldBeAppliedToAllOrderItems(): void
     {
         // Arrange
@@ -233,11 +227,6 @@ class Case08Test extends Unit
         );
     }
 
-    /**
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrderItem $salesOrderItemEntity
-     *
-     * @return void
-     */
     protected function assertSalesOrderItemMerchantCommission(SpySalesOrderItem $salesOrderItemEntity): void
     {
         $salesMerchantCommissionEntities = $this->tester->getSalesMerchantCommissionEntities($salesOrderItemEntity->getIdSalesOrderItem());
@@ -255,11 +244,6 @@ class Case08Test extends Unit
         $this->assertSame(static::EXPECTED_TOTAL_MERCHANT_COMMISSION_AMOUNT, $salesOrderItemEntity->getMerchantCommissionAmountFullAggregation());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     protected function createMerchant(StoreTransfer $storeTransfer): void
     {
         $this->tester->haveMerchant([
@@ -269,11 +253,6 @@ class Case08Test extends Unit
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     protected function createMerchantCommissions(StoreTransfer $storeTransfer): void
     {
         $merchantCommissionGroup1Transfer = $this->tester->haveMerchantCommissionGroup();
@@ -309,9 +288,6 @@ class Case08Test extends Unit
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function createOrderWithItems(): OrderTransfer
     {
         $this->tester->haveFullProduct(

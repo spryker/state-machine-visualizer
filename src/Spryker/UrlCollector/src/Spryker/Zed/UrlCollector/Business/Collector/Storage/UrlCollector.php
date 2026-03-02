@@ -62,11 +62,6 @@ class UrlCollector extends AbstractStoragePropelCollector
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Service\UtilDataReader\UtilDataReaderServiceInterface $utilDataReaderService
-     * @param \Spryker\Zed\UrlCollector\Dependency\QueryContainer\UrlCollectorToUrlQueryContainerInterface $urlQueryContainer
-     * @param \Spryker\Zed\UrlCollector\Dependency\Facade\UrlCollectorToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         UtilDataReaderServiceInterface $utilDataReaderService,
         UrlCollectorToUrlQueryContainerInterface $urlQueryContainer,

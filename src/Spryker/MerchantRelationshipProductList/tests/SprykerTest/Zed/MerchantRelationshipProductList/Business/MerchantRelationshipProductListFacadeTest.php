@@ -30,9 +30,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testDeleteProductListsByMerchantRelationshipWillDeleteProductListsRelatedToMerchant(): void
     {
         $merchantRelationshipTransfer = $this->tester->createMerchantRelationship();
@@ -47,9 +44,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
             ->exists());
     }
 
-    /**
-     * @return void
-     */
     public function testGetAvailableProductListsForMerchantRelationshipReturnsUnassignedProductLists(): void
     {
         // Arrange
@@ -67,9 +61,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertNotEmpty($productListCollectionTransfer->getProductLists());
     }
 
-    /**
-     * @return void
-     */
     public function testGetAvailableProductListsForMerchantRelationshipReturnsProductListsAssignedToIt(): void
     {
         // Arrange
@@ -88,9 +79,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertNotEmpty($productListCollectionTransfer->getProductLists());
     }
 
-    /**
-     * @return void
-     */
     public function testGetAvailableProductListsForMerchantRelationshipDoesNotReturnProductListsAssignedToOtherMerchantRelationship(): void
     {
         // Arrange
@@ -109,9 +97,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertEmpty($productListCollectionTransfer->getProductLists());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductListMerchantRelationshipAssignmentsUnassignsMerchantRelationshipFromProductList(): void
     {
         // Arrange
@@ -133,9 +118,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertNull($updatedProductListTransfer->getFkMerchantRelationship());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductListMerchantRelationshipAssignmentsAssignMerchantRelationshipToProductList(): void
     {
         // Arrange
@@ -159,9 +141,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertSame($updatedProductListTransfer->getFkMerchantRelationship(), $merchantRelationshipTransfer->getIdMerchantRelationship());
     }
 
-    /**
-     * @return void
-     */
     public function testIsProductListDeletableWillReturnEmptySuccessfulResponse(): void
     {
         // Arrange
@@ -175,9 +154,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertEmpty($productListResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testIsProductListDeletableWillReturnUsageMessage(): void
     {
         // Arrange
@@ -194,9 +170,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertCount(1, $productListResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testClearMerchantRelationshipFromProductListsUnassignsMerchantRelationshipFromProductList(): void
     {
         // Arrange
@@ -215,9 +188,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertNull($updatedProductListTransfer->getFkMerchantRelationship());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateMerchantRelationshipProductListWillCreateErrorForEveryUnavailableProductListId(): void
     {
         // Arrange
@@ -240,9 +210,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertSame('Product list can not be assigned by id `0`.', $merchantRelationshipValidationErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateMerchantRelationshipProductListWillNotCreateErrorIfAllProductListsAreAvailable(): void
     {
         // Arrange
@@ -259,9 +226,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertCount(0, $merchantRelationshipValidationErrorCollectionTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandMerchantRelationshipWillExpandMerchantRelationshipTransferWithAssignedProductLists(): void
     {
         // Arrange
@@ -279,9 +243,6 @@ class MerchantRelationshipProductListFacadeTest extends Unit
         $this->assertSame($productListTransfer->getIdProductList(), $merchantRelationshipTransfer->getProductLists()->offsetGet(0)->getIdProductList());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandMerchantRelationshipWillNotExpandMerchantRelationshipTransferIfItDoesNotHaveProductListsAssigned(): void
     {
         // Arrange

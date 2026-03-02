@@ -33,25 +33,16 @@ use Spryker\Zed\MerchantRelationshipProductList\MerchantRelationshipProductListD
  */
 class MerchantRelationshipProductListBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Business\ProductList\ProductListReaderInterface
-     */
     public function createProductListReader(): ProductListReaderInterface
     {
         return new ProductListReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Business\CustomerExpander\CustomerExpanderInterface
-     */
     public function createCustomerExpander(): CustomerExpanderInterface
     {
         return new CustomerExpander($this->createProductListReader());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Business\ProductList\ProductListWriterInterface
-     */
     public function createProductListWriter(): ProductListWriterInterface
     {
         return new ProductListWriter(
@@ -61,9 +52,6 @@ class MerchantRelationshipProductListBusinessFactory extends AbstractBusinessFac
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Business\Reader\MerchantRelationshipReaderInterface
-     */
     public function createMerchantRelationshipReader(): MerchantRelationshipReaderInterface
     {
         return new MerchantRelationshipReader(
@@ -72,9 +60,6 @@ class MerchantRelationshipProductListBusinessFactory extends AbstractBusinessFac
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Business\Checker\ProductListDeleteCheckerInterface
-     */
     public function createProductListDeleteChecker(): ProductListDeleteCheckerInterface
     {
         return new ProductListDeleteChecker(
@@ -82,33 +67,21 @@ class MerchantRelationshipProductListBusinessFactory extends AbstractBusinessFac
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Business\Validator\MerchantRelationshipProductListValidatorInterface
-     */
     public function createMerchantRelationshipProductListValidator(): MerchantRelationshipProductListValidatorInterface
     {
         return new MerchantRelationshipProductListValidator($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Business\Expander\MerchantRelationshipProductListExpanderInterface
-     */
     public function createMerchantRelationshipProductListExpander(): MerchantRelationshipProductListExpanderInterface
     {
         return new MerchantRelationshipProductListExpander($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Dependency\Facade\MerchantRelationshipProductListToProductListFacadeInterface
-     */
     public function getProductListFacade(): MerchantRelationshipProductListToProductListFacadeInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipProductListDependencyProvider::FACADE_PRODUCT_LIST);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Dependency\Facade\MerchantRelationshipProductListToMerchantRelationshipFacadeInterface
-     */
     public function getMerchantRelationshipFacade(): MerchantRelationshipProductListToMerchantRelationshipFacadeInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipProductListDependencyProvider::FACADE_MERCHANT_RELATIONSHIP);

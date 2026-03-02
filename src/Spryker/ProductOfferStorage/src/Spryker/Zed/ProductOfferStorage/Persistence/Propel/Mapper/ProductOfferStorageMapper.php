@@ -28,12 +28,6 @@ class ProductOfferStorageMapper
         $this->productOfferStorageMapperPlugins = $productOfferStorageMapperPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferStorageTransfer $productOfferStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStorageTransfer
-     */
     public function mapProductOfferTransferToProductOfferStorageTransfer(
         ProductOfferTransfer $productOfferTransfer,
         ProductOfferStorageTransfer $productOfferStorageTransfer
@@ -49,12 +43,6 @@ class ProductOfferStorageMapper
         return $productOfferStorageTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\ProductOffer\Persistence\SpyProductOffer $productOfferEntity
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function mapProductOfferEntityToProductOfferTransfer(
         SpyProductOffer $productOfferEntity,
         ProductOfferTransfer $productOfferTransfer
@@ -67,12 +55,6 @@ class ProductOfferStorageMapper
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\Store\Persistence\SpyStore $storeEntity
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\StoreTransfer
-     */
     public function mapStoreEntityToStoreTransfer(SpyStore $storeEntity, StoreTransfer $storeTransfer): StoreTransfer
     {
         return $storeTransfer->fromArray($storeEntity->toArray(), true);

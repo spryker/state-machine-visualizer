@@ -22,21 +22,12 @@ class OpenSslEncryptInitVectorGenerator implements OpenSslEncryptInitVectorGener
      */
     protected $utilEncryptionConfig;
 
-    /**
-     * @param \Spryker\Service\UtilEncryption\Dependency\Service\UtilEncryptionToUtilTextServiceInterface $utilTextService
-     * @param \Spryker\Service\UtilEncryption\UtilEncryptionConfig $utilEncryptionConfig
-     */
     public function __construct(UtilEncryptionToUtilTextServiceInterface $utilTextService, UtilEncryptionConfig $utilEncryptionConfig)
     {
         $this->utilTextService = $utilTextService;
         $this->utilEncryptionConfig = $utilEncryptionConfig;
     }
 
-    /**
-     * @param string|null $encryptionMethod
-     *
-     * @return string
-     */
     public function generateOpenSslEncryptInitVector(?string $encryptionMethod = null): string
     {
         /** @var int $length */
@@ -45,11 +36,6 @@ class OpenSslEncryptInitVectorGenerator implements OpenSslEncryptInitVectorGener
         return $this->utilTextService->generateRandomString($length);
     }
 
-    /**
-     * @param string|null $encryptionMethod
-     *
-     * @return string
-     */
     public function generateByteStringOpenSslEncryptInitVector(?string $encryptionMethod = null): string
     {
         /** @var int $length */

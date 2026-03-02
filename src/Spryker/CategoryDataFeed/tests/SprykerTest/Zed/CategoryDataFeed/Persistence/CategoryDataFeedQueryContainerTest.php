@@ -40,9 +40,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
      */
     protected $idLocale;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -52,9 +49,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         $this->idLocale = $this->getIdLocale();
     }
 
-    /**
-     * @return void
-     */
     public function testGetCategoryDataFeedQuery(): void
     {
         $query = $this->categoryDataFeedQueryContainer
@@ -67,9 +61,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testGetCategoryDataFeedQueryWithJoinedProducts(): void
     {
         $this->categoryDataFeedTransfer->setJoinAbstractProduct(true);
@@ -87,9 +78,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testGetCategoryDataFeedQueryWithJoinedProductsAndLocaleFilter(): void
     {
         $this->categoryDataFeedTransfer->setJoinAbstractProduct(true);
@@ -101,9 +89,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         $this->assertEquals($this->getParamsForLocaleFilter(), $query->getParams());
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDataFeed\Persistence\CategoryDataFeedQueryContainer
-     */
     protected function createCategoryDataFeedQueryContainer(): CategoryDataFeedQueryContainer
     {
         $categoryDataFeedQueryContainer = new CategoryDataFeedQueryContainer();
@@ -111,9 +96,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         return $categoryDataFeedQueryContainer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CategoryDataFeedTransfer
-     */
     protected function createCategoryDataFeedTransfer(): CategoryDataFeedTransfer
     {
         $categoryDataFeedTransfer = new CategoryDataFeedTransfer();
@@ -121,9 +103,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         return $categoryDataFeedTransfer;
     }
 
-    /**
-     * @return int
-     */
     protected function getIdLocale(): int
     {
         $locale = SpyLocaleQuery::create()
@@ -133,11 +112,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         return $locale->getIdLocale();
     }
 
-    /**
-     * @param \Orm\Zed\Category\Persistence\SpyCategoryQuery $query
-     *
-     * @return array
-     */
     protected function getJoinedTablesNames(SpyCategoryQuery $query): array
     {
         $tablesNames = [];
@@ -152,11 +126,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         return $tablesNames;
     }
 
-    /**
-     * @param array $tablesArray
-     *
-     * @return array
-     */
     protected function getSortedExpectedJoinedTables(array $tablesArray): array
     {
         asort($tablesArray);
@@ -165,9 +134,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         return $tablesArray;
     }
 
-    /**
-     * @return array
-     */
     protected function getDefaultJoinedTables(): array
     {
         return [
@@ -176,9 +142,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getProductJoinedTables(): array
     {
         return [
@@ -188,9 +151,6 @@ class CategoryDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getParamsForLocaleFilter(): array
     {
         return [

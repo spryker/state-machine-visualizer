@@ -24,10 +24,6 @@ class OmsEventTriggerer implements OmsEventTriggererInterface
      */
     protected $salesReturnConfig;
 
-    /**
-     * @param \Spryker\Zed\SalesReturn\Dependency\Facade\SalesReturnToOmsFacadeInterface $omsFacade
-     * @param \Spryker\Zed\SalesReturn\SalesReturnConfig $salesReturnConfig
-     */
     public function __construct(
         SalesReturnToOmsFacadeInterface $omsFacade,
         SalesReturnConfig $salesReturnConfig
@@ -66,11 +62,6 @@ class OmsEventTriggerer implements OmsEventTriggererInterface
         return $salesOrderItemIds;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnItemTransfer $returnItemTransfer
-     *
-     * @return void
-     */
     protected function assertReturnItemRequirements(ReturnItemTransfer $returnItemTransfer): void
     {
         $returnItemTransfer

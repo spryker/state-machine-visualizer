@@ -18,11 +18,6 @@ class TaxMerchantPortalGuiDependencyProvider extends AbstractBundleDependencyPro
      */
     public const FACADE_TAX = 'FACADE_TAX';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         $container = $this->addTaxFacade($container);
@@ -30,11 +25,6 @@ class TaxMerchantPortalGuiDependencyProvider extends AbstractBundleDependencyPro
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addTaxFacade(Container $container): Container
     {
         $container->set(static::FACADE_TAX, function (Container $container) {

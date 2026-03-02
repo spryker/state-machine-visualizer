@@ -25,11 +25,6 @@ class PickingListsWarehousesBackendApiToPickingListFacadeBridge implements Picki
         $this->pickingListFacade = $pickingListFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListCriteriaTransfer $pickingListCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCollectionTransfer
-     */
     public function getPickingListCollection(PickingListCriteriaTransfer $pickingListCriteriaTransfer): PickingListCollectionTransfer
     {
         return $this->pickingListFacade->getPickingListCollection($pickingListCriteriaTransfer);

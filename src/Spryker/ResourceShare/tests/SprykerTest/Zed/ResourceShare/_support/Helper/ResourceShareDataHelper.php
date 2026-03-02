@@ -23,11 +23,6 @@ class ResourceShareDataHelper extends Module
      */
     protected const ERROR_MESSAGE_UNABLE_TO_CREATE_RESOURCE_SHARE_WITH_PROVIDED_DATA = 'Unable to create resource share with provided data.';
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareTransfer
-     */
     public function haveResourceShare(array $seedData = []): ResourceShareTransfer
     {
         $resourceShareTransfer = (new ResourceShareBuilder($seedData))->build();
@@ -44,9 +39,6 @@ class ResourceShareDataHelper extends Module
         return $resourceShareResponseTransfer->getResourceShare();
     }
 
-    /**
-     * @return \Spryker\Zed\ResourceShare\Business\ResourceShareFacadeInterface
-     */
     protected function getResourceShareFacade(): ResourceShareFacadeInterface
     {
         return $this->getLocatorHelper()->getLocator()->resourceShare()->facade();

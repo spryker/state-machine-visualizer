@@ -9,12 +9,5 @@ namespace Spryker\Zed\Vault\Business\Writer;
 
 interface VaultWriterInterface
 {
-    /**
-     * @param string $dataType
-     * @param string $dataKey
-     * @param string $data
-     *
-     * @return bool
-     */
     public function store(string $dataType, string $dataKey, string $data): bool;
 }

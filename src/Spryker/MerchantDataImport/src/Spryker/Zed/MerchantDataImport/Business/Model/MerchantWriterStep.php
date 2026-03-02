@@ -57,10 +57,6 @@ class MerchantWriterStep extends PublishAwareStep implements DataImportStepInter
      */
     protected $merchantFacade;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Dependency\Facade\DataImportToEventFacadeInterface $eventFacade
-     * @param \Spryker\Zed\MerchantDataImport\Dependency\Facade\MerchantDataImportToMerchantFacadeInterface $merchantFacade
-     */
     public function __construct(
         DataImportToEventFacadeInterface $eventFacade,
         MerchantDataImportToMerchantFacadeInterface $merchantFacade
@@ -126,11 +122,6 @@ class MerchantWriterStep extends PublishAwareStep implements DataImportStepInter
         $this->addPublishEvents(MerchantEvents::MERCHANT_PUBLISH, $merchantTransfer->getIdMerchantOrFail());
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function validateDataSet(DataSetInterface $dataSet): void
     {
         foreach (static::REQUIRED_DATA_SET_KEYS as $requiredDataSetKey) {
@@ -153,12 +144,6 @@ class MerchantWriterStep extends PublishAwareStep implements DataImportStepInter
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     * @param array $glossaryKeyAttributes
-     *
-     * @return void
-     */
     protected function saveGlossaryKeyAttributes(MerchantTransfer $merchantTransfer, array $glossaryKeyAttributes): void
     {
         foreach ($glossaryKeyAttributes as $idLocale => $attributes) {
@@ -170,13 +155,6 @@ class MerchantWriterStep extends PublishAwareStep implements DataImportStepInter
         }
     }
 
-    /**
-     * @param int $idMerchant
-     * @param int $idLocale
-     * @param string $url
-     *
-     * @return void
-     */
     protected function addMerchantUrl(int $idMerchant, int $idLocale, string $url): void
     {
         $redirectUrlEntity = $this->getUrlPropelQuery()
@@ -200,9 +178,6 @@ class MerchantWriterStep extends PublishAwareStep implements DataImportStepInter
         $this->addPublishEvents(UrlEvents::URL_PUBLISH, $urlEntity->getIdUrl());
     }
 
-    /**
-     * @return \Orm\Zed\Url\Persistence\SpyUrlQuery
-     */
     protected function getUrlPropelQuery(): SpyUrlQuery
     {
         return SpyUrlQuery::create();

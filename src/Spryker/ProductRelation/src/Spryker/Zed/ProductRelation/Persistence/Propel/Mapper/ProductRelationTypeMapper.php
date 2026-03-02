@@ -13,12 +13,6 @@ use Propel\Runtime\Collection\Collection;
 
 class ProductRelationTypeMapper
 {
-    /**
-     * @param \Orm\Zed\ProductRelation\Persistence\SpyProductRelationType $productRelationTypeEntity
-     * @param \Generated\Shared\Transfer\ProductRelationTypeTransfer $productRelationTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTypeTransfer
-     */
     public function mapProductRelationTypeEntityToProductRelationTypeTransfer(
         SpyProductRelationType $productRelationTypeEntity,
         ProductRelationTypeTransfer $productRelationTypeTransfer

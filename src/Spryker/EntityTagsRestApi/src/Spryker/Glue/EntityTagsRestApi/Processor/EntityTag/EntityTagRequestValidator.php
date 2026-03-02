@@ -31,11 +31,6 @@ class EntityTagRequestValidator implements EntityTagRequestValidatorInterface
      */
     protected $entityTagRestResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\EntityTagsRestApi\Processor\EntityTag\EntityTagCheckerInterface $entityTagChecker
-     * @param \Spryker\Glue\EntityTagsRestApi\Dependency\Client\EntityTagsRestApiToEntityTagClientInterface $entityTagClient
-     * @param \Spryker\Glue\EntityTagsRestApi\Processor\RestResponseBuilder\EntityTagRestResponseBuilderInterface $entityTagRestResponseBuilder
-     */
     public function __construct(
         EntityTagCheckerInterface $entityTagChecker,
         EntityTagsRestApiToEntityTagClientInterface $entityTagClient,
@@ -46,12 +41,6 @@ class EntityTagRequestValidator implements EntityTagRequestValidatorInterface
         $this->entityTagRestResponseBuilder = $entityTagRestResponseBuilder;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $httpRequest
-     * @param \Spryker\Glue\GlueApplication\Rest\Request\Data\RestRequestInterface $restRequest
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer|null
-     */
     public function validate(Request $httpRequest, RestRequestInterface $restRequest): ?RestErrorCollectionTransfer
     {
         $restErrorCollectionTransfer = new RestErrorCollectionTransfer();
@@ -82,22 +71,11 @@ class EntityTagRequestValidator implements EntityTagRequestValidatorInterface
         return null;
     }
 
-    /**
-     * @param string $entityTagFromRequest
-     * @param string|null $entityTagFromStorage
-     *
-     * @return bool
-     */
     protected function compareEntityTags(string $entityTagFromRequest, ?string $entityTagFromStorage): bool
     {
         return $entityTagFromStorage !== null && $entityTagFromStorage === $entityTagFromRequest;
     }
 
-    /**
-     * @param string $headerValue
-     *
-     * @return string
-     */
     protected function getHashFromHeader(string $headerValue): string
     {
         return trim($headerValue, '"');

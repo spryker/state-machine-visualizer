@@ -21,12 +21,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 class LinkController extends AbstractController
 {
-    /**
-     * @param string $resourceShareUuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function indexAction(string $resourceShareUuid, Request $request): RedirectResponse
     {
         $response = $this->executeIndexAction($resourceShareUuid, $request);
@@ -34,12 +28,6 @@ class LinkController extends AbstractController
         return $response;
     }
 
-    /**
-     * @param string $resourceShareUuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeIndexAction(string $resourceShareUuid, Request $request): RedirectResponse
     {
         $resourceShareResponseTransfer = $this->activateResourceShare(
@@ -50,11 +38,6 @@ class LinkController extends AbstractController
         return $this->redirectResponseInternal($routeTransfer->getRoute(), $routeTransfer->getParameters());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareResponseTransfer $resourceShareResponseTransfer
-     *
-     * @return void
-     */
     protected function processMessages(ResourceShareResponseTransfer $resourceShareResponseTransfer): void
     {
         if (!$resourceShareResponseTransfer->getIsSuccessful()) {
@@ -127,13 +110,6 @@ class LinkController extends AbstractController
         return $resourceShareResponseTransfer;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param bool $isLoginRequired
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return \Generated\Shared\Transfer\RouteTransfer
-     */
     protected function resolveRoute(Request $request, bool $isLoginRequired, ResourceShareTransfer $resourceShareTransfer): RouteTransfer
     {
         $resourceShareRequestTransfer = (new ResourceShareRequestTransfer())

@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\NavigationResponseTransfer;
 
 interface NavigationDuplicatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DuplicateNavigationTransfer $duplicateNavigationTransfer
-     *
-     * @return \Generated\Shared\Transfer\NavigationResponseTransfer
-     */
     public function duplicateNavigation(DuplicateNavigationTransfer $duplicateNavigationTransfer): NavigationResponseTransfer;
 }

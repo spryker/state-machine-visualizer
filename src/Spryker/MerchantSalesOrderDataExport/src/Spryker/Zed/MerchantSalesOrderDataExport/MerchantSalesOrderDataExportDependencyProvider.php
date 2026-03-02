@@ -53,11 +53,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
      */
     public const PROPEL_QUERY_SALES_ORDER_COMMENT = 'PROPEL_QUERY_SALES_ORDER_COMMENT';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -67,11 +62,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = parent::providePersistenceLayerDependencies($container);
@@ -85,11 +75,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantPropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_MERCHANT, $container->factory(function (): SpyMerchantQuery {
@@ -99,11 +84,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantSalesOrderPropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_MERCHANT_SALES_ORDER, $container->factory(function (): SpyMerchantSalesOrderQuery {
@@ -113,11 +93,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantSalesOrderItemPropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_MERCHANT_SALES_ORDER_ITEM, $container->factory(function (): SpyMerchantSalesOrderItemQuery {
@@ -127,11 +102,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addSalesOrderCommentPropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_SALES_ORDER_COMMENT, $container->factory(function (): SpySalesOrderCommentQuery {
@@ -141,11 +111,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container): MerchantSalesOrderDataExportToUtilEncodingServiceInterface {
@@ -157,11 +122,6 @@ class MerchantSalesOrderDataExportDependencyProvider extends AbstractBundleDepen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addDataExportService(Container $container): Container
     {
         $container->set(static::SERVICE_DATA_EXPORT, function (Container $container): MerchantSalesOrderDataExportToDataExportServiceInterface {

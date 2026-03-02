@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 interface OrderReaderInterface
 {
-    /**
-     * @param string $orderReference
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer|null
-     */
     public function findOrderByOrderReference(string $orderReference): ?OrderTransfer;
 }

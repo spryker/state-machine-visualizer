@@ -41,17 +41,11 @@ class MerchantProductItemPaymentMethodFilterPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return \Spryker\Zed\DummyMarketplacePayment\Communication\Plugin\Payment\MerchantProductItemPaymentMethodFilterPlugin
-     */
     protected function getPlugin(): MerchantProductItemPaymentMethodFilterPlugin
     {
         return new MerchantProductItemPaymentMethodFilterPlugin();
     }
 
-    /**
-     * @return void
-     */
     public function testFilterPaymentMethodsReturnsMarketplacePaymentWithCorrectData(): void
     {
         // Arrange
@@ -74,9 +68,6 @@ class MerchantProductItemPaymentMethodFilterPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testFilterPaymentMethodsFiltersMarketplacePaymentOutWithIncorrectData(): void
     {
         // Arrange

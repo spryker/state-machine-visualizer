@@ -42,9 +42,6 @@ class ShipmentCheckoutConnectorFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenNonActiveUsedShouldAddError(): void
     {
         $shipmentCheckoutConnectorFacade = $this->createShipmentCheckoutConnectorFacade();
@@ -68,9 +65,6 @@ class ShipmentCheckoutConnectorFacadeTest extends Unit
         $this->assertCount(1, $checkoutResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenNonActiveUsedShouldAddErrorWithItemLevelShipment(): void
     {
         $shipmentCheckoutConnectorFacade = $this->createShipmentCheckoutConnectorFacade();
@@ -94,9 +88,6 @@ class ShipmentCheckoutConnectorFacadeTest extends Unit
         $this->assertCount(1, $checkoutResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenNoShipmentGivenShouldPass(): void
     {
         $shipmentCheckoutConnectorFacade = $this->createShipmentCheckoutConnectorFacade();
@@ -111,9 +102,6 @@ class ShipmentCheckoutConnectorFacadeTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenValidShipmentGivenShouldPass(): void
     {
         $shipmentCheckoutConnectorFacade = $this->createShipmentCheckoutConnectorFacade();
@@ -156,9 +144,6 @@ class ShipmentCheckoutConnectorFacadeTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenValidShipmentGivenShouldPassWithItemLevelShipment(): void
     {
         $shipmentCheckoutConnectorFacade = $this->createShipmentCheckoutConnectorFacade();
@@ -203,27 +188,16 @@ class ShipmentCheckoutConnectorFacadeTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return \Spryker\Zed\ShipmentCheckoutConnector\Business\ShipmentCheckoutConnectorFacadeInterface
-     */
     protected function createShipmentCheckoutConnectorFacade(): ShipmentCheckoutConnectorFacadeInterface
     {
         return new ShipmentCheckoutConnectorFacade();
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultStoreName(): string
     {
         return $this->tester->getLocator()->store()->facade()->getCurrentStore()->getName();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function removeItemLevelShipments(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         foreach ($quoteTransfer->getItems() as $itemTransfer) {

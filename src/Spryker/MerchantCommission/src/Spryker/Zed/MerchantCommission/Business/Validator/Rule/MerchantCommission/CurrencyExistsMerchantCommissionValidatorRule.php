@@ -41,11 +41,6 @@ class CurrencyExistsMerchantCommissionValidatorRule implements MerchantCommissio
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\CurrencyReaderInterface $currencyReader
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\CurrencyDataExtractorInterface $currencyDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(
         CurrencyReaderInterface $currencyReader,
         CurrencyDataExtractorInterface $currencyDataExtractor,

@@ -18,19 +18,11 @@ class OrderPaymentsRestApiZedStub implements OrderPaymentsRestApiZedStubInterfac
      */
     protected $zedRequestClient;
 
-    /**
-     * @param \Spryker\Client\OrderPaymentsRestApi\Dependency\Client\OrderPaymentsRestApiToZedRequestClientInterface $zedRequestClient
-     */
     public function __construct(OrderPaymentsRestApiToZedRequestClientInterface $zedRequestClient)
     {
         $this->zedRequestClient = $zedRequestClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UpdateOrderPaymentRequestTransfer $updateOrderPaymentRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\UpdateOrderPaymentResponseTransfer
-     */
     public function updateOrderPayment(
         UpdateOrderPaymentRequestTransfer $updateOrderPaymentRequestTransfer
     ): UpdateOrderPaymentResponseTransfer {

@@ -54,9 +54,6 @@ class CombinedProductImagePropelWriterPluginTest extends AbstractWriterPluginTes
      */
     protected const CSV_IMPORT_FILE = 'import/CombinedProductImage/combined_product.csv';
 
-    /**
-     * @return void
-     */
     public function testProductAbstractWriter(): void
     {
         //Arrange
@@ -73,9 +70,6 @@ class CombinedProductImagePropelWriterPluginTest extends AbstractWriterPluginTes
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return void
-     */
     public function testProductConcreteWriter(): void
     {
         //Arrange
@@ -92,9 +86,6 @@ class CombinedProductImagePropelWriterPluginTest extends AbstractWriterPluginTes
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return void
-     */
     public function testProductImageAbstractWriter(): void
     {
         //Arrange
@@ -111,9 +102,6 @@ class CombinedProductImagePropelWriterPluginTest extends AbstractWriterPluginTes
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return void
-     */
     public function testProductImageConcreteWriter(): void
     {
         //Arrange
@@ -130,9 +118,6 @@ class CombinedProductImagePropelWriterPluginTest extends AbstractWriterPluginTes
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return array
-     */
     public function getDataImportWriterPlugins(): array
     {
         return [
@@ -140,11 +125,6 @@ class CombinedProductImagePropelWriterPluginTest extends AbstractWriterPluginTes
         ];
     }
 
-    /**
-     * @param string $dataEntity
-     *
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     public function getDataImportConfigurationActionTransfer(string $dataEntity = ''): DataImportConfigurationActionTransfer
     {
         return (new DataImportConfigurationActionTransfer())

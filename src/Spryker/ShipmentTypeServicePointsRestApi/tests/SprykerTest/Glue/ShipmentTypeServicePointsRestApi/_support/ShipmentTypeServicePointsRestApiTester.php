@@ -97,9 +97,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
      */
     protected const SERVICE_POINT_UUID_2 = 'service-point-uuid-2';
 
-    /**
-     * @return void
-     */
     public function mockGetApplicableShipmentTypeKeysForShippingAddressConfigMethod(): void
     {
         $this->mockConfigMethod('getApplicableShipmentTypeKeysForShippingAddress', [
@@ -153,9 +150,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShipmentTypeStorageTransfer
-     */
     public function createApplicableShipmentTypeStorageTransfer(): ShipmentTypeStorageTransfer
     {
         return $this->createShipmentTypeStorageTransfer([
@@ -164,9 +158,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShipmentTypeStorageTransfer
-     */
     public function createNonApplicableShipmentTypeStorageTransfer(): ShipmentTypeStorageTransfer
     {
         return $this->createShipmentTypeStorageTransfer([
@@ -175,9 +166,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ServicePointStorageTransfer
-     */
     public function createServicePointStorageTransfer(): ServicePointStorageTransfer
     {
         return (new ServicePointStorageBuilder([
@@ -185,9 +173,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]))->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ServicePointStorageTransfer
-     */
     public function createServicePointStorageTransferWithAddress(): ServicePointStorageTransfer
     {
         return (new ServicePointStorageBuilder([
@@ -195,9 +180,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]))->withAddress((new ServicePointAddressStorageBuilder())->withCountry())->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithoutServicePoints(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createMultiShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -205,9 +187,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setServicePoints(new ArrayObject([]));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithEmptyCustomerFirstName(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createMultiShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -218,9 +197,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithEmptyCustomerLastName(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createMultiShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -231,9 +207,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithEmptyCustomerSalutation(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createMultiShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -244,9 +217,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return (new RestCheckoutRequestAttributesBuilder())
@@ -262,9 +232,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
             ->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndNonApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return (new RestCheckoutRequestAttributesBuilder())
@@ -280,9 +247,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
             ->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableAndNonApplicableShipmentMethods(): RestCheckoutRequestAttributesTransfer
     {
         return (new RestCheckoutRequestAttributesBuilder())
@@ -302,9 +266,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
             ->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithoutServicePoints(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -312,9 +273,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setServicePoints(new ArrayObject([]));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithServicePoints(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -324,9 +282,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithMultipleServicePoints(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -336,9 +291,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
             ->addServicePoint((new RestServicePointTransfer())->setIdServicePoint(static::SERVICE_POINT_UUID_2));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithEmptyCustomerFirstName(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -349,9 +301,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithEmptyCustomerLastName(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -362,9 +311,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithEmptyCustomerSalutation(): RestCheckoutRequestAttributesTransfer
     {
         $restCheckoutRequestAttributesTransfer = $this->createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod();
@@ -375,9 +321,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         return $restCheckoutRequestAttributesTransfer->setCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return (new RestCheckoutRequestAttributesBuilder([
@@ -392,9 +335,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
             ->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithValidAttributesAndNonApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return (new RestCheckoutRequestAttributesBuilder([
@@ -410,9 +350,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
             ->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return $this->createRestCheckoutRequestAttributesTransferWithShipments([
@@ -420,9 +357,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithNonApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return $this->createRestCheckoutRequestAttributesTransferWithShipments([
@@ -430,9 +364,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithApplicableAndNonApplicableShipmentMethodsWithoutAddress(): RestCheckoutRequestAttributesTransfer
     {
         return $this->createRestCheckoutRequestAttributesTransferWithShipments([
@@ -447,9 +378,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createMultiShipmentRestCheckoutRequestAttributesTransferWithApplicableAndNonApplicableShipmentMethods(): RestCheckoutRequestAttributesTransfer
     {
         return $this->createRestCheckoutRequestAttributesTransferWithShipments([
@@ -463,9 +391,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return $this->createRestCheckoutRequestAttributesTransferWithShipment([
@@ -473,9 +398,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithApplicableShipmentMethodAndServicePoint(): RestCheckoutRequestAttributesTransfer
     {
         return $this->createRestCheckoutRequestAttributesTransferWithShipment([
@@ -483,9 +405,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createSingleShipmentRestCheckoutRequestAttributesTransferWithNonApplicableShipmentMethod(): RestCheckoutRequestAttributesTransfer
     {
         return $this->createRestCheckoutRequestAttributesTransferWithShipment([
@@ -493,13 +412,6 @@ class ShipmentTypeServicePointsRestApiTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCustomerTransfer $restCustomerTransfer
-     * @param \Generated\Shared\Transfer\ServicePointAddressStorageTransfer $servicePointAddressStorageTransfer
-     * @param \Generated\Shared\Transfer\RestAddressTransfer $restAddressTransfer
-     *
-     * @return void
-     */
     public function assertShippingAddressReplaced(
         RestCustomerTransfer $restCustomerTransfer,
         ServicePointAddressStorageTransfer $servicePointAddressStorageTransfer,

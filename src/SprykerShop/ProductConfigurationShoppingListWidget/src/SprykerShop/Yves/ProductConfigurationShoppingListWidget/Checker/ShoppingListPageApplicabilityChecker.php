@@ -18,19 +18,11 @@ class ShoppingListPageApplicabilityChecker implements ShoppingListPageApplicabil
      */
     protected ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfigurationShoppingListWidget\ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig
-     */
     public function __construct(ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig)
     {
         $this->productConfigurationShoppingListWidgetConfig = $productConfigurationShoppingListWidgetConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return bool
-     */
     public function isRequestApplicable(ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer): bool
     {
         $isConfiguratorKeySupported = $this->isConfiguratorKeySupported(
@@ -41,11 +33,6 @@ class ShoppingListPageApplicabilityChecker implements ShoppingListPageApplicabil
             === $this->productConfigurationShoppingListWidgetConfig->getShoppingListSourceType();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer
-     *
-     * @return bool
-     */
     public function isResponseApplicable(ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer): bool
     {
         $isConfiguratorKeySupported = $this->isConfiguratorKeySupported(
@@ -56,11 +43,6 @@ class ShoppingListPageApplicabilityChecker implements ShoppingListPageApplicabil
             === $this->productConfigurationShoppingListWidgetConfig->getShoppingListSourceType();
     }
 
-    /**
-     * @param string $configuratorKey
-     *
-     * @return bool
-     */
     protected function isConfiguratorKeySupported(string $configuratorKey): bool
     {
         return in_array(

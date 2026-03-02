@@ -27,19 +27,12 @@ class PublisherEventCollator implements PublisherEventCollatorInterface
      */
     protected static $eventCollectionBuffer;
 
-    /**
-     * @param array $publisherPlugins
-     * @param \Spryker\Zed\Publisher\PublisherConfig $publisherConfig
-     */
     public function __construct(array $publisherPlugins, PublisherConfig $publisherConfig)
     {
         $this->publisherPlugins = $publisherPlugins;
         $this->publisherConfig = $publisherConfig;
     }
 
-    /**
-     * @return array
-     */
     public function getPublisherEventCollection(): array
     {
         if (static::$eventCollectionBuffer === null) {
@@ -49,9 +42,6 @@ class PublisherEventCollator implements PublisherEventCollatorInterface
         return static::$eventCollectionBuffer;
     }
 
-    /**
-     * @return array
-     */
     protected function registerEventCollection(): array
     {
         $eventCollection = [];

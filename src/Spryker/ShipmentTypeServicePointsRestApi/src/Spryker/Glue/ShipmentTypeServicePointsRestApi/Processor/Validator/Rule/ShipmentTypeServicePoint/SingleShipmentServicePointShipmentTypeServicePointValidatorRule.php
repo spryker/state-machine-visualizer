@@ -34,11 +34,6 @@ class SingleShipmentServicePointShipmentTypeServicePointValidatorRule implements
      */
     protected RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Creator\RestErrorMessageCreatorInterface $restErrorMessageCreator
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Extractor\RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor
-     */
     public function __construct(
         RestErrorMessageCreatorInterface $restErrorMessageCreator,
         ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader,
@@ -49,11 +44,6 @@ class SingleShipmentServicePointShipmentTypeServicePointValidatorRule implements
         $this->restCheckoutRequestAttributesExtractor = $restCheckoutRequestAttributesExtractor;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     public function validate(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): RestErrorCollectionTransfer {
@@ -81,11 +71,6 @@ class SingleShipmentServicePointShipmentTypeServicePointValidatorRule implements
         return $restErrorCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return bool
-     */
     protected function hasApplicableShipmentTypes(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): bool {

@@ -15,35 +15,21 @@ use Spryker\Yves\Kernel\Widget\AbstractWidget;
  */
 class ProceedToCheckoutButtonWidget extends AbstractWidget
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     */
     public function __construct(QuoteTransfer $quoteTransfer)
     {
         $this->addParameter('isVisible', $this->isQuoteApplicableForCheckout($quoteTransfer));
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'ProceedToCheckoutButtonWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@CheckoutWidget/views/proceed-to-checkout-button/proceed-to-checkout-button.twig';
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteApplicableForCheckout(QuoteTransfer $quoteTransfer): bool
     {
         $canProceedCheckoutCheckResponseTransfer = $this->getFactory()

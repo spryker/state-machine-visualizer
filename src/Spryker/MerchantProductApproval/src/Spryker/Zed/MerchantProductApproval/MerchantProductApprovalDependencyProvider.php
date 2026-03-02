@@ -18,11 +18,6 @@ class MerchantProductApprovalDependencyProvider extends AbstractBundleDependency
      */
     public const FACADE_MERCHANT_PRODUCT = 'FACADE_MERCHANT_PRODUCT';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -31,11 +26,6 @@ class MerchantProductApprovalDependencyProvider extends AbstractBundleDependency
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantProductFacade(Container $container): Container
     {
         $container->set(static::FACADE_MERCHANT_PRODUCT, function (Container $container) {

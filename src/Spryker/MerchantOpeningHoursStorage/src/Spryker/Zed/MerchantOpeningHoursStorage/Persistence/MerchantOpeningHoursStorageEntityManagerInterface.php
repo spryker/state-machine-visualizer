@@ -11,11 +11,5 @@ use Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer;
 
 interface MerchantOpeningHoursStorageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer $merchantOpenHoursStorageTransfer
-     * @param int $fkMerchant
-     *
-     * @return void
-     */
     public function saveMerchantOpenHoursStorage(MerchantOpeningHoursStorageTransfer $merchantOpenHoursStorageTransfer, int $fkMerchant): void;
 }

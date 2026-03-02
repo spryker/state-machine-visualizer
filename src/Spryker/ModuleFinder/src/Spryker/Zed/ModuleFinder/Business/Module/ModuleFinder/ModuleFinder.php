@@ -150,9 +150,6 @@ class ModuleFinder implements ModuleFinderInterface
         return (new Finder())->directories()->depth('== 0')->in($this->getModuleDirectories());
     }
 
-    /**
-     * @return array
-     */
     protected function getModuleDirectories(): array
     {
         return $this->config->getPathsToInternalOrganizations();

@@ -33,11 +33,6 @@ class VaultBusinessTester extends Actor
 {
     use _generated\VaultBusinessTesterActions;
 
-    /**
-     * @param \Spryker\Shared\Vault\VaultConfig $sharedVaultConfig
-     *
-     * @return \Spryker\Zed\Vault\Business\VaultFacadeInterface
-     */
     public function getVaultFacadeWithSharedConfig(SharedVaultConfig $sharedVaultConfig): VaultFacadeInterface
     {
         $vaultConfig = (new VaultConfig())
@@ -50,11 +45,6 @@ class VaultBusinessTester extends Actor
             ->setFactory($vaultBusinessFactory);
     }
 
-    /**
-     * @param \Spryker\Zed\Vault\VaultConfig $vaultConfig
-     *
-     * @return \Spryker\Zed\Vault\Business\VaultFacadeInterface
-     */
     public function getVaultFacadeWithConfig(VaultConfig $vaultConfig): VaultFacadeInterface
     {
         $vaultBusinessFactory = $this->createVaultBusinessFactory()
@@ -64,17 +54,11 @@ class VaultBusinessTester extends Actor
             ->setFactory($vaultBusinessFactory);
     }
 
-    /**
-     * @return \Spryker\Zed\Vault\Business\VaultFacade
-     */
     protected function createVaultFacade(): VaultFacade
     {
         return new VaultFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\Vault\Business\VaultBusinessFactory
-     */
     protected function createVaultBusinessFactory(): VaultBusinessFactory
     {
         return new VaultBusinessFactory();

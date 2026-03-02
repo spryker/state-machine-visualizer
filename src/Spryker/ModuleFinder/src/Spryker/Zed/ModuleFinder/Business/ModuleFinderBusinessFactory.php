@@ -24,25 +24,16 @@ use Spryker\Zed\ModuleFinder\Business\Package\PackageFinder\PackageFinderInterfa
  */
 class ModuleFinderBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ModuleFinder\Business\Module\ModuleFinder\ModuleFinderInterface
-     */
     public function createModuleFinder(): ModuleFinderInterface
     {
         return new ModuleFinder($this->getConfig(), $this->createModuleMatcher());
     }
 
-    /**
-     * @return \Spryker\Zed\ModuleFinder\Business\Module\ModuleMatcher\ModuleMatcherInterface
-     */
     public function createModuleMatcher(): ModuleMatcherInterface
     {
         return new ModuleMatcher();
     }
 
-    /**
-     * @return \Spryker\Zed\ModuleFinder\Business\Module\ProjectModuleFinder\ProjectModuleFinderInterface
-     */
     public function createProjectModuleFinder(): ProjectModuleFinderInterface
     {
         return new ProjectModuleFinder(
@@ -52,17 +43,11 @@ class ModuleFinderBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ModuleFinder\Business\Package\PackageFinder\PackageFinderInterface
-     */
     public function createPackageFinder(): PackageFinderInterface
     {
         return new PackageFinder($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\ModuleFinder\Business\Composer\ComposerReaderInterface
-     */
     public function createComposerReader(): ComposerReaderInterface
     {
         return new ComposerReader($this->getConfig());

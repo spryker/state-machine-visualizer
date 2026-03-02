@@ -20,20 +20,11 @@ class MerchantProfileMapper implements MerchantProfileMapperInterface
      */
     protected $merchantProfileAddressMapper;
 
-    /**
-     * @param \Spryker\Zed\MerchantProfile\Persistence\Propel\Mapper\MerchantProfileAddressMapperInterface $merchantProfileAddressMapper
-     */
     public function __construct(MerchantProfileAddressMapperInterface $merchantProfileAddressMapper)
     {
         $this->merchantProfileAddressMapper = $merchantProfileAddressMapper;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile $merchantProfileEntity
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function mapMerchantProfileEntityToMerchantProfileTransfer(
         SpyMerchantProfile $merchantProfileEntity,
         MerchantProfileTransfer $merchantProfileTransfer
@@ -56,12 +47,6 @@ class MerchantProfileMapper implements MerchantProfileMapperInterface
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile $spyMerchantProfile
-     *
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile
-     */
     public function mapMerchantProfileTransferToMerchantProfileEntity(
         MerchantProfileTransfer $merchantProfileTransfer,
         SpyMerchantProfile $spyMerchantProfile
@@ -73,11 +58,6 @@ class MerchantProfileMapper implements MerchantProfileMapperInterface
         return $spyMerchantProfile;
     }
 
-    /**
-     * @param \Propel\Runtime\Collection\Collection $merchantProfileEntityCollection
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileCollectionTransfer
-     */
     public function mapMerchantProfileEntityCollectionToMerchantProfileCollectionTransfer(
         Collection $merchantProfileEntityCollection
     ): MerchantProfileCollectionTransfer {

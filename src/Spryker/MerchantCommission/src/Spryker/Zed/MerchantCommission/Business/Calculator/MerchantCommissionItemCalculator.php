@@ -27,10 +27,6 @@ class MerchantCommissionItemCalculator implements MerchantCommissionItemCalculat
      */
     protected MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Collector\CommissionableItemCollectorInterface $commissionableItemCollector
-     * @param \Spryker\Zed\MerchantCommission\Business\Resolver\MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver
-     */
     public function __construct(
         CommissionableItemCollectorInterface $commissionableItemCollector,
         MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver
@@ -118,13 +114,6 @@ class MerchantCommissionItemCalculator implements MerchantCommissionItemCalculat
         return $merchantCommissionCalculationItems;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationItemTransfer $merchantCommissionCalculationItemTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param int $calculatedMerchantCommissionAmount
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCalculationItemTransfer
-     */
     protected function addCalculatedMerchantCommissionToMerchantCommissionCalculationItem(
         MerchantCommissionCalculationItemTransfer $merchantCommissionCalculationItemTransfer,
         MerchantCommissionTransfer $merchantCommissionTransfer,

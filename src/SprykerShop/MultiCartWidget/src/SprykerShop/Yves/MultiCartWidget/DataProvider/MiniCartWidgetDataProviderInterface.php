@@ -11,9 +11,6 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 interface MiniCartWidgetDataProviderInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function getActiveCart(): QuoteTransfer;
 
     /**
@@ -21,8 +18,5 @@ interface MiniCartWidgetDataProviderInterface
      */
     public function getInActiveQuoteList(): array;
 
-    /**
-     * @return bool
-     */
     public function isMultiCartAllowed(): bool;
 }

@@ -31,33 +31,21 @@ use Twig\Environment;
  */
 class ProductApprovalGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Communication\Expander\ProductApprovalProductTableConfigurationExpanderInterface
-     */
     public function createProductApprovalProductTableConfigurationExpander(): ProductApprovalProductTableConfigurationExpanderInterface
     {
         return new ProductApprovalProductTableConfigurationExpander($this->createArrayExpander());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Communication\Expander\ArrayExpanderInterface
-     */
     public function createArrayExpander(): ArrayExpanderInterface
     {
         return new ArrayExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Communication\Expander\ProductApprovalProductTableActionExpanderInterface
-     */
     public function createProductApprovalProductTableActionExpander(): ProductApprovalProductTableActionExpanderInterface
     {
         return new ProductApprovalProductTableActionExpander($this->createProductApprovalStatusReader());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Communication\Expander\ProductApprovalProductAbstractEditViewExpanderInterface
-     */
     public function createProductApprovalProductAbstractEditViewExpander(): ProductApprovalProductAbstractEditViewExpanderInterface
     {
         return new ProductApprovalProductAbstractEditViewExpander(
@@ -67,9 +55,6 @@ class ProductApprovalGuiCommunicationFactory extends AbstractCommunicationFactor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Communication\Expander\ProductApprovalProductTableDataExpanderInterface
-     */
     public function createProductApprovalProductTableDataExpander(): ProductApprovalProductTableDataExpanderInterface
     {
         return new ProductApprovalProductTableDataExpander(
@@ -78,9 +63,6 @@ class ProductApprovalGuiCommunicationFactory extends AbstractCommunicationFactor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Communication\Reader\ProductApprovalStatusReaderInterface
-     */
     public function createProductApprovalStatusReader(): ProductApprovalStatusReaderInterface
     {
         return new ProductApprovalStatusReader(
@@ -89,25 +71,16 @@ class ProductApprovalGuiCommunicationFactory extends AbstractCommunicationFactor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Dependency\Facade\ProductApprovalGuiToProductFacadeInterface
-     */
     public function getProductFacade(): ProductApprovalGuiToProductFacadeInterface
     {
         return $this->getProvidedDependency(ProductApprovalGuiDependencyProvider::FACADE_PRODUCT);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductApprovalGui\Dependency\Facade\ProductApprovalGuiToProductApprovalFacadeInterface
-     */
     public function getProductApprovalFacade(): ProductApprovalGuiToProductApprovalFacadeInterface
     {
         return $this->getProvidedDependency(ProductApprovalGuiDependencyProvider::FACADE_PRODUCT_APPROVAL);
     }
 
-    /**
-     * @return \Twig\Environment
-     */
     public function getTwig(): Environment
     {
         return $this->getProvidedDependency(ProductApprovalGuiDependencyProvider::SERVICE_TWIG);

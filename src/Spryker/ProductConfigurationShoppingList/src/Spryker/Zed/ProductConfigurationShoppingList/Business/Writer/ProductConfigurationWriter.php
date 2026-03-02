@@ -27,10 +27,6 @@ class ProductConfigurationWriter implements ProductConfigurationWriterInterface
      */
     protected ProductConfigurationShoppingListEntityManagerInterface $productConfigurationShoppingListEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ProductConfigurationShoppingList\Dependency\Service\ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService
-     * @param \Spryker\Zed\ProductConfigurationShoppingList\Persistence\ProductConfigurationShoppingListEntityManagerInterface $productConfigurationShoppingListEntityManager
-     */
     public function __construct(
         ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService,
         ProductConfigurationShoppingListEntityManagerInterface $productConfigurationShoppingListEntityManager
@@ -39,11 +35,6 @@ class ProductConfigurationWriter implements ProductConfigurationWriterInterface
         $this->productConfigurationShoppingListEntityManager = $productConfigurationShoppingListEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer
-     */
     public function updateProductConfigurations(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListItemCollectionTransfer {
@@ -52,11 +43,6 @@ class ProductConfigurationWriter implements ProductConfigurationWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer
-     */
     protected function executeUpdateProductConfigurationsTransaction(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListItemCollectionTransfer {
@@ -71,11 +57,6 @@ class ProductConfigurationWriter implements ProductConfigurationWriterInterface
         return $shoppingListItemCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return string|null
-     */
     protected function getProductConfigurationData(ShoppingListItemTransfer $shoppingListItemTransfer): ?string
     {
         $productConfigurationInstanceTransfer = $shoppingListItemTransfer->getProductConfigurationInstance();

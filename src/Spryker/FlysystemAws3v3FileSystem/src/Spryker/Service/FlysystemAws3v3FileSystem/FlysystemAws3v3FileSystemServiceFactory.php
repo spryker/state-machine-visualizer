@@ -16,11 +16,6 @@ use Spryker\Service\Kernel\AbstractServiceFactory;
  */
 class FlysystemAws3v3FileSystemServiceFactory extends AbstractServiceFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\FlysystemConfigTransfer $configTransfer
-     *
-     * @return \Spryker\Service\FlysystemAws3v3FileSystem\Model\Builder\Filesystem\Aws3v3FilesystemBuilder
-     */
     public function createFlysystemAws3v3FileSystemBuilder(
         FlysystemConfigTransfer $configTransfer
     ): Aws3v3FilesystemBuilder {

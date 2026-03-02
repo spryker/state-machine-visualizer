@@ -42,12 +42,6 @@ class TouchRecord implements TouchRecordInterface
      */
     protected $touchConfig;
 
-    /**
-     * @param \Spryker\Service\UtilDataReader\UtilDataReaderServiceInterface $utilDataReaderService
-     * @param \Spryker\Zed\Touch\Persistence\TouchQueryContainerInterface $queryContainer
-     * @param \Propel\Runtime\Connection\ConnectionInterface $connection
-     * @param \Spryker\Zed\Touch\TouchConfig $touchConfig
-     */
     public function __construct(
         UtilDataReaderServiceInterface $utilDataReaderService,
         TouchQueryContainerInterface $queryContainer,
@@ -83,14 +77,6 @@ class TouchRecord implements TouchRecordInterface
         return true;
     }
 
-    /**
-     * @param string $itemType
-     * @param string $itemEvent
-     * @param int $idItem
-     * @param bool $keyChange
-     *
-     * @return void
-     */
     protected function executeSaveTouchRecordTransaction(string $itemType, string $itemEvent, int $idItem, bool $keyChange = false): void
     {
         if ($keyChange) {
@@ -119,13 +105,6 @@ class TouchRecord implements TouchRecordInterface
         }
     }
 
-    /**
-     * @param string $itemType
-     * @param int $idItem
-     * @param string $itemEvent
-     *
-     * @return \Orm\Zed\Touch\Persistence\SpyTouch
-     */
     protected function findOrCreateTouchEntity(string $itemType, int $idItem, string $itemEvent): SpyTouch
     {
         $touchEntityCollection = $this->touchQueryContainer->queryUpdateTouchEntry(
@@ -292,9 +271,6 @@ class TouchRecord implements TouchRecordInterface
         });
     }
 
-    /**
-     * @return int
-     */
     protected function executeRemoveTouchEntriesMarkedAsDeletedTransaction(): int
     {
         $touchListQuery = $this->touchQueryContainer

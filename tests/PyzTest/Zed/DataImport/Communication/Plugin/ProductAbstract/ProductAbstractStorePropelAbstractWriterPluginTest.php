@@ -38,9 +38,6 @@ class ProductAbstractStorePropelAbstractWriterPluginTest extends AbstractWriterP
      */
     public const DATA_IMPORTER_TYPE = 'product-abstract';
 
-    /**
-     * @return void
-     */
     public function testProductAbstractStorePropelWriterPlugin(): void
     {
         $dataImportBusinessFactory = $this->getDataImportBusinessFactoryStub();
@@ -49,9 +46,6 @@ class ProductAbstractStorePropelAbstractWriterPluginTest extends AbstractWriterP
         $this->assertInstanceOf(DataImporterReportTransfer::class, $dataImporterReportTransfer);
     }
 
-    /**
-     * @return array
-     */
     public function getDataImportWriterPlugins(): array
     {
         return [
@@ -59,9 +53,6 @@ class ProductAbstractStorePropelAbstractWriterPluginTest extends AbstractWriterP
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     public function getDataImportConfigurationActionTransfer(): DataImportConfigurationActionTransfer
     {
         return (new DataImportConfigurationActionTransfer())

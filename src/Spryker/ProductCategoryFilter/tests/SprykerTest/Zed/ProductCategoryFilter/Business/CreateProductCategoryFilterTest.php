@@ -26,9 +26,6 @@ use Spryker\Shared\ProductCategoryFilter\ProductCategoryFilterConfig;
  */
 class CreateProductCategoryFilterTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testCreateProductCategoryFilterPersistNewEntitiesToDatabase(): void
     {
         // Arrange

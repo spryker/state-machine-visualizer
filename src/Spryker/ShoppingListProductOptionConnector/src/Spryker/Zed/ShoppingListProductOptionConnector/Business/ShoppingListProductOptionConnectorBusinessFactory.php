@@ -29,9 +29,6 @@ use Spryker\Zed\ShoppingListProductOptionConnector\ShoppingListProductOptionConn
  */
 class ShoppingListProductOptionConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ShoppingListProductOptionConnector\Business\ShoppingListProductOption\ShoppingListProductOptionReaderInterface
-     */
     public function createShoppingListItemProductOptionReader(): ShoppingListProductOptionReaderInterface
     {
         return new ShoppingListProductOptionReader(
@@ -40,9 +37,6 @@ class ShoppingListProductOptionConnectorBusinessFactory extends AbstractBusiness
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListProductOptionConnector\Business\ShoppingListProductOption\ShoppingListProductOptionWriterInterface
-     */
     public function createShoppingListProductOptionWriter(): ShoppingListProductOptionWriterInterface
     {
         return new ShoppingListProductOptionWriter(
@@ -50,9 +44,6 @@ class ShoppingListProductOptionConnectorBusinessFactory extends AbstractBusiness
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListProductOptionConnector\Business\ShoppingListItem\ShoppingListItemExpanderInterface
-     */
     public function createShoppingListItemExpander(): ShoppingListItemExpanderInterface
     {
         return new ShoppingListItemExpander(
@@ -61,25 +52,16 @@ class ShoppingListProductOptionConnectorBusinessFactory extends AbstractBusiness
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListProductOptionConnector\Business\Mapper\CartItemToShoppingListItemMapperInterface
-     */
     public function createCartItemToShoppingListItemMapper(): CartItemToShoppingListItemMapperInterface
     {
         return new CartItemToShoppingListItemMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListProductOptionConnector\Dependency\Facade\ShoppingListProductOptionConnectorToProductOptionFacadeInterface
-     */
     public function getProductOptionFacade(): ShoppingListProductOptionConnectorToProductOptionFacadeInterface
     {
         return $this->getProvidedDependency(ShoppingListProductOptionConnectorDependencyProvider::FACADE_PRODUCT_OPTION);
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListProductOptionConnector\Business\ProductOption\ProductOptionValuesRemoverInterface
-     */
     public function createProductOptionValuesRemover(): ProductOptionValuesRemoverInterface
     {
         return new ProductOptionValuesRemover(

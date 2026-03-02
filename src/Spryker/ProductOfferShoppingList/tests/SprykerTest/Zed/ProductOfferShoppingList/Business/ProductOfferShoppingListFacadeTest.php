@@ -58,9 +58,6 @@ class ProductOfferShoppingListFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckProductOfferShoppingListItemReturnsResponseTransferWithError(): void
     {
         // Arrange
@@ -76,9 +73,6 @@ class ProductOfferShoppingListFacadeTest extends Unit
         $this->assertCount(1, $shoppingListPreAddItemCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckProductOfferShoppingListItemReturnsResponseTransferWithIsActiveAndNotApprovedErrors(): void
     {
         // Arrange
@@ -105,9 +99,6 @@ class ProductOfferShoppingListFacadeTest extends Unit
         $this->assertCount(2, $shoppingListPreAddItemCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckProductOfferShoppingListItemReturnsResponseTransferWithoutError(): void
     {
         // Arrange
@@ -135,9 +126,6 @@ class ProductOfferShoppingListFacadeTest extends Unit
         $this->assertCount(0, $shoppingListPreAddItemCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testShoppingListItemWithInvalidStoreFails(): void
     {
         // Arrange
@@ -165,9 +153,6 @@ class ProductOfferShoppingListFacadeTest extends Unit
         $this->assertCount(1, $shoppingListPreAddItemCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -177,9 +162,6 @@ class ProductOfferShoppingListFacadeTest extends Unit
         });
     }
 
-    /**
-     * @return void
-     */
     protected function cleanUpStoresData(): void
     {
         $spyProductOfferStoreEntity = SpyProductOfferStoreQuery::create()
@@ -204,9 +186,6 @@ class ProductOfferShoppingListFacadeTest extends Unit
         $storeEntity->delete();
     }
 
-    /**
-     * @return void
-     */
     public function testShoppingListItemWithValidStoreSucceeds(): void
     {
         // Arrange

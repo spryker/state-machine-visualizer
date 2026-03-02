@@ -22,9 +22,6 @@ use Spryker\Zed\ProductSet\ProductSetDependencyProvider;
  */
 class ProductSetPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Url\Persistence\SpyUrlQuery
-     */
     public function getUrlPropelQuery(): SpyUrlQuery
     {
         return SpyUrlQuery::create();
@@ -70,9 +67,6 @@ class ProductSetPersistenceFactory extends AbstractPersistenceFactory
         return $this->getProvidedDependency(ProductSetDependencyProvider::QUERY_CONTAINER_PRODUCT_IMAGE);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductSet\Persistence\Propel\Mapper\ProductSetMapper
-     */
     public function createProductSetMapper(): ProductSetMapper
     {
         return new ProductSetMapper();

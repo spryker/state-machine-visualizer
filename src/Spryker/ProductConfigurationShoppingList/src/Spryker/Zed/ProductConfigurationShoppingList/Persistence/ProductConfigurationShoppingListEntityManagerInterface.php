@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ShoppingListItemTransfer;
 
 interface ProductConfigurationShoppingListEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return void
-     */
     public function updateProductConfigurationData(ShoppingListItemTransfer $shoppingListItemTransfer): void;
 }

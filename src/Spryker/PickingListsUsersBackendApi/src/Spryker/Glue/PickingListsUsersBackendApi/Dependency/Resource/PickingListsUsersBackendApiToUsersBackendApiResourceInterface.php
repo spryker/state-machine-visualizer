@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\UserResourceCollectionTransfer;
 
 interface PickingListsUsersBackendApiToUsersBackendApiResourceInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\UserCriteriaTransfer $userCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserResourceCollectionTransfer
-     */
     public function getUsersResources(UserCriteriaTransfer $userCriteriaTransfer): UserResourceCollectionTransfer;
 }

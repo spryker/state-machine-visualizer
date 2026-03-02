@@ -55,9 +55,6 @@ class ProductAbstractStoreWriterPropelTest extends AbstractProductAbstractStoreW
         $this->assertImportedData($dataSets, $this->queryDataFromDB($this->testSkus));
     }
 
-    /**
-     * @return \Spryker\Zed\Product\Business\ProductFacadeInterface
-     */
     private function getProductFacade(): ProductFacadeInterface
     {
         return $this->getLocator()->product()->facade();

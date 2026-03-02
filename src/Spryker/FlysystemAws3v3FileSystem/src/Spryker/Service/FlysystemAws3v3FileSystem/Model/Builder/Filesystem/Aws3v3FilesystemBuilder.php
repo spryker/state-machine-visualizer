@@ -13,9 +13,6 @@ use Spryker\Service\FlysystemAws3v3FileSystem\Model\Builder\Adapter\Aws3v3Adapte
 
 class Aws3v3FilesystemBuilder extends AbstractFilesystemBuilder
 {
-    /**
-     * @return \Generated\Shared\Transfer\FlysystemConfigAws3v3Transfer
-     */
     protected function buildAdapterConfig(): FlysystemConfigAws3v3Transfer
     {
         $configTransfer = new FlysystemConfigAws3v3Transfer();
@@ -24,9 +21,6 @@ class Aws3v3FilesystemBuilder extends AbstractFilesystemBuilder
         return $configTransfer;
     }
 
-    /**
-     * @return void
-     */
     protected function assertAdapterConfig(): void
     {
         $adapterConfigTransfer = $this->buildAdapterConfig();
@@ -38,9 +32,6 @@ class Aws3v3FilesystemBuilder extends AbstractFilesystemBuilder
         $adapterConfigTransfer->requireRegion();
     }
 
-    /**
-     * @return \Spryker\Service\FlysystemAws3v3FileSystem\Model\Builder\Adapter\AdapterBuilderInterface
-     */
     protected function createAdapterBuilder(): AdapterBuilderInterface
     {
         $adapterConfigTransfer = $this->buildAdapterConfig();

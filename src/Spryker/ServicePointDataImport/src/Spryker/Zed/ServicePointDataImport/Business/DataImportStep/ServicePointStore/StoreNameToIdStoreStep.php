@@ -21,11 +21,6 @@ class StoreNameToIdStoreStep implements DataImportStepInterface
      */
     protected $storeIdsIndexedByName = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         /**
@@ -63,9 +58,6 @@ class StoreNameToIdStoreStep implements DataImportStepInterface
         return $idStore;
     }
 
-    /**
-     * @return \Orm\Zed\Store\Persistence\SpyStoreQuery
-     */
     protected function getStoreQuery(): SpyStoreQuery
     {
         return SpyStoreQuery::create();

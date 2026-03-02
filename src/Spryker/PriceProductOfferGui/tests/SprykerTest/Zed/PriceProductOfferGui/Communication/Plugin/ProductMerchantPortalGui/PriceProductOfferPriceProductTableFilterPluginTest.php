@@ -42,9 +42,6 @@ class PriceProductOfferPriceProductTableFilterPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFilterShouldNotFilterOutProductPricesWithoutPriceDimension(): void
     {
         // Arrange
@@ -61,9 +58,6 @@ class PriceProductOfferPriceProductTableFilterPluginTest extends Unit
         $this->assertCount(1, $filteredPriceProductTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testFilterShouldFilterOutProductOfferPrices(): void
     {
         // Arrange

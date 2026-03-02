@@ -56,9 +56,6 @@ class VolumeDataGeneratorConsole extends Console
      */
     protected const CODECEPTION_CONFIG_PATH = '/tests/VolumeDataGenerationTest/Zed/Ssp/codeception.yml';
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         parent::configure();
@@ -80,12 +77,6 @@ class VolumeDataGeneratorConsole extends Console
             );
     }
 
-    /**
-     * @param \Symfony\Component\Console\Input\InputInterface $input
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->runCommand('vendor/bin/codecept build -c' . $this->getCodeceptionConfigPath());
@@ -150,12 +141,6 @@ class VolumeDataGeneratorConsole extends Console
         return $commandOutput;
     }
 
-    /**
-     * @param string $entityType
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return void
-     */
     protected function generateEntities(string $entityType, OutputInterface $output): void
     {
         $startTime = microtime(true);
@@ -222,9 +207,6 @@ class VolumeDataGeneratorConsole extends Console
         $output->writeln(sprintf('Memory usage: %.2f MB', $totalMemory));
     }
 
-    /**
-     * @return string
-     */
     protected function getCodeceptionConfigPath(): string
     {
         return APPLICATION_ROOT_DIR . static::CODECEPTION_CONFIG_PATH;

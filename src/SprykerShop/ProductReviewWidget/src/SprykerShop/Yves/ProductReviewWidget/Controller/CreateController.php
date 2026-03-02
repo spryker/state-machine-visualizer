@@ -63,11 +63,6 @@ class CreateController extends AbstractController
         return $this->redirectResponseExternal($this->getRefererUrl($request));
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return void
-     */
     protected function executeIndexAction(Request $request): void
     {
         $idProductAbstract = $request->attributes->get('idProductAbstract');
@@ -115,21 +110,11 @@ class CreateController extends AbstractController
         $this->addSuccessMessage(static::GLOSSARY_KEY_SUCCESS_PRODUCT_REVIEW_SUBMITTED);
     }
 
-    /**
-     * @param \Symfony\Component\Form\FormInterface $form
-     *
-     * @return \Generated\Shared\Transfer\ProductReviewRequestTransfer
-     */
     protected function getProductReviewFormData(FormInterface $form): ProductReviewRequestTransfer
     {
         return $form->getData();
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return string
-     */
     protected function getRefererUrl(Request $request): string
     {
         if ($request->headers->has(static::REQUEST_HEADER_REFERER)) {

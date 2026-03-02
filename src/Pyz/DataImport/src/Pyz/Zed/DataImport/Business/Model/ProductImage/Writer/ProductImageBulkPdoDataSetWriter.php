@@ -17,17 +17,11 @@ use Spryker\Zed\Propel\PropelConfig;
 
 class ProductImageBulkPdoDataSetWriter extends AbstractProductImageBulkDataSetWriter implements DataSetWriterInterface, ApplicableDatabaseEngineAwareInterface
 {
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_PGSQL;
     }
 
-    /**
-     * @return void
-     */
     protected function persistProductImageSets(): void
     {
         $productImageSetNames = $this->dataFormatter->getCollectionDataByKey(static::$productImageDataCollection, ProductImageHydratorStep::KEY_IMAGE_SET_DB_NAME_COLUMN);
@@ -77,9 +71,6 @@ class ProductImageBulkPdoDataSetWriter extends AbstractProductImageBulkDataSetWr
         return $this->dataFormatter->getCollectionDataByKey($result, ProductImageHydratorStep::KEY_IMAGE_SET_RELATION_ID_PRODUCT_IMAGE);
     }
 
-    /**
-     * @return void
-     */
     protected function persistProductImageSetRelations(): void
     {
         $productImageSetNames = $this->dataFormatter->getCollectionDataByKey(static::$productImageDataCollection, ProductImageHydratorStep::KEY_IMAGE_SET_DB_NAME_COLUMN);

@@ -17,11 +17,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class MerchantShipmentRepository extends AbstractRepository implements MerchantShipmentRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantShipmentCriteriaTransfer $merchantShipmentCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShipmentTransfer|null
-     */
     public function findShipment(MerchantShipmentCriteriaTransfer $merchantShipmentCriteriaTransfer): ?ShipmentTransfer
     {
         $salesShipmentQuery = $this->getFactory()

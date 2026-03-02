@@ -11,9 +11,6 @@ use Codeception\Module;
 
 trait PublishAndSynchronizeHelperTrait
 {
-    /**
-     * @return \SprykerTest\Zed\Publisher\Helper\PublishAndSynchronizeHelper
-     */
     protected function getPublishAndSynchronizeHelper(): PublishAndSynchronizeHelper
     {
         /** @var \SprykerTest\Zed\Publisher\Helper\PublishAndSynchronizeHelper $publishAndSynchronizeHelper */
@@ -22,10 +19,5 @@ trait PublishAndSynchronizeHelperTrait
         return $publishAndSynchronizeHelper;
     }
 
-    /**
-     * @param string $name
-     *
-     * @return \Codeception\Module
-     */
     abstract protected function getModule(string $name): Module;
 }

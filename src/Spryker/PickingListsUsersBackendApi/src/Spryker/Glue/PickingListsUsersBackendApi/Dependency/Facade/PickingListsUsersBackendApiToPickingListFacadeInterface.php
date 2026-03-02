@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\PickingListCriteriaTransfer;
 
 interface PickingListsUsersBackendApiToPickingListFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PickingListCriteriaTransfer $pickingListCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCollectionTransfer
-     */
     public function getPickingListCollection(PickingListCriteriaTransfer $pickingListCriteriaTransfer): PickingListCollectionTransfer;
 }

@@ -16,22 +16,11 @@ class OpenSslDecryptor implements OpenSslDecryptorInterface
      */
     protected $utilEncryptionConfig;
 
-    /**
-     * @param \Spryker\Service\UtilEncryption\UtilEncryptionConfig $utilEncryptionConfig
-     */
     public function __construct(UtilEncryptionConfig $utilEncryptionConfig)
     {
         $this->utilEncryptionConfig = $utilEncryptionConfig;
     }
 
-    /**
-     * @param string $cipherText
-     * @param string $initVector
-     * @param string $encryptionKey
-     * @param string|null $encryptionMethod
-     *
-     * @return string
-     */
     public function decryptOpenSsl(string $cipherText, string $initVector, string $encryptionKey, ?string $encryptionMethod = null): string
     {
         /** @phpstan-var string */

@@ -34,11 +34,6 @@ class SalesReclamationBusinessTester extends Actor
 {
     use _generated\SalesReclamationBusinessTesterActions;
 
-    /**
-     * @param int $idSalesOrder
-     *
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamation
-     */
     public function createSalesReclamation(int $idSalesOrder): SpySalesReclamation
     {
         $salesReclamationEntity = (new SpySalesReclamation())
@@ -51,12 +46,6 @@ class SalesReclamationBusinessTester extends Actor
         return $salesReclamationEntity;
     }
 
-    /**
-     * @param int $idSalesReclamation
-     * @param int $idSalesOrderItem
-     *
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationItem
-     */
     public function createSalesReclamationItem(int $idSalesReclamation, int $idSalesOrderItem): SpySalesReclamationItem
     {
         $salesReclamationItemEntity = (new SpySalesReclamationItem())
@@ -75,25 +64,16 @@ class SalesReclamationBusinessTester extends Actor
         return $this->getSalesReclamationItemQuery()->find();
     }
 
-    /**
-     * @return void
-     */
     public function ensureSalesReclamationItemTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getSalesReclamationItemQuery());
     }
 
-    /**
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationQuery
-     */
     protected function getSalesReclamationQuery(): SpySalesReclamationQuery
     {
         return SpySalesReclamationQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationItemQuery
-     */
     protected function getSalesReclamationItemQuery(): SpySalesReclamationItemQuery
     {
         return SpySalesReclamationItemQuery::create();

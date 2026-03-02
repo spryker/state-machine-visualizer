@@ -30,9 +30,6 @@ class ExpandCustomerIdentifierWithCustomerProductListCollectionTest extends Unit
      */
     protected MerchantRelationshipProductListsRestApiBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldExpandCustomerIdentifierWithProductListCollection(): void
     {
         // Arrange
@@ -50,9 +47,6 @@ class ExpandCustomerIdentifierWithCustomerProductListCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotExpandCustomerIdentifierWithProductListCollection(): void
     {
         // Arrange

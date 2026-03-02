@@ -21,9 +21,6 @@ class ImageSetCreator implements ImageSetCreatorInterface
      */
     protected $categoryImageEntityManager;
 
-    /**
-     * @param \Spryker\Zed\CategoryImage\Persistence\CategoryImageEntityManagerInterface $categoryImageEntityManager
-     */
     public function __construct(CategoryImageEntityManagerInterface $categoryImageEntityManager)
     {
         $this->categoryImageEntityManager = $categoryImageEntityManager;

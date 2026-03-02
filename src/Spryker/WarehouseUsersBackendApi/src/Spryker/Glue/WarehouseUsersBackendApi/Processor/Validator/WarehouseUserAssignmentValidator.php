@@ -17,20 +17,11 @@ class WarehouseUserAssignmentValidator implements WarehouseUserAssignmentValidat
      */
     protected UserReaderInterface $userReader;
 
-    /**
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Reader\UserReaderInterface $userReader
-     */
     public function __construct(UserReaderInterface $userReader)
     {
         $this->userReader = $userReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param string $warehouseUserAssignmentUserUuid
-     *
-     * @return bool
-     */
     public function isCurrentUserAllowedToOperateWithWarehouseUserAssignment(
         GlueRequestTransfer $glueRequestTransfer,
         string $warehouseUserAssignmentUserUuid

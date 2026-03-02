@@ -9,18 +9,8 @@ namespace Spryker\Zed\ProductDiscontinuedProductLabelConnector\Business\ProductD
 
 interface ProductDiscontinuedProductLabelWriterInterface
 {
-    /**
-     * @param int $idProduct
-     *
-     * @return void
-     */
     public function updateAbstractProductWithDiscontinuedLabel(int $idProduct): void;
 
-    /**
-     * @param int $idProduct
-     *
-     * @return void
-     */
     public function removeProductAbstractRelationsForLabel(int $idProduct): void;
 
     /**

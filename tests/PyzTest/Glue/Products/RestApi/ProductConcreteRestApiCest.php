@@ -33,11 +33,6 @@ class ProductConcreteRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Products\ProductsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(ProductsApiTester $I): void
     {
         /** @var \PyzTest\Glue\Products\RestApi\Fixtures\ProductsRestApiFixtures $fixtures */

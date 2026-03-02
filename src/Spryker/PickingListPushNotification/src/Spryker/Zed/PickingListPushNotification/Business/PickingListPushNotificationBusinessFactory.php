@@ -33,9 +33,6 @@ use Spryker\Zed\PickingListPushNotification\PickingListPushNotificationDependenc
  */
 class PickingListPushNotificationBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Creator\PushNotificationCreatorInterface
-     */
     public function createPushNotificationCreator(): PushNotificationCreatorInterface
     {
         return new PushNotificationCreator(
@@ -47,9 +44,6 @@ class PickingListPushNotificationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Validator\PushNotificationSubscriptionWarehouseUserAssignmentValidatorInterface
-     */
     public function createPushNotificationSubscriptionWarehouseUserAssignmentValidator(): PushNotificationSubscriptionWarehouseUserAssignmentValidatorInterface
     {
         return new PushNotificationSubscriptionWarehouseUserAssignmentValidator(
@@ -58,25 +52,16 @@ class PickingListPushNotificationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Grouper\PickingListGrouperInterface
-     */
     public function createPickingListGrouper(): PickingListGrouperInterface
     {
         return new PickingListGrouper();
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Grouper\WarehouseUserAssignmentGrouperInterface
-     */
     public function createWarehouseUserAssignmentGrouper(): WarehouseUserAssignmentGrouperInterface
     {
         return new WarehouseUserAssignmentGrouper();
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Generator\PushNotificationPayloadGeneratorInterface
-     */
     public function createPushNotificationPayloadGenerator(): PushNotificationPayloadGeneratorInterface
     {
         return new PushNotificationPayloadGenerator(
@@ -84,25 +69,16 @@ class PickingListPushNotificationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Extractor\PickingListExtractorInterface
-     */
     public function createPickingListExtractor(): PickingListExtractorInterface
     {
         return new PickingListExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Filter\PickingListFilterInterface
-     */
     public function createPickingListFilter(): PickingListFilterInterface
     {
         return new PickingListFilter($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Business\Reader\WarehouseUserAssignmentReaderInterface
-     */
     public function createWarehouseUserAssignmentReader(): WarehouseUserAssignmentReaderInterface
     {
         return new WarehouseUserAssignmentReader(
@@ -111,17 +87,11 @@ class PickingListPushNotificationBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Dependency\Facade\PickingListPushNotificationToWarehouseUserFacadeInterface
-     */
     public function getWarehouseUserFacade(): PickingListPushNotificationToWarehouseUserFacadeInterface
     {
         return $this->getProvidedDependency(PickingListPushNotificationDependencyProvider::FACADE_WAREHOUSE_USER);
     }
 
-    /**
-     * @return \Spryker\Zed\PickingListPushNotification\Dependency\Facade\PickingListPushNotificationToPushNotificationFacadeInterface
-     */
     public function getPushNotificationFacade(): PickingListPushNotificationToPushNotificationFacadeInterface
     {
         return $this->getProvidedDependency(PickingListPushNotificationDependencyProvider::FACADE_PUSH_NOTIFICATION);

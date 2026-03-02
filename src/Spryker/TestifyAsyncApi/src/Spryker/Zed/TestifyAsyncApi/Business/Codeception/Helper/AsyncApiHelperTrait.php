@@ -13,9 +13,6 @@ use Codeception\Module;
 
 trait AsyncApiHelperTrait
 {
-    /**
-     * @return \Spryker\Zed\TestifyAsyncApi\Business\Codeception\Helper\AsyncApiHelper
-     */
     protected function getAsyncApiHelper(): AsyncApiHelper
     {
         /** @var \Spryker\Zed\TestifyAsyncApi\Business\Codeception\Helper\AsyncApiHelper $asyncApiHelper */
@@ -24,10 +21,5 @@ trait AsyncApiHelperTrait
         return $asyncApiHelper;
     }
 
-    /**
-     * @param string $name
-     *
-     * @return \Codeception\Module
-     */
     abstract protected function getModule(string $name): Module;
 }

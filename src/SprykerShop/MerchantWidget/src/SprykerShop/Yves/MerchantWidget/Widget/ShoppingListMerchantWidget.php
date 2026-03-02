@@ -21,25 +21,16 @@ class ShoppingListMerchantWidget extends AbstractWidget
      */
     protected const PARAMETER_IS_MERCHANT_ACTIVE = 'isMerchantActive';
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     */
     public function __construct(ProductViewTransfer $productViewTransfer)
     {
         $this->addIsMerchantActiveParameter($productViewTransfer);
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'ShoppingListMerchantWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MerchantWidget/views/shopping-list/merchant.twig';

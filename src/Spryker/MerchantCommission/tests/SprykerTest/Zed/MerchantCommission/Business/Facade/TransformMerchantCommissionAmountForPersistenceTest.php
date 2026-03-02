@@ -43,9 +43,6 @@ class TransformMerchantCommissionAmountForPersistenceTest extends Unit
      */
     protected MerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldTransformMerchantCommissionAmount(): void
     {
         // Arrange
@@ -68,11 +65,6 @@ class TransformMerchantCommissionAmountForPersistenceTest extends Unit
         $this->assertSame($expectedTransformedAmount, $transformedAmount);
     }
 
-    /**
-     * @param int $transformedAmount
-     *
-     * @return \Spryker\Zed\MerchantCommissionExtension\Communication\Dependency\Plugin\MerchantCommissionCalculatorPluginInterface
-     */
     protected function createMerchantCommissionCalculatorPluginMock(int $transformedAmount): MerchantCommissionCalculatorPluginInterface
     {
         $merchantCommissionCalculatorPluginMock = $this->getMockBuilder(MerchantCommissionCalculatorPluginInterface::class)

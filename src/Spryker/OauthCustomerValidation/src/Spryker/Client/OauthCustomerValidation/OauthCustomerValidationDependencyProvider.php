@@ -33,11 +33,6 @@ class OauthCustomerValidationDependencyProvider extends AbstractDependencyProvid
      */
     public const SERVICE_OAUTH = 'SERVICE_OAUTH';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -49,11 +44,6 @@ class OauthCustomerValidationDependencyProvider extends AbstractDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addCustomerStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_CUSTOMER_STORAGE, function (Container $container): OauthCustomerValidationToCustomerStorageClientInterface {
@@ -65,11 +55,6 @@ class OauthCustomerValidationDependencyProvider extends AbstractDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container): OauthCustomerValidationToUtilEncodingServiceInterface {
@@ -81,11 +66,6 @@ class OauthCustomerValidationDependencyProvider extends AbstractDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addOauthService(Container $container): Container
     {
         $container->set(static::SERVICE_OAUTH, function (Container $container): OauthCustomerValidationToOauthServiceInterface {

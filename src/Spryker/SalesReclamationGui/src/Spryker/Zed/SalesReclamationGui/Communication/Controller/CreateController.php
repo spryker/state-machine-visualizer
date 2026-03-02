@@ -112,12 +112,6 @@ class CreateController extends AbstractController
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param array $orderItemIds
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer|null
-     */
     protected function createReclamation(OrderTransfer $orderTransfer, array $orderItemIds): ?ReclamationTransfer
     {
         $reclamationCreateRequestTransfer = new ReclamationCreateRequestTransfer();
@@ -149,12 +143,6 @@ class CreateController extends AbstractController
         return $reclamationTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param int $idOrderItem
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer|null
-     */
     protected function findOrderItemById(OrderTransfer $orderTransfer, int $idOrderItem): ?ItemTransfer
     {
         foreach ($orderTransfer->getItems() as $orderItemTransfer) {
@@ -166,11 +154,6 @@ class CreateController extends AbstractController
         return null;
     }
 
-    /**
-     * @param string|null $token
-     *
-     * @return bool
-     */
     protected function isCsrfTokenValid(?string $token): bool
     {
         if (!$token) {
@@ -182,11 +165,6 @@ class CreateController extends AbstractController
         return $this->getFactory()->getCsrfTokenManager()->isTokenValid($csrfToken);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function getCsrfValidationErrorRedirectUrl(Request $request): RedirectResponse
     {
         $redirectUrl = $request->headers->get(static::REQUEST_HEADER_REFERER, static::VALIDATION_FALLBACK_ERROR_REDIRECT_URL);

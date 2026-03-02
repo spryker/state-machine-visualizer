@@ -44,9 +44,6 @@ class MerchantSalesOrderPersistenceFactory extends AbstractPersistenceFactory
         return SpyMerchantSalesOrderTotalsQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Persistence\Propel\Mapper\MerchantSalesOrderMapper
-     */
     public function createMerchantSalesOrderMapper(): MerchantSalesOrderMapper
     {
         return new MerchantSalesOrderMapper();

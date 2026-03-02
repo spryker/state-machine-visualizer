@@ -40,9 +40,6 @@ class ProductOfferShipmentTypeDataImportCommunicationTester extends Actor
     use _generated\ProductOfferShipmentTypeDataImportCommunicationTesterActions;
     use StaticVariablesHelper;
 
-    /**
-     * @return void
-     */
     public function cleanUpData(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getProductOfferShipmentTypeQuery());
@@ -50,9 +47,6 @@ class ProductOfferShipmentTypeDataImportCommunicationTester extends Actor
         $this->ensureDatabaseTableIsEmpty($this->getProductOfferQuery());
     }
 
-    /**
-     * @return void
-     */
     public function cleanUpStaticCacheData(): void
     {
         $this->cleanupStaticCache(ProductOfferReferenceToIdProductOfferDataImportStep::class, 'productOfferIdsIndexedByProductOfferReference', []);
@@ -81,33 +75,21 @@ class ProductOfferShipmentTypeDataImportCommunicationTester extends Actor
              ->count();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferShipmentType\Persistence\SpyProductOfferShipmentTypeQuery
-     */
     public function getProductOfferShipmentTypeQuery(): SpyProductOfferShipmentTypeQuery
     {
         return SpyProductOfferShipmentTypeQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ShipmentType\Persistence\SpyShipmentTypeQuery
-     */
     public function getShipmentTypeQuery(): SpyShipmentTypeQuery
     {
         return SpyShipmentTypeQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     public function getProductOfferQuery(): SpyProductOfferQuery
     {
         return SpyProductOfferQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeDataImport\Communication\Plugin\DataImport\ProductOfferShipmentTypeDataImportPlugin
-     */
     public function createProductOfferShipmentTypeDataImportPlugin(): ProductOfferShipmentTypeDataImportPlugin
     {
         return new ProductOfferShipmentTypeDataImportPlugin();

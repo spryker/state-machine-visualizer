@@ -21,27 +21,16 @@ use Spryker\Zed\Kernel\Communication\AbstractPlugin;
  */
 class CombinedProductAbstractBulkPdoWriterPlugin extends AbstractPlugin implements DataSetWriterPluginInterface, DataSetWriterPluginApplicableAwareInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->getFacade()->writeCombinedProductAbstractPdoDataSet($dataSet);
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->getFacade()->flushCombinedProductAbstractPdoDataImporter();
     }
 
-    /**
-     * @inheritDoc
-     */
     public function isApplicable(): bool
     {
         return $this->getConfig()->isBulkEnabled();

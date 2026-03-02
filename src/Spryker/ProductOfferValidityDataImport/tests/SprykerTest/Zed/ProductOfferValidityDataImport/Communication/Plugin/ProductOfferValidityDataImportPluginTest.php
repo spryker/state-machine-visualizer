@@ -5,7 +5,7 @@
  * For full license information, please view the LICENSE file that was distributed with this source code.
  */
 
-namespace Zed\ProductOfferValidityDataImport\Communication\Plugin;
+namespace SprykerTest\Zed\ProductOfferValidityDataImport\Communication\Plugin;
 
 use Codeception\Test\Unit;
 use Generated\Shared\Transfer\DataImporterConfigurationTransfer;
@@ -18,6 +18,7 @@ use Spryker\Zed\ProductOfferValidityDataImport\ProductOfferValidityDataImportCon
 /**
  * Auto-generated group annotations
  *
+ * @group SprykerTest
  * @group Zed
  * @group ProductOfferValidityDataImport
  * @group Communication
@@ -37,9 +38,6 @@ class ProductOfferValidityDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -48,9 +46,6 @@ class ProductOfferValidityDataImportPluginTest extends Unit
         $this->tester->ensureProductOfferTableIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         $this->tester->haveProductOffer([
@@ -72,9 +67,6 @@ class ProductOfferValidityDataImportPluginTest extends Unit
         $this->tester->assertProductOfferValidityDatabaseTablesContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Act

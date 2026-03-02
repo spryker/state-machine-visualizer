@@ -9,10 +9,5 @@ namespace Spryker\Zed\Content\Dependency\Service;
 
 interface ContentToUtilUuidGeneratorServiceInterface
 {
-    /**
-     * @param string $name
-     *
-     * @return string
-     */
     public function generateUuid5FromObjectId(string $name): string;
 }

@@ -12,23 +12,11 @@ use Generated\Shared\Transfer\WarehouseUserAssignmentTransfer;
 
 interface WarehouseUserAssignmentMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer
-     */
     public function mapWarehouseUserAssignmentTransferToWarehouseUserAssignmentsBackendApiAttributesTransfer(
         WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer,
         WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
     ): WarehouseUserAssignmentsBackendApiAttributesTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer
-     */
     public function mapWarehouseUserAssignmentsBackendApiAttributesTransferToWarehouseUserAssignmentTransfer(
         WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer,
         WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer

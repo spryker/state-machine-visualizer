@@ -33,11 +33,6 @@ class MerchantCommissionAmountUpdater implements MerchantCommissionAmountUpdater
      */
     protected MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionAmountExpanderInterface $merchantCommissionAmountExpander
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionAmountReaderInterface $merchantCommissionAmountReader
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager
-     */
     public function __construct(
         MerchantCommissionAmountExpanderInterface $merchantCommissionAmountExpander,
         MerchantCommissionAmountReaderInterface $merchantCommissionAmountReader,
@@ -48,11 +43,6 @@ class MerchantCommissionAmountUpdater implements MerchantCommissionAmountUpdater
         $this->merchantCommissionEntityManager = $merchantCommissionEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function updateMerchantCommissionAmounts(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer {

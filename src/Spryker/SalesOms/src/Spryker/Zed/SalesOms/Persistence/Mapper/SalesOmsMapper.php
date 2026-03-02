@@ -12,12 +12,6 @@ use Orm\Zed\Sales\Persistence\SpySalesOrderItem;
 
 class SalesOmsMapper
 {
-    /**
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrderItem $salesOrderItemEntity
-     * @param \Generated\Shared\Transfer\SalesOrderItemTransfer $salesOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderItemTransfer
-     */
     public function mapSalesOrderItemEntityToSalesOrderItemTransfer(
         SpySalesOrderItem $salesOrderItemEntity,
         SalesOrderItemTransfer $salesOrderItemTransfer

@@ -20,17 +20,11 @@ use Spryker\Zed\MerchantRelationshipProductList\Persistence\Propel\Mapper\Mercha
  */
 class MerchantRelationshipProductListPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ProductList\Persistence\SpyProductListQuery
-     */
     public function getProductListQuery(): SpyProductListQuery
     {
         return $this->getProvidedDependency(MerchantRelationshipProductListDependencyProvider::PROPEL_QUERY_PRODUCT_LIST);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductList\Persistence\Propel\Mapper\MerchantRelationshipProductListMapperInterface
-     */
     public function createMerchantRelationshipProductListMapper(): MerchantRelationshipProductListMapperInterface
     {
         return new MerchantRelationshipProductListMapper();

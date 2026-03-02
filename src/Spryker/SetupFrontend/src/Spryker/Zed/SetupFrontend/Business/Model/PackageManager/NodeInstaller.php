@@ -18,9 +18,6 @@ class NodeInstaller implements PackageManagerInstallerInterface
      */
     protected $setupFrontendConfig;
 
-    /**
-     * @param \Spryker\Zed\SetupFrontend\SetupFrontendConfig $setupFrontendConfig
-     */
     public function __construct(SetupFrontendConfig $setupFrontendConfig)
     {
         $this->setupFrontendConfig = $setupFrontendConfig;
@@ -112,11 +109,6 @@ class NodeInstaller implements PackageManagerInstallerInterface
         );
     }
 
-    /**
-     * @param \Psr\Log\LoggerInterface $logger
-     *
-     * @return bool
-     */
     protected function installYarn(LoggerInterface $logger): bool
     {
         $logger->info('Installing Yarn');
@@ -129,19 +121,11 @@ class NodeInstaller implements PackageManagerInstallerInterface
         return $process->isSuccessful();
     }
 
-    /**
-     * @return string
-     */
     protected function getYarnInstallCommand(): string
     {
         return 'npm install -g yarn';
     }
 
-    /**
-     * @param \Psr\Log\LoggerInterface $logger
-     *
-     * @return string
-     */
     protected function getYarnVersion(LoggerInterface $logger): string
     {
         $process = $this->getProcess('yarn -v');
@@ -153,9 +137,6 @@ class NodeInstaller implements PackageManagerInstallerInterface
         return $version;
     }
 
-    /**
-     * @return string
-     */
     protected function getNodeJsMinimumRequiredVersion(): string
     {
         return sprintf('%s.0.0', $this->setupFrontendConfig->getNodeJsMinimumRequiredMajorVersion());

@@ -180,11 +180,6 @@ class LanguageNegotiationTest extends Unit
         return (new StoreTransfer())->setAvailableLocaleIsoCodes($availableLocaleIsoCodes);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AcceptLanguageTransfer|null $foundAcceptLanguage
-     *
-     * @return \Spryker\Glue\GlueBackendApiApplication\Dependency\Service\GlueBackendApiApplicationToLocaleServiceInterface
-     */
     protected function createLocaleServiceMock(?AcceptLanguageTransfer $foundAcceptLanguage = null): GlueBackendApiApplicationToLocaleServiceInterface
     {
         $localeServiceMock = $this->getMockBuilder(GlueBackendApiApplicationToLocaleServiceInterface::class)->getMock();

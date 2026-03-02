@@ -25,11 +25,6 @@ class TaxAppRestApiToTaxAppClientBridge implements TaxAppRestApiToTaxAppClientIn
         $this->taxAppClient = $taxAppClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\TaxAppValidationRequestTransfer $taxAppValidationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\TaxAppValidationResponseTransfer
-     */
     public function validateTaxId(TaxAppValidationRequestTransfer $taxAppValidationRequestTransfer): TaxAppValidationResponseTransfer
     {
         return $this->taxAppClient->validateTaxId($taxAppValidationRequestTransfer);

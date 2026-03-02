@@ -34,9 +34,6 @@ class UpdateProductSetTest extends Unit
 {
     use InstancePoolingHelperTrait;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -44,9 +41,6 @@ class UpdateProductSetTest extends Unit
         $this->disableInstancePooling();
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductSetAbstractProductsPersistChangesToDatabase(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class UpdateProductSetTest extends Unit
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductSetDataPersistChangesToDatabase(): void
     {
         // Arrange
@@ -107,9 +98,6 @@ class UpdateProductSetTest extends Unit
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductSetUrlPersistChangesToDatabase(): void
     {
         // Arrange
@@ -132,9 +120,6 @@ class UpdateProductSetTest extends Unit
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductSetUpdatesNewUrlForLocale(): void
     {
         // Arrange
@@ -179,9 +164,6 @@ class UpdateProductSetTest extends Unit
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductSetImagesPersistChangesToDatabase(): void
     {
         // Arrange
@@ -210,9 +192,6 @@ class UpdateProductSetTest extends Unit
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
     }
 
-    /**
-     * @return void
-     */
     public function testAddProductsToSetPersistsChangesToDatabase(): void
     {
         // Arrange
@@ -249,9 +228,6 @@ class UpdateProductSetTest extends Unit
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveProductsFromSetPersistsChangesToDatabase(): void
     {
         // Arrange
@@ -290,9 +266,6 @@ class UpdateProductSetTest extends Unit
         $this->tester->assertTouchActive(ProductSetConfig::RESOURCE_TYPE_PRODUCT_SET, $productSetTransfer->getIdProductSet(), 'ProductSet should have been touched as active.');
     }
 
-    /**
-     * @return void
-     */
     public function testPartiallyUpdateProductSetPersistsOnlyRequestedChangesToDatabase(): void
     {
         // Arrange

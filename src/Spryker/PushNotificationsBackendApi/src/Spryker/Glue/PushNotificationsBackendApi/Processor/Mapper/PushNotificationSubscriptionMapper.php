@@ -18,12 +18,6 @@ use Generated\Shared\Transfer\PushNotificationUserTransfer;
 
 class PushNotificationSubscriptionMapper implements PushNotificationSubscriptionMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesTransfer
-     */
     public function mapPushNotificationSubscriptionTransferToPushNotificationSubscriptionsBackendApiAttributesTransfer(
         PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer,
         PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer
@@ -49,12 +43,6 @@ class PushNotificationSubscriptionMapper implements PushNotificationSubscription
             ->setGroup($pushNotificationGroupsBackendApiAttributesTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer
-     */
     public function mapPushNotificationSubscriptionsBackendApiAttributesTransferToPushNotificationSubscriptionTransfer(
         PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer,
         PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
@@ -94,12 +82,6 @@ class PushNotificationSubscriptionMapper implements PushNotificationSubscription
             ->setGroup($pushNotificationGroupTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer
-     */
     public function mapGlueRequestTransferToPushNotificationSubscriptionTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
@@ -124,12 +106,6 @@ class PushNotificationSubscriptionMapper implements PushNotificationSubscription
         return $pushNotificationSubscriptionTransfer->setUser($pushNotificationUserTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\PushNotificationProviderTransfer $pushNotificationProviderTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderTransfer
-     */
     protected function mapPushNotificationSubscriptionsBackendApiAttributesTransferToPushNotificationProviderTransfer(
         PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer,
         PushNotificationProviderTransfer $pushNotificationProviderTransfer
@@ -139,12 +115,6 @@ class PushNotificationSubscriptionMapper implements PushNotificationSubscription
         return $pushNotificationProviderTransfer->setName($pushNotificationProviderName);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\PushNotificationGroupTransfer $pushNotificationGroupTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationGroupTransfer
-     */
     protected function mapPushNotificationSubscriptionsBackendApiAttributesTransferToPushNotificationGroupTransfer(
         PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer,
         PushNotificationGroupTransfer $pushNotificationGroupTransfer
@@ -155,12 +125,6 @@ class PushNotificationSubscriptionMapper implements PushNotificationSubscription
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     *
-     * @return \Generated\Shared\Transfer\LocaleTransfer
-     */
     protected function mapPushNotificationSubscriptionsBackendApiAttributesTransferToLocaleTransfer(
         PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer,
         LocaleTransfer $localeTransfer

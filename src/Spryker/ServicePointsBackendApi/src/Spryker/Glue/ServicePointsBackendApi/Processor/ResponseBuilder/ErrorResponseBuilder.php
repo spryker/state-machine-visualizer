@@ -32,10 +32,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
      */
     protected ServicePointTranslatorInterface $servicePointTranslator;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\ServicePointsBackendApiConfig $servicePointsBackendApiConfig
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Translator\ServicePointTranslatorInterface $servicePointTranslator
-     */
     public function __construct(
         ServicePointsBackendApiConfig $servicePointsBackendApiConfig,
         ServicePointTranslatorInterface $servicePointTranslator
@@ -76,12 +72,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
         return $this->setGlueResponseHttpStatus($glueResponseTransfer);
     }
 
-    /**
-     * @param string $errorMessage
-     * @param string|null $localeName
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createErrorResponseFromErrorMessage(string $errorMessage, ?string $localeName = null): GlueResponseTransfer
     {
         /** @var array<\Generated\Shared\Transfer\ErrorTransfer> $errorTransfers */
@@ -114,11 +104,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
             ->setMessage($translations[$glossaryKey]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResponseTransfer $glueResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     protected function setGlueResponseHttpStatus(GlueResponseTransfer $glueResponseTransfer): GlueResponseTransfer
     {
         $glueErrorTransfers = $glueResponseTransfer->getErrors();
@@ -136,11 +121,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
         );
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\GlueErrorTransfer
-     */
     protected function createUnknownGlueErrorTransfer(string $message): GlueErrorTransfer
     {
         return (new GlueErrorTransfer())

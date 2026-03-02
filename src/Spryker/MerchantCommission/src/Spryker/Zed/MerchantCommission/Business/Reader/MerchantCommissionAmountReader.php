@@ -19,9 +19,6 @@ class MerchantCommissionAmountReader implements MerchantCommissionAmountReaderIn
      */
     protected MerchantCommissionRepositoryInterface $merchantCommissionRepository;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionRepositoryInterface $merchantCommissionRepository
-     */
     public function __construct(MerchantCommissionRepositoryInterface $merchantCommissionRepository)
     {
         $this->merchantCommissionRepository = $merchantCommissionRepository;

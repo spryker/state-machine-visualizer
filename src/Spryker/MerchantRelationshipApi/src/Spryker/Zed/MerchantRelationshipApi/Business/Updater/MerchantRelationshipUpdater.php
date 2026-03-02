@@ -51,13 +51,6 @@ class MerchantRelationshipUpdater implements MerchantRelationshipUpdaterInterfac
      */
     protected $merchantRelationshipApiConfig;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToMerchantRelationshipFacadeInterface $merchantRelationshipFacade
-     * @param \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToApiFacadeInterface $apiFacade
-     * @param \Spryker\Zed\MerchantRelationshipApi\Business\Filter\MerchantRelationshipRequestFilterInterface $merchantRelationshipRequestFilter
-     * @param \Spryker\Zed\MerchantRelationshipApi\Business\Mapper\MerchantRelationshipMapperInterface $merchantRelationshipMapper
-     * @param \Spryker\Zed\MerchantRelationshipApi\MerchantRelationshipApiConfig $merchantRelationshipApiConfig
-     */
     public function __construct(
         MerchantRelationshipApiToMerchantRelationshipFacadeInterface $merchantRelationshipFacade,
         MerchantRelationshipApiToApiFacadeInterface $apiFacade,
@@ -72,12 +65,6 @@ class MerchantRelationshipUpdater implements MerchantRelationshipUpdaterInterfac
         $this->merchantRelationshipApiConfig = $merchantRelationshipApiConfig;
     }
 
-    /**
-     * @param int $idMerchantRelationship
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     public function updateMerchantRelationship(int $idMerchantRelationship, ApiDataTransfer $apiDataTransfer): ApiItemTransfer
     {
         $merchantRelationshipCriteriaTransfer = $this->createMerchantRelationshipCriteriaTransfer($idMerchantRelationship);
@@ -159,11 +146,6 @@ class MerchantRelationshipUpdater implements MerchantRelationshipUpdaterInterfac
             ->setValidationErrors($apiValidationErrorTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipRequestTransfer
-     */
     protected function createMerchantRelationshipRequestTransfer(
         MerchantRelationshipTransfer $merchantRelationshipTransfer
     ): MerchantRelationshipRequestTransfer {
@@ -171,11 +153,6 @@ class MerchantRelationshipUpdater implements MerchantRelationshipUpdaterInterfac
             ->setMerchantRelationship($merchantRelationshipTransfer);
     }
 
-    /**
-     * @param int $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipCriteriaTransfer
-     */
     protected function createMerchantRelationshipCriteriaTransfer(int $idMerchantRelationship): MerchantRelationshipCriteriaTransfer
     {
         $merchantRelationshipConditionsTransfer = (new MerchantRelationshipConditionsTransfer())
@@ -185,11 +162,6 @@ class MerchantRelationshipUpdater implements MerchantRelationshipUpdaterInterfac
             ->setMerchantRelationshipConditions($merchantRelationshipConditionsTransfer);
     }
 
-    /**
-     * @param int $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     protected function createMerchantRelationshipNotFoundError(int $idMerchantRelationship): ApiItemTransfer
     {
         /** @var \ArrayObject<int, \Generated\Shared\Transfer\ApiValidationErrorTransfer> $apiValidationErrorTransfers */

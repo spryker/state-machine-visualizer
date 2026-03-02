@@ -55,11 +55,6 @@ class OrderInvoiceReader implements OrderInvoiceReaderInterface
         $this->orderInvoicesExpanderPlugins = $orderInvoicesExpanderPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer
-     */
     public function getOrderInvoices(OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer): OrderInvoiceCollectionTransfer
     {
         $orderInvoiceCollectionTransfer = $this->repository->getOrderInvoices($orderInvoiceCriteriaTransfer);
@@ -73,12 +68,6 @@ class OrderInvoiceReader implements OrderInvoiceReaderInterface
         return $this->expandOrderInvoiceCollectionWithRenderedInvoice($orderInvoiceCriteriaTransfer, $orderInvoiceCollectionTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     public function expandOrderInvoiceWithRenderedInvoice(
         OrderInvoiceTransfer $orderInvoiceTransfer,
         OrderTransfer $orderTransfer
@@ -88,12 +77,6 @@ class OrderInvoiceReader implements OrderInvoiceReaderInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer
-     * @param \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer $orderInvoiceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer
-     */
     protected function expandOrderInvoiceCollectionWithRenderedInvoice(
         OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer,
         OrderInvoiceCollectionTransfer $orderInvoiceCollectionTransfer
@@ -110,11 +93,6 @@ class OrderInvoiceReader implements OrderInvoiceReaderInterface
         return $orderInvoiceCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer $orderInvoiceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer
-     */
     protected function executeOrderInvoicesExpanderPlugins(OrderInvoiceCollectionTransfer $orderInvoiceCollectionTransfer): OrderInvoiceCollectionTransfer
     {
         $orderInvoiceTransfers = $orderInvoiceCollectionTransfer->getOrderInvoices()->getArrayCopy();

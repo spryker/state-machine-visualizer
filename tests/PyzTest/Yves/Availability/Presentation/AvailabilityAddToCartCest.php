@@ -25,21 +25,11 @@ use PyzTest\Yves\Product\PageObject\ProductDetailPage;
  */
 class AvailabilityAddToCartCest
 {
-    /**
-     * @param \PyzTest\Yves\Availability\AvailabilityPresentationTester $i
-     *
-     * @return void
-     */
     public function _before(AvailabilityPresentationTester $i): void
     {
         $i->amYves();
     }
 
-    /**
-     * @param \PyzTest\Yves\Availability\AvailabilityPresentationTester $i
-     *
-     * @return void
-     */
     public function testAddToCartWhenBiggerQuantityIsUsed(AvailabilityPresentationTester $i): void
     {
         if ($i->isCartItemsViaAjaxLoadEnabled()) {

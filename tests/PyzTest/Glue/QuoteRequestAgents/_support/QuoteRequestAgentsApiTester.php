@@ -54,19 +54,11 @@ class QuoteRequestAgentsApiTester extends ApiEndToEndTester
      */
     protected const TEST_CUSTOMER_PASSWORD = 'change123';
 
-    /**
-     * @return \Generated\Shared\Transfer\StoreTransfer
-     */
     public function getCurrentStore(): StoreTransfer
     {
         return $this->getLocator()->store()->facade()->getCurrentStore();
     }
 
-    /**
-     * @param string $customerName
-     *
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function createCustomer(string $customerName): CustomerTransfer
     {
         $customerTransfer = $this->haveCustomer([
@@ -78,9 +70,6 @@ class QuoteRequestAgentsApiTester extends ApiEndToEndTester
         return $this->confirmCustomer($customerTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UserTransfer
-     */
     public function createAgentUser(): UserTransfer
     {
         return $this->haveRegisteredAgent([
@@ -88,11 +77,6 @@ class QuoteRequestAgentsApiTester extends ApiEndToEndTester
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function createProductWithPriceAndStock(StoreTransfer $storeTransfer): ProductConcreteTransfer
     {
         $productConcreteTransfer = $this->haveFullProduct();
@@ -116,12 +100,6 @@ class QuoteRequestAgentsApiTester extends ApiEndToEndTester
         return $productConcreteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param array $seed
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function createCompanyUserTransfer(CustomerTransfer $customerTransfer, array $seed = []): CompanyUserTransfer
     {
         $this->setDependency(CompanyDependencyProvider::COMPANY_POST_SAVE_PLUGINS, []);
@@ -141,22 +119,12 @@ class QuoteRequestAgentsApiTester extends ApiEndToEndTester
             ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return void
-     */
     public function authorizeCustomerToGlue(CustomerTransfer $customerTransfer): void
     {
         $oauthResponseTransfer = $this->haveAuthorizationToGlue($customerTransfer);
         $this->amBearerAuthenticated($oauthResponseTransfer->getAccessToken());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return void
-     */
     public function authorizeAgentToGlue(UserTransfer $userTransfer): void
     {
         $this->sendPOST('agent-access-tokens', [

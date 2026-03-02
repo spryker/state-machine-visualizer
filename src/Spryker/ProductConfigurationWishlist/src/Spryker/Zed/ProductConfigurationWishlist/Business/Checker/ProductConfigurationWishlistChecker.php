@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\WishlistTransfer;
 
 class ProductConfigurationWishlistChecker implements ProductConfigurationWishlistCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\WishlistTransfer $wishlistTransfer
-     *
-     * @return bool
-     */
     public function hasConfigurableProductItems(WishlistTransfer $wishlistTransfer): bool
     {
         foreach ($wishlistTransfer->getWishlistItems() as $wishlistItemTransfer) {

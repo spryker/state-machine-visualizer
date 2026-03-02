@@ -19,9 +19,6 @@ use Spryker\Glue\RelatedProductsRestApi\Processor\RestResponseBuilder\RelatedPro
 
 class RelatedProductsRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\RelatedProductsRestApi\Processor\RelatedProduct\RelatedProductReaderInterface
-     */
     public function createRelatedProductReader(): RelatedProductReaderInterface
     {
         return new RelatedProductReader(
@@ -32,9 +29,6 @@ class RelatedProductsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\RelatedProductsRestApi\Processor\RestResponseBuilder\RelatedProductRestResponseBuilderInterface
-     */
     public function createRelatedProductRestResponseBuilder(): RelatedProductRestResponseBuilderInterface
     {
         return new RelatedProductRestResponseBuilder(
@@ -43,33 +37,21 @@ class RelatedProductsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\RelatedProductsRestApi\Dependency\Client\RelatedProductsRestApiToProductRelationStorageClientInterface
-     */
     public function getProductRelationStorageClient(): RelatedProductsRestApiToProductRelationStorageClientInterface
     {
         return $this->getProvidedDependency(RelatedProductsRestApiDependencyProvider::CLIENT_PRODUCT_RELATION_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Glue\RelatedProductsRestApi\Dependency\Client\RelatedProductsRestApiToProductStorageClientInterface
-     */
     public function getProductStorageClient(): RelatedProductsRestApiToProductStorageClientInterface
     {
         return $this->getProvidedDependency(RelatedProductsRestApiDependencyProvider::CLIENT_PRODUCT_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Glue\RelatedProductsRestApi\Dependency\RestApiResource\RelatedProductsRestApiToProductsRestApiResourceInterface
-     */
     public function getProductsRestApiResource(): RelatedProductsRestApiToProductsRestApiResourceInterface
     {
         return $this->getProvidedDependency(RelatedProductsRestApiDependencyProvider::RESOURCE_PRODUCTS_REST_API);
     }
 
-    /**
-     * @return \Spryker\Glue\RelatedProductsRestApi\Dependency\Client\RelatedProductsRestApiToStoreClientInterface
-     */
     public function getStoreClient(): RelatedProductsRestApiToStoreClientInterface
     {
         return $this->getProvidedDependency(RelatedProductsRestApiDependencyProvider::CLIENT_STORE);

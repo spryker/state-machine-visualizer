@@ -28,20 +28,10 @@ interface MerchantRelationshipSalesOrderThresholdRepositoryInterface
         array $merchantRelationshipIds
     ): array;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer|null
-     */
     public function findMerchantRelationshipSalesOrderThreshold(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
     ): ?MerchantRelationshipSalesOrderThresholdTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCriteriaTransfer $merchantRelationshipSalesOrderThresholdCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionTransfer
-     */
     public function getMerchantRelationshipSalesOrderThresholdCollection(
         MerchantRelationshipSalesOrderThresholdCriteriaTransfer $merchantRelationshipSalesOrderThresholdCriteriaTransfer
     ): MerchantRelationshipSalesOrderThresholdCollectionTransfer;

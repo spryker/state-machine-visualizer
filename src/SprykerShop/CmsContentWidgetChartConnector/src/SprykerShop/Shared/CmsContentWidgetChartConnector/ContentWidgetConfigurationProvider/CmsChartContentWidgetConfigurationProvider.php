@@ -16,9 +16,6 @@ class CmsChartContentWidgetConfigurationProvider implements CmsContentWidgetConf
      */
     public const FUNCTION_NAME = 'chart';
 
-    /**
-     * @return string
-     */
     public function getFunctionName(): string
     {
         return static::FUNCTION_NAME;
@@ -34,9 +31,6 @@ class CmsChartContentWidgetConfigurationProvider implements CmsContentWidgetConf
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getUsageInformation(): string
     {
         return "{{ chart('plugin-name', 'data-identifier') }}, to use different template {{ chart('plugin-name', 'data-identifier', 'default') }}";

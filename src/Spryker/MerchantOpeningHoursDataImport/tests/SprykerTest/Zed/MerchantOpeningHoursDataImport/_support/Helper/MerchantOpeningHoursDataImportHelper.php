@@ -13,9 +13,6 @@ use Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursWeekdaySched
 
 class MerchantOpeningHoursDataImportHelper extends Module
 {
-    /**
-     * @return void
-     */
     public function assertMerchantOpeningHoursDateScheduleDatabaseTablesContainsData(): void
     {
         $merchantOpeningHoursDateScheduleQuery = $this->getMerchantOpeningHoursDateSchedulePropelQuery();
@@ -26,9 +23,6 @@ class MerchantOpeningHoursDataImportHelper extends Module
         );
     }
 
-    /**
-     * @return void
-     */
     public function assertMerchantOpeningHoursWeekdayScheduleDatabaseTablesContainsData(): void
     {
         $merchantOpeningHoursWeekdayScheduleQuery = $this->getMerchantOpeningHoursWeekdaySchedulePropelQuery();
@@ -39,17 +33,11 @@ class MerchantOpeningHoursDataImportHelper extends Module
         );
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursDateScheduleQuery
-     */
     public function getMerchantOpeningHoursDateSchedulePropelQuery(): SpyMerchantOpeningHoursDateScheduleQuery
     {
         return SpyMerchantOpeningHoursDateScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursWeekdayScheduleQuery
-     */
     public function getMerchantOpeningHoursWeekdaySchedulePropelQuery(): SpyMerchantOpeningHoursWeekdayScheduleQuery
     {
         return SpyMerchantOpeningHoursWeekdayScheduleQuery::create();

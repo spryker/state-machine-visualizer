@@ -45,13 +45,6 @@ class PushNotificationCreator implements PushNotificationCreatorInterface
      */
     protected PickingListPushNotificationToPushNotificationFacadeInterface $pushNotificationFacade;
 
-    /**
-     * @param \Spryker\Zed\PickingListPushNotification\Business\Filter\PickingListFilterInterface $pickingListFilter
-     * @param \Spryker\Zed\PickingListPushNotification\Business\Grouper\PickingListGrouperInterface $pickingListGrouper
-     * @param \Spryker\Zed\PickingListPushNotification\PickingListPushNotificationConfig $pickingListPushNotificationConfig
-     * @param \Spryker\Zed\PickingListPushNotification\Business\Generator\PushNotificationPayloadGeneratorInterface $pushNotificationPayloadGenerator
-     * @param \Spryker\Zed\PickingListPushNotification\Dependency\Facade\PickingListPushNotificationToPushNotificationFacadeInterface $pushNotificationFacade
-     */
     public function __construct(
         PickingListFilterInterface $pickingListFilter,
         PickingListGrouperInterface $pickingListGrouper,
@@ -66,11 +59,6 @@ class PushNotificationCreator implements PushNotificationCreatorInterface
         $this->pushNotificationFacade = $pushNotificationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationCollectionRequestTransfer $pushNotificationCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCollectionResponseTransfer
-     */
     public function createPushNotificationCollection(
         PushNotificationCollectionRequestTransfer $pushNotificationCollectionRequestTransfer
     ): PickingListCollectionResponseTransfer {
@@ -119,9 +107,6 @@ class PushNotificationCreator implements PushNotificationCreatorInterface
             );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\PushNotificationProviderTransfer
-     */
     protected function createPushNotificationProviderTransfer(): PushNotificationProviderTransfer
     {
         return (new PushNotificationProviderTransfer())

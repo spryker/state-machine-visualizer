@@ -20,11 +20,6 @@ class MerchantRelationRequestCancelController extends MerchantRelationRequestAbs
      */
     protected const GLOSSARY_KEY_MERCHANT_RELATION_REQUEST_SUCCESS_CANCELED = 'merchant_relation_request_page.merchant_relation_request.success.canceled';
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function cancelAction(string $uuid): RedirectResponse
     {
         $merchantRelationRequestResponseTransfer = $this->getFactory()

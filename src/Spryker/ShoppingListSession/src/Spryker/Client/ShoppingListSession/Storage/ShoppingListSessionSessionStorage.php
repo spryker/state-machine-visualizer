@@ -22,36 +22,22 @@ class ShoppingListSessionSessionStorage implements ShoppingListSessionStorageInt
      */
     protected $sessionClient;
 
-    /**
-     * @param \Spryker\Client\ShoppingListSession\Dependency\Client\ShoppingListSessionToSessionClientInterface $sessionClient
-     */
     public function __construct(
         ShoppingListSessionToSessionClientInterface $sessionClient
     ) {
         $this->sessionClient = $sessionClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListSessionTransfer $shoppingListSessionTransfer
-     *
-     * @return void
-     */
     public function setShoppingListCollection(ShoppingListSessionTransfer $shoppingListSessionTransfer): void
     {
         $this->sessionClient->set(static::SESSION_KEY_SHOPPING_LIST_COLLECTION, $shoppingListSessionTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShoppingListSessionTransfer|null
-     */
     public function findShoppingListCollection(): ?ShoppingListSessionTransfer
     {
         return $this->sessionClient->get(static::SESSION_KEY_SHOPPING_LIST_COLLECTION);
     }
 
-    /**
-     * @return void
-     */
     public function removeShoppingListCollection(): void
     {
         $this->sessionClient->remove(static::SESSION_KEY_SHOPPING_LIST_COLLECTION);

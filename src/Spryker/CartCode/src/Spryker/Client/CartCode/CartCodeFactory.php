@@ -76,25 +76,16 @@ class CartCodeFactory extends AbstractFactory
         return new QuoteOperationChecker($this->getQuoteClient());
     }
 
-    /**
-     * @return \Spryker\Client\CartCode\Zed\CartCodeZedStubInterface
-     */
     public function createCartCodeZedStub(): CartCodeZedStubInterface
     {
         return new CartCodeZedStub($this->getZedRequestClient());
     }
 
-    /**
-     * @return \Spryker\Client\CartCode\Dependency\Client\CartCodeToCalculationClientInterface
-     */
     public function getCalculationClient(): CartCodeToCalculationClientInterface
     {
         return $this->getProvidedDependency(CartCodeDependencyProvider::CLIENT_CALCULATION);
     }
 
-    /**
-     * @return \Spryker\Client\CartCode\Dependency\Client\CartCodeToQuoteClientInterface
-     */
     public function getQuoteClient(): CartCodeToQuoteClientInterface
     {
         return $this->getProvidedDependency(CartCodeDependencyProvider::CLIENT_QUOTE);
@@ -108,9 +99,6 @@ class CartCodeFactory extends AbstractFactory
         return $this->getProvidedDependency(CartCodeDependencyProvider::PLUGIN_CART_CODE_COLLECTION);
     }
 
-    /**
-     * @return \Spryker\Client\CartCode\Dependency\Client\CartCodeToZedRequestClientInterface
-     */
     public function getZedRequestClient(): CartCodeToZedRequestClientInterface
     {
         return $this->getProvidedDependency(CartCodeDependencyProvider::CLIENT_ZED_REQUEST);

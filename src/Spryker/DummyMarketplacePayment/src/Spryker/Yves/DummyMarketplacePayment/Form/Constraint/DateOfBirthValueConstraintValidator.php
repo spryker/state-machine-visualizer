@@ -42,12 +42,6 @@ class DateOfBirthValueConstraintValidator extends ConstraintValidator
         $this->context->buildViolation($constraint->getMessage())->addViolation();
     }
 
-    /**
-     * @param string $dateOfBirth
-     * @param string $minimalDate
-     *
-     * @return bool
-     */
     protected function isValidValue(string $dateOfBirth, string $minimalDate): bool
     {
         return strtotime($dateOfBirth) < strtotime($minimalDate);

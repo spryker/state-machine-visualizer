@@ -26,9 +26,6 @@ class UtilGlobServiceTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGlobFindsDirectories(): void
     {
         $rootDirectory = $this->tester->getVirtualDirectory(['foo' => ['bar' => ['baz' => []]]]);
@@ -40,9 +37,6 @@ class UtilGlobServiceTest extends Unit
         $this->assertCount(1, $globbedDirectories);
     }
 
-    /**
-     * @return void
-     */
     public function testGlobFindsDirectoriesWithTrailingSlash(): void
     {
         $rootDirectory = $this->tester->getVirtualDirectory(['foo' => ['bar' => ['baz' => []]]]);
@@ -55,9 +49,6 @@ class UtilGlobServiceTest extends Unit
         $this->assertCount(1, $globbedDirectories);
     }
 
-    /**
-     * @return void
-     */
     public function testGlobReturnsEmptyArrayIfPatternWasNotMatched(): void
     {
         $utilGlobService = new UtilGlobService();

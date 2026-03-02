@@ -61,17 +61,11 @@ class CodeBucketConfig extends AbstractCodeBucketConfig
         return defined('APPLICATION_REGION') ? APPLICATION_REGION : reset($codeBuckets);
     }
 
-    /**
-     * @return bool
-     */
     protected function isAcpDevOn(): bool
     {
          return APPLICATION_ENV === 'docker.acp.dev';
     }
 
-    /**
-     * @return string
-     */
     protected function getPathInfo(): string
     {
         $requestFromGlobals = Request::createFromGlobals();

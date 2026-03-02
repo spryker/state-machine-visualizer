@@ -22,9 +22,6 @@ use Spryker\Zed\ProductBundleProductListConnector\ProductBundleProductListConnec
  */
 class ProductBundleProductListConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductBundleProductListConnector\Business\ProductList\ProductListExpanderInterface
-     */
     public function createProductListExpander(): ProductListExpanderInterface
     {
         return new ProductListExpander([
@@ -33,9 +30,6 @@ class ProductBundleProductListConnectorBusinessFactory extends AbstractBusinessF
         ]);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundleProductListConnector\Business\ProductList\Type\ProductListTypeExpanderInterface
-     */
     public function createBlacklistProductListTypeExpander(): ProductListTypeExpanderInterface
     {
         return new BlacklistProductListTypeExpander(
@@ -44,9 +38,6 @@ class ProductBundleProductListConnectorBusinessFactory extends AbstractBusinessF
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundleProductListConnector\Business\ProductList\Type\ProductListTypeExpanderInterface
-     */
     public function createWhitelistProductListTypeExpander(): ProductListTypeExpanderInterface
     {
         return new WhitelistProductListTypeExpander(
@@ -55,17 +46,11 @@ class ProductBundleProductListConnectorBusinessFactory extends AbstractBusinessF
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundleProductListConnector\Dependency\Facade\ProductBundleProductListConnectorToProductFacadeInterface
-     */
     public function getFacadeProduct(): ProductBundleProductListConnectorToProductFacadeInterface
     {
         return $this->getProvidedDependency(ProductBundleProductListConnectorDependencyProvider::FACADE_PRODUCT);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundleProductListConnector\Dependency\Facade\ProductBundleProductListConnectorToProductBundleFacadeInterface
-     */
     public function getFacadeProductBundle(): ProductBundleProductListConnectorToProductBundleFacadeInterface
     {
         return $this->getProvidedDependency(ProductBundleProductListConnectorDependencyProvider::FACADE_PRODUCT_BUNDLE);

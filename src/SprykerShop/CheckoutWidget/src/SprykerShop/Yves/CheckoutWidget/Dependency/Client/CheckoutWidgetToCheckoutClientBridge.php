@@ -25,11 +25,6 @@ class CheckoutWidgetToCheckoutClientBridge implements CheckoutWidgetToCheckoutCl
         $this->checkoutClient = $checkoutClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteValidationResponseTransfer
-     */
     public function isQuoteApplicableForCheckout(QuoteTransfer $quoteTransfer): QuoteValidationResponseTransfer
     {
         return $this->checkoutClient->isQuoteApplicableForCheckout($quoteTransfer);

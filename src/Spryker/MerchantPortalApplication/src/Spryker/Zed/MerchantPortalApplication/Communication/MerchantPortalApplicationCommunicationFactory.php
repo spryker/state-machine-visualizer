@@ -19,17 +19,11 @@ use Spryker\Zed\MerchantPortalApplication\MerchantPortalApplicationDependencyPro
  */
 class MerchantPortalApplicationCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Shared\MerchantPortalApplication\MerchantPortalApplicationInterface
-     */
     public function createMerchantPortalApplication(): MerchantPortalApplicationInterface
     {
         return new MerchantPortalApplication($this->createServiceContainer(), $this->getMerchantPortalApplicationPlugins());
     }
 
-    /**
-     * @return \Spryker\Service\Container\ContainerInterface
-     */
     public function createServiceContainer(): ContainerInterface
     {
         return new ContainerProxy(['logger' => null, 'debug' => $this->getConfig()->isDebugModeEnabled(), 'charset' => 'UTF-8']);

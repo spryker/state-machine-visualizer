@@ -32,11 +32,6 @@ class ShoppingListRestApiCest
      */
     protected ShoppingListsRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\ShoppingLists\ShoppingListsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(ShoppingListsApiTester $I): void
     {
         /** @var \PyzTest\Glue\ShoppingLists\RestApi\ShoppingListsRestApiFixtures $fixtures */

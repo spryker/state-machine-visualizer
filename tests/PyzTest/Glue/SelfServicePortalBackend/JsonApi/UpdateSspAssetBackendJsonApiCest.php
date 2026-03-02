@@ -31,11 +31,6 @@ class UpdateSspAssetBackendJsonApiCest
      */
     protected SspAssetsBackendJsonApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\SelfServicePortalBackend\SelfServicePortalBackendApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(SelfServicePortalBackendApiTester $I): void
     {
         /** @var \PyzTest\Glue\SelfServicePortalBackend\JsonApi\Fixtures\SspAssetsBackendJsonApiFixtures $fixtures */
@@ -78,11 +73,6 @@ class UpdateSspAssetBackendJsonApiCest
         $I->assertEquals('NOTE_PATCHED', $I->getJsonApiDataFromResponseByJsonPath('$.data.attributes.note'));
     }
 
-    /**
-     * @param \PyzTest\Glue\SelfServicePortalBackend\SelfServicePortalBackendApiTester $I
-     *
-     * @return void
-     */
     public function requestUpdateSspAssetWithInvalidToken(SelfServicePortalBackendApiTester $I): void
     {
         // Arrange

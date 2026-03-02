@@ -129,11 +129,6 @@ class ProductRelationPresentationTester extends Actor
         return $this;
     }
 
-    /**
-     * @param string $key
-     *
-     * @return void
-     */
     public function cleanUpProductRelation(string $key): void
     {
         $this->amOnPage(ProductRelationListPage::URL);

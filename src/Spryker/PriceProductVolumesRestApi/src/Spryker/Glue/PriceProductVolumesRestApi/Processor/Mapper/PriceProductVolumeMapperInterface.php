@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\RestProductPriceAttributesTransfer;
 
 interface PriceProductVolumeMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CurrentProductPriceTransfer $currentProductPriceTransfer
-     * @param \Generated\Shared\Transfer\RestProductPriceAttributesTransfer $restProductPriceAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestProductPriceAttributesTransfer
-     */
     public function mapPriceProductVolumeDataToRestProductPricesAttributes(
         CurrentProductPriceTransfer $currentProductPriceTransfer,
         RestProductPriceAttributesTransfer $restProductPriceAttributesTransfer

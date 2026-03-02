@@ -18,11 +18,6 @@ use SprykerShop\Yves\ProductWidget\Dependency\Plugin\ProductReviewWidget\Product
  */
 class ProductReviewWidgetPlugin extends AbstractWidgetPlugin implements ProductReviewWidgetPluginInterface
 {
-    /**
-     * @param float $rating
-     *
-     * @return void
-     */
     public function initialize(float $rating): void
     {
         $widget = new ProductReviewDisplayWidget($rating);
@@ -30,17 +25,11 @@ class ProductReviewWidgetPlugin extends AbstractWidgetPlugin implements ProductR
         $this->parameters = $widget->getParameters();
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return static::NAME;
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return ProductReviewDisplayWidget::getTemplate();

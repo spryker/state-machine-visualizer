@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductAbstract\Writer\Sql;
 
 class ProductAbstractSql implements ProductAbstractSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createAbstractProductSQL(): string
     {
         return "WITH records AS (
@@ -79,9 +76,6 @@ class ProductAbstractSql implements ProductAbstractSqlInterface
 SELECT updated.id_product_abstract,sku FROM updated UNION ALL SELECT inserted.id_product_abstract,sku FROM inserted;";
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractProductLocalizedAttributesSQL(): string
     {
         return "WITH records AS (
@@ -152,9 +146,6 @@ SELECT updated.id_product_abstract,sku FROM updated UNION ALL SELECT inserted.id
 SELECT 1;";
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractProductCategoriesSQL(): string
     {
         return "WITH records AS (
@@ -201,9 +192,6 @@ SELECT 1;";
 SELECT updated.id_product_abstract FROM updated UNION ALL SELECT inserted.id_product_abstract FROM inserted";
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractProductUrlsSQL(): string
     {
         return "WITH records AS (

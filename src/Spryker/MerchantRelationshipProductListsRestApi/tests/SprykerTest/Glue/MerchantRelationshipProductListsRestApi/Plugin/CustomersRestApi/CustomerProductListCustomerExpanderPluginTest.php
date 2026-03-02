@@ -28,9 +28,6 @@ use Spryker\Glue\MerchantRelationshipProductListsRestApi\Plugin\CustomersRestApi
  */
 class CustomerProductListCustomerExpanderPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testExpandShouldReturnCustomerWithProductListCollection(): void
     {
         // Arrange
@@ -47,9 +44,6 @@ class CustomerProductListCustomerExpanderPluginTest extends Unit
         $this->assertSame($restUserTransfer->getCustomerProductListCollection(), $customerTransfer->getCustomerProductListCollection());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShouldReturnCustomerWithoutProductListCollectionWhileRestUserUndefined(): void
     {
         // Arrange
@@ -63,9 +57,6 @@ class CustomerProductListCustomerExpanderPluginTest extends Unit
         $this->assertEmpty($customerTransfer->getCustomerProductListCollection());
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestUserTransfer
-     */
     protected function createRestUser(): RestUserTransfer
     {
         $restUserTransfer = (new RestUserBuilder())->build();

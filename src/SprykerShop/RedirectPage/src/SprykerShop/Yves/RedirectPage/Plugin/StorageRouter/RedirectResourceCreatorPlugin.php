@@ -16,33 +16,21 @@ use SprykerShop\Yves\StorageRouterExtension\Dependency\Plugin\ResourceCreatorPlu
  */
 class RedirectResourceCreatorPlugin extends AbstractPlugin implements ResourceCreatorPluginInterface
 {
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return UrlStorageConstants::REDIRECT_RESOURCE_NAME;
     }
 
-    /**
-     * @return string
-     */
     public function getModuleName(): string
     {
         return 'RedirectPage';
     }
 
-    /**
-     * @return string
-     */
     public function getControllerName(): string
     {
         return 'Redirect';
     }
 
-    /**
-     * @return string
-     */
     public function getActionName(): string
     {
         return 'redirect';

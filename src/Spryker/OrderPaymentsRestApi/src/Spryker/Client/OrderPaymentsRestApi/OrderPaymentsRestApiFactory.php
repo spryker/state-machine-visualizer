@@ -14,17 +14,11 @@ use Spryker\Client\OrderPaymentsRestApi\Zed\OrderPaymentsRestApiZedStubInterface
 
 class OrderPaymentsRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\OrderPaymentsRestApi\Zed\OrderPaymentsRestApiZedStubInterface
-     */
     public function createOrderPaymentsRestApiZedStub(): OrderPaymentsRestApiZedStubInterface
     {
         return new OrderPaymentsRestApiZedStub($this->getZedRequestClient());
     }
 
-    /**
-     * @return \Spryker\Client\OrderPaymentsRestApi\Dependency\Client\OrderPaymentsRestApiToZedRequestClientInterface
-     */
     public function getZedRequestClient(): OrderPaymentsRestApiToZedRequestClientInterface
     {
         return $this->getProvidedDependency(OrderPaymentsRestApiDependencyProvider::CLIENT_ZED_REQUEST);

@@ -18,9 +18,6 @@ class ProductSetUrlCreator implements ProductSetUrlCreatorInterface
      */
     protected $urlFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Dependency\Facade\ProductSetToUrlInterface $urlFacade
-     */
     public function __construct(ProductSetToUrlInterface $urlFacade)
     {
         $this->urlFacade = $urlFacade;

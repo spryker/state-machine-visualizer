@@ -39,9 +39,6 @@ class DummyMarketplacePaymentFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFilterPaymentMethodsReturnsMarketplacePaymentWithCorrectData(): void
     {
         // Arrange
@@ -64,9 +61,6 @@ class DummyMarketplacePaymentFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testFilterPaymentMethodsFiltersMarketplacePaymentOutWithIncorrectData(): void
     {
         // Arrange

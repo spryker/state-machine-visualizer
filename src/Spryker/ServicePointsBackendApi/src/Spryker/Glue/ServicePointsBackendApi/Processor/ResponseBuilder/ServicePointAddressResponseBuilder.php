@@ -22,9 +22,6 @@ class ServicePointAddressResponseBuilder implements ServicePointAddressResponseB
      */
     protected ServicePointAddressMapperInterface $servicePointAddressMapper;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointAddressMapperInterface $servicePointAddressMapper
-     */
     public function __construct(ServicePointAddressMapperInterface $servicePointAddressMapper)
     {
         $this->servicePointAddressMapper = $servicePointAddressMapper;
@@ -49,11 +46,6 @@ class ServicePointAddressResponseBuilder implements ServicePointAddressResponseB
         return $glueResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressTransfer $servicePointAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function createServicePointAddressResourceTransfer(
         ServicePointAddressTransfer $servicePointAddressTransfer
     ): GlueResourceTransfer {

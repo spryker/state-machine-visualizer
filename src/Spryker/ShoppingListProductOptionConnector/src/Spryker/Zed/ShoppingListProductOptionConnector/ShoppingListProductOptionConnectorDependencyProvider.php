@@ -21,11 +21,6 @@ class ShoppingListProductOptionConnectorDependencyProvider extends AbstractBundl
      */
     public const FACADE_PRODUCT_OPTION = 'FACADE_PRODUCT_OPTION';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -34,11 +29,6 @@ class ShoppingListProductOptionConnectorDependencyProvider extends AbstractBundl
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductOptionFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT_OPTION, function (Container $container) {

@@ -36,9 +36,6 @@ class UtilEncryptionServiceTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGenerateOpenSslEncryptInitVectorSuccessfull(): void
     {
         //Act
@@ -48,9 +45,6 @@ class UtilEncryptionServiceTest extends Unit
         $this->assertNotEmpty($initVector);
     }
 
-    /**
-     * @return void
-     */
     public function testOpenSslEncryptEncryptsStringCorrectly(): void
     {
         //Arrange
@@ -68,9 +62,6 @@ class UtilEncryptionServiceTest extends Unit
         $this->assertNotEquals($encryptedString, static::OPEN_SSL_ENCRYPTION_PLAIN_TEXT);
     }
 
-    /**
-     * @return void
-     */
     public function testOpenSslDecryptDecryptsStringCorrectly(): void
     {
         //Arrange
@@ -89,9 +80,6 @@ class UtilEncryptionServiceTest extends Unit
         $this->assertSame(static::OPEN_SSL_ENCRYPTION_PLAIN_TEXT, $decryptedString);
     }
 
-    /**
-     * @return \Spryker\Service\UtilEncryption\UtilEncryptionServiceInterface
-     */
     protected function getUtilEncryptionService(): UtilEncryptionServiceInterface
     {
         return $this->tester->getLocator()->utilEncryption()->service();

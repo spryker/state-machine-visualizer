@@ -27,11 +27,6 @@ class ProductOfferReferenceToIdProductOfferDataImportStep implements DataImportS
      */
     protected static array $productOfferIdsIndexedByProductOfferReference = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         /** @var string $productOfferReference */
@@ -69,9 +64,6 @@ class ProductOfferReferenceToIdProductOfferDataImportStep implements DataImportS
         return $idProductOffer;
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     protected function getProductOfferQuery(): SpyProductOfferQuery
     {
         return SpyProductOfferQuery::create();

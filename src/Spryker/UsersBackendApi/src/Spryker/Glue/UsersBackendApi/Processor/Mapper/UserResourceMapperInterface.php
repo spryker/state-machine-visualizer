@@ -14,12 +14,6 @@ use Generated\Shared\Transfer\UsersRestAttributesTransfer;
 
 interface UserResourceMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\UserCollectionTransfer $userCollectionTransfer
-     * @param \Generated\Shared\Transfer\UserResourceCollectionTransfer $userResourceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserResourceCollectionTransfer
-     */
     public function mapUserCollectionToUsersResourceCollection(
         UserCollectionTransfer $userCollectionTransfer,
         UserResourceCollectionTransfer $userResourceCollectionTransfer

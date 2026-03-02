@@ -24,10 +24,6 @@ class ProductReviewCollector extends AbstractConfigurableSearchPropelCollector
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Service\UtilDataReader\UtilDataReaderServiceInterface $utilDataReaderService
-     * @param \Spryker\Zed\ProductReviewCollector\Dependency\Facade\ProductReviewCollectorToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         UtilDataReaderServiceInterface $utilDataReaderService,
         ProductReviewCollectorToStoreFacadeInterface $storeFacade

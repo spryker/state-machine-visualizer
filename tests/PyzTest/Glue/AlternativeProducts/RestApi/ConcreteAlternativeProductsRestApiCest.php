@@ -31,11 +31,6 @@ class ConcreteAlternativeProductsRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\AlternativeProducts\AlternativeProductsRestApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(AlternativeProductsRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\AlternativeProducts\RestApi\ConcreteAlternativeProductsRestApiFixtures $fixtures */

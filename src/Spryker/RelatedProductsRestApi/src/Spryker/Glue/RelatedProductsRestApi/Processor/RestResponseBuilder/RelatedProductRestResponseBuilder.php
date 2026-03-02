@@ -27,10 +27,6 @@ class RelatedProductRestResponseBuilder implements RelatedProductRestResponseBui
      */
     protected $restResourceBuilder;
 
-    /**
-     * @param \Spryker\Glue\RelatedProductsRestApi\Dependency\RestApiResource\RelatedProductsRestApiToProductsRestApiResourceInterface $productsRestApiResource
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceBuilderInterface $restResourceBuilder
-     */
     public function __construct(
         RelatedProductsRestApiToProductsRestApiResourceInterface $productsRestApiResource,
         RestResourceBuilderInterface $restResourceBuilder
@@ -60,9 +56,6 @@ class RelatedProductRestResponseBuilder implements RelatedProductRestResponseBui
         return $restResponse;
     }
 
-    /**
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function createProductAbstractSkuMissingError(): RestResponseInterface
     {
         $restErrorTransfer = (new RestErrorMessageTransfer())
@@ -73,9 +66,6 @@ class RelatedProductRestResponseBuilder implements RelatedProductRestResponseBui
         return $this->restResourceBuilder->createRestResponse()->addError($restErrorTransfer);
     }
 
-    /**
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function createProductAbstractNotFoundError(): RestResponseInterface
     {
         $restErrorTransfer = (new RestErrorMessageTransfer())

@@ -55,9 +55,6 @@ class SspVolumeCompanyFilesTest extends Unit
      */
     protected const BATCH_SIZE_COMPANY = 900;
 
-    /**
-     * @return void
-     */
     public function testAttachFilesToBusinessUnits(): void
     {
         $fileIds = [];

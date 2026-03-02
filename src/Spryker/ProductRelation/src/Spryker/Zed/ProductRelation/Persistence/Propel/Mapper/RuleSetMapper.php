@@ -17,20 +17,11 @@ class RuleSetMapper
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Dependency\Service\ProductRelationToUtilEncodingInterface $utilEncodingService
-     */
     public function __construct(ProductRelationToUtilEncodingInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param string $querySetData
-     * @param \Generated\Shared\Transfer\PropelQueryBuilderRuleSetTransfer $propelQueryBuilderRuleSetTransfer
-     *
-     * @return \Generated\Shared\Transfer\PropelQueryBuilderRuleSetTransfer
-     */
     public function mapQuerySetDataToPropelQueryBuilderRuleSetTransfer(
         string $querySetData,
         PropelQueryBuilderRuleSetTransfer $propelQueryBuilderRuleSetTransfer

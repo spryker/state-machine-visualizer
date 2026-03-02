@@ -38,33 +38,21 @@ class ProductOfferBusinessTester extends Actor
 {
     use _generated\ProductOfferBusinessTesterActions;
 
-    /**
-     * @return void
-     */
     public function truncateProductOffers(): void
     {
         $this->truncateTableRelations($this->getProductOfferPropelQuery());
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     public function getProductOfferPropelQuery(): SpyProductOfferQuery
     {
         return SpyProductOfferQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Persistence\ProductOfferRepositoryInterface
-     */
     public function getProductOfferRepository(): ProductOfferRepositoryInterface
     {
         return new ProductOfferRepository();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Business\ProductOfferFacadeInterface
-     */
     public function createProductOfferFacadeWithMockedStoreFacade(): ProductOfferFacadeInterface
     {
         $storeFacadeMock = Stub::makeEmpty(ProductOfferToStoreFacadeInterface::class);

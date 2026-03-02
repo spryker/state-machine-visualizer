@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ItemTransfer;
 
 interface ItemRemunerationAmountSetterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return void
-     */
     public function setOrderItemRemunerationAmount(ItemTransfer $itemTransfer): void;
 }

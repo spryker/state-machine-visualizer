@@ -40,11 +40,6 @@ class QuoteMapperStrategyResolver implements QuoteMapperStrategyResolverInterfac
         $this->strategyContainer = $strategyContainer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Mapper\QuoteMapperInterface
-     */
     public function resolve(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): QuoteMapperInterface
     {
         if ($restCheckoutRequestAttributesTransfer->getShipment() !== null) {

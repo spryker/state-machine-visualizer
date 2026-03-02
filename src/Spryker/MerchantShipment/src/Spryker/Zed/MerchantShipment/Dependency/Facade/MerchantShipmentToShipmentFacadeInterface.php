@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ShipmentMethodTransfer;
 
 interface MerchantShipmentToShipmentFacadeInterface
 {
-    /**
-     * @param string $shipmentMethodName
-     *
-     * @return \Generated\Shared\Transfer\ShipmentMethodTransfer|null
-     */
     public function findShipmentMethodByName(string $shipmentMethodName): ?ShipmentMethodTransfer;
 }

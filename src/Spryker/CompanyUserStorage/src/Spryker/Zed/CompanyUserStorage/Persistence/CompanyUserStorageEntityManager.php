@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class CompanyUserStorageEntityManager extends AbstractEntityManager implements CompanyUserStorageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserStorageTransfer $companyUserStorageTransfer
-     *
-     * @return void
-     */
     public function saveCompanyUserStorage(CompanyUserStorageTransfer $companyUserStorageTransfer): void
     {
         $companyUserStorageEntity = $this->getFactory()
@@ -34,11 +29,6 @@ class CompanyUserStorageEntityManager extends AbstractEntityManager implements C
         $companyUserStorageEntity->save();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserStorageTransfer $companyUserStorageTransfer
-     *
-     * @return void
-     */
     public function deleteCompanyUserStorage(CompanyUserStorageTransfer $companyUserStorageTransfer): void
     {
         $companyUserStorageEntity = $this->getFactory()

@@ -29,11 +29,6 @@ class TaxIdValidator implements TaxIdValidatorInterface
      */
     protected const GLOSSARY_SUFFIX_VERTEX = 'tax_app.vertex';
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceBuilderInterface $restResourceBuilder
-     * @param \Spryker\Glue\TaxAppRestApi\Dependency\TaxAppRestApiToTaxAppClientInterface $taxAppClient
-     * @param \Spryker\Glue\TaxAppRestApi\Dependency\TaxAppRestApiToGlossaryStorageClientInterface $glossaryStorageClient
-     */
     public function __construct(
         protected RestResourceBuilderInterface $restResourceBuilder,
         protected TaxAppRestApiToTaxAppClientInterface $taxAppClient,
@@ -41,12 +36,6 @@ class TaxIdValidator implements TaxIdValidatorInterface
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestTaxAppValidationAttributesTransfer $restTaxAppValidationAttributesTransfer
-     * @param string $locale
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function validate(RestTaxAppValidationAttributesTransfer $restTaxAppValidationAttributesTransfer, string $locale): RestResponseInterface
     {
         if (!$restTaxAppValidationAttributesTransfer->getTaxId() || !$restTaxAppValidationAttributesTransfer->getCountryCode()) {
@@ -80,13 +69,6 @@ class TaxIdValidator implements TaxIdValidatorInterface
         return $this->restResourceBuilder->createRestResponse()->setStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
-    /**
-     * @param string $defaultMessage
-     * @param string $locale
-     * @param string|null $messageKey
-     *
-     * @return string|null
-     */
     protected function getGlossaryMessage(string $defaultMessage, string $locale, ?string $messageKey): ?string
     {
         if (!$messageKey) {

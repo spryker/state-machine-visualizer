@@ -13,27 +13,11 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 interface EditCompanyOrdersPermissionCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderRequestTransfer $cartReorderRequestTransfer
-     *
-     * @return bool
-     */
     public function isEditCompanyOrderCartReorderAllowed(
         CartReorderRequestTransfer $cartReorderRequestTransfer
     ): bool;
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return bool
-     */
     public function isEditCompanyOrderAllowed(CompanyUserTransfer $companyUserTransfer): bool;
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer|null $orderTransfer
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return bool
-     */
     public function isOrderBelongsToCompany(?OrderTransfer $orderTransfer, CompanyUserTransfer $companyUserTransfer): bool;
 }

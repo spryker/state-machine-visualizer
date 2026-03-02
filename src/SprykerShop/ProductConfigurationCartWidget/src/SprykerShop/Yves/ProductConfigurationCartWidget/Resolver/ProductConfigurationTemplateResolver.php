@@ -25,11 +25,6 @@ class ProductConfigurationTemplateResolver implements ProductConfigurationTempla
         $this->cartProductConfigurationRenderStrategyPlugins = $cartProductConfigurationRenderStrategyPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationTemplateTransfer
-     */
     public function resolveProductConfigurationTemplate(
         ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer
     ): ProductConfigurationTemplateTransfer {

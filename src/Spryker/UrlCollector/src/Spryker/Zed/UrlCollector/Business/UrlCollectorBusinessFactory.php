@@ -53,9 +53,6 @@ class UrlCollectorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(UrlCollectorDependencyProvider::SERVICE_DATA_READER);
     }
 
-    /**
-     * @return \Spryker\Zed\UrlCollector\Dependency\Facade\UrlCollectorToStoreFacadeInterface
-     */
     public function getStoreFacade(): UrlCollectorToStoreFacadeInterface
     {
         return $this->getProvidedDependency(UrlCollectorDependencyProvider::FACADE_STORE);
@@ -85,9 +82,6 @@ class UrlCollectorBusinessFactory extends AbstractBusinessFactory
         return new UrlCollectorQuery();
     }
 
-    /**
-     * @return \Spryker\Zed\UrlCollector\Business\Collector\UrlCollectorRunnerInterface
-     */
     public function createStorageUrlCollectorRunner(): UrlCollectorRunnerInterface
     {
         return new UrlCollectorRunner(

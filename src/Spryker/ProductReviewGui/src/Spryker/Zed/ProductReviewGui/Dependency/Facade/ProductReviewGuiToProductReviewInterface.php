@@ -11,24 +11,9 @@ use Generated\Shared\Transfer\ProductReviewTransfer;
 
 interface ProductReviewGuiToProductReviewInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewTransfer $productReviewTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductReviewTransfer|null
-     */
     public function findProductReview(ProductReviewTransfer $productReviewTransfer): ?ProductReviewTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewTransfer $productReviewTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductReviewTransfer
-     */
     public function updateProductReviewStatus(ProductReviewTransfer $productReviewTransfer): ProductReviewTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewTransfer $productReviewTransfer
-     *
-     * @return void
-     */
     public function deleteProductReview(ProductReviewTransfer $productReviewTransfer): void;
 }

@@ -38,9 +38,6 @@ class UpdateOrderCompanyUuidTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -48,9 +45,6 @@ class UpdateOrderCompanyUuidTest extends Unit
         $this->tester->configureTestStateMachine([static::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateOrderCompanyUuidUpdatesUuid(): void
     {
         // Arrange
@@ -69,9 +63,6 @@ class UpdateOrderCompanyUuidTest extends Unit
         $this->assertSame(static::COMPANY_UUID, $orderTransfer->getCompanyUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateOrderCompanyUuidThrowsExceptionForMissingIdSalesOrder(): void
     {
         // Arrange

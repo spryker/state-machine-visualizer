@@ -20,9 +20,6 @@ class ProductSetDataDeleter implements ProductSetDataDeleterInterface
      */
     protected $productSetUrlDeleter;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\Url\ProductSetUrlDeleterInterface $productSetUrlDeleter
-     */
     public function __construct(ProductSetUrlDeleterInterface $productSetUrlDeleter)
     {
         $this->productSetUrlDeleter = $productSetUrlDeleter;

@@ -101,9 +101,6 @@ class ProductOfferFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -111,9 +108,6 @@ class ProductOfferFacadeTest extends Unit
         $this->tester->truncateProductOffers();
     }
 
-    /**
-     * @return void
-     */
     public function testGet(): void
     {
         // Arrange
@@ -131,9 +125,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertNotEmpty($productOfferCollectionTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsProductOfferCollectionFilteredByProductConcreteActiveStatus(): void
     {
         // Arrange
@@ -165,9 +156,6 @@ class ProductOfferFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetAddsStoresToProductOffer(): void
     {
         // Arrange
@@ -197,9 +185,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertEquals([$storeTransfer1->getName(), $storeTransfer2->getName()], $expectedStoreNames);
     }
 
-    /**
-     * @return void
-     */
     public function testFindOneFindsProductOfferByProductOfferReference(): void
     {
         // Arrange
@@ -217,9 +202,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertNotEmpty($productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testFindOneFindsProductOfferByProductOfferId(): void
     {
         // Arrange
@@ -237,9 +219,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertNotEmpty($productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testFindOneAddsStoresToProductOffer(): void
     {
         // Arrange
@@ -266,9 +245,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertEquals([$storeTransfer1->getName(), $storeTransfer2->getName()], $expectedStoreNames);
     }
 
-    /**
-     * @return void
-     */
     public function testCreate(): void
     {
         // Arrange
@@ -285,9 +261,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertNotEmpty($productOfferTransfer->getIdProductOffer());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateCreatesRelationsBetweenProductOffersAndStores(): void
     {
         // Arrange
@@ -315,9 +288,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertEquals([$storeTransfer->getName()], $expectedStoreNames);
     }
 
-    /**
-     * @return void
-     */
     public function testActivateProductOfferById(): void
     {
         // Arrange
@@ -336,9 +306,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertTrue($productOfferResponseTransfer->getProductOffer()->getIsActive());
     }
 
-    /**
-     * @return void
-     */
     public function testDeactivateProductOfferById(): void
     {
         // Arrange
@@ -357,9 +324,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertFalse($productOfferResponseTransfer->getProductOffer()->getIsActive());
     }
 
-    /**
-     * @return void
-     */
     public function testFilterInactiveProductOfferItems(): void
     {
         // Arrange
@@ -407,9 +371,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertCount(1, $filteredQuoteTransfers->getItems());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckItemProductOfferWithValidProductOfferReturnsSuccess(): void
     {
         // Arrange
@@ -432,9 +393,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckItemProductOfferWithInValidProductOfferReturnsError(): void
     {
         // Arrange
@@ -460,9 +418,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertNotEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckItemProductOfferWithoutProductOfferReturnsSuccess(): void
     {
         // Arrange
@@ -486,9 +441,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertNotEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateAddsRelationsBetweenProductOffersAndStores(): void
     {
         // Arrange
@@ -521,9 +473,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertEquals([$deStoreTransfer->getName(), $atStoreTransfer->getName()], $expectedStoreNames);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateDeletesRelationsBetweenProductOffersAndStores(): void
     {
         // Arrange
@@ -554,9 +503,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertEquals([$storeTransfer1->getName()], $expectedStoreNames);
     }
 
-    /**
-     * @return void
-     */
     public function testGetApplicableMerchantStatusesForApprovedStatus(): void
     {
         // Arrange
@@ -570,9 +516,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame($expectedResult, $result);
     }
 
-    /**
-     * @return void
-     */
     public function testGetApplicableMerchantStatusesForDeniedStatus(): void
     {
         // Arrange
@@ -586,9 +529,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame($expectedResult, $result);
     }
 
-    /**
-     * @return void
-     */
     public function testGetApplicableMerchantStatusesForWaitingForApprovalStatus(): void
     {
         // Arrange
@@ -602,9 +542,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame($expectedResult, $result);
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteReadyForCheckoutWithValidProductOffer(): void
     {
         // Arrange
@@ -632,9 +569,6 @@ class ProductOfferFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteReadyForCheckoutWithInactiveProductOffer(): void
     {
         // Arrange
@@ -662,9 +596,6 @@ class ProductOfferFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testIsQuoteReadyForCheckoutWithNotApprovedProductOffer(): void
     {
         // Arrange
@@ -692,9 +623,6 @@ class ProductOfferFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCountCartItemQuantityForExistingProductOffer(): void
     {
         // Arrange
@@ -715,9 +643,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame(3, $cartItemQuantityTransfer->getQuantity());
     }
 
-    /**
-     * @return void
-     */
     public function testCountCartItemQuantityForNonExistingProductOffer(): void
     {
         // Arrange
@@ -738,9 +663,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame(0, $cartItemQuantityTransfer->getQuantity());
     }
 
-    /**
-     * @return void
-     */
     public function testCountCartItemQuantityForExistingMerchantProduct(): void
     {
         // Arrange
@@ -760,9 +682,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame(2, $cartItemQuantityTransfer->getQuantity());
     }
 
-    /**
-     * @return void
-     */
     public function testCountCartItemQuantityForNonExistingMerchantProduct(): void
     {
         // Arrange
@@ -782,9 +701,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame(0, $cartItemQuantityTransfer->getQuantity());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferCollectionReturnsCorrectProductOffersWithoutPagination(): void
     {
         // Arrange
@@ -804,9 +720,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertTrue($this->productOfferCollectionTransferContainsProductOffer($productOfferCollectionTransfer, $productOfferTransfer3));
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferCollectionReturnsPaginatedProductOffers(): void
     {
         // Arrange
@@ -828,9 +741,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertTrue($this->productOfferCollectionTransferContainsProductOffer($productOfferCollectionTransfer, $productOfferTransfer2));
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferCollectionReturnsPaginatedProductOffersWithLimitAndOffset(): void
     {
         // Arrange
@@ -852,9 +762,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertSame(4, $productOfferCollectionTransfer->getPagination()->getNbResults());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferCollectionReturnsCorrectProductOffersFilteredByStoreIds(): void
     {
         // Arrange
@@ -876,9 +783,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertTrue($this->productOfferCollectionTransferContainsProductOffer($productOfferCollectionTransfer, $productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferCollectionReturnsCorrectProductOffersFilteredByProductOfferReferences(): void
     {
         // Arrange
@@ -898,9 +802,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertTrue($this->productOfferCollectionTransferContainsProductOffer($productOfferCollectionTransfer, $productOfferTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferCollectionReturnsCorrectProductOffersFilteredByProductOfferIds(): void
     {
         // Arrange
@@ -920,14 +821,6 @@ class ProductOfferFacadeTest extends Unit
         $this->assertTrue($this->productOfferCollectionTransferContainsProductOffer($productOfferCollectionTransfer, $productOfferTransfer));
     }
 
-    /**
-     * @param string $sku
-     * @param int $quantity
-     * @param string $merchantReference
-     * @param string|null $productOfferReference
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     protected function createItemTransfer(
         string $sku,
         int $quantity,
@@ -990,12 +883,6 @@ class ProductOfferFacadeTest extends Unit
         return $itemsInCart;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCollectionTransfer $productOfferCollectionTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return bool
-     */
     protected function productOfferCollectionTransferContainsProductOffer(
         ProductOfferCollectionTransfer $productOfferCollectionTransfer,
         ProductOfferTransfer $productOfferTransfer

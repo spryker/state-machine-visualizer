@@ -24,9 +24,6 @@ class ExpenseExtractor implements ExpenseExtractorInterface
      */
     protected $shipmentService;
 
-    /**
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Service\QuoteRequestAgentPageToShipmentServiceInterface $shipmentService
-     */
     public function __construct(QuoteRequestAgentPageToShipmentServiceInterface $shipmentService)
     {
         $this->shipmentService = $shipmentService;

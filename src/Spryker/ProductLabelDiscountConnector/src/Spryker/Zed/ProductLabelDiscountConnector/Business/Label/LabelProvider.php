@@ -20,9 +20,6 @@ class LabelProvider implements LabelProviderInterface
      */
     protected $productLabelFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductLabelDiscountConnector\Dependency\Facade\ProductLabelDiscountConnectorToProductLabelFacadeInterface $productLabelFacade
-     */
     public function __construct(ProductLabelDiscountConnectorToProductLabelFacadeInterface $productLabelFacade)
     {
         $this->productLabelFacade = $productLabelFacade;

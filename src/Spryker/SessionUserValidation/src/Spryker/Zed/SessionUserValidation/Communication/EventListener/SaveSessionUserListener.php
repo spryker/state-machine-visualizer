@@ -38,10 +38,6 @@ class SaveSessionUserListener implements EventSubscriberInterface
      */
     protected $userFacade;
 
-    /**
-     * @param \Spryker\Zed\SessionUserValidationExtension\Dependency\Plugin\SessionUserSaverPluginInterface $sessionUserSaverPlugin
-     * @param \Spryker\Zed\SessionUserValidation\Dependency\Facade\SessionUserValidationToUserFacadeInterface $userFacade
-     */
     public function __construct(
         SessionUserSaverPluginInterface $sessionUserSaverPlugin,
         SessionUserValidationToUserFacadeInterface $userFacade
@@ -50,11 +46,6 @@ class SaveSessionUserListener implements EventSubscriberInterface
         $this->userFacade = $userFacade;
     }
 
-    /**
-     * @param \Symfony\Component\Security\Http\Event\InteractiveLoginEvent $event
-     *
-     * @return void
-     */
     public function onInteractiveLogin(InteractiveLoginEvent $event): void
     {
         $request = $event->getRequest();
@@ -91,11 +82,6 @@ class SaveSessionUserListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param \Symfony\Component\Security\Core\User\UserInterface $user
-     *
-     * @return \Generated\Shared\Transfer\UserTransfer
-     */
     protected function getUserTransfer(UserInterface $user): UserTransfer
     {
         $userCriteriaTransfer = $this->createUserCriteriaTransfer(
@@ -106,11 +92,6 @@ class SaveSessionUserListener implements EventSubscriberInterface
         return $userCollectionTransfer->getUsers()->getIterator()->current();
     }
 
-    /**
-     * @param string $username
-     *
-     * @return \Generated\Shared\Transfer\UserCriteriaTransfer
-     */
     protected function createUserCriteriaTransfer(string $username): UserCriteriaTransfer
     {
         $userConditionsTransfer = (new UserConditionsTransfer())
@@ -120,11 +101,6 @@ class SaveSessionUserListener implements EventSubscriberInterface
         return (new UserCriteriaTransfer())->setUserConditions($userConditionsTransfer);
     }
 
-    /**
-     * @param \Symfony\Component\Security\Core\User\UserInterface $user
-     *
-     * @return string
-     */
     protected function getUserIdentifier(UserInterface $user): string
     {
         if ($this->isSymfonyVersion5() === true) {

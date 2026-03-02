@@ -21,11 +21,6 @@ class StoreNameToIdStoreStep implements DataImportStepInterface
      */
     protected $idStoreCache = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $storeName = $dataSet[MerchantStoreDataSetInterface::STORE_NAME];

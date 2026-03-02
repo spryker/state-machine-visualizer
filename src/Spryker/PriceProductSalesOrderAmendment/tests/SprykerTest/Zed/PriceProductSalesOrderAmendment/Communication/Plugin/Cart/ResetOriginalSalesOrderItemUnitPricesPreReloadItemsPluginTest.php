@@ -25,9 +25,6 @@ use Spryker\Zed\PriceProductSalesOrderAmendment\Communication\Plugin\Cart\ResetO
  */
 class ResetOriginalSalesOrderItemUnitPricesPreReloadItemsPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testShouldResetOriginalSalesOrderItemUnitPrices(): void
     {
         // Arrange

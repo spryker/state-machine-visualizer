@@ -34,17 +34,11 @@ class ExampleProductSalePageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductLabelStorage\ProductLabelStorageClientInterface
-     */
     public function getProductLabelStorageClient(): ProductLabelStorageClientInterface
     {
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::CLIENT_PRODUCT_LABEL_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\Store\StoreClientInterface
-     */
     public function getStoreClient(): StoreClientInterface
     {
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::CLIENT_STORE);
@@ -58,9 +52,6 @@ class ExampleProductSalePageFactory extends AbstractFactory
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::CLIENT_LOCALE);
     }
 
-    /**
-     * @return \Pyz\Client\ExampleProductSalePage\ExampleProductSalePageConfig
-     */
     public function getConfig(): ExampleProductSalePageConfig
     {
         /** @var \Pyz\Client\ExampleProductSalePage\ExampleProductSalePageConfig $config */
@@ -69,9 +60,6 @@ class ExampleProductSalePageFactory extends AbstractFactory
         return $config;
     }
 
-    /**
-     * @return \Spryker\Client\Search\SearchClientInterface
-     */
     public function getSearchClient(): SearchClientInterface
     {
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::CLIENT_SEARCH);

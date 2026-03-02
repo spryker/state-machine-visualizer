@@ -29,11 +29,6 @@ class ShoppingListProductOptionConnectorClientTester extends Actor
 {
     use _generated\ShoppingListProductOptionConnectorClientTesterActions;
 
-    /**
-     * @param string $sku
-     *
-     * @return \Generated\Shared\Transfer\ProductOptionGroupTransfer
-     */
     public function createProductOptionGroupTransfer(string $sku): ProductOptionGroupTransfer
     {
         $productOptionGroupTransfer = $this->haveProductOptionGroupWithValues(

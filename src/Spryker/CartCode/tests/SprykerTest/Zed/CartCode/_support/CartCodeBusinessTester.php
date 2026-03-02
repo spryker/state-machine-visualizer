@@ -51,11 +51,6 @@ class CartCodeBusinessTester extends Actor
         ],
     ];
 
-    /**
-     * @param bool $isLocked
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function prepareQuoteTransfer(bool $isLocked): QuoteTransfer
     {
         return (new QuoteBuilder(
@@ -69,12 +64,6 @@ class CartCodeBusinessTester extends Actor
         ))->build();
     }
 
-    /**
-     * @param bool $isLocked
-     * @param string $code
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function prepareQuoteTransferWithDiscount(bool $isLocked, string $code): QuoteTransfer
     {
         return (new QuoteBuilder(

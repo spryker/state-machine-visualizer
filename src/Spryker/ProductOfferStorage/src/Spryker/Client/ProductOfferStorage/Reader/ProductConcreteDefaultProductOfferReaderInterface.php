@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer;
 
 interface ProductConcreteDefaultProductOfferReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
-     *
-     * @return string|null
-     */
     public function findProductOfferReference(ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer): ?string;
 }

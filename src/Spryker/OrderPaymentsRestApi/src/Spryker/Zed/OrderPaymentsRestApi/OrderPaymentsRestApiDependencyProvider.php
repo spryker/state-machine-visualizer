@@ -20,11 +20,6 @@ class OrderPaymentsRestApiDependencyProvider extends AbstractBundleDependencyPro
      */
     public const PLUGINS_ORDER_PAYMENT_UPDATER = 'PLUGINS_ORDER_PAYMENT_UPDATER';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -33,11 +28,6 @@ class OrderPaymentsRestApiDependencyProvider extends AbstractBundleDependencyPro
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addOrderPaymentUpdaterPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_ORDER_PAYMENT_UPDATER, function (Container $container) {

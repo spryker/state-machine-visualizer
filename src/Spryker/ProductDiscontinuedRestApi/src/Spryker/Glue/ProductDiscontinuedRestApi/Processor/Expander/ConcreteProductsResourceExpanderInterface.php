@@ -11,12 +11,6 @@ use Generated\Shared\Transfer\ConcreteProductsRestAttributesTransfer;
 
 interface ConcreteProductsResourceExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ConcreteProductsRestAttributesTransfer $concreteProductsRestAttributesTransfer
-     * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\ConcreteProductsRestAttributesTransfer
-     */
     public function expand(
         ConcreteProductsRestAttributesTransfer $concreteProductsRestAttributesTransfer,
         string $localeName

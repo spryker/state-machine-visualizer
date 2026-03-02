@@ -42,9 +42,6 @@ class TouchRecordTest extends Unit
      */
     protected $touchRecord;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -59,9 +56,6 @@ class TouchRecordTest extends Unit
         $this->touchRecord = $businessFactory->createTouchRecordModel();
     }
 
-    /**
-     * @return void
-     */
     public function testSaveTouchRecordKeepsOneRecordIfKeyChangeFalse(): void
     {
         // Assign
@@ -75,9 +69,6 @@ class TouchRecordTest extends Unit
         $this->assertCount(1, $this->touchQueryContainer->queryUpdateTouchEntry(static::TYPE_CATEGORY, $idItem));
     }
 
-    /**
-     * @return void
-     */
     public function testSaveTouchRecordKeepsOneRecordIfKeyChangeTrue(): void
     {
         // Assign
@@ -91,9 +82,6 @@ class TouchRecordTest extends Unit
         $this->assertCount(1, $this->touchQueryContainer->queryUpdateTouchEntry(static::TYPE_CATEGORY, $idItem));
     }
 
-    /**
-     * @return void
-     */
     public function testSaveTouchRecordKeepsTwoRecordsIfKeyChangeTrueAndEventActive(): void
     {
         // Assign
@@ -108,9 +96,6 @@ class TouchRecordTest extends Unit
         $this->assertCount(2, $this->touchQueryContainer->queryUpdateTouchEntry(static::TYPE_CATEGORY, $idItem));
     }
 
-    /**
-     * @return void
-     */
     public function testSaveTouchRecordKeepsOneRecordIfKeyChangeFalseMultipleTimes(): void
     {
         // Assign
@@ -125,9 +110,6 @@ class TouchRecordTest extends Unit
         $this->assertCount(1, $this->touchQueryContainer->queryUpdateTouchEntry(static::TYPE_CATEGORY, $idItem));
     }
 
-    /**
-     * @return void
-     */
     public function testSaveTouchRecordKeepsOneRecordIfKeyChangeTrueMultipleTimes(): void
     {
         // Assign
@@ -142,9 +124,6 @@ class TouchRecordTest extends Unit
         $this->assertCount(1, $this->touchQueryContainer->queryUpdateTouchEntry(static::TYPE_CATEGORY, $idItem));
     }
 
-    /**
-     * @return void
-     */
     public function testSaveTouchRecordKeepsOneRecordIfKeyChangeFalseMultipleEvents(): void
     {
         // Assign
@@ -159,9 +138,6 @@ class TouchRecordTest extends Unit
         $this->assertCount(1, $this->touchQueryContainer->queryUpdateTouchEntry(static::TYPE_CATEGORY, $idItem));
     }
 
-    /**
-     * @return void
-     */
     public function testSaveTouchRecordKeepsOneRecordIfKeyChangeFalseMultipleEventsOrder(): void
     {
         // Assign

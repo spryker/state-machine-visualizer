@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CommentThreadTransfer;
 
 interface CommentThreadExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CommentThreadTransfer $commentThreadTransfer
-     *
-     * @return \Generated\Shared\Transfer\CommentThreadTransfer
-     */
     public function expandCommentsWithPlainTags(CommentThreadTransfer $commentThreadTransfer): CommentThreadTransfer;
 }

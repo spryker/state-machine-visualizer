@@ -306,9 +306,6 @@ class TouchQueryContainer extends AbstractQueryContainer implements TouchQueryCo
         return $query;
     }
 
-    /**
-     * @return string
-     */
     protected function getTouchCounterSubQuery(): string
     {
         $subQuery = '(SELECT COUNT(*) FROM spy_touch as alias WHERE alias.item_id = spy_touch.item_id AND alias.item_type = spy_touch.item_type) = 1';

@@ -19,9 +19,6 @@ use Spryker\Glue\PickingListsUsersBackendApi\Processor\Reader\PickingListUsersRe
 
 class PickingListsUsersBackendApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\PickingListsUsersBackendApi\Processor\Expander\PickingListUsersResourceRelationshipExpanderInterface
-     */
     public function createPickingListUsersResourceRelationshipExpander(): PickingListUsersResourceRelationshipExpanderInterface
     {
         return new PickingListUsersResourceRelationshipExpander(
@@ -30,9 +27,6 @@ class PickingListsUsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsUsersBackendApi\Processor\Reader\PickingListUsersResourceRelationshipReaderInterface
-     */
     public function createPickingListUsersResourceRelationshipReader(): PickingListUsersResourceRelationshipReaderInterface
     {
         return new PickingListUsersResourceRelationshipReader(
@@ -41,25 +35,16 @@ class PickingListsUsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsUsersBackendApi\Processor\Filter\PickingListResourceFilterInterface
-     */
     public function createPickingListResourceFilter(): PickingListResourceFilterInterface
     {
         return new PickingListResourceFilter();
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsUsersBackendApi\Dependency\Resource\PickingListsUsersBackendApiToUsersBackendApiResourceInterface
-     */
     public function getUsersBackendApiResource(): PickingListsUsersBackendApiToUsersBackendApiResourceInterface
     {
         return $this->getProvidedDependency(PickingListsUsersBackendApiDependencyProvider::RESOURCE_USERS_BACKEND_API);
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsUsersBackendApi\Dependency\Facade\PickingListsUsersBackendApiToPickingListFacadeInterface
-     */
     public function getPickingListFacade(): PickingListsUsersBackendApiToPickingListFacadeInterface
     {
         return $this->getProvidedDependency(PickingListsUsersBackendApiDependencyProvider::FACADE_PICKING_LIST);

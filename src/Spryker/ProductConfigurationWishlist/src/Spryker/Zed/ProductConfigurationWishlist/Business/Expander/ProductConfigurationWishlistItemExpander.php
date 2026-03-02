@@ -20,19 +20,11 @@ class ProductConfigurationWishlistItemExpander implements ProductConfigurationWi
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\ProductConfigurationWishlist\Dependency\Service\ProductConfigurationWishlistToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(ProductConfigurationWishlistToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistItemTransfer
-     */
     public function expandWishlistItemWithProductConfigurationData(WishlistItemTransfer $wishlistItemTransfer): WishlistItemTransfer
     {
         $productConfigurationInstanceTransfer = $wishlistItemTransfer->getProductConfigurationInstance();
@@ -49,11 +41,6 @@ class ProductConfigurationWishlistItemExpander implements ProductConfigurationWi
         return $wishlistItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistItemTransfer
-     */
     public function expandWishlistItemWithProductConfiguration(WishlistItemTransfer $wishlistItemTransfer): WishlistItemTransfer
     {
         $productConfigurationInstanceData = $wishlistItemTransfer->getProductConfigurationInstanceData();
@@ -70,11 +57,6 @@ class ProductConfigurationWishlistItemExpander implements ProductConfigurationWi
         return $wishlistItemTransfer->setProductConfigurationInstance($productConfigurationInstance);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistTransfer $wishlistTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistTransfer
-     */
     public function expandWishlistItemCollectionWithProductConfiguration(WishlistTransfer $wishlistTransfer): WishlistTransfer
     {
         $wishlistItemTransfers = [];

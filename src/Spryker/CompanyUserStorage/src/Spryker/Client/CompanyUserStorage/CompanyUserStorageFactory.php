@@ -15,9 +15,6 @@ use Spryker\Client\Kernel\AbstractFactory;
 
 class CompanyUserStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\CompanyUserStorage\Storage\CompanyUserStorageInterface
-     */
     public function createCompanyUserStorage(): CompanyUserStorageInterface
     {
         return new CompanyUserStorage(
@@ -26,17 +23,11 @@ class CompanyUserStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\CompanyUserStorage\Dependency\Client\CompanyUserStorageToStorageClientInterface
-     */
     public function getStorageClient(): CompanyUserStorageToStorageClientInterface
     {
         return $this->getProvidedDependency(CompanyUserStorageDependencyProvider::CLIENT_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\CompanyUserStorage\Dependency\Service\CompanyUserStorageToSynchronizationServiceInterface
-     */
     public function getSynchronizationService(): CompanyUserStorageToSynchronizationServiceInterface
     {
         return $this->getProvidedDependency(CompanyUserStorageDependencyProvider::SERVICE_SYNCHRONIZATION);

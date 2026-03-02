@@ -27,9 +27,6 @@ use Spryker\Client\ProductOfferServicePointAvailabilityStorage\Sanitizer\Product
 
 class ProductOfferServicePointAvailabilityStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Reader\ProductOfferServicePointAvailabilityReaderInterface
-     */
     public function createProductOfferServicePointAvailabilityReader(): ProductOfferServicePointAvailabilityReaderInterface
     {
         return new ProductOfferServicePointAvailabilityReader(
@@ -41,33 +38,21 @@ class ProductOfferServicePointAvailabilityStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Sanitizer\ProductOfferServicePointAvailabilitySanitizerInterface
-     */
     public function createProductOfferServicePointAvailabilitySanitizer(): ProductOfferServicePointAvailabilitySanitizerInterface
     {
         return new ProductOfferServicePointAvailabilitySanitizer();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Extractor\ProductOfferServicePointAvailabilityRequestItemExtractorInterface
-     */
     public function createProductOfferServicePointAvailabilityRequestItemExtractor(): ProductOfferServicePointAvailabilityRequestItemExtractorInterface
     {
         return new ProductOfferServicePointAvailabilityRequestItemExtractor();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Extractor\ProductOfferStorageExtractorInterface
-     */
     public function createProductOfferStorageExtractor(): ProductOfferStorageExtractorInterface
     {
         return new ProductOfferStorageExtractor();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Filter\ProductOfferStorageFilterInterface
-     */
     public function createProductOfferStorageFilter(): ProductOfferStorageFilterInterface
     {
         return new ProductOfferStorageFilter(
@@ -75,17 +60,11 @@ class ProductOfferServicePointAvailabilityStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Filter\ServiceStorageFilterInterface
-     */
     public function createServiceStorageFilter(): ServiceStorageFilterInterface
     {
         return new ServiceStorageFilter();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Reader\ProductOfferStorageReaderInterface
-     */
     public function createProductOfferStorageReader(): ProductOfferStorageReaderInterface
     {
         return new ProductOfferStorageReader(
@@ -95,17 +74,11 @@ class ProductOfferServicePointAvailabilityStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Dependency\Client\ProductOfferServicePointAvailabilityStorageToProductOfferAvailabilityStorageClientInterface
-     */
     public function getProductOfferAvailabilityStorageClient(): ProductOfferServicePointAvailabilityStorageToProductOfferAvailabilityStorageClientInterface
     {
         return $this->getProvidedDependency(ProductOfferServicePointAvailabilityStorageDependencyProvider::CLIENT_PRODUCT_OFFER_AVAILABILITY_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Dependency\Client\ProductOfferServicePointAvailabilityStorageToProductOfferStorageClientInterface
-     */
     public function getProductOfferStorageClient(): ProductOfferServicePointAvailabilityStorageToProductOfferStorageClientInterface
     {
         return $this->getProvidedDependency(ProductOfferServicePointAvailabilityStorageDependencyProvider::CLIENT_PRODUCT_OFFER_STORAGE);

@@ -23,11 +23,6 @@ use PyzTest\Yves\Checkout\CheckoutControllerTester;
  */
 class CartCest
 {
-    /**
-     * @param \PyzTest\Yves\Checkout\CheckoutControllerTester $i
-     *
-     * @return void
-     */
     public function quickAddToCart(CheckoutControllerTester $i): void
     {
         $i->amOnPage('/en/cart');

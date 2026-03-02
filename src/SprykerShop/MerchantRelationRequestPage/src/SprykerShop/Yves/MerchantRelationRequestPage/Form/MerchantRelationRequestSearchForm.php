@@ -49,11 +49,6 @@ class MerchantRelationRequestSearchForm extends AbstractType
      */
     public const FORM_NAME = 'merchantRelationRequestSearchForm';
 
-    /**
-     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
-     *
-     * @return void
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);
@@ -65,9 +60,6 @@ class MerchantRelationRequestSearchForm extends AbstractType
         ]);
     }
 
-    /**
-     * @return string
-     */
     public function getBlockPrefix(): string
     {
         return static::FORM_NAME;

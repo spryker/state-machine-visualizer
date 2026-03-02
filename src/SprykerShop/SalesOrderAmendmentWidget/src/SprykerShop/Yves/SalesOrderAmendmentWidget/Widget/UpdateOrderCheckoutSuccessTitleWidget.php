@@ -26,37 +26,21 @@ class UpdateOrderCheckoutSuccessTitleWidget extends AbstractWidget
      */
     protected const UPDATE_ORDER_CHECKOUT_SUCCESS_TITLE = 'sales_order_amendment_widget.success_step.update.success.title';
 
-    /**
-     * @param string $defaultSuccessTitle
-     * @param \Generated\Shared\Transfer\QuoteTransfer|null $quoteTransfer
-     */
     public function __construct(string $defaultSuccessTitle, ?QuoteTransfer $quoteTransfer = null)
     {
         $this->addSuccessTitleParameter($defaultSuccessTitle, $quoteTransfer);
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'UpdateOrderCheckoutSuccessTitleWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@SalesOrderAmendmentWidget/views/update-order-checkout-success-title/update-order-checkout-success-title.twig';
     }
 
-    /**
-     * @param string $defaultSuccessTitle
-     * @param \Generated\Shared\Transfer\QuoteTransfer|null $quoteTransfer
-     *
-     * @return void
-     */
     protected function addSuccessTitleParameter(string $defaultSuccessTitle, ?QuoteTransfer $quoteTransfer = null): void
     {
         $this->addParameter(

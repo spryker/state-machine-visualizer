@@ -43,9 +43,6 @@ class PaymentAppShipmentFacadeTest extends Unit
      */
     protected PaymentAppShipmentBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testProcessExpressCheckoutPaymentRequestReturnsUpdatedQuoteIfShipmentMethodIsPresent(): void
     {
         // Arrange
@@ -92,9 +89,6 @@ class PaymentAppShipmentFacadeTest extends Unit
         $this->assertSame($expressCheckoutPaymentResponseTransfer->getQuote()->getCustomer()->getShippingAddress()->offsetGet(0), $quoteItemTransfer->getShipment()->getShippingAddress());
     }
 
-    /**
-     * @return void
-     */
     public function testProcessExpressCheckoutPaymentRequestReturnsUpdatedQuoteIfShipmentMethodIsPresentAndGetShipmentItemCollectionFieldIsSetToBundleItems(): void
     {
         // Arrange
@@ -212,9 +206,6 @@ class PaymentAppShipmentFacadeTest extends Unit
         $this->assertSame($expressCheckoutPaymentResponseTransfer->getQuote()->getCustomer()->getShippingAddress()->offsetGet(0), $quoteItemTransfer->getShipment()->getShippingAddress());
     }
 
-    /**
-     * @return void
-     */
     public function testProcessExpressCheckoutPaymentRequestThrowsExceptionIfShipmentMethodIsNotPresent(): void
     {
         // Arrange
@@ -244,9 +235,6 @@ class PaymentAppShipmentFacadeTest extends Unit
             ->processExpressCheckoutPaymentRequest($expressCheckoutPaymentRequestTransfer, new ExpressCheckoutPaymentResponseTransfer());
     }
 
-    /**
-     * @return void
-     */
     public function testProcessExpressCheckoutPaymentRequestThrowsExceptionIfShipmentMethodIsNotAvailableForStore(): void
     {
         // Arrange

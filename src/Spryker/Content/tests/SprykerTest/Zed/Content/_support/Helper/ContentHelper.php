@@ -17,11 +17,6 @@ class ContentHelper extends Module
 {
     use LocatorHelperTrait;
 
-    /**
-     * @param array $override
-     *
-     * @return \Generated\Shared\Transfer\ContentTransfer
-     */
     public function haveContent(array $override = []): ContentTransfer
     {
         $data = [

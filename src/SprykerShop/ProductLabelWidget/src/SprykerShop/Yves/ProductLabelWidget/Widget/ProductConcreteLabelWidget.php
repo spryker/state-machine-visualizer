@@ -14,26 +14,17 @@ use Spryker\Yves\Kernel\Widget\AbstractWidget;
  */
 class ProductConcreteLabelWidget extends AbstractWidget
 {
-    /**
-     * @param array $idProductLabels
-     */
     public function __construct(array $idProductLabels)
     {
         $this->addParameter('idProductLabels', $idProductLabels)
             ->addParameter('productLabelDictionaryItemTransfers', $this->getProductLabelDictionaryItems($idProductLabels));
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'ProductConcreteLabelWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@ProductLabelWidget/views/product-label-group/product-label-group.twig';

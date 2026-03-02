@@ -25,10 +25,6 @@ class MerchantOrderTotalsWriter implements MerchantOrderTotalsWriterInterface
      */
     protected MerchantSalesOrderEntityManagerInterface $merchantSalesOrderEntityManager;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrder\Persistence\MerchantSalesOrderRepositoryInterface $merchantSalesOrderRepository
-     * @param \Spryker\Zed\MerchantSalesOrder\Persistence\MerchantSalesOrderEntityManagerInterface $merchantSalesOrderEntityManager
-     */
     public function __construct(
         MerchantSalesOrderRepositoryInterface $merchantSalesOrderRepository,
         MerchantSalesOrderEntityManagerInterface $merchantSalesOrderEntityManager
@@ -37,11 +33,6 @@ class MerchantOrderTotalsWriter implements MerchantOrderTotalsWriterInterface
         $this->merchantSalesOrderEntityManager = $merchantSalesOrderEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function updateMerchantOrderTotals(OrderTransfer $orderTransfer): OrderTransfer
     {
         if (!$orderTransfer->getMerchantReferences()) {
@@ -61,11 +52,6 @@ class MerchantOrderTotalsWriter implements MerchantOrderTotalsWriterInterface
         return $orderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     protected function getMerchantOrderCollection(OrderTransfer $orderTransfer): MerchantOrderCollectionTransfer
     {
         $merchantOrderCriteriaTransfer = (new MerchantOrderCriteriaTransfer())

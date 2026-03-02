@@ -47,33 +47,21 @@ class PickingListsBackendApiTester extends Actor
      */
     protected const STATUS_READY_FOR_PICKING = 'ready-for-picking';
 
-    /**
-     * @return \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\JsonApiResourceInterface
-     */
     public function createPickingListsBackendResourcePlugin(): JsonApiResourceInterface
     {
         return new PickingListsBackendResourcePlugin();
     }
 
-    /**
-     * @return \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\JsonApiResourceInterface
-     */
     public function createPickingListItemsBackendResourcePlugin(): JsonApiResourceInterface
     {
         return new PickingListItemsBackendResourcePlugin();
     }
 
-    /**
-     * @return \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\JsonApiResourceInterface
-     */
     public function createPickingListStartPickingBackendResourcePlugin(): JsonApiResourceInterface
     {
         return new PickingListStartPickingBackendResourcePlugin();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\GlueRequestTransfer
-     */
     public function createGlueRequestTransfer(): GlueRequestTransfer
     {
         return (new GlueRequestTransfer())
@@ -81,9 +69,6 @@ class PickingListsBackendApiTester extends Actor
             ->setMethod('getCollection'));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function havePickingListWithPickingListItem(): PickingListTransfer
     {
         $pickingListItemBuilder = (new PickingListItemBuilder())

@@ -13,17 +13,7 @@ use Generated\Shared\Transfer\ApiRequestTransfer;
 
 interface MerchantRelationshipReaderInterface
 {
-    /**
-     * @param int $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     public function getMerchantRelationship(int $idMerchantRelationship): ApiItemTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiRequestTransfer $apiRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiCollectionTransfer
-     */
     public function getMerchantRelationshipCollection(ApiRequestTransfer $apiRequestTransfer): ApiCollectionTransfer;
 }

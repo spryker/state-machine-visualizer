@@ -23,11 +23,5 @@ interface ProductOfferStorageKeyGeneratorInterface
      */
     public function generateProductOfferKeys(array $productOfferReferences): array;
 
-    /**
-     * @param string $keyName
-     * @param string $resourceName
-     *
-     * @return string
-     */
     public function generateKey(string $keyName, string $resourceName): string;
 }

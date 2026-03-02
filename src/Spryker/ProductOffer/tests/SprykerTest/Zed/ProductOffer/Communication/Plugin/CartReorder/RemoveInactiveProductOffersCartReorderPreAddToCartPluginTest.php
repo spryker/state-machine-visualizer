@@ -60,9 +60,6 @@ class RemoveInactiveProductOffersCartReorderPreAddToCartPluginTest extends Unit
         $removeInactiveProductOffersCartReorderPreAddToCartPlugin->preAddToCart($cartChangeTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotFilterOutItemsWithoutProductOfferReference(): void
     {
         // Arrange
@@ -88,9 +85,6 @@ class RemoveInactiveProductOffersCartReorderPreAddToCartPluginTest extends Unit
         $this->assertCount(2, $cartChangeTransfer->getItems());
     }
 
-    /**
-     * @return void
-     */
     public function testFiltersOutItemsWithNotActiveAndNotApprovedProductOffers(): void
     {
         // Arrange
@@ -125,14 +119,6 @@ class RemoveInactiveProductOffersCartReorderPreAddToCartPluginTest extends Unit
         $this->assertSame($productOfferTransfer2->getProductOfferReference(), $cartChangeTransfer->getItems()->getIterator()->current()->getProductOfferReference());
     }
 
-    /**
-     * @param int $idProductConcrete
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param bool $isActive
-     * @param string $approvalStatus
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function haveProductOfferWithStore(
         int $idProductConcrete,
         StoreTransfer $storeTransfer,

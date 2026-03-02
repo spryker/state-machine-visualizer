@@ -62,11 +62,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
 
     public const string PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER = 'PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -84,11 +79,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductOfferReferenceStrategyPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PRODUCT_OFFER_REFERENCE_STRATEGY, function () {
@@ -106,11 +96,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return [];
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductOfferStorageExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PRODUCT_OFFER_STORAGE_EXPANDER, function () {
@@ -147,11 +132,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return [];
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductOfferStorageCollectionSorterPlugin(Container $container): Container
     {
         $container->set(static::PLUGIN_PRODUCT_OFFER_STORAGE_COLLECTION_SORTER, function () {
@@ -161,19 +141,11 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageCollectionSorterPluginInterface
-     */
     protected function createProductOfferStorageCollectionSorterPlugin(): ProductOfferStorageCollectionSorterPluginInterface
     {
         return new DefaultProductOfferStorageCollectionSorterPlugin();
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductOfferStorageFilterPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PRODUCT_OFFER_STORAGE_FILTER, function () {
@@ -191,11 +163,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return [];
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addClientStorage(Container $container): Container
     {
         $container->set(static::CLIENT_STORAGE, function (Container $container) {
@@ -207,11 +174,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addServiceSynchronization(Container $container): Container
     {
         $container->set(static::SERVICE_SYNCHRONIZATION, function (Container $container) {
@@ -223,11 +185,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container) {
@@ -239,11 +196,6 @@ class ProductOfferStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addClientStore(Container $container): Container
     {
         $container->set(static::CLIENT_STORE, function (Container $container) {

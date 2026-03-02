@@ -37,9 +37,6 @@ class MerchantOpeningHoursDateScheduleDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -47,9 +44,6 @@ class MerchantOpeningHoursDateScheduleDataImportPluginTest extends Unit
         $this->tester->ensureMerchantOpeningHoursTablesIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         // Arrange
@@ -75,9 +69,6 @@ class MerchantOpeningHoursDateScheduleDataImportPluginTest extends Unit
         $this->tester->assertMerchantOpeningHoursDateScheduleDatabaseTablesContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Act

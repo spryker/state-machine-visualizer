@@ -24,11 +24,6 @@ class CompanyMailConnectorToCompanyUserFacadeBridge implements CompanyMailConnec
         $this->companyUserFacade = $companyUserFacade;
     }
 
-    /**
-     * @param int $idCompany
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer|null
-     */
     public function findInitialCompanyUserByCompanyId(int $idCompany): ?CompanyUserTransfer
     {
         return $this->companyUserFacade->findInitialCompanyUserByCompanyId($idCompany);

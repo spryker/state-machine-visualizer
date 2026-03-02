@@ -17,17 +17,11 @@ use Spryker\Client\Kernel\AbstractFactory;
  */
 class CompanyUserAgentFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\CompanyUserAgent\Zed\CompanyUserAgentStubInterface
-     */
     public function createCompanyUserAgentStub(): CompanyUserAgentStubInterface
     {
         return new CompanyUserAgentStub($this->getZedRequestClient());
     }
 
-    /**
-     * @return \Spryker\Client\CompanyUserAgent\Dependency\Client\CompanyUserAgentToZedRequestClientInterface
-     */
     public function getZedRequestClient(): CompanyUserAgentToZedRequestClientInterface
     {
         return $this->getProvidedDependency(CompanyUserAgentDependencyProvider::CLIENT_ZED_REQUEST);

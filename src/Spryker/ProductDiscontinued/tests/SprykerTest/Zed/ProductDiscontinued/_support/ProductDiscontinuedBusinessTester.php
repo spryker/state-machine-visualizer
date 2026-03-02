@@ -25,19 +25,11 @@ class ProductDiscontinuedBusinessTester extends Actor
 {
     use _generated\ProductDiscontinuedBusinessTesterActions;
 
-    /**
-     * @return \Spryker\Zed\Product\Business\ProductFacadeInterface
-     */
     public function getProductFacade(): ProductFacadeInterface
     {
         return $this->getLocator()->product()->facade();
     }
 
-    /**
-     * @param array $override
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedTransfer
-     */
     public function createProductDiscontinued(array $override = []): ProductDiscontinuedTransfer
     {
         $productConcreteTransfer = $this->haveProduct();
@@ -54,12 +46,6 @@ class ProductDiscontinuedBusinessTester extends Actor
             ->setIdProductDiscontinued($productDiscontinuedEntity->getIdProductDiscontinued());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     * @param array $override
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedNoteTransfer
-     */
     public function createProductDiscontinuedNote(
         ProductDiscontinuedTransfer $productDiscontinuedTransfer,
         array $override = []
@@ -74,9 +60,6 @@ class ProductDiscontinuedBusinessTester extends Actor
             ->setIdProductDiscontinuedNote($productDiscontinuedNoteEntity->getIdProductDiscontinuedNote());
     }
 
-    /**
-     * @return void
-     */
     public function ensureProductDiscontinuedTableIsEmpty(): void
     {
         SpyProductDiscontinuedNoteQuery::create()->deleteAll();

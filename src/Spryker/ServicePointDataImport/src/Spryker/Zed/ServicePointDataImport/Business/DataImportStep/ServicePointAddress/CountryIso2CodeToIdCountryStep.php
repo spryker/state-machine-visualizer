@@ -70,9 +70,6 @@ class CountryIso2CodeToIdCountryStep implements DataImportStepInterface
         return $idCountry;
     }
 
-    /**
-     * @return \Orm\Zed\Country\Persistence\SpyCountryQuery
-     */
     protected function getCountryQuery(): SpyCountryQuery
     {
         return SpyCountryQuery::create();

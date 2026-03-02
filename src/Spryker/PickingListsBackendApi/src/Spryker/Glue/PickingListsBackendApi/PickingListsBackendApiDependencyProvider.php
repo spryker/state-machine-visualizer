@@ -48,11 +48,6 @@ class PickingListsBackendApiDependencyProvider extends AbstractBundleDependencyP
      */
     public const PLUGINS_PICKING_LIST_ITEMS_BACKEND_API_ATTRIBUTES_MAPPER = 'PLUGINS_PICKING_LIST_ITEMS_BACKEND_API_ATTRIBUTES_MAPPER';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     public function provideBackendDependencies(Container $container): Container
     {
         $container = parent::provideBackendDependencies($container);
@@ -65,11 +60,6 @@ class PickingListsBackendApiDependencyProvider extends AbstractBundleDependencyP
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addPickingListFacade(Container $container): Container
     {
         $container->set(static::FACADE_PICKING_LIST, function (Container $container): PickingListsBackendApiToPickingListFacadeInterface {
@@ -81,11 +71,6 @@ class PickingListsBackendApiDependencyProvider extends AbstractBundleDependencyP
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addWarehouseUserFacade(Container $container): Container
     {
         $container->set(static::FACADE_WAREHOUSE_USER, function (Container $container): PickingListsBackendApiToWarehouseUserFacadeInterface {
@@ -97,11 +82,6 @@ class PickingListsBackendApiDependencyProvider extends AbstractBundleDependencyP
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container): PickingListsBackendApiToUtilEncodingServiceInterface {
@@ -113,11 +93,6 @@ class PickingListsBackendApiDependencyProvider extends AbstractBundleDependencyP
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addGlossaryStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_GLOSSARY_STORAGE, function (Container $container): PickingListsBackendApiToGlossaryStorageClientInterface {
@@ -129,11 +104,6 @@ class PickingListsBackendApiDependencyProvider extends AbstractBundleDependencyP
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addPickingListItemsBackendApiAttributesMapperPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PICKING_LIST_ITEMS_BACKEND_API_ATTRIBUTES_MAPPER, function () {

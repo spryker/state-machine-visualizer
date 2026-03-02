@@ -61,12 +61,6 @@ class ProductOfferStorageRepository extends AbstractRepository implements Produc
         return $productOfferCollectionTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery $productOfferQuery
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteriaTransfer
-     *
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     protected function applyFilters(
         SpyProductOfferQuery $productOfferQuery,
         ProductOfferCriteriaTransfer $productOfferCriteriaTransfer

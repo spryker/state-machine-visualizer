@@ -22,9 +22,6 @@ class PackageFinder implements PackageFinderInterface
      */
     protected $config;
 
-    /**
-     * @param \Spryker\Zed\ModuleFinder\ModuleFinderConfig $config
-     */
     public function __construct(ModuleFinderConfig $config)
     {
         $this->config = $config;
@@ -62,11 +59,6 @@ class PackageFinder implements PackageFinderInterface
         return (new Finder())->directories()->depth('== 0')->in(APPLICATION_VENDOR_DIR . '/spryker/');
     }
 
-    /**
-     * @param \Symfony\Component\Finder\SplFileInfo $directoryInfo
-     *
-     * @return \Generated\Shared\Transfer\PackageTransfer
-     */
     protected function getPackageTransfer(SplFileInfo $directoryInfo): PackageTransfer
     {
         $composerJsonAsArray = $this->getComposerJsonAsArray($directoryInfo->getPathname());
@@ -111,11 +103,6 @@ class PackageFinder implements PackageFinderInterface
         return $composerJsonAsArray;
     }
 
-    /**
-     * @param string $value
-     *
-     * @return string
-     */
     public function camelCase(string $value): string
     {
         $filterChain = new FilterChain();

@@ -22,10 +22,6 @@ class ProductApprovalStatusReader implements ProductApprovalStatusReaderInterfac
      */
     protected $productApprovalFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductApprovalGui\ProductApprovalGuiConfig $productApprovalGuiConfig
-     * @param \Spryker\Zed\ProductApprovalGui\Dependency\Facade\ProductApprovalGuiToProductApprovalFacadeInterface $productApprovalFacade
-     */
     public function __construct(
         ProductApprovalGuiConfig $productApprovalGuiConfig,
         ProductApprovalGuiToProductApprovalFacadeInterface $productApprovalFacade

@@ -25,11 +25,6 @@ class MerchantCommissionToCurrencyFacadeBridge implements MerchantCommissionToCu
         $this->currencyFacade = $currencyFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CurrencyCriteriaTransfer $currencyCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\CurrencyCollectionTransfer
-     */
     public function getCurrencyCollection(CurrencyCriteriaTransfer $currencyCriteriaTransfer): CurrencyCollectionTransfer
     {
         return $this->currencyFacade->getCurrencyCollection($currencyCriteriaTransfer);

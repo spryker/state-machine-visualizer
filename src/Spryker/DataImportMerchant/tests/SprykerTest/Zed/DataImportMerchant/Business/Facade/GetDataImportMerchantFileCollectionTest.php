@@ -37,9 +37,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
      */
     protected DataImportMerchantBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -47,9 +44,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         $this->tester->ensureDataImportMerchantTablesAreEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionReturnsEmptyCollectionWhenNoDataExists(): void
     {
         // Arrange
@@ -64,9 +58,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         $this->assertCount(0, $dataImportMerchantFileCollectionTransfer->getDataImportMerchantFiles());
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionReturnsAllDataImportMerchantFilesWhenNoCriteriaProvided(): void
     {
         // Arrange
@@ -84,9 +75,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         $this->assertCount(2, $dataImportMerchantFileCollectionTransfer->getDataImportMerchantFiles());
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByDataImportMerchantFileIds(): void
     {
         // Arrange
@@ -114,9 +102,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByUuids(): void
     {
         // Arrange
@@ -144,9 +129,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByStatuses(): void
     {
         // Arrange
@@ -176,9 +158,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByImporterTypes(): void
     {
         // Arrange
@@ -208,9 +187,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByMerchantReference(): void
     {
         // Arrange
@@ -235,9 +211,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         $this->assertCount(1, $dataImportMerchantFileCollectionTransfer->getDataImportMerchantFiles());
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByUserIds(): void
     {
         // Arrange
@@ -262,9 +235,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         $this->assertCount(1, $dataImportMerchantFileCollectionTransfer->getDataImportMerchantFiles());
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionAppliesSorting(): void
     {
         // Arrange
@@ -289,9 +259,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame('AAA', $dataImportMerchantFileTransfers[1]->getMerchantReference());
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionAppliesPagination(): void
     {
         // Arrange
@@ -318,9 +285,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame(2, $dataImportMerchantFileCollectionTransfer->getPagination()->getMaxPerPage());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExecuteDataImportMerchantFileExpanderPluginStack(): void
     {
         // Arrange
@@ -344,9 +308,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
             ->getDataImportMerchantFileCollection(new DataImportMerchantFileCriteriaTransfer());
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByOriginalFileName(): void
     {
         // Arrange
@@ -377,9 +338,6 @@ class GetDataImportMerchantFileCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetDataImportMerchantFileCollectionFiltersByCreatedAtRange(): void
     {
         // Arrange

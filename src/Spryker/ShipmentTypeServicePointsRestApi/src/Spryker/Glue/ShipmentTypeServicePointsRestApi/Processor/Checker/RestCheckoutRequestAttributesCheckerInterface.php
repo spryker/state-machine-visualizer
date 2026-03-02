@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer;
 
 interface RestCheckoutRequestAttributesCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return bool
-     */
     public function hasApplicableShipmentTypes(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): bool;
 }

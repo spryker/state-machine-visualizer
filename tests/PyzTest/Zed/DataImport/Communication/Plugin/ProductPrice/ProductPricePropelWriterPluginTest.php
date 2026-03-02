@@ -38,9 +38,6 @@ class ProductPricePropelWriterPluginTest extends AbstractWriterPluginTest
      */
     public const DATA_IMPORTER_TYPE = 'product-price';
 
-    /**
-     * @return void
-     */
     public function testProductPricePropelImport(): void
     {
         $dataImportBusinessFactory = $this->getDataImportBusinessFactoryStub();
@@ -49,9 +46,6 @@ class ProductPricePropelWriterPluginTest extends AbstractWriterPluginTest
         $this->assertInstanceOf(DataImporterReportTransfer::class, $dataImporterReportTransfer);
     }
 
-    /**
-     * @return array
-     */
     public function getDataImportWriterPlugins(): array
     {
         return [
@@ -59,9 +53,6 @@ class ProductPricePropelWriterPluginTest extends AbstractWriterPluginTest
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     public function getDataImportConfigurationActionTransfer(): DataImportConfigurationActionTransfer
     {
         return (new DataImportConfigurationActionTransfer())

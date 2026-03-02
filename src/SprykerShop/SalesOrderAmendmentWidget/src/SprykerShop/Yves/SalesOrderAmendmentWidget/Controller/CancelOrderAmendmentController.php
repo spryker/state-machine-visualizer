@@ -26,12 +26,6 @@ class CancelOrderAmendmentController extends AbstractOrderAmendmentController
      */
     protected const GLOSSARY_KEY_AMENDMENT_CANCELED = 'sales_order_amendment_widget.amendment_canceled';
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param string $amendedOrderReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function indexAction(Request $request, string $amendedOrderReference): RedirectResponse
     {
         $cancelOrderAmendmentForm = $this->getFactory()

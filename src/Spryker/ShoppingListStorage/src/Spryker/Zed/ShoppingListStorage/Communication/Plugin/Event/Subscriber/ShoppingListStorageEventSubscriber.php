@@ -49,101 +49,51 @@ class ShoppingListStorageEventSubscriber extends AbstractPlugin implements Event
         return $eventCollection;
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListCreateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_CREATE, new ShoppingListStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListUpdateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_UPDATE, new ShoppingListStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListPublishListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::SHOPPING_LIST_UNPUBLISH, new ShoppingListStoragePublishListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListItemCreateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_ITEM_CREATE, new ShoppingListItemStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListItemDeleteListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_ITEM_DELETE, new ShoppingListItemStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListCompanyUserUpdateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_COMPANY_USER_UPDATE, new ShoppingListCompanyUserStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListCompanyUserCreateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_COMPANY_USER_CREATE, new ShoppingListCompanyUserStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListCompanyUserDeleteListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_COMPANY_USER_DELETE, new ShoppingListCompanyUserStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListCompanyBusinessUnitCreateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_COMPANY_BUSINESS_UNIT_CREATE, new ShoppingListCompanyBusinessUnitStorageListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addShoppingListCompanyBusinessUnitUpdateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(ShoppingListEvents::ENTITY_SPY_SHOPPING_LIST_COMPANY_BUSINESS_UNIT_UPDATE, new ShoppingListCompanyBusinessUnitStorageListener(), 0, null, $this->getConfig()->getEventQueueName());

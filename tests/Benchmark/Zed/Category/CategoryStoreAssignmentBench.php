@@ -75,9 +75,6 @@ class CategoryStoreAssignmentBench
      */
     protected $csrfTokenHelper;
 
-    /**
-     * @return void
-     */
     public function loginZedUser(): void
     {
         $this->requestBuilder = RequestBuilderFactory::createRequestBuilder();
@@ -172,9 +169,6 @@ class CategoryStoreAssignmentBench
         return $this->httpHelper->send($request, $options);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\PhpBenchCsrfTokenConfigTransfer
-     */
     protected function createCsrfTokenConfigurationTransfer(): PhpBenchCsrfTokenConfigTransfer
     {
         return (new PhpBenchCsrfTokenConfigTransfer())

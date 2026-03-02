@@ -34,9 +34,6 @@ class DeleteSalesReclamationItemCollectionTest extends Unit
      */
     protected SalesReclamationBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,9 +42,6 @@ class DeleteSalesReclamationItemCollectionTest extends Unit
         $this->tester->ensureSalesReclamationItemTableIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testDeletesSalesReclamationItemEntitiesBySalesOrderItemIds(): void
     {
         // Arrange
@@ -73,9 +67,6 @@ class DeleteSalesReclamationItemCollectionTest extends Unit
         $this->assertSame($salesReclamationItemEntity->getIdSalesReclamationItem(), $salesReclamationItemEntities[0]->getIdSalesReclamationItem());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotDeleteSalesReclamationItemEntitiesWhenNoEntitiesFoundBySalesOrderItemIds(): void
     {
         // Arrange
@@ -99,9 +90,6 @@ class DeleteSalesReclamationItemCollectionTest extends Unit
         $this->assertSame($salesReclamationItemEntity->getIdSalesReclamationItem(), $salesReclamationItemEntities[0]->getIdSalesReclamationItem());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotDeleteSalesReclamationItemEntitiesWhenNoCriteriaConditionsAreSet(): void
     {
         // Arrange

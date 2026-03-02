@@ -26,10 +26,6 @@ class AccessTokenDatabaseCache implements AccessTokenCacheInterface
      */
     protected $oauthClientRepository;
 
-    /**
-     * @param \Spryker\Zed\OauthClient\Persistence\OauthClientEntityManagerInterface $oauthClientEntityManager
-     * @param \Spryker\Zed\OauthClient\Persistence\OauthClientRepositoryInterface $oauthClientRepository
-     */
     public function __construct(
         OauthClientEntityManagerInterface $oauthClientEntityManager,
         OauthClientRepositoryInterface $oauthClientRepository
@@ -38,11 +34,6 @@ class AccessTokenDatabaseCache implements AccessTokenCacheInterface
         $this->oauthClientRepository = $oauthClientRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenResponseTransfer
-     */
     public function get(AccessTokenRequestTransfer $accessTokenRequestTransfer): AccessTokenResponseTransfer
     {
         $accessTokenRequestHash = $this->getAccessTokenRequestHash($accessTokenRequestTransfer);
@@ -66,12 +57,6 @@ class AccessTokenDatabaseCache implements AccessTokenCacheInterface
             ->setExpiresAt($accessTokenCacheTransfer->getExpiresAt());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     * @param \Generated\Shared\Transfer\AccessTokenResponseTransfer $accessTokenResponseTransfer
-     *
-     * @return void
-     */
     public function set(
         AccessTokenRequestTransfer $accessTokenRequestTransfer,
         AccessTokenResponseTransfer $accessTokenResponseTransfer
@@ -88,11 +73,6 @@ class AccessTokenDatabaseCache implements AccessTokenCacheInterface
         $this->oauthClientEntityManager->saveAccessTokenCache($accessTokenCacheTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return string
-     */
     protected function getAccessTokenRequestHash(AccessTokenRequestTransfer $accessTokenRequestTransfer): string
     {
         return sha1(serialize($accessTokenRequestTransfer->modifiedToArray()));

@@ -24,9 +24,6 @@ class ProductAbstractDataFeedPersistenceFactory extends AbstractPersistenceFacto
         return $this->getProvidedDependency(ProductAbstractDataFeedDependencyProvider::PRODUCT_QUERY_CONTAINER);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductAbstractDataFeed\Persistence\ProductAbstractJoinQueryInterface
-     */
     public function createAbstractProductJoinQuery(): ProductAbstractJoinQueryInterface
     {
         return new ProductAbstractJoinQuery();

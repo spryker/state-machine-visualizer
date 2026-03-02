@@ -53,11 +53,6 @@ class OauthAccessTokenProvider implements OauthAccessTokenProviderInterface
         $this->accessTokenRequestExpanderPlugins = $accessTokenRequestExpanderPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenResponseTransfer
-     */
     public function getAccessToken(AccessTokenRequestTransfer $accessTokenRequestTransfer): AccessTokenResponseTransfer
     {
         $isCacheEnabled = $this->isOauthResponseCacheEnabled($accessTokenRequestTransfer);
@@ -75,11 +70,6 @@ class OauthAccessTokenProvider implements OauthAccessTokenProviderInterface
         return $this->executeOauthAccessTokenProviderPlugins($accessTokenRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return bool
-     */
     protected function isOauthResponseCacheEnabled(AccessTokenRequestTransfer $accessTokenRequestTransfer): bool
     {
         return $this->oauthClientConfig->isCacheEnabled()
@@ -117,11 +107,6 @@ class OauthAccessTokenProvider implements OauthAccessTokenProviderInterface
         ));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenRequestTransfer
-     */
     protected function executeAccessTokenRequestExpanderPlugins(
         AccessTokenRequestTransfer $accessTokenRequestTransfer
     ): AccessTokenRequestTransfer {

@@ -41,11 +41,6 @@ class MerchantCommissionGroupExistsMerchantCommissionValidatorRule implements Me
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionGroupReaderInterface $merchantCommissionGroupReader
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantCommissionGroupDataExtractorInterface $merchantCommissionGroupDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(
         MerchantCommissionGroupReaderInterface $merchantCommissionGroupReader,
         MerchantCommissionGroupDataExtractorInterface $merchantCommissionGroupDataExtractor,

@@ -45,12 +45,6 @@ class ProductRelationUpdater implements ProductRelationUpdaterInterface
      */
     protected $productRelationStoreRelationUpdater;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationEntityManagerInterface $productRelationEntityManager
-     * @param \Spryker\Zed\ProductRelation\Business\Relation\Updater\RelatedProductUpdaterInterface $relatedProductsUpdater
-     * @param \Spryker\Zed\ProductRelation\Dependency\Facade\ProductRelationToTouchInterface $touchFacade
-     * @param \Spryker\Zed\ProductRelation\Business\Relation\Updater\ProductRelationStoreRelationUpdaterInterface $productRelationStoreRelationUpdater
-     */
     public function __construct(
         ProductRelationEntityManagerInterface $productRelationEntityManager,
         RelatedProductUpdaterInterface $relatedProductsUpdater,
@@ -63,11 +57,6 @@ class ProductRelationUpdater implements ProductRelationUpdaterInterface
         $this->productRelationStoreRelationUpdater = $productRelationStoreRelationUpdater;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     public function updateProductRelation(ProductRelationTransfer $productRelationTransfer): ProductRelationResponseTransfer
     {
         return $this->getTransactionHandler()->handleTransaction(function () use ($productRelationTransfer) {
@@ -75,11 +64,6 @@ class ProductRelationUpdater implements ProductRelationUpdaterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     protected function executeUpdateProductRelationTransaction(
         ProductRelationTransfer $productRelationTransfer
     ): ProductRelationResponseTransfer {
@@ -107,31 +91,16 @@ class ProductRelationUpdater implements ProductRelationUpdaterInterface
             ->setProductRelation($productRelationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     *
-     * @return void
-     */
     protected function updateStoreRelation(StoreRelationTransfer $storeRelationTransfer): void
     {
         $this->productRelationStoreRelationUpdater->update($storeRelationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     protected function updateRelatedProducts(ProductRelationTransfer $productRelationTransfer): void
     {
         $this->relatedProductsUpdater->updateAllRelatedProducts($productRelationTransfer);
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     protected function removeRelatedProducts(int $idProductRelation): void
     {
         $this->productRelationEntityManager->removeRelatedProductsByIdProductRelation(
@@ -139,11 +108,6 @@ class ProductRelationUpdater implements ProductRelationUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer|null
-     */
     protected function updateProductRelationWithRelationType(
         ProductRelationTransfer $productRelationTransfer
     ): ?ProductRelationTransfer {
@@ -156,31 +120,18 @@ class ProductRelationUpdater implements ProductRelationUpdaterInterface
             ->updateProductRelation($productRelationTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     protected function createProductRelationResponseTransfer(): ProductRelationResponseTransfer
     {
         return (new ProductRelationResponseTransfer())
             ->setIsSuccessful(false);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     protected function assertUpdateRelation(ProductRelationTransfer $productRelationTransfer): void
     {
         $productRelationTransfer->requireIdProductRelation()
             ->requireFkProductAbstract();
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function createErrorMessageTransfer(string $message): MessageTransfer
     {
         return (new MessageTransfer())->setValue($message);

@@ -29,19 +29,11 @@ class PriceProductSalesOrderAmendmentClientTester extends Actor
 {
     use _generated\PriceProductSalesOrderAmendmentClientTesterActions;
 
-    /**
-     * @return \Spryker\Client\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentClientInterface
-     */
     public function getClient(): PriceProductSalesOrderAmendmentClientInterface
     {
         return $this->getLocator()->priceProductSalesOrderAmendment()->client();
     }
 
-    /**
-     * @param array $pricesIndexedBySku
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function prepareQuoteWithOriginalSalesOrderItemPrices(array $pricesIndexedBySku): QuoteTransfer
     {
         $quoteTransfer = (new QuoteTransfer())

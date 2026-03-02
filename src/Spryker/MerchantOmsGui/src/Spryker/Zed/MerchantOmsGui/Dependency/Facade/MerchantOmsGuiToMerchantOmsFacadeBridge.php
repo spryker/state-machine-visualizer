@@ -24,11 +24,6 @@ class MerchantOmsGuiToMerchantOmsFacadeBridge implements MerchantOmsGuiToMerchan
         $this->merchantOmsFacade = $merchantOmsFacade;
     }
 
-    /**
-     * @param int $idSalesOrderItem
-     *
-     * @return \Generated\Shared\Transfer\StateMachineItemTransfer|null
-     */
     public function findCurrentStateByIdSalesOrderItem(int $idSalesOrderItem): ?StateMachineItemTransfer
     {
         return $this->merchantOmsFacade->findCurrentStateByIdSalesOrderItem($idSalesOrderItem);

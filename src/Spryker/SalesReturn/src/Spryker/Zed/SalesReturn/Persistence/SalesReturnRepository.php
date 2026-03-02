@@ -25,11 +25,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class SalesReturnRepository extends AbstractRepository implements SalesReturnRepositoryInterface
 {
-    /**
-     * @param int $idSalesOrderItem
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer|null
-     */
     public function findSalesOrderItemById(int $idSalesOrderItem): ?ItemTransfer
     {
         $salesOrderItemEntity = $this->getFactory()
@@ -44,11 +39,6 @@ class SalesReturnRepository extends AbstractRepository implements SalesReturnRep
         return (new ItemTransfer())->fromArray($salesOrderItemEntity->toArray(), true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnReasonFilterTransfer $returnReasonFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnReasonCollectionTransfer
-     */
     public function getReturnReasonCollectionByFilter(ReturnReasonFilterTransfer $returnReasonFilterTransfer): ReturnReasonCollectionTransfer
     {
         $returnReasonQuery = $this->getFactory()->getSalesReturnReasonPropelQuery();
@@ -70,11 +60,6 @@ class SalesReturnRepository extends AbstractRepository implements SalesReturnRep
             ->setPagination($paginationTransfer);
     }
 
-    /**
-     * @param string|null $customerReference
-     *
-     * @return int
-     */
     public function countCustomerReturns(?string $customerReference = null): int
     {
         return $this->getFactory()
@@ -83,11 +68,6 @@ class SalesReturnRepository extends AbstractRepository implements SalesReturnRep
             ->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     public function getReturnCollectionByFilter(ReturnFilterTransfer $returnFilterTransfer): ReturnCollectionTransfer
     {
         $filterTransfer = $returnFilterTransfer->getFilter();
@@ -140,12 +120,6 @@ class SalesReturnRepository extends AbstractRepository implements SalesReturnRep
             ->mapReturnItemEntityCollectionToReturnTransfers($salesReturnItemQuery->find());
     }
 
-    /**
-     * @param \Orm\Zed\SalesReturn\Persistence\SpySalesReturnQuery $salesReturnQuery
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturnQuery
-     */
     protected function setSalesReturnFilters(
         SpySalesReturnQuery $salesReturnQuery,
         ReturnFilterTransfer $returnFilterTransfer
@@ -165,12 +139,6 @@ class SalesReturnRepository extends AbstractRepository implements SalesReturnRep
         return $salesReturnQuery;
     }
 
-    /**
-     * @param \Orm\Zed\SalesReturn\Persistence\SpySalesReturnReasonQuery $salesReturnReasonQuery
-     * @param \Generated\Shared\Transfer\ReturnReasonFilterTransfer $returnReasonFilterTransfer
-     *
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturnReasonQuery
-     */
     protected function setSalesReturnReasonFilters(
         SpySalesReturnReasonQuery $salesReturnReasonQuery,
         ReturnReasonFilterTransfer $returnReasonFilterTransfer
@@ -182,11 +150,6 @@ class SalesReturnRepository extends AbstractRepository implements SalesReturnRep
         return $salesReturnReasonQuery;
     }
 
-    /**
-     * @param \Propel\Runtime\Util\PropelModelPager $propelModelPager
-     *
-     * @return \Generated\Shared\Transfer\PaginationTransfer
-     */
     protected function getPagination(PropelModelPager $propelModelPager): PaginationTransfer
     {
         return (new PaginationTransfer())

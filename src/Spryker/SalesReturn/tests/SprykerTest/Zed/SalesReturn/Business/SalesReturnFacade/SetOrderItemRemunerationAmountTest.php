@@ -40,9 +40,6 @@ class SetOrderItemRemunerationAmountTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -50,9 +47,6 @@ class SetOrderItemRemunerationAmountTest extends Unit
         $this->tester->configureTestStateMachine([static::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemRemunerationAmountCopyRefundableAmountToRemunerationAmount(): void
     {
         // Arrange
@@ -74,9 +68,6 @@ class SetOrderItemRemunerationAmountTest extends Unit
         $this->assertSame($itemTransfer->getRefundableAmount(), $itemTransfer->getRemunerationAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemRemunerationAmountThrowsExceptionWithEmptySalesOrderItemId(): void
     {
         // Arrange
@@ -89,9 +80,6 @@ class SetOrderItemRemunerationAmountTest extends Unit
         $this->tester->getFacade()->setOrderItemRemunerationAmount($itemTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemRemunerationAmountWithNotWrongSalesOrderItemId(): void
     {
         // Arrange
@@ -103,9 +91,6 @@ class SetOrderItemRemunerationAmountTest extends Unit
         // Assert
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemRemunerationAmountWithNullableRefundableAmount(): void
     {
         // Arrange
@@ -127,9 +112,6 @@ class SetOrderItemRemunerationAmountTest extends Unit
         $this->assertSame($itemTransfer->getRefundableAmount(), $itemTransfer->getRemunerationAmount());
     }
 
-    /**
-     * @return \Spryker\Zed\Sales\Business\SalesFacadeInterface
-     */
     protected function getSalesFacade(): SalesFacadeInterface
     {
         return $this->tester->getLocator()->sales()->facade();

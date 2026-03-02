@@ -29,9 +29,6 @@ class ContentFileFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testValidateContentFileValidationSuccessful(): void
     {
         // Arrange
@@ -45,9 +42,6 @@ class ContentFileFacadeTest extends Unit
         $this->assertTrue($validationResult->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateContentFileWithOneIdValidationFails(): void
     {
         // Arrange

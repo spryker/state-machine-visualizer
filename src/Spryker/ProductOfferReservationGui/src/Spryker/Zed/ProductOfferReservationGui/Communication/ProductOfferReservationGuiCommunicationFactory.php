@@ -18,17 +18,11 @@ use Spryker\Zed\ProductOfferReservationGui\ProductOfferReservationGuiDependencyP
  */
 class ProductOfferReservationGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOfferReservationGui\Dependency\Facade\ProductOfferReservationGuiToOmsProductOfferReservationFacadeInterface
-     */
     public function getOmsProductOfferReservationFacade(): ProductOfferReservationGuiToOmsProductOfferReservationFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferReservationGuiDependencyProvider::FACADE_OMS_PRODUCT_OFFER_RESERVATION);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferReservationGui\Communication\Transformer\ProductOfferReservationQuantityTransformerInterface
-     */
     public function createProductOfferReservationQuantityTransformer(): ProductOfferReservationQuantityTransformerInterface
     {
         return new ProductOfferReservationQuantityTransformer(

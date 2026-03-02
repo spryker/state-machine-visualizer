@@ -23,10 +23,6 @@ class PickingListsSalesOrdersBackendResourceRelationshipExpander implements Pick
      */
     protected PickingListItemResourceFilterInterface $pickingListItemResourceFilter;
 
-    /**
-     * @param \Spryker\Glue\SalesOrdersBackendApi\Processor\Reader\SalesOrdersResourceRelationshipReaderInterface $pickingListsSalesOrdersBackendResourceRelationshipReader
-     * @param \Spryker\Glue\SalesOrdersBackendApi\Processor\Filter\PickingListItemResourceFilterInterface $pickingListItemResourceFilter
-     */
     public function __construct(
         SalesOrdersResourceRelationshipReaderInterface $pickingListsSalesOrdersBackendResourceRelationshipReader,
         PickingListItemResourceFilterInterface $pickingListItemResourceFilter

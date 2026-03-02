@@ -41,12 +41,6 @@ class ServicePointUpdater implements ServicePointUpdaterInterface
      */
     protected ErrorResponseBuilderInterface $errorResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointMapperInterface $servicePointMapper
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServicePointResponseBuilderInterface $servicePointResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServicePointMapperInterface $servicePointMapper,
@@ -59,11 +53,6 @@ class ServicePointUpdater implements ServicePointUpdaterInterface
         $this->errorResponseBuilder = $errorResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updateServicePoint(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         if (!$this->isRequestedEntityValid($glueRequestTransfer)) {
@@ -113,11 +102,6 @@ class ServicePointUpdater implements ServicePointUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return bool
-     */
     protected function isRequestedEntityValid(GlueRequestTransfer $glueRequestTransfer): bool
     {
         $glueResourceTransfer = $glueRequestTransfer->getResourceOrFail();
@@ -129,11 +113,6 @@ class ServicePointUpdater implements ServicePointUpdaterInterface
             });
     }
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Generated\Shared\Transfer\ServicePointTransfer|null
-     */
     protected function findServicePoint(string $uuid): ?ServicePointTransfer
     {
         $servicePointConditionsTransfer = (new ServicePointConditionsTransfer())
@@ -149,11 +128,6 @@ class ServicePointUpdater implements ServicePointUpdaterInterface
         return $servicePointTransfers->getIterator()->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointTransfer $servicePointTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointCollectionRequestTransfer
-     */
     protected function createServicePointCollectionRequestTransfer(
         ServicePointTransfer $servicePointTransfer
     ): ServicePointCollectionRequestTransfer {

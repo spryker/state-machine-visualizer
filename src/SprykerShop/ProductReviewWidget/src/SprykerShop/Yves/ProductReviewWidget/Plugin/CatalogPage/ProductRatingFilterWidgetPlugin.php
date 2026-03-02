@@ -20,12 +20,6 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class ProductRatingFilterWidgetPlugin extends AbstractWidgetPlugin implements ProductRatingFilterWidgetPluginInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\RangeSearchResultTransfer $rangeSearchResultTransfer
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return void
-     */
     public function initialize(RangeSearchResultTransfer $rangeSearchResultTransfer, Request $request): void
     {
         $widget = new ProductRatingFilterWidget($rangeSearchResultTransfer, $request);
@@ -33,17 +27,11 @@ class ProductRatingFilterWidgetPlugin extends AbstractWidgetPlugin implements Pr
         $this->parameters = $widget->getParameters();
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return static::NAME;
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return ProductRatingFilterWidget::getTemplate();

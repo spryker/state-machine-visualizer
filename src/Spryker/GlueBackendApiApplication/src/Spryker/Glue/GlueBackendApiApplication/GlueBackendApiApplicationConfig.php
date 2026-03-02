@@ -198,9 +198,6 @@ class GlueBackendApiApplicationConfig extends AbstractBundleConfig
         return static::HEADER_STRICT_TRANSPORT_SECURITY_VALUE;
     }
 
-    /**
-     * @return string
-     */
     protected function getCorsAllowOrigin(): string
     {
         return $this->get(GlueBackendApiApplicationConstants::GLUE_BACKEND_CORS_ALLOW_ORIGIN, '');
@@ -232,9 +229,6 @@ class GlueBackendApiApplicationConfig extends AbstractBundleConfig
         ];
     }
 
-    /**
-     * @return string
-     */
     protected function getCorsAllowMethods(): string
     {
         return $this->get(
@@ -243,9 +237,6 @@ class GlueBackendApiApplicationConfig extends AbstractBundleConfig
         );
     }
 
-    /**
-     * @return string
-     */
     protected function getCorsAllowCredentials(): string
     {
         return $this->get(
@@ -254,9 +245,6 @@ class GlueBackendApiApplicationConfig extends AbstractBundleConfig
         );
     }
 
-    /**
-     * @return string
-     */
     protected function getCorsMaxAge(): string
     {
         return $this->get(
@@ -265,9 +253,6 @@ class GlueBackendApiApplicationConfig extends AbstractBundleConfig
         );
     }
 
-    /**
-     * @return string|null
-     */
     protected function getCachePathIfCacheEnabled(): ?string
     {
         if ($this->get(GlueBackendApiApplicationConstants::GLUE_IS_CACHE_ENABLED, true)) {
@@ -277,9 +262,6 @@ class GlueBackendApiApplicationConfig extends AbstractBundleConfig
         return null;
     }
 
-    /**
-     * @return string
-     */
     protected function getDefaultRouterCachePath(): string
     {
         $projectNamespaces = implode('/', $this->get(GlueBackendApiApplicationConstants::PROJECT_NAMESPACES));

@@ -126,11 +126,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         return $this->havePickingList($pickingListTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return void
-     */
     public function finishPicking(PickingListTransfer $pickingListTransfer): void
     {
         foreach ($pickingListTransfer->getPickingListItems() as $pickingListItemTransfer) {
@@ -144,11 +139,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         $this->getLocator()->pickingList()->facade()->updatePickingListCollection($pickingListCollectionRequestTransfer);
     }
 
-    /**
-     * @param string $status
-     *
-     * @return void
-     */
     public function seePickingListHaveCorrectStatus(string $status): void
     {
         $responseData = $this->grabJsonApiResponseJson();
@@ -156,12 +146,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         $this->assertEquals($status, $responseData['data']['attributes']['status']);
     }
 
-    /**
-     * @param string $status
-     * @param int $index
-     *
-     * @return void
-     */
     public function seeCollectionResponsePickingListHaveCorrectStatus(string $status, int $index = 0): void
     {
         $responseData = $this->grabJsonApiResponseJson();
@@ -169,12 +153,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         $this->assertEquals($status, $responseData['data'][$index]['attributes']['status']);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return void
-     */
     public function seeUserIsAssignedToPickingList(PickingListTransfer $pickingListTransfer, UserTransfer $userTransfer): void
     {
         $pickingListQuery = $this->getPickingListQuery()
@@ -184,9 +162,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         $this->assertTrue($pickingListQuery->exists());
     }
 
-    /**
-     * @return void
-     */
     public function seePickingListNotFoundError(): void
     {
         $this->seeJsonApiResponseErrorsHaveCode(static::RESPONSE_CODE_ENTITY_NOT_FOUND);
@@ -226,11 +201,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return string
-     */
     public function getPickingListItemUrl(
         PickingListTransfer $pickingListTransfer,
     ): string {
@@ -244,11 +214,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return string
-     */
     public function getStartPickingUrl(PickingListTransfer $pickingListTransfer): string
     {
         return $this->formatFullUrl(
@@ -291,11 +256,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function getOrderTransfer(SaveOrderTransfer $saveOrderTransfer): OrderTransfer
     {
         /** @var \Spryker\Zed\Sales\Business\SalesFacadeInterface $salesFacade */
@@ -306,12 +266,6 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         return $salesFacade->getOrder($orderFilterTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     *
-     * @return void
-     */
     protected function updateSalesOrderItemsWithIdShipment(SaveOrderTransfer $saveOrderTransfer, ShipmentTransfer $shipmentTransfer): void
     {
         $salesOrderItemEntities = $this->getSalesOrderItemQuery()
@@ -338,17 +292,11 @@ class PickingListsBackendApiTester extends BackendApiEndToEndTester
         return sprintf('?%s=%s', static::QUERY_INCLUDE, implode(',', $includes));
     }
 
-    /**
-     * @return \Orm\Zed\PickingList\Persistence\SpyPickingListQuery
-     */
     protected function getPickingListQuery(): SpyPickingListQuery
     {
         return SpyPickingListQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery
-     */
     protected function getSalesOrderItemQuery(): SpySalesOrderItemQuery
     {
         return SpySalesOrderItemQuery::create();

@@ -36,9 +36,6 @@ class ProductConcreteStoragePostgresCte implements ProductStorageCteStrategyInte
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

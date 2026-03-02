@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\ProductOfferTransfer;
 
 interface ProductOfferWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function create(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferResponseTransfer
-     */
     public function update(ProductOfferTransfer $productOfferTransfer): ProductOfferResponseTransfer;
 }

@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\MerchantOrderTransfer;
 
 interface MerchantOrderDiscountFilterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function filterMerchantDiscounts(MerchantOrderTransfer $merchantOrderTransfer): MerchantOrderTransfer;
 }

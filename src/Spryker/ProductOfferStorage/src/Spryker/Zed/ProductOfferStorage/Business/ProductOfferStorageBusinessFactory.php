@@ -32,9 +32,6 @@ use Spryker\Zed\ProductOfferStorage\ProductOfferStorageDependencyProvider;
  */
 class ProductOfferStorageBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Business\Writer\ProductConcreteOffersStorageWriterInterface
-     */
     public function createProductConcreteProductOffersStorageWriter(): ProductConcreteOffersStorageWriterInterface
     {
         return new ProductConcreteOffersStorageWriter(
@@ -47,9 +44,6 @@ class ProductOfferStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Business\Writer\ProductOfferStorageWriterInterface
-     */
     public function createProductOfferStorageWriter(): ProductOfferStorageWriterInterface
     {
         return new ProductOfferStorageWriter(
@@ -62,9 +56,6 @@ class ProductOfferStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Business\Deleter\ProductConcreteProductOffersStorageDeleterInterface
-     */
     public function createProductConcreteProductOffersStorageDeleter(): ProductConcreteProductOffersStorageDeleterInterface
     {
         return new ProductConcreteProductOffersStorageDeleter(
@@ -73,9 +64,6 @@ class ProductOfferStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Business\Deleter\ProductOfferStorageDeleterInterface
-     */
     public function createProductOfferStorageDeleter(): ProductOfferStorageDeleterInterface
     {
         return new ProductOfferStorageDeleter(
@@ -85,9 +73,6 @@ class ProductOfferStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Business\Reader\ProductOfferStorageReaderInterface
-     */
     public function createProductOfferStorageReader(): ProductOfferStorageReaderInterface
     {
         return new ProductOfferStorageReader(
@@ -98,33 +83,21 @@ class ProductOfferStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Dependency\Facade\ProductOfferStorageToEventBehaviorFacadeInterface
-     */
     public function getEventBehaviorFacade(): ProductOfferStorageToEventBehaviorFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::FACADE_EVENT_BEHAVIOR);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Dependency\Facade\ProductOfferStorageToStoreFacadeInterface
-     */
     public function getStoreFacade(): ProductOfferStorageToStoreFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Dependency\Facade\ProductOfferStorageToProductOfferFacadeInterface
-     */
     public function getProductOfferFacade(): ProductOfferStorageToProductOfferFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::FACADE_PRODUCT_OFFER);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Business\Writer\ProductOfferCriteriaTransferProviderInterface
-     */
     public function createProductOfferCriteriaTransferProvider(): ProductOfferCriteriaTransferProviderInterface
     {
         return new ProductOfferCriteriaTransferProvider();

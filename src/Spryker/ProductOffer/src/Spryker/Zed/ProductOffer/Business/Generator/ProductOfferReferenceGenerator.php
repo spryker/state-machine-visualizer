@@ -14,11 +14,6 @@ class ProductOfferReferenceGenerator implements ProductOfferReferenceGeneratorIn
      */
     protected const PREFIX_PRODUCT_OFFER_REFERENCE = 'offer';
 
-    /**
-     * @param int $idProductOffer
-     *
-     * @return string
-     */
     public function generateProductOfferReferenceById(int $idProductOffer): string
     {
         return sprintf('%s%d', static::PREFIX_PRODUCT_OFFER_REFERENCE, $idProductOffer);

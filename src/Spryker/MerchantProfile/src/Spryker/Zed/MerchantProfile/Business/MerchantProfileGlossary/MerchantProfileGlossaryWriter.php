@@ -32,11 +32,6 @@ class MerchantProfileGlossaryWriter implements MerchantProfileGlossaryWriterInte
      */
     protected $merchantProfileGlossaryKeyBuilder;
 
-    /**
-     * @param \Spryker\Zed\MerchantProfile\Dependency\Facade\MerchantProfileToGlossaryFacadeInterface $glossaryFacade
-     * @param \Spryker\Zed\MerchantProfile\Dependency\Facade\MerchantProfileToLocaleFacadeInterface $localeFacade
-     * @param \Spryker\Zed\MerchantProfile\Business\GlossaryKeyBuilder\MerchantProfileGlossaryKeyBuilderInterface $merchantProfileGlossaryKeyBuilder
-     */
     public function __construct(
         MerchantProfileToGlossaryFacadeInterface $glossaryFacade,
         MerchantProfileToLocaleFacadeInterface $localeFacade,
@@ -47,11 +42,6 @@ class MerchantProfileGlossaryWriter implements MerchantProfileGlossaryWriterInte
         $this->merchantProfileGlossaryKeyBuilder = $merchantProfileGlossaryKeyBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function saveMerchantProfileGlossaryAttributes(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer
     {
         if (count($merchantProfileTransfer->getMerchantProfileLocalizedGlossaryAttributes()) === 0) {
@@ -69,12 +59,6 @@ class MerchantProfileGlossaryWriter implements MerchantProfileGlossaryWriterInte
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     protected function saveMerchantProfileGlossaryLocalizedAttributes(
         LocaleTransfer $localeTransfer,
         MerchantProfileTransfer $merchantProfileTransfer
@@ -95,13 +79,6 @@ class MerchantProfileGlossaryWriter implements MerchantProfileGlossaryWriterInte
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     * @param \Generated\Shared\Transfer\MerchantProfileGlossaryAttributeValuesTransfer $merchantProfileGlossaryAttributeValuesTransfer
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     protected function saveMerchantProfileGlossaryAttributesByProvidedLocale(
         LocaleTransfer $localeTransfer,
         MerchantProfileGlossaryAttributeValuesTransfer $merchantProfileGlossaryAttributeValuesTransfer,
@@ -151,24 +128,11 @@ class MerchantProfileGlossaryWriter implements MerchantProfileGlossaryWriterInte
         return $merchantProfileData[$merchantProfileGlossaryKeyFieldName];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     * @param string $merchantProfileGlossaryAttributeKey
-     *
-     * @return void
-     */
     protected function deleteGlossaryTranslation(LocaleTransfer $localeTransfer, string $merchantProfileGlossaryAttributeKey): void
     {
         $this->glossaryFacade->deleteTranslation($merchantProfileGlossaryAttributeKey, $localeTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     * @param string $merchantProfileGlossaryAttributeKey
-     * @param string|null $value
-     *
-     * @return \Generated\Shared\Transfer\TranslationTransfer
-     */
     protected function saveGlossaryTranslation(
         LocaleTransfer $localeTransfer,
         string $merchantProfileGlossaryAttributeKey,

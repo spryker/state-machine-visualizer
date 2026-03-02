@@ -29,11 +29,6 @@ class CategoriesRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Categories\CategoriesRestApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(CategoriesRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\Categories\RestApi\CategoriesRestApiFixtures $fixtures */

@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductAbstractStore\Writer\Sql;
 
 class ProductAbstractStoreSql implements ProductAbstractStoreSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createAbstractProductStoreSQL(): string
     {
         return "WITH records AS (

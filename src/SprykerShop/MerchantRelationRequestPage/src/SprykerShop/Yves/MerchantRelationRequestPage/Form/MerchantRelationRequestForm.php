@@ -51,11 +51,6 @@ class MerchantRelationRequestForm extends AbstractType
      */
     public const OPTION_SELECTED_MERCHANT_REFERENCE = 'option_selected_merchant_reference';
 
-    /**
-     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
-     *
-     * @return void
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

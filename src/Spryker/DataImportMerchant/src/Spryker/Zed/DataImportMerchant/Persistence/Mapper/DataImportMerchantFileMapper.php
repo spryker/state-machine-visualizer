@@ -16,19 +16,10 @@ use Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToUtilEn
 
 class DataImportMerchantFileMapper
 {
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(protected DataImportMerchantToUtilEncodingServiceInterface $utilEncodingService)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     * @param \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFile $dataImportMerchantFileEntity
-     *
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFile
-     */
     public function mapDataImportMerchantFileTransferToDataImportMerchantFileEntity(
         DataImportMerchantFileTransfer $dataImportMerchantFileTransfer,
         SpyDataImportMerchantFile $dataImportMerchantFileEntity
@@ -51,12 +42,6 @@ class DataImportMerchantFileMapper
         return $dataImportMerchantFileEntity;
     }
 
-    /**
-     * @param \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFile $dataImportMerchantFileEntity
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     public function mapDataImportMerchantFileEntityToDataImportMerchantFileTransfer(
         SpyDataImportMerchantFile $dataImportMerchantFileEntity,
         DataImportMerchantFileTransfer $dataImportMerchantFileTransfer

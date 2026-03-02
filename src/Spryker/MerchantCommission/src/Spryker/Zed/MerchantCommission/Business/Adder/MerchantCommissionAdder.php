@@ -25,10 +25,6 @@ class MerchantCommissionAdder implements MerchantCommissionAdderInterface
      */
     protected MerchantCommissionConfig $merchantCommissionConfig;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantDataExtractorInterface $merchantDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\MerchantCommissionConfig $merchantCommissionConfig
-     */
     public function __construct(
         MerchantDataExtractorInterface $merchantDataExtractor,
         MerchantCommissionConfig $merchantCommissionConfig
@@ -105,11 +101,6 @@ class MerchantCommissionAdder implements MerchantCommissionAdderInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer
-     *
-     * @return bool
-     */
     protected function isExcludedMerchantItem(
         MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer
     ): bool {

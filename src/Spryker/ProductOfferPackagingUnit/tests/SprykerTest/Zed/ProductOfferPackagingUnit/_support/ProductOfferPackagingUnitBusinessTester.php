@@ -36,17 +36,6 @@ class ProductOfferPackagingUnitBusinessTester extends Actor
 {
     use _generated\ProductOfferPackagingUnitBusinessTesterActions;
 
-    /**
-     * @param string $productOfferReference
-     * @param int $itemsCount
-     * @param int $quantity
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param string|null $sku
-     * @param \Spryker\DecimalObject\Decimal|null $amount
-     * @param string|null $amountSku
-     *
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrder
-     */
     public function haveSalesOrderWithItems(
         string $productOfferReference,
         int $itemsCount,
@@ -93,11 +82,6 @@ class ProductOfferPackagingUnitBusinessTester extends Actor
         }, new Decimal(0));
     }
 
-    /**
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrder $salesOrderEntity
-     *
-     * @return \Generated\Shared\Transfer\OmsStateCollectionTransfer
-     */
     public function getOmsStateCollectionTransfer(SpySalesOrder $salesOrderEntity): OmsStateCollectionTransfer
     {
         $stateCollectionTransfer = new OmsStateCollectionTransfer();

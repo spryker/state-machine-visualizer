@@ -54,9 +54,6 @@ class CodeStyleSnifferTest extends Unit
         'path' => null,
     ];
 
-    /**
-     * @return void
-     */
     public function testCheckCodeStyleRunsCommandInProject(): void
     {
         $options = ['ignore' => 'vendor/'] + $this->defaultOptions;
@@ -66,9 +63,6 @@ class CodeStyleSnifferTest extends Unit
         $codeStyleSnifferMock->checkCodeStyle(null, $options);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckCodeStyleRunsCommandInProjectModule(): void
     {
         $options = ['ignore' => 'vendor/'] + $this->defaultOptions;

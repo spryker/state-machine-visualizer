@@ -43,12 +43,6 @@ class ProductOfferCartItemQuantityCounter implements ProductOfferCartItemQuantit
         return $cartItemQuantityTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemInCartTransfer
-     *
-     * @return bool
-     */
     protected function isSameProductOffer(ItemTransfer $itemTransfer, ItemTransfer $itemInCartTransfer): bool
     {
         if ($itemInCartTransfer->getSkuOrFail() !== $itemTransfer->getSkuOrFail()) {

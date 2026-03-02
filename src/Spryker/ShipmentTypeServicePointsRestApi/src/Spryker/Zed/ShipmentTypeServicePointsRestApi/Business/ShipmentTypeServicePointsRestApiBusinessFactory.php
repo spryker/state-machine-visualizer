@@ -26,9 +26,6 @@ use Spryker\Zed\ShipmentTypeServicePointsRestApi\ShipmentTypeServicePointsRestAp
  */
 class ShipmentTypeServicePointsRestApiBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Mapper\QuoteMapperInterface
-     */
     public function createMultiShipmentQuoteMapper(): QuoteMapperInterface
     {
         return new MultiShipmentQuoteMapper(
@@ -53,9 +50,6 @@ class ShipmentTypeServicePointsRestApiBusinessFactory extends AbstractBusinessFa
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Reader\ShipmentTypeReaderInterface
-     */
     public function createShipmentTypeReader(): ShipmentTypeReaderInterface
     {
         return new ShipmentTypeReader(
@@ -64,25 +58,16 @@ class ShipmentTypeServicePointsRestApiBusinessFactory extends AbstractBusinessFa
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Reader\CustomerReaderInterface
-     */
     public function createCustomerReader(): CustomerReaderInterface
     {
         return new CustomerReader($this->getCustomerFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\ShipmentTypeServicePointsRestApi\Dependency\Facade\ShipmentTypeServicePointsRestApiToShipmentFacadeInterface
-     */
     public function getShipmentFacade(): ShipmentTypeServicePointsRestApiToShipmentFacadeInterface
     {
         return $this->getProvidedDependency(ShipmentTypeServicePointsRestApiDependencyProvider::FACADE_SHIPMENT);
     }
 
-    /**
-     * @return \Spryker\Zed\ShipmentTypeServicePointsRestApi\Dependency\Facade\ShipmentTypeServicePointsRestApiToCustomerFacadeInterface
-     */
     public function getCustomerFacade(): ShipmentTypeServicePointsRestApiToCustomerFacadeInterface
     {
         return $this->getProvidedDependency(ShipmentTypeServicePointsRestApiDependencyProvider::FACADE_CUSTOMER);

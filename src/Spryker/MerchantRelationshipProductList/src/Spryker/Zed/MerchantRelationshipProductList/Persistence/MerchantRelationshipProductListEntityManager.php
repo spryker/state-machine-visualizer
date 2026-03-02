@@ -45,11 +45,6 @@ class MerchantRelationshipProductListEntityManager extends AbstractEntityManager
         return new ArrayObject($productListTransfers);
     }
 
-    /**
-     * @param int $idProductList
-     *
-     * @return void
-     */
     public function clearProductListMerchantRelationship(int $idProductList): void
     {
         $productListEntity = $this->getFactory()

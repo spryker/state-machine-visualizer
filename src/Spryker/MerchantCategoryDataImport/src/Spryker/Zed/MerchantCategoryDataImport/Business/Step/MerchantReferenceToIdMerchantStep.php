@@ -68,9 +68,6 @@ class MerchantReferenceToIdMerchantStep implements DataImportStepInterface
         return $this->idMerchantCache[$merchantReference];
     }
 
-    /**
-     * @return \Orm\Zed\Merchant\Persistence\SpyMerchantQuery
-     */
     protected function createMerchantPropelQuery(): SpyMerchantQuery
     {
         return SpyMerchantQuery::create();

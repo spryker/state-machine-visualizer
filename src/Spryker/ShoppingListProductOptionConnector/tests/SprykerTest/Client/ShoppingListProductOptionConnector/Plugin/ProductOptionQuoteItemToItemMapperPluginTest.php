@@ -36,9 +36,6 @@ class ProductOptionQuoteItemToItemMapperPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testMapWithSameItemInCart(): void
     {
         // Prepare
@@ -58,9 +55,6 @@ class ProductOptionQuoteItemToItemMapperPluginTest extends Unit
         $this->assertSame(static::GROUP_KEY, $actualResult->getGroupKey());
     }
 
-    /**
-     * @return void
-     */
     public function testMapWithDifferentItemInCart(): void
     {
         // Prepare
@@ -83,9 +77,6 @@ class ProductOptionQuoteItemToItemMapperPluginTest extends Unit
         $this->assertEmpty($actualResult->getGroupKey());
     }
 
-    /**
-     * @return void
-     */
     public function testMapWithSameItemWithOptionsInCart(): void
     {
         // Prepare
@@ -108,9 +99,6 @@ class ProductOptionQuoteItemToItemMapperPluginTest extends Unit
         $this->assertSame(static::GROUP_KEY, $actualResult->getGroupKey());
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListExtension\Dependency\Plugin\QuoteItemToItemMapperPluginInterface
-     */
     protected function createProductOptionQuoteItemToItemMapperPlugin(): QuoteItemToItemMapperPluginInterface
     {
         return new ProductOptionQuoteItemToItemMapperPlugin();

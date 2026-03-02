@@ -44,9 +44,6 @@ class ProductRelationQueryContainerTest extends Unit
      */
     protected $productRelationQueryContainer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -55,9 +52,6 @@ class ProductRelationQueryContainerTest extends Unit
         $this->productRelationQueryContainer->setFactory(new ProductRelationPersistenceFactory());
     }
 
-    /**
-     * @return void
-     */
     public function testQueryProductRelationsReturnCorrectQuery(): void
     {
         $productRelationQueryContainer = new ProductRelationQueryContainer();
@@ -67,9 +61,6 @@ class ProductRelationQueryContainerTest extends Unit
         $this->assertInstanceOf(SpyProductRelationQuery::class, $query);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryProductRelationsWithProductCountReturnsCorrectData(): void
     {
         // Arrange

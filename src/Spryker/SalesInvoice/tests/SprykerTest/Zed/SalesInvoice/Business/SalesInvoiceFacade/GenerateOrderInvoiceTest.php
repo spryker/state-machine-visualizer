@@ -30,9 +30,6 @@ class GenerateOrderInvoiceTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -40,9 +37,6 @@ class GenerateOrderInvoiceTest extends Unit
         $this->tester->prepareTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateOrderGeneratesInvoiceForOrder(): void
     {
         // Arrange
@@ -59,9 +53,6 @@ class GenerateOrderInvoiceTest extends Unit
         $this->assertNotNull($orderInvoiceResponseTransfer->getOrderInvoice()->getIdSalesOrderInvoice());
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateOrderSecondInvoiceIsNotGeneratedForOrder(): void
     {
         // Arrange
@@ -79,9 +70,6 @@ class GenerateOrderInvoiceTest extends Unit
         $this->assertNull($orderInvoiceResponseTransfer->getOrderInvoice());
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateOrderOrderInvoiceBeforeSavePluginExecutedBeforeInvoiceCreated(): void
     {
         // Arrange

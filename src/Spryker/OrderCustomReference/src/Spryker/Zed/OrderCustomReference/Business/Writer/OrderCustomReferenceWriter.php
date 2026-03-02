@@ -37,10 +37,6 @@ class OrderCustomReferenceWriter implements OrderCustomReferenceWriterInterface
      */
     protected $orderCustomReferenceConfig;
 
-    /**
-     * @param \Spryker\Zed\OrderCustomReference\Persistence\OrderCustomReferenceEntityManagerInterface $orderCustomReferenceEntityManager
-     * @param \Spryker\Zed\OrderCustomReference\OrderCustomReferenceConfig $orderCustomReferenceConfig
-     */
     public function __construct(
         OrderCustomReferenceEntityManagerInterface $orderCustomReferenceEntityManager,
         OrderCustomReferenceConfig $orderCustomReferenceConfig
@@ -49,13 +45,6 @@ class OrderCustomReferenceWriter implements OrderCustomReferenceWriterInterface
         $this->orderCustomReferenceConfig = $orderCustomReferenceConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     * @param bool|null $forceUpdate
-     *
-     * @return \Generated\Shared\Transfer\OrderCustomReferenceResponseTransfer
-     */
     public function saveOrderCustomReferenceFromQuote(
         QuoteTransfer $quoteTransfer,
         SaveOrderTransfer $saveOrderTransfer,
@@ -72,12 +61,6 @@ class OrderCustomReferenceWriter implements OrderCustomReferenceWriterInterface
         return (new OrderCustomReferenceResponseTransfer())->setIsSuccessful(false);
     }
 
-    /**
-     * @param string $orderCustomReference
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderCustomReferenceResponseTransfer
-     */
     public function updateOrderCustomReference(
         string $orderCustomReference,
         OrderTransfer $orderTransfer
@@ -108,11 +91,6 @@ class OrderCustomReferenceWriter implements OrderCustomReferenceWriterInterface
         return $orderCustomReferenceResponseTransfer;
     }
 
-    /**
-     * @param string $orderCustomReference
-     *
-     * @return bool
-     */
     protected function isOrderCustomReferenceLengthValid(string $orderCustomReference): bool
     {
         if (mb_strlen($orderCustomReference) > $this->orderCustomReferenceConfig->getOrderCustomReferenceMaxLength()) {

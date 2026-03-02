@@ -47,9 +47,6 @@ class SessionEntityValidatorTest extends Unit
      */
     protected SessionFileSharedTester $tester;
 
-    /**
-     * @return void
-     */
     public function testValidateShouldReturnTrueWhenSessionIdIsNotSaved(): void
     {
         // Arrange
@@ -73,9 +70,6 @@ class SessionEntityValidatorTest extends Unit
         $this->assertTrue($sessionEntityResponseTransfer->getIsSuccessfull());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateShouldReturnFalseWhenSessionIdIsInvalid(): void
     {
         // Arrange
@@ -100,9 +94,6 @@ class SessionEntityValidatorTest extends Unit
         $this->assertFalse($sessionEntityResponseTransfer->getIsSuccessfull());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateShouldReturnTrueWhenSessionIdIsValid(): void
     {
         // Arrange

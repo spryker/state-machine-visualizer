@@ -13,9 +13,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RestErrorMessageCreator implements RestErrorMessageCreatorInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createServicePointNotProvidedErrorMessage(): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())
@@ -24,9 +21,6 @@ class RestErrorMessageCreator implements RestErrorMessageCreatorInterface
             ->setDetail(ShipmentTypeServicePointsRestApiConfig::ERROR_RESPONSE_DETAIL_SERVICE_POINT_NOT_PROVIDED);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createServicePointShouldNotBeProvidedErrorMessage(): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())
@@ -35,11 +29,6 @@ class RestErrorMessageCreator implements RestErrorMessageCreatorInterface
             ->setDetail(ShipmentTypeServicePointsRestApiConfig::ERROR_RESPONSE_DETAIL_SERVICE_POINT_SHOULD_NOT_BE_PROVIDED);
     }
 
-    /**
-     * @param string $itemGroupKey
-     *
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createServicePointForItemShouldNotBeProvidedErrorMessage(string $itemGroupKey): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())
@@ -53,11 +42,6 @@ class RestErrorMessageCreator implements RestErrorMessageCreatorInterface
             );
     }
 
-    /**
-     * @param string $servicePointUuid
-     *
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createServicePointAddressMissingErrorMessage(string $servicePointUuid): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())
@@ -71,9 +55,6 @@ class RestErrorMessageCreator implements RestErrorMessageCreatorInterface
             );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createCustomerDataMissingErrorMessage(): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())
@@ -100,9 +81,6 @@ class RestErrorMessageCreator implements RestErrorMessageCreatorInterface
             );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createOnlyOneServicePointShouldBeSelectedErrorMessage(): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())

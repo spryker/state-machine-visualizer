@@ -38,9 +38,6 @@ class WarehousesByPickingListsBackendResourceRelationshipPluginTest extends Unit
      */
     protected PickingListsWarehousesBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddWarehousesRelationshipToGlueResourceTransfer(): void
     {
         // Arrange
@@ -56,9 +53,6 @@ class WarehousesByPickingListsBackendResourceRelationshipPluginTest extends Unit
         $this->assertCount(1, $glueResourceTransfers[0]->getRelationships());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldSkipExpansionDueToWrongResourceType(): void
     {
         // Arrange
@@ -74,9 +68,6 @@ class WarehousesByPickingListsBackendResourceRelationshipPluginTest extends Unit
         $this->assertCount(0, $glueResourceTransfers[0]->getRelationships());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddCorrectWarehouseRelationshipId(): void
     {
         // Arrange
@@ -96,9 +87,6 @@ class WarehousesByPickingListsBackendResourceRelationshipPluginTest extends Unit
         $this->assertSame($pickingListTransfer->getWarehouse()->getUuid(), $glueResourceTransfer->getId());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddCorrectWarehouseRelationshipType(): void
     {
         // Arrange
@@ -118,9 +106,6 @@ class WarehousesByPickingListsBackendResourceRelationshipPluginTest extends Unit
         $this->assertSame(static::RESOURCE_WAREHOUSES, $glueResourceTransfer->getType());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddCorrectWarehouseRelationshipAttributes(): void
     {
         // Arrange
@@ -143,9 +128,6 @@ class WarehousesByPickingListsBackendResourceRelationshipPluginTest extends Unit
         $this->assertSame($pickingListTransfer->getWarehouse()->getName(), $warehousesBackendApiAttributesTransfer->getName());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldHaveOnlyOneRelationship(): void
     {
         // Arrange

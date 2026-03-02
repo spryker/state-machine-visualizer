@@ -23,10 +23,6 @@ class RelatedProductUpdater implements RelatedProductUpdaterInterface
      */
     protected $productRelationEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Business\Relation\Reader\RelatedProductReaderInterface $relatedProductReader
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationEntityManagerInterface $productRelationEntityManager
-     */
     public function __construct(
         RelatedProductReaderInterface $relatedProductReader,
         ProductRelationEntityManagerInterface $productRelationEntityManager
@@ -35,11 +31,6 @@ class RelatedProductUpdater implements RelatedProductUpdaterInterface
         $this->productRelationEntityManager = $productRelationEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     public function updateAllRelatedProducts(ProductRelationTransfer $productRelationTransfer): void
     {
         $productRelationTransfer->requireIdProductRelation();

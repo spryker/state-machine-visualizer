@@ -57,9 +57,6 @@ class ServicePointsByServicesBackendResourceRelationshipPluginTest extends Unit
      */
     protected ServicePointsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddServicePointsRelationshipToServiceGlueResourceTransfer(): void
     {
         // Arrange
@@ -105,9 +102,6 @@ class ServicePointsByServicesBackendResourceRelationshipPluginTest extends Unit
         $this->assertSame(static::SERVICE_POINT_UUID, $glueResourceTransfer->getId());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldNotAddServicePointsRelationshipToServiceGlueResourceTransferWhenServiceHasNoRelatedServicePoint(): void
     {
         // Arrange

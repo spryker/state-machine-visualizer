@@ -16,9 +16,6 @@ use Spryker\Zed\PaymentCartConnector\Business\Remover\QuotePaymentRemoverInterfa
  */
 class PaymentCartConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\PaymentCartConnector\Business\Remover\QuotePaymentRemoverInterface
-     */
     public function createQuotePaymentRemover(): QuotePaymentRemoverInterface
     {
         return new QuotePaymentRemover($this->getConfig());

@@ -21,9 +21,6 @@ class MultiCartListWidgetPlugin extends AbstractWidgetPlugin implements MultiCar
 {
     use PermissionAwareTrait;
 
-    /**
-     * @return void
-     */
     public function initialize(): void
     {
         $widget = new QuickOrderPageWidget();

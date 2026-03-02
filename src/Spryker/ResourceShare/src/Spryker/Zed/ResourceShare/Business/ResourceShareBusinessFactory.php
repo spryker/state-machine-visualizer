@@ -25,9 +25,6 @@ use Spryker\Zed\ResourceShare\ResourceShareDependencyProvider;
  */
 class ResourceShareBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ResourceShare\Business\ResourceShare\ResourceShareReaderInterface
-     */
     public function createResourceShareReader(): ResourceShareReaderInterface
     {
         return new ResourceShareReader(
@@ -36,9 +33,6 @@ class ResourceShareBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ResourceShare\Business\ResourceShare\ResourceShareActivatorInterface
-     */
     public function createResourceShareActivator(): ResourceShareActivatorInterface
     {
         return new ResourceShareActivator(
@@ -47,9 +41,6 @@ class ResourceShareBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ResourceShare\Business\ResourceShare\ResourceShareWriterInterface
-     */
     public function createResourceShareWriter(): ResourceShareWriterInterface
     {
         return new ResourceShareWriter(
@@ -59,9 +50,6 @@ class ResourceShareBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ResourceShare\Business\ResourceShare\ResourceShareValidatorInterface
-     */
     public function createResourceShareValidator(): ResourceShareValidatorInterface
     {
         return new ResourceShareValidator();

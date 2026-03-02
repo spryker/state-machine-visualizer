@@ -95,9 +95,6 @@ class Case13Test extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -105,9 +102,6 @@ class Case13Test extends Unit
         $this->tester->resetCurrentDiscounts();
     }
 
-    /**
-     * @return void
-     */
     public function testPromotionalProductAddedAsSuggestionToTheCartAndQuoteHasExpectedTotals(): void
     {
         // Arrange
@@ -128,9 +122,6 @@ class Case13Test extends Unit
         $this->assertSame(static::EXPECTED_DISCOUNT_TOTAL, $totalsTransfer->getDiscountTotal());
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function createQuoteTransfer(): QuoteTransfer
     {
         $itemTransferData = [

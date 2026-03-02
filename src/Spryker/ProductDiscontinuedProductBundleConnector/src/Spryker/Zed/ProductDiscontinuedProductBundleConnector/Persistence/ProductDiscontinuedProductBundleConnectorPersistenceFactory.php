@@ -17,9 +17,6 @@ use Spryker\Zed\ProductDiscontinuedProductBundleConnector\ProductDiscontinuedPro
  */
 class ProductDiscontinuedProductBundleConnectorPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinuedQuery
-     */
     public function createProductDiscontinuedPropelQuery(): SpyProductDiscontinuedQuery
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductBundleConnectorDependencyProvider::PROPEL_QUERY_PRODUCT_DISCONTINUED);

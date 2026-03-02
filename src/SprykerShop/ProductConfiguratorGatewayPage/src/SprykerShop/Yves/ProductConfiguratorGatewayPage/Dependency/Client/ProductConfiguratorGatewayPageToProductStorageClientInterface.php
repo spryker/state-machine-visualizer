@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductConcreteStorageTransfer;
 
 interface ProductConfiguratorGatewayPageToProductStorageClientInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcreteStorageTransfer $productConcreteStorageTransfer
-     *
-     * @return string
-     */
     public function buildProductConcreteUrl(ProductConcreteStorageTransfer $productConcreteStorageTransfer): string;
 
     /**

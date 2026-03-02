@@ -51,27 +51,16 @@ class SalesMerchantCommissionBusinessTester extends Actor
      */
     protected const DEFAULT_OMS_PROCESS_NAME = 'Test05';
 
-    /**
-     * @return void
-     */
     public function configureDefaultTestStateMachine(): void
     {
         $this->configureTestStateMachine([static::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return void
-     */
     public function ensureMerchantCommissionTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getMerchantCommissionQuery());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function createOrderFromQuoteTransfer(QuoteTransfer $quoteTransfer): OrderTransfer
     {
         $saveOrderTransfer = $this->haveOrderFromQuote($quoteTransfer, static::DEFAULT_OMS_PROCESS_NAME);
@@ -91,11 +80,6 @@ class SalesMerchantCommissionBusinessTester extends Actor
             ->find();
     }
 
-    /**
-     * @param int $idSalesOrder
-     *
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrder
-     */
     public function getSalesOrderWithSalesOrderItems(int $idSalesOrder): SpySalesOrder
     {
         return $this->getSalesOrderQuery()
@@ -105,12 +89,6 @@ class SalesMerchantCommissionBusinessTester extends Actor
             ->getFirst();
     }
 
-    /**
-     * @param int $idSalesOrder
-     * @param string $merchantReference
-     *
-     * @return \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrder
-     */
     public function getMerchantSalesOrderWithTotals(int $idSalesOrder, string $merchantReference): SpyMerchantSalesOrder
     {
         return $this->getMerchantSalesOrderQuery()
@@ -161,13 +139,6 @@ class SalesMerchantCommissionBusinessTester extends Actor
         return null;
     }
 
-    /**
-     * @param int $idSalesOrder
-     * @param string $merchantReference
-     * @param int $expectedMerchantCommissionTotal
-     *
-     * @return void
-     */
     public function assertMerchantSalesOrderTotals(int $idSalesOrder, string $merchantReference, int $expectedMerchantCommissionTotal): void
     {
         $merchantSalesOrder1Entity = $this->getMerchantSalesOrderWithTotals($idSalesOrder, $merchantReference);
@@ -178,13 +149,6 @@ class SalesMerchantCommissionBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param int $idSalesOrder
-     * @param string $merchantReference
-     * @param int $expectedMerchantCommissionRefundedTotal
-     *
-     * @return void
-     */
     public function assertMerchantSalesOrderRefundedTotals(int $idSalesOrder, string $merchantReference, int $expectedMerchantCommissionRefundedTotal): void
     {
         $merchantSalesOrder1Entity = $this->getMerchantSalesOrderWithTotals($idSalesOrder, $merchantReference);
@@ -207,57 +171,36 @@ class SalesMerchantCommissionBusinessTester extends Actor
         $this->getRefundFacade()->saveRefund($refundTransfer);
     }
 
-    /**
-     * @return \Spryker\Zed\Sales\Business\SalesFacadeInterface
-     */
     public function getSalesFacade(): SalesFacadeInterface
     {
         return $this->getLocator()->sales()->facade();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrder\Business\MerchantSalesOrderFacadeInterface
-     */
     public function getMerchantSalesOrderFacade(): MerchantSalesOrderFacadeInterface
     {
         return $this->getLocator()->merchantSalesOrder()->facade();
     }
 
-    /**
-     * @return \Spryker\Zed\Refund\Business\RefundFacadeInterface
-     */
     public function getRefundFacade(): RefundFacadeInterface
     {
         return $this->getLocator()->refund()->facade();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery
-     */
     protected function getMerchantCommissionQuery(): SpyMerchantCommissionQuery
     {
         return SpyMerchantCommissionQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\SalesMerchantCommission\Persistence\SpySalesMerchantCommissionQuery
-     */
     protected function getSalesMerchantCommissionQuery(): SpySalesMerchantCommissionQuery
     {
         return SpySalesMerchantCommissionQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderQuery
-     */
     protected function getSalesOrderQuery(): SpySalesOrderQuery
     {
         return SpySalesOrderQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderQuery
-     */
     protected function getMerchantSalesOrderQuery(): SpyMerchantSalesOrderQuery
     {
         return SpyMerchantSalesOrderQuery::create();

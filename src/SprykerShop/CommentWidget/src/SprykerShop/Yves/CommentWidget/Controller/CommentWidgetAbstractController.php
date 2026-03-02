@@ -70,11 +70,6 @@ class CommentWidgetAbstractController extends AbstractController
      */
     protected const KEY_MESSAGES = 'messages';
 
-    /**
-     * @param \Generated\Shared\Transfer\CommentThreadResponseTransfer $commentThreadResponseTransfer
-     *
-     * @return void
-     */
     protected function handleResponseMessages(CommentThreadResponseTransfer $commentThreadResponseTransfer): void
     {
         if ($commentThreadResponseTransfer->getIsSuccessful()) {
@@ -86,11 +81,6 @@ class CommentWidgetAbstractController extends AbstractController
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CommentThreadResponseTransfer $commentThreadResponseTransfer
-     *
-     * @return void
-     */
     protected function executeCommentThreadAfterSuccessfulOperation(CommentThreadResponseTransfer $commentThreadResponseTransfer): void
     {
         if (!$commentThreadResponseTransfer->getIsSuccessful()) {
@@ -102,12 +92,6 @@ class CommentWidgetAbstractController extends AbstractController
             ->executeCommentThreadAfterOperationPlugins($commentThreadResponseTransfer->getCommentThread());
     }
 
-    /**
-     * @param string $tokenId
-     * @param string $value
-     *
-     * @return bool
-     */
     protected function validateCsrfToken(string $tokenId, string $value): bool
     {
         $csrfToken = new CsrfToken($tokenId, $value);
@@ -115,11 +99,6 @@ class CommentWidgetAbstractController extends AbstractController
         return $this->getFactory()->getCsrfTokenManager()->isTokenValid($csrfToken);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Generated\Shared\Transfer\CommentTransfer
-     */
     protected function createCommentTransferFromRequest(Request $request): CommentTransfer
     {
         $customerTransfer = $this->getFactory()
@@ -133,11 +112,6 @@ class CommentWidgetAbstractController extends AbstractController
         return $commentTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CommentThreadResponseTransfer $commentThreadResponseTransfer
-     *
-     * @return \Symfony\Component\HttpFoundation\JsonResponse
-     */
     protected function getCommentThreadResponse(CommentThreadResponseTransfer $commentThreadResponseTransfer): JsonResponse
     {
         if (!$commentThreadResponseTransfer->getIsSuccessful()) {
@@ -178,9 +152,6 @@ class CommentWidgetAbstractController extends AbstractController
         ];
     }
 
-    /**
-     * @return \Symfony\Component\HttpFoundation\JsonResponse
-     */
     protected function getMessagesJsonResponse(): JsonResponse
     {
         return $this->jsonResponse([
@@ -200,12 +171,6 @@ class CommentWidgetAbstractController extends AbstractController
         }
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param string $idToken
-     *
-     * @return bool
-     */
     protected function validateCsrfTokenInRequest(Request $request, string $idToken): bool
     {
         $tokenValue = (string)$request->get(static::REQUEST_PARAMETER_TOKEN);

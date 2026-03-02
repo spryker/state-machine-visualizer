@@ -15,12 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class MerchantOpeningHoursStorageEntityManager extends AbstractEntityManager implements MerchantOpeningHoursStorageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer $merchantOpenHoursStorageTransfer
-     * @param int $fkMerchant
-     *
-     * @return void
-     */
     public function saveMerchantOpenHoursStorage(MerchantOpeningHoursStorageTransfer $merchantOpenHoursStorageTransfer, int $fkMerchant): void
     {
         $merchantOpenHoursStorageEntity = $this->getFactory()

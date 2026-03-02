@@ -21,11 +21,6 @@ class CommentController extends CommentWidgetAbstractController
      */
     protected const GLOSSARY_KEY_ERROR_MESSAGE_UNEXPECTED_ERROR = 'comment_widget.error_message.unexpected_error';
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function addAction(Request $request): RedirectResponse
     {
         $response = $this->executeAddAction($request);
@@ -33,11 +28,6 @@ class CommentController extends CommentWidgetAbstractController
         return $response;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function updateAction(Request $request): RedirectResponse
     {
         $response = $this->executeUpdateAction($request);
@@ -45,11 +35,6 @@ class CommentController extends CommentWidgetAbstractController
         return $response;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function removeAction(Request $request): RedirectResponse
     {
         $response = $this->executeRemoveAction($request);
@@ -57,11 +42,6 @@ class CommentController extends CommentWidgetAbstractController
         return $response;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeAddAction(Request $request): RedirectResponse
     {
         $returnUrl = (string)$request->request->get(static::PARAMETER_RETURN_URL);
@@ -95,11 +75,6 @@ class CommentController extends CommentWidgetAbstractController
         return $this->redirectResponseExternal($returnUrl);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeUpdateAction(Request $request): RedirectResponse
     {
         $returnUrl = (string)$request->request->get(static::PARAMETER_RETURN_URL);
@@ -132,11 +107,6 @@ class CommentController extends CommentWidgetAbstractController
         return $this->redirectResponseExternal($returnUrl);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeRemoveAction(Request $request): RedirectResponse
     {
         $returnUrl = (string)$request->request->get(static::PARAMETER_RETURN_URL);

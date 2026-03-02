@@ -46,11 +46,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
 {
     use _generated\ProductOfferAvailabilityCommunicationTesterActions;
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\StockTransfer
-     */
     public function haveStockWithStoreAssigned(StoreTransfer $storeTransfer): StockTransfer
     {
         return $this->haveStock([
@@ -60,11 +55,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function haveProductOfferWithStoreAssigned(StoreTransfer $storeTransfer): ProductOfferTransfer
     {
         return $this->haveProductOffer([
@@ -74,14 +64,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockTransfer $stockTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param int $quantity
-     * @param bool $isNeverOutOfStock
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStockTransfer
-     */
     public function haveProductOfferStockWithStockAndProductOfferAssigned(
         StockTransfer $stockTransfer,
         ProductOfferTransfer $productOfferTransfer,
@@ -99,11 +81,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockTransfer $stockTransfer
-     *
-     * @return \Generated\Shared\Transfer\StockAddressTransfer
-     */
     public function haveStockAddressRelatedToStock(StockTransfer $stockTransfer): StockAddressTransfer
     {
         return $this->haveStockAddress([
@@ -112,13 +89,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param int $quantity
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function haveOrderWithOneItem(
         ProductOfferTransfer $productOfferTransfer,
         StoreTransfer $storeTransfer,
@@ -136,12 +106,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param array $items
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function haveOrderWithMultipleItems(
         StoreTransfer $storeTransfer,
         array $items
@@ -158,13 +122,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param int $quantity
-     *
-     * @return \Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     public function haveQuoteWithOneItem(
         ProductOfferTransfer $productOfferTransfer,
         StoreTransfer $storeTransfer,
@@ -204,11 +161,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $expandedOrderTransfer
-     *
-     * @return void
-     */
     public function assertExpandedOrderTransferHasNoMerchantStockAddressHydrated(
         OrderTransfer $expandedOrderTransfer
     ): void {
@@ -240,13 +192,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockAddressTransfer $mockedStockAddressTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $expandedOrderTransfer
-     * @param \Spryker\DecimalObject\Decimal|null $quantityToShip
-     *
-     * @return void
-     */
     public function assertExpandedOrderTransferHasOneMerchantStockAddressHydrated(
         StockAddressTransfer $mockedStockAddressTransfer,
         OrderTransfer $expandedOrderTransfer,
@@ -269,13 +214,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockAddressTransfer $mockedStockAddressTransfer
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $expandedQuoteTransfer
-     * @param \Spryker\DecimalObject\Decimal|null $quantityToShip
-     *
-     * @return void
-     */
     public function assertExpandedQuoteTransferHasOneMerchantStockAddressHydrated(
         StockAddressTransfer $mockedStockAddressTransfer,
         CalculableObjectTransfer $expandedQuoteTransfer,
@@ -327,12 +265,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $expandedQuoteTransfer
-     * @param array $mockedMerchantStockAddressesAndQuantityToShip
-     *
-     * @return void
-     */
     public function assertExpandedQuoteTransferHasMerchantStockAddressesHydratedWithRightOrdering(
         CalculableObjectTransfer $expandedQuoteTransfer,
         array $mockedMerchantStockAddressesAndQuantityToShip
@@ -388,13 +320,6 @@ class ProductOfferAvailabilityCommunicationTester extends Actor
         return $calculableObjectTransfer->setItems($this->getItems($seed['items']));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockAddressTransfer $mockedMerchantStockAddress
-     * @param \Generated\Shared\Transfer\MerchantStockAddressTransfer $itemMerchantStockAddressTransfer
-     * @param \Spryker\DecimalObject\Decimal|null $quantityToShip
-     *
-     * @return void
-     */
     protected function assertItemIsHydratedWithMerchantStockAddress(
         StockAddressTransfer $mockedMerchantStockAddress,
         MerchantStockAddressTransfer $itemMerchantStockAddressTransfer,

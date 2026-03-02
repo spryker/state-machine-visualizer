@@ -31,9 +31,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
      */
     protected ShipmentTypeServicePointsRestApiTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -41,9 +38,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         $this->tester->mockGetApplicableShipmentTypeKeysForShippingAddressConfigMethod();
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenServicePointIsNotProvidedForApplicableShipmentTypeAndMultiShipmentRequestGiven(): void
     {
         // Arrange
@@ -75,9 +69,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenServicePointIsProvidedForNotApplicableShipmentTypeAndMultiShipmentRequestGiven(): void
     {
         // Arrange
@@ -110,9 +101,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenServicePointHasNoAddressAndMultiShipmentRequestGiven(): void
     {
         // Arrange
@@ -150,9 +138,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenCustomerFirstNameIsMissedAndMultiShipmentRequestGiven(): void
     {
         // Arrange
@@ -187,9 +172,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenCustomerLastNameIsMissedAndMultiShipmentRequestGiven(): void
     {
         // Arrange
@@ -224,9 +206,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenCustomerSalutationIsMissedAndMultiShipmentRequestGiven(): void
     {
         // Arrange
@@ -261,9 +240,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsCorrectResponseWhenValidAttributesAndMultiShipmentRequestGiven(): void
     {
         // Arrange
@@ -286,9 +262,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         $this->assertEmpty($restErrorCollectionTransfer->getRestErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenServicePointIsNotProvidedForApplicableShipmentTypeAndSingleShipmentRequestGiven(): void
     {
         // Arrange
@@ -320,9 +293,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenServicePointIsProvidedForNotApplicableShipmentTypeAndSingleShipmentRequestGiven(): void
     {
         // Arrange
@@ -353,9 +323,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenMultipleServicePointsAreProvidedForApplicableShipmentTypeAndSingleShipmentRequestGiven(): void
     {
         // Arrange
@@ -388,9 +355,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenServicePointHasNoAddressAndSingleShipmentRequestGiven(): void
     {
         // Arrange
@@ -428,9 +392,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenCustomerFirstNameIsMissedAndSingleShipmentRequestGiven(): void
     {
         // Arrange
@@ -465,9 +426,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenCustomerLastNameIsMissedAndSingleShipmentRequestGiven(): void
     {
         $shipmentTypeStorageTransfer = $this->tester->createApplicableShipmentTypeStorageTransfer();
@@ -501,9 +459,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsUnprocessableEntityWhenCustomerSalutationIsMissedAndSingleShipmentRequestGiven(): void
     {
         // Arrange
@@ -538,9 +493,6 @@ class ShipmentTypeServicePointCheckoutRequestAttributesValidatorPluginTest exten
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsCorrectResponseWhenValidAttributesAndSingleShipmentRequestGiven(): void
     {
         // Arrange

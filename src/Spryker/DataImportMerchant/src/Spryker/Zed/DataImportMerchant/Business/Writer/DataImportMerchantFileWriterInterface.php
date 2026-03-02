@@ -13,10 +13,5 @@ use Generated\Shared\Transfer\DataImportMerchantFileTransfer;
 
 interface DataImportMerchantFileWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     public function writeFileToFileSystem(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): DataImportMerchantFileTransfer;
 }

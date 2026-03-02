@@ -17,9 +17,6 @@ use Spryker\Zed\SalesOms\Business\OrderItem\OrderItemExpanderInterface;
  */
 class SalesOmsBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesOms\Business\OrderItem\OrderItemExpanderInterface
-     */
     public function createOrderItemExpander(): OrderItemExpanderInterface
     {
         return new OrderItemExpander();

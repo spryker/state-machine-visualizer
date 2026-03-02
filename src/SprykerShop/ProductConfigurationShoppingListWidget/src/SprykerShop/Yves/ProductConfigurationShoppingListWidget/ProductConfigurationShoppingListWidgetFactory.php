@@ -29,9 +29,6 @@ use Symfony\Component\Form\FormInterface;
  */
 class ProductConfigurationShoppingListWidgetFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationShoppingListWidget\Resolver\ProductConfigurationTemplateResolverInterface
-     */
     public function createProductConfigurationTemplateResolver(): ProductConfigurationTemplateResolverInterface
     {
         return new ProductConfigurationTemplateResolver(
@@ -39,9 +36,6 @@ class ProductConfigurationShoppingListWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormInterface
-     */
     public function getProductConfigurationButtonForm(): FormInterface
     {
         return $this->getFormFactory()->createNamed(
@@ -50,9 +44,6 @@ class ProductConfigurationShoppingListWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationShoppingListWidget\Checker\ShoppingListPageApplicabilityCheckerInterface
-     */
     public function createShoppingListPageApplicabilityChecker(): ShoppingListPageApplicabilityCheckerInterface
     {
         return new ShoppingListPageApplicabilityChecker(
@@ -60,17 +51,11 @@ class ProductConfigurationShoppingListWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationShoppingListWidget\Form\DataProvider\ProductConfiguratorButtonFormDataProvider
-     */
     public function createProductConfiguratorButtonFormDataProvider(): ProductConfiguratorButtonFormDataProvider
     {
         return new ProductConfiguratorButtonFormDataProvider($this->getConfig());
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationShoppingListWidget\Processor\ProductConfiguratorResponseProcessorInterface
-     */
     public function createProductConfiguratorResponseProcessor(): ProductConfiguratorResponseProcessorInterface
     {
         return new ProductConfiguratorResponseProcessor(
@@ -79,17 +64,11 @@ class ProductConfigurationShoppingListWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormFactoryInterface
-     */
     public function getFormFactory(): FormFactoryInterface
     {
         return $this->getProvidedDependency(ApplicationConstants::FORM_FACTORY);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationShoppingListWidget\Expander\ShoppingListPageProductConfiguratorRequestDataFormExpanderInterface
-     */
     public function createShoppingListPageProductConfiguratorRequestDataFormExpander(): ShoppingListPageProductConfiguratorRequestDataFormExpanderInterface
     {
         return new ShoppingListPageProductConfiguratorRequestDataFormExpander(
@@ -97,9 +76,6 @@ class ProductConfigurationShoppingListWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationShoppingListWidget\Dependency\Client\ProductConfigurationShoppingListWidgetToProductConfigurationShoppingListClientInterface
-     */
     public function getProductConfigurationShoppingListClient(): ProductConfigurationShoppingListWidgetToProductConfigurationShoppingListClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListWidgetDependencyProvider::CLIENT_PRODUCT_CONFIGURATION_SHOPPING_LIST);
@@ -113,9 +89,6 @@ class ProductConfigurationShoppingListWidgetFactory extends AbstractFactory
         return $this->getProvidedDependency(ProductConfigurationShoppingListWidgetDependencyProvider::PLUGINS_SHOPPING_LIST_ITEM_PRODUCT_CONFIGURATION_RENDER_STRATEGY);
     }
 
-    /**
-     * @return \Symfony\Cmf\Component\Routing\ChainRouterInterface
-     */
     public function getRouter(): ChainRouterInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListWidgetDependencyProvider::SERVICE_ROUTER);

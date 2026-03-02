@@ -15,11 +15,6 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 interface ProductConfigurationCartWidgetToProductConfigurationCartClientInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     public function isQuoteProductConfigurationValid(QuoteTransfer $quoteTransfer): bool;
 
     /**
@@ -33,11 +28,6 @@ interface ProductConfigurationCartWidgetToProductConfigurationCartClientInterfac
         array $configuratorResponseData
     ): ProductConfiguratorResponseProcessorResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer
-     */
     public function resolveProductConfiguratorAccessTokenRedirect(
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
     ): ProductConfiguratorRedirectTransfer;

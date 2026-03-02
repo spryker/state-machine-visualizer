@@ -64,9 +64,6 @@ class ModuleMatcher implements ModuleMatcherInterface
         return $applicationMatches;
     }
 
-    /**
-     * @return bool
-     */
     protected function matchesModule(ModuleFilterTransfer|ModuleFilter $moduleFilterTransfer, ModuleTransfer|Module $moduleTransfer): bool
     {
         if ($moduleFilterTransfer->getModule() === null) {

@@ -146,9 +146,6 @@ class Url
         return new static($parts);
     }
 
-    /**
-     * @param array $url
-     */
     public function __construct(array $url = [])
     {
         $this->fromArray($url);

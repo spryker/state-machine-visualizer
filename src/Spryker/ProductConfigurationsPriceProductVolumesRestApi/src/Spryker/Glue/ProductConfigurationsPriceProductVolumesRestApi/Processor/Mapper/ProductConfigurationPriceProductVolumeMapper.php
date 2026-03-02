@@ -66,12 +66,6 @@ class ProductConfigurationPriceProductVolumeMapper implements ProductConfigurati
         return $restProductConfigurationPriceAttributesTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     * @param \Generated\Shared\Transfer\RestProductPriceVolumesAttributesTransfer $restProductPriceVolumesAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestProductPriceVolumesAttributesTransfer
-     */
     protected function mapPriceProductTransferToRestProductPriceVolumesAttributesTransfer(
         PriceProductTransfer $priceProductTransfer,
         RestProductPriceVolumesAttributesTransfer $restProductPriceVolumesAttributesTransfer
@@ -156,12 +150,6 @@ class ProductConfigurationPriceProductVolumeMapper implements ProductConfigurati
         return null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     * @param \Generated\Shared\Transfer\RestProductConfigurationPriceAttributesTransfer $restProductConfigurationPriceAttributesTransfer
-     *
-     * @return bool
-     */
     protected function isSamePriceProduct(
         PriceProductTransfer $priceProductTransfer,
         RestProductConfigurationPriceAttributesTransfer $restProductConfigurationPriceAttributesTransfer

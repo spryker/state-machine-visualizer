@@ -18,9 +18,6 @@ class CompanyUserReader implements CompanyUserReaderInterface
      */
     protected MerchantRelationRequestPageToCompanyUserClientInterface $companyUserClient;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToCompanyUserClientInterface $companyUserClient
-     */
     public function __construct(MerchantRelationRequestPageToCompanyUserClientInterface $companyUserClient)
     {
         $this->companyUserClient = $companyUserClient;

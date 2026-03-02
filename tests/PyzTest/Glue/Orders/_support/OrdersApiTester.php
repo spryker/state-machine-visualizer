@@ -51,9 +51,6 @@ class OrdersApiTester extends ApiEndToEndTester
         );
     }
 
-    /**
-     * @return void
-     */
     public function ensureSalesOrderAmendmentTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty(SpySalesOrderAmendmentQuery::create());

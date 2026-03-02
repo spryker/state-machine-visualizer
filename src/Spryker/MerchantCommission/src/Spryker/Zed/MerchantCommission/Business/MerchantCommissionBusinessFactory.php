@@ -131,9 +131,6 @@ use Spryker\Zed\MerchantCommission\MerchantCommissionDependencyProvider;
  */
 class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Calculator\MerchantCommissionCalculatorInterface
-     */
     public function createMerchantCommissionCalculator(): MerchantCommissionCalculatorInterface
     {
         return new MerchantCommissionCalculator(
@@ -144,9 +141,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Calculator\MerchantCommissionItemCalculatorInterface
-     */
     public function createMerchantCommissionItemCalculator(): MerchantCommissionItemCalculatorInterface
     {
         return new MerchantCommissionItemCalculator(
@@ -155,9 +149,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Filter\MerchantCommissionFilterInterface
-     */
     public function createMerchantCommissionFilter(): MerchantCommissionFilterInterface
     {
         return new MerchantCommissionFilter(
@@ -167,9 +158,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Collector\CommissionableItemCollectorInterface
-     */
     public function createCommissionableItemCollector(): CommissionableItemCollectorInterface
     {
         return new CommissionableItemCollector(
@@ -182,9 +170,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionReaderInterface
-     */
     public function createMerchantCommissionReader(): MerchantCommissionReaderInterface
     {
         return new MerchantCommissionReader(
@@ -193,9 +178,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionCreatorInterface
-     */
     public function createMerchantCommissionCreator(): MerchantCommissionCreatorInterface
     {
         return new MerchantCommissionCreator(
@@ -207,9 +189,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionRelationCreatorInterface
-     */
     public function createMerchantCommissionRelationCreator(): MerchantCommissionRelationCreatorInterface
     {
         return new MerchantCommissionRelationCreator(
@@ -219,9 +198,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionAmountCreatorInterface
-     */
     public function createMerchantCommissionAmountCreator(): MerchantCommissionAmountCreatorInterface
     {
         return new MerchantCommissionAmountCreator(
@@ -230,9 +206,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionMerchantCreatorInterface
-     */
     public function createMerchantCommissionMerchantCreator(): MerchantCommissionMerchantCreatorInterface
     {
         return new MerchantCommissionMerchantCreator(
@@ -242,9 +215,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionStoreCreatorInterface
-     */
     public function createMerchantCommissionStoreCreator(): MerchantCommissionStoreCreatorInterface
     {
         return new MerchantCommissionStoreCreator(
@@ -254,9 +224,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionUpdaterInterface
-     */
     public function createMerchantCommissionUpdater(): MerchantCommissionUpdaterInterface
     {
         return new MerchantCommissionUpdater(
@@ -268,9 +235,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionRelationUpdaterInterface
-     */
     public function createMerchantCommissionRelationUpdater(): MerchantCommissionRelationUpdaterInterface
     {
         return new MerchantCommissionRelationUpdater(
@@ -280,9 +244,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionAmountUpdaterInterface
-     */
     public function createMerchantCommissionAmountUpdater(): MerchantCommissionAmountUpdaterInterface
     {
         return new MerchantCommissionAmountUpdater(
@@ -292,9 +253,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionStoreUpdaterInterface
-     */
     public function createMerchantCommissionStoreUpdater(): MerchantCommissionStoreUpdaterInterface
     {
         return new MerchantCommissionStoreUpdater(
@@ -305,9 +263,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionMerchantUpdaterInterface
-     */
     public function createMerchantCommissionMerchantUpdater(): MerchantCommissionMerchantUpdaterInterface
     {
         return new MerchantCommissionMerchantUpdater(
@@ -318,9 +273,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Importer\MerchantCommissionImporterInterface
-     */
     public function createMerchantCommissionImporter(): MerchantCommissionImporterInterface
     {
         return new MerchantCommissionImporter(
@@ -331,9 +283,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionRelationExpanderInterface
-     */
     public function createMerchantCommissionRelationExpander(): MerchantCommissionRelationExpanderInterface
     {
         return new MerchantCommissionRelationExpander(
@@ -343,9 +292,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionExpanderInterface
-     */
     public function createMerchantCommissionExpander(): MerchantCommissionExpanderInterface
     {
         return new MerchantCommissionExpander(
@@ -356,9 +302,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionAmountExpanderInterface
-     */
     public function createMerchantCommissionAmountExpander(): MerchantCommissionAmountExpanderInterface
     {
         return new MerchantCommissionAmountExpander(
@@ -367,25 +310,16 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionMerchantRelationExpanderInterface
-     */
     public function createMerchantCommissionMerchantRelationExpander(): MerchantCommissionMerchantRelationExpanderInterface
     {
         return new MerchantCommissionMerchantRelationExpander($this->createMerchantReader());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionStoreRelationExpanderInterface
-     */
     public function createMerchantCommissionStoreRelationExpander(): MerchantCommissionStoreRelationExpanderInterface
     {
         return new MerchantCommissionStoreRelationExpander($this->createStoreReader());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionImportValidatorInterface
-     */
     public function createMerchantCommissionImportValidator(): MerchantCommissionImportValidatorInterface
     {
         return new MerchantCommissionImportValidator(
@@ -394,9 +328,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionValidatorInterface
-     */
     public function createMerchantCommissionCreateValidator(): MerchantCommissionValidatorInterface
     {
         return new MerchantCommissionValidator(
@@ -405,9 +336,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionValidatorInterface
-     */
     public function createMerchantCommissionUpdateValidator(): MerchantCommissionValidatorInterface
     {
         return new MerchantCommissionValidator(
@@ -416,9 +344,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionValidatorInterface
-     */
     public function createMerchantCommissionImportCreateValidator(): MerchantCommissionValidatorInterface
     {
         return new MerchantCommissionValidator(
@@ -427,9 +352,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionValidatorInterface
-     */
     public function createMerchantCommissionImportUpdateValidator(): MerchantCommissionValidatorInterface
     {
         return new MerchantCommissionValidator(
@@ -532,9 +454,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createCurrencyExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new CurrencyExistsMerchantCommissionValidatorRule(
@@ -544,17 +463,11 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createDescriptionLengthMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new DescriptionLengthMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createKeyExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new KeyExistsMerchantCommissionValidatorRule(
@@ -564,25 +477,16 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createKeyLengthMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new KeyLengthMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createKeyUniqueMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new KeyUniqueMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createMerchantCommissionGroupExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new MerchantCommissionGroupExistsMerchantCommissionValidatorRule(
@@ -592,9 +496,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createMerchantCommissionGroupKeyExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new MerchantCommissionGroupKeyExistsMerchantCommissionValidatorRule(
@@ -604,9 +505,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createMerchantExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new MerchantExistsMerchantCommissionValidatorRule(
@@ -616,25 +514,16 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createNameLengthMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new NameLengthMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createPriorityRangeMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new PriorityRangeMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createStoreExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new StoreExistsMerchantCommissionValidatorRule(
@@ -644,33 +533,21 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createValidFromDateTimeMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new ValidFromDateTimeMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createValidityPeriodMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new ValidityPeriodMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createValidToDateTimeMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new ValidToDateTimeMerchantCommissionValidatorRule($this->createErrorAdder());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createMerchantCommissionExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new MerchantCommissionExistsMerchantCommissionValidatorRule(
@@ -680,9 +557,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createCalculatorTypePluginExistsMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new CalculatorTypePluginExistsMerchantCommissionValidatorRule(
@@ -691,9 +565,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createOrderConditionQueryStringMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new OrderConditionQueryStringMerchantCommissionValidatorRule(
@@ -702,9 +573,6 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Rule\MerchantCommission\MerchantCommissionValidatorRuleInterface
-     */
     public function createItemConditionQueryStringMerchantCommissionValidatorRule(): MerchantCommissionValidatorRuleInterface
     {
         return new ItemConditionQueryStringMerchantCommissionValidatorRule(
@@ -713,113 +581,71 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Calculator\MerchantCommissionCalculatorTypeInterface
-     */
     public function createFixedMerchantCommissionCalculatorType(): MerchantCommissionCalculatorTypeInterface
     {
         return new FixedMerchantCommissionCalculatorType($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Calculator\MerchantCommissionCalculatorTypeInterface
-     */
     public function createPercentageMerchantCommissionCalculatorType(): MerchantCommissionCalculatorTypeInterface
     {
         return new PercentageMerchantCommissionCalculatorType($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\CollectorRule\CollectorRuleInterface
-     */
     public function createItemSkuCollectorRule(): CollectorRuleInterface
     {
         return new ItemSkuCollectorRule($this->getRuleEngineFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\DecisionRule\DecisionRuleInterface
-     */
     public function createPriceModeDecisionRule(): DecisionRuleInterface
     {
         return new PriceModeDecisionRule($this->getRuleEngineFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionAmountReaderInterface
-     */
     public function createMerchantCommissionAmountReader(): MerchantCommissionAmountReaderInterface
     {
         return new MerchantCommissionAmountReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionGroupReaderInterface
-     */
     public function createMerchantCommissionGroupReader(): MerchantCommissionGroupReaderInterface
     {
         return new MerchantCommissionGroupReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Reader\MerchantReaderInterface
-     */
     public function createMerchantReader(): MerchantReaderInterface
     {
         return new MerchantReader($this->getMerchantFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Reader\StoreReaderInterface
-     */
     public function createStoreReader(): StoreReaderInterface
     {
         return new StoreReader($this->getStoreFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Reader\CurrencyReaderInterface
-     */
     public function createCurrencyReader(): CurrencyReaderInterface
     {
         return new CurrencyReader($this->getCurrencyFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Transformer\MerchantCommissionAmountTransformerInterface
-     */
     public function createMerchantCommissionAmountTransformer(): MerchantCommissionAmountTransformerInterface
     {
         return new MerchantCommissionAmountTransformer($this->createMerchantCommissionCalculatorPluginResolver());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Formatter\MerchantCommissionAmountFormatterInterface
-     */
     public function createMerchantCommissionAmountFormatter(): MerchantCommissionAmountFormatterInterface
     {
         return new MerchantCommissionAmountFormatter($this->createMerchantCommissionCalculatorPluginResolver());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Resolver\MerchantCommissionCalculatorPluginResolverInterface
-     */
     public function createMerchantCommissionCalculatorPluginResolver(): MerchantCommissionCalculatorPluginResolverInterface
     {
         return new MerchantCommissionCalculatorPluginResolver($this->getMerchantCommissionCalculatorPlugins());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Sorter\MerchantCommissionSorterInterface
-     */
     public function createMerchantCommissionSorter(): MerchantCommissionSorterInterface
     {
         return new MerchantCommissionSorter();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Grouper\MerchantCommissionGrouperInterface
-     */
     public function createMerchantCommissionGrouper(): MerchantCommissionGrouperInterface
     {
         return new MerchantCommissionGrouper(
@@ -829,73 +655,46 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantCommissionDataExtractorInterface
-     */
     public function createMerchantCommissionDataExtractor(): MerchantCommissionDataExtractorInterface
     {
         return new MerchantCommissionDataExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantCommissionGroupDataExtractorInterface
-     */
     public function createMerchantCommissionGroupDataExtractor(): MerchantCommissionGroupDataExtractorInterface
     {
         return new MerchantCommissionGroupDataExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantDataExtractorInterface
-     */
     public function createMerchantDataExtractor(): MerchantDataExtractorInterface
     {
         return new MerchantDataExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Extractor\StoreDataExtractorInterface
-     */
     public function createStoreDataExtractor(): StoreDataExtractorInterface
     {
         return new StoreDataExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Extractor\CurrencyDataExtractorInterface
-     */
     public function createCurrencyDataExtractor(): CurrencyDataExtractorInterface
     {
         return new CurrencyDataExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Extractor\ErrorExtractorInterface
-     */
     public function createErrorExtractor(): ErrorExtractorInterface
     {
         return new ErrorExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface
-     */
     public function createErrorAdder(): ErrorAdderInterface
     {
         return new ErrorAdder();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Merger\MerchantCommissionMergerInterface
-     */
     public function createMerchantCommissionMerger(): MerchantCommissionMergerInterface
     {
         return new MerchantCommissionMerger();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Business\Adder\MerchantCommissionAdderInterface
-     */
     public function createMerchantCommissionAdder(): MerchantCommissionAdderInterface
     {
         return new MerchantCommissionAdder(
@@ -904,33 +703,21 @@ class MerchantCommissionBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToMerchantFacadeInterface
-     */
     public function getMerchantFacade(): MerchantCommissionToMerchantFacadeInterface
     {
         return $this->getProvidedDependency(MerchantCommissionDependencyProvider::FACADE_MERCHANT);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToStoreFacadeInterface
-     */
     public function getStoreFacade(): MerchantCommissionToStoreFacadeInterface
     {
         return $this->getProvidedDependency(MerchantCommissionDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToCurrencyFacadeInterface
-     */
     public function getCurrencyFacade(): MerchantCommissionToCurrencyFacadeInterface
     {
         return $this->getProvidedDependency(MerchantCommissionDependencyProvider::FACADE_CURRENCY);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToRuleEngineFacadeInterface
-     */
     public function getRuleEngineFacade(): MerchantCommissionToRuleEngineFacadeInterface
     {
         return $this->getProvidedDependency(MerchantCommissionDependencyProvider::FACADE_RULE_ENGINE);

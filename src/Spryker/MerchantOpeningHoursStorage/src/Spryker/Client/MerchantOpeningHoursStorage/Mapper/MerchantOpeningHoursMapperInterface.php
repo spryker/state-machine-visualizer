@@ -11,12 +11,6 @@ use Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer;
 
 interface MerchantOpeningHoursMapperInterface
 {
-    /**
-     * @param array $merchantOpeningHoursStorageData
-     * @param \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer $merchantOpeningHoursStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer
-     */
     public function mapMerchantOpeningHoursStorageDataToMerchantOpeningHoursStorageTransfer(
         array $merchantOpeningHoursStorageData,
         MerchantOpeningHoursStorageTransfer $merchantOpeningHoursStorageTransfer

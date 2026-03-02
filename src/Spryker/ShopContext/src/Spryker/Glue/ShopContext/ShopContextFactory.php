@@ -13,9 +13,6 @@ use Spryker\Glue\ShopContext\Communication\Provider\ShopContextProviderInterface
 
 class ShopContextFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\ShopContext\Communication\Provider\ShopContextProviderInterface
-     */
     public function createShopContextProvider(): ShopContextProviderInterface
     {
         return new ShopContextProvider(

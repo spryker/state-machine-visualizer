@@ -19,19 +19,11 @@ class RelationshipPluginsContextExpander implements ContextExpanderInterface
      */
     protected ResourceRelationshipCollectionInterface $resourceRelationshipCollection;
 
-    /**
-     * @param \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipCollectionInterface $resourceRelationshipCollection
-     */
     public function __construct(ResourceRelationshipCollectionInterface $resourceRelationshipCollection)
     {
         $this->resourceRelationshipCollection = $resourceRelationshipCollection;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer $apiApplicationSchemaContextTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer
-     */
     public function expand(ApiApplicationSchemaContextTransfer $apiApplicationSchemaContextTransfer): ApiApplicationSchemaContextTransfer
     {
         $resourceTypes = [];
@@ -56,12 +48,6 @@ class RelationshipPluginsContextExpander implements ContextExpanderInterface
         return $apiApplicationSchemaContextTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer $apiApplicationSchemaContextTransfer
-     * @param string $resourceType
-     *
-     * @return string
-     */
     protected function getResourceRelationships(ApiApplicationSchemaContextTransfer $apiApplicationSchemaContextTransfer, string $resourceType): string
     {
         $relationships = [];
@@ -74,12 +60,6 @@ class RelationshipPluginsContextExpander implements ContextExpanderInterface
         return implode(',', $relationships);
     }
 
-    /**
-     * @param \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipPluginInterface $resourceRelationshipPlugin
-     * @param string $resourceType
-     *
-     * @return \Generated\Shared\Transfer\RelationshipPluginsContextTransfer
-     */
     protected function createRelationshipPluginsContextTransfer(
         ResourceRelationshipPluginInterface $resourceRelationshipPlugin,
         string $resourceType

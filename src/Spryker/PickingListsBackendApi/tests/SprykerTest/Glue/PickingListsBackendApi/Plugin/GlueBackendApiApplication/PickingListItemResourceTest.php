@@ -31,9 +31,6 @@ class PickingListItemResourceTest extends Unit
      */
     protected PickingListsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetTypeShouldReturnCorrectType(): void
     {
         //Act
@@ -45,9 +42,6 @@ class PickingListItemResourceTest extends Unit
         $this->assertSame($type, PickingListsBackendApiConfig::RESOURCE_PICKING_LIST_ITEMS);
     }
 
-    /**
-     * @return void
-     */
     public function testDeclaredMethodsShouldReturnCorrectGlueResourceMethodCollectionTransfer(): void
     {
         //Act

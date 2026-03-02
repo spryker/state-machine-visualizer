@@ -46,9 +46,6 @@ class ProductGroupCollectorQueryTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testPrepareQueryWillPrepareQueryThatReturnCorrectProductGroupData(): void
     {
         // Arrange

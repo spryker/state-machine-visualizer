@@ -22,9 +22,6 @@ use Spryker\Zed\PriceProductOfferGui\PriceProductOfferGuiDependencyProvider;
  */
 class PriceProductOfferGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\PriceProductOfferGui\Communication\Reader\PriceProductOfferReaderInterface
-     */
     public function createPriceProductOfferReader(): PriceProductOfferReaderInterface
     {
         return new PriceProductOfferReader(
@@ -34,33 +31,21 @@ class PriceProductOfferGuiCommunicationFactory extends AbstractCommunicationFact
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductOfferGui\Dependency\Facade\PriceProductOfferGuiToPriceProductFacadeInterface
-     */
     public function getPriceProductFacade(): PriceProductOfferGuiToPriceProductFacadeInterface
     {
         return $this->getProvidedDependency(PriceProductOfferGuiDependencyProvider::FACADE_PRICE_PRODUCT);
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductOfferGui\Dependency\Facade\PriceProductOfferGuiToPriceFacadeInterface
-     */
     public function getPriceFacade(): PriceProductOfferGuiToPriceFacadeInterface
     {
         return $this->getProvidedDependency(PriceProductOfferGuiDependencyProvider::FACADE_PRICE);
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductOfferGui\Dependency\Service\PriceProductOfferGuiToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): PriceProductOfferGuiToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(PriceProductOfferGuiDependencyProvider::SERVICE_UTIL_ENCODING);
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductOfferGui\Communication\Filter\PriceProductOfferFilterInterface
-     */
     public function createPriceProductOfferFilter(): PriceProductOfferFilterInterface
     {
         return new PriceProductOfferFilter();

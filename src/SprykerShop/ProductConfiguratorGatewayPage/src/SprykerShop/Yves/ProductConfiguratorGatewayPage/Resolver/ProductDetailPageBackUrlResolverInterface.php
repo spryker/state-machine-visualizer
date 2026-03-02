@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ProductConfiguratorResponseTransfer;
 
 interface ProductDetailPageBackUrlResolverInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer
-     *
-     * @return string
-     */
     public function resolveBackUrl(ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer): string;
 }

@@ -13,11 +13,6 @@ use Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer;
 
 interface MerchantCommissionUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer
-     */
     public function updateMerchantCommissionCollection(
         MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
     ): MerchantCommissionCollectionResponseTransfer;

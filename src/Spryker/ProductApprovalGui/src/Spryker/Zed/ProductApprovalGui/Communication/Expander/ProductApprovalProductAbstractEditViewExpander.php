@@ -102,11 +102,6 @@ class ProductApprovalProductAbstractEditViewExpander implements ProductApprovalP
      */
     protected $twig;
 
-    /**
-     * @param \Spryker\Zed\ProductApprovalGui\Communication\Reader\ProductApprovalStatusReaderInterface $productApprovalStatusReader
-     * @param \Spryker\Zed\ProductApprovalGui\Dependency\Facade\ProductApprovalGuiToProductFacadeInterface $productFacade
-     * @param \Twig\Environment $twig
-     */
     public function __construct(
         ProductApprovalStatusReaderInterface $productApprovalStatusReader,
         ProductApprovalGuiToProductFacadeInterface $productFacade,
@@ -149,12 +144,6 @@ class ProductApprovalProductAbstractEditViewExpander implements ProductApprovalP
         return $viewData;
     }
 
-    /**
-     * @param string $approvalStatus
-     * @param int $idProductAbstract
-     *
-     * @return string
-     */
     protected function generateButton(string $approvalStatus, int $idProductAbstract): string
     {
         $url = Url::generate(

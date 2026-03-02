@@ -15,36 +15,14 @@ use Generated\Shared\Transfer\CategoryImageTransfer;
  */
 interface CategoryImageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CategoryImageTransfer $categoryImageTransfer
-     * @param int $idCategoryImageSet
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageTransfer
-     */
     public function saveCategoryImage(
         CategoryImageTransfer $categoryImageTransfer,
         int $idCategoryImageSet
     ): CategoryImageTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryImageSetTransfer $categoryImageSetTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageSetTransfer
-     */
     public function saveCategoryImageSet(CategoryImageSetTransfer $categoryImageSetTransfer): CategoryImageSetTransfer;
 
-    /**
-     * @param int $idCategoryImageSet
-     *
-     * @return void
-     */
     public function deleteCategoryImageSetById(int $idCategoryImageSet): void;
 
-    /**
-     * @param int $idCategoryImage
-     * @param int $idCategoryImageSet
-     *
-     * @return void
-     */
     public function deleteCategoryImageFromImageSetById(int $idCategoryImage, int $idCategoryImageSet): void;
 }

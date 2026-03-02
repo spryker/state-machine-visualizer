@@ -100,10 +100,6 @@ class CmsBlockWriterStep extends PublishAwareStep implements DataImportStepInter
      */
     protected $productRepository;
 
-    /**
-     * @param \Pyz\Zed\DataImport\Business\Model\CmsBlock\Category\Repository\CategoryRepositoryInterface $categoryRepository
-     * @param \Pyz\Zed\DataImport\Business\Model\Product\Repository\ProductRepositoryInterface $productRepository
-     */
     public function __construct(
         CategoryRepositoryInterface $categoryRepository,
         ProductRepositoryInterface $productRepository,
@@ -112,11 +108,6 @@ class CmsBlockWriterStep extends PublishAwareStep implements DataImportStepInter
         $this->productRepository = $productRepository;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $templateEntity = $this->findOrCreateCmsBlockTemplate($dataSet);
@@ -129,11 +120,6 @@ class CmsBlockWriterStep extends PublishAwareStep implements DataImportStepInter
         $this->addPublishEvents(CmsBlockEvents::CMS_BLOCK_PUBLISH, $cmsBlockEntity->getIdCmsBlock());
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate
-     */
     protected function findOrCreateCmsBlockTemplate(DataSetInterface $dataSet): SpyCmsBlockTemplate
     {
         $templateEntity = SpyCmsBlockTemplateQuery::create()
@@ -149,12 +135,6 @@ class CmsBlockWriterStep extends PublishAwareStep implements DataImportStepInter
         return $templateEntity;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlockTemplate $templateEntity
-     *
-     * @return \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock
-     */
     protected function findOrCreateCmsBlock(DataSetInterface $dataSet, SpyCmsBlockTemplate $templateEntity): SpyCmsBlock
     {
         $cmsBlockEntity = SpyCmsBlockQuery::create()
@@ -172,12 +152,6 @@ class CmsBlockWriterStep extends PublishAwareStep implements DataImportStepInter
         return $cmsBlockEntity;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $cmsBlockEntity
-     *
-     * @return void
-     */
     protected function findOrCreateCmsBlockToCategoryRelation(
         DataSetInterface $dataSet,
         SpyCmsBlock $cmsBlockEntity,
@@ -203,12 +177,6 @@ class CmsBlockWriterStep extends PublishAwareStep implements DataImportStepInter
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $cmsBlockEntity
-     *
-     * @return void
-     */
     protected function findOrCreateCmsBlockToProductRelation(
         DataSetInterface $dataSet,
         SpyCmsBlock $cmsBlockEntity,
@@ -235,12 +203,6 @@ class CmsBlockWriterStep extends PublishAwareStep implements DataImportStepInter
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Orm\Zed\CmsBlock\Persistence\SpyCmsBlock $cmsBlockEntity
-     *
-     * @return void
-     */
     protected function findOrCreateCmsBlockPlaceholderTranslation(
         DataSetInterface $dataSet,
         SpyCmsBlock $cmsBlockEntity,

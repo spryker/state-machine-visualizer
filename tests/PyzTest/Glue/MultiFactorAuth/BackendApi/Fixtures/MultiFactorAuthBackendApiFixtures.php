@@ -36,11 +36,6 @@ class MultiFactorAuthBackendApiFixtures implements FixturesBuilderInterface, Fix
      */
     protected UserTransfer $userTransfer;
 
-    /**
-     * @param \PyzTest\Glue\MultiFactorAuth\MultiFactorAuthBackendApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(MultiFactorAuthBackendApiTester $I): FixturesContainerInterface
     {
         $this->userTransfer = $I->createUser(static::TEST_USER_NAME);
@@ -48,9 +43,6 @@ class MultiFactorAuthBackendApiFixtures implements FixturesBuilderInterface, Fix
         return $this;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UserTransfer
-     */
     public function getUserTransfer(): UserTransfer
     {
         return $this->userTransfer;
@@ -92,19 +84,11 @@ class MultiFactorAuthBackendApiFixtures implements FixturesBuilderInterface, Fix
         ];
     }
 
-    /**
-     * @param string $resourceName
-     *
-     * @return string
-     */
     public function generateUrl(string $resourceName): string
     {
         return sprintf('/%s', $resourceName);
     }
 
-    /**
-     * @return string
-     */
     public function generateWarehouseUserAssignmentsUrl(): string
     {
         return sprintf('/%s', static::RESOURCE_WAREHOUSE_USER_ASSIGNMENTS);

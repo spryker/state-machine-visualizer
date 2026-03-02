@@ -17,17 +17,11 @@ use Spryker\Zed\Propel\PropelConfig;
 
 class ProductConcreteBulkPdoDataSetWriter extends AbstractProductConcreteBulkDataSetWriter implements ApplicableDatabaseEngineAwareInterface
 {
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_PGSQL;
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductEntities(): void
     {
         $sku = $this->dataFormatter->formatPostgresArrayString(
@@ -64,9 +58,6 @@ class ProductConcreteBulkPdoDataSetWriter extends AbstractProductConcreteBulkDat
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductLocalizedAttributesEntities(): void
     {
         if (!static::$productLocalizedAttributesCollection) {
@@ -104,9 +95,6 @@ class ProductConcreteBulkPdoDataSetWriter extends AbstractProductConcreteBulkDat
         $this->propelExecutor->execute($sql, $parameters);
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductSearchEntities(): void
     {
         if (!static::$productSearchCollection) {
@@ -132,9 +120,6 @@ class ProductConcreteBulkPdoDataSetWriter extends AbstractProductConcreteBulkDat
         $this->propelExecutor->execute($sql, $parameters);
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductBundleEntities(): void
     {
         if (!static::$productBundleCollection) {

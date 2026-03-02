@@ -17,13 +17,6 @@ trait AsyncApiMessageValidatorHelperTrait
 {
     use AsyncApiMessageAttributeCollectionExpanderHelperTrait;
 
-    /**
-     * @param string $messageNameToTest
-     * @param \Spryker\Shared\Kernel\Transfer\AbstractTransfer $messageTransfer
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\AsyncApiMessageInterface $asyncApiMessage
-     *
-     * @return \Generated\Shared\Transfer\MessagePropertiesValidationResponseTransfer
-     */
     protected function validateMessage(
         string $messageNameToTest,
         AbstractTransfer $messageTransfer,
@@ -41,13 +34,6 @@ trait AsyncApiMessageValidatorHelperTrait
         return $this->executeValidation($messagePropertiesValidationRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
-     * @param \Spryker\Shared\Kernel\Transfer\AbstractTransfer $messageTransfer
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\AsyncApiMessageInterface $asyncApiMessage
-     *
-     * @return \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer
-     */
     protected function prepareMessageForValidation(
         MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer,
         AbstractTransfer $messageTransfer,
@@ -63,11 +49,6 @@ trait AsyncApiMessageValidatorHelperTrait
         return $messagePropertiesValidationRequestTransfer->setProperties($properties);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MessagePropertiesValidationResponseTransfer
-     */
     protected function executeValidation(
         MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
     ): MessagePropertiesValidationResponseTransfer {
@@ -92,11 +73,6 @@ trait AsyncApiMessageValidatorHelperTrait
             ->setErrorMessage($this->getValidationError($messagePropertiesValidationRequestTransfer, $missingProperties));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
-     *
-     * @return bool
-     */
     protected function hasRequiredProperties(MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer): bool
     {
         return $messagePropertiesValidationRequestTransfer->getRequiredProperties()

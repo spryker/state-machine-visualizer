@@ -116,9 +116,6 @@ class MerchantCommissionBusinessTester extends Actor
         return $this->haveMerchantCommission($seedData);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function createMerchantCommissionTransfer(): MerchantCommissionTransfer
     {
         $storeTransfer = $this->haveStore();
@@ -166,9 +163,6 @@ class MerchantCommissionBusinessTester extends Actor
         return (new MerchantCommissionTransfer())->fromArray($merchantCommissionData, true);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function createMerchantCommissionTransferForImport(): MerchantCommissionTransfer
     {
         $storeTransfer = $this->haveStore();
@@ -186,23 +180,12 @@ class MerchantCommissionBusinessTester extends Actor
         ]))->build();
     }
 
-    /**
-     * @param int $idMerchantCommission
-     *
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommission
-     */
     public function getMerchantCommissionEntity(int $idMerchantCommission): SpyMerchantCommission
     {
         return $this->getMerchantCommissionQuery()
             ->findOneByIdMerchantCommission($idMerchantCommission);
     }
 
-    /**
-     * @param int $idMerchantCommission
-     * @param int $idCurrency
-     *
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmount|null
-     */
     public function findMerchantCommissionAmountEntity(int $idMerchantCommission, int $idCurrency): ?SpyMerchantCommissionAmount
     {
         return $this->getMerchantCommissionAmountQuery()
@@ -211,12 +194,6 @@ class MerchantCommissionBusinessTester extends Actor
             ->findOne();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     * @param \Generated\Shared\Transfer\StoreTransfer $expectedStoreTransfer
-     *
-     * @return bool
-     */
     public function storeRelationTransferHasStore(StoreRelationTransfer $storeRelationTransfer, StoreTransfer $expectedStoreTransfer): bool
     {
         foreach ($storeRelationTransfer->getStores() as $storeTransfer) {
@@ -264,12 +241,6 @@ class MerchantCommissionBusinessTester extends Actor
         return false;
     }
 
-    /**
-     * @param int $idMerchantCommission
-     * @param int $idStore
-     *
-     * @return bool
-     */
     public function merchantCommissionStoreRelationExists(int $idMerchantCommission, int $idStore): bool
     {
         return $this->getMerchantCommissionStoreQuery()
@@ -278,12 +249,6 @@ class MerchantCommissionBusinessTester extends Actor
             ->exists();
     }
 
-    /**
-     * @param int $idMerchantCommission
-     * @param int $idMerchant
-     *
-     * @return bool
-     */
     public function merchantCommissionMerchantRelationExists(int $idMerchantCommission, int $idMerchant): bool
     {
         return $this->getMerchantCommissionMerchantQuery()
@@ -304,20 +269,11 @@ class MerchantCommissionBusinessTester extends Actor
         $this->assertSame($expectedMessage, $errorTransfers->getIterator()->current()->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function ensureMerchantCommissionDatabaseIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getMerchantCommissionQuery());
     }
 
-    /**
-     * @param int $calculatedAmount
-     * @param string|null $calculatorPluginType
-     *
-     * @return void
-     */
     public function addTestCalculatorPluginToDependencies(int $calculatedAmount = 100, ?string $calculatorPluginType = null): void
     {
         $this->setDependency(static::PLUGINS_MERCHANT_COMMISSION_CALCULATOR, [
@@ -325,9 +281,6 @@ class MerchantCommissionBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @return void
-     */
     public function addOrderDecisionRulePluginToDependencies(): void
     {
         $this->setDependency(static::PLUGINS_RULE_SPECIFICATION_PROVIDER, [
@@ -336,9 +289,6 @@ class MerchantCommissionBusinessTester extends Actor
         $this->setDependency(static::PLUGINS_RULE_ENGINE_DECISION_RULE, [$this->getOrderDecisionRulePlugin()]);
     }
 
-    /**
-     * @return void
-     */
     public function addOrderItemCollectorRulePluginToDependencies(): void
     {
         $this->setDependency(static::PLUGINS_RULE_SPECIFICATION_PROVIDER, [
@@ -347,12 +297,6 @@ class MerchantCommissionBusinessTester extends Actor
         $this->setDependency(static::PLUGINS_RULE_ENGINE_COLLECTOR_RULE, [$this->getOrderItemCollectorRulePlugin()]);
     }
 
-    /**
-     * @param int $calculatedAmount
-     * @param string $calculatorPluginType
-     *
-     * @return \Spryker\Zed\MerchantCommissionExtension\Communication\Dependency\Plugin\MerchantCommissionCalculatorPluginInterface
-     */
     protected function getMerchantCommissionCalculatorPlugin(int $calculatedAmount, string $calculatorPluginType): MerchantCommissionCalculatorPluginInterface
     {
         return new class ($calculatedAmount, $calculatorPluginType) extends AbstractPlugin implements MerchantCommissionCalculatorPluginInterface
@@ -367,31 +311,17 @@ class MerchantCommissionBusinessTester extends Actor
              */
             protected string $calculatorPluginType;
 
-            /**
-             * @param int $calculatedAmount
-             * @param string $calculatorPluginType
-             */
             public function __construct(int $calculatedAmount, string $calculatorPluginType)
             {
                 $this->calculatedAmount = $calculatedAmount;
                 $this->calculatorPluginType = $calculatorPluginType;
             }
 
-            /**
-             * @return string
-             */
             public function getCalculatorType(): string
             {
                 return $this->calculatorPluginType;
             }
 
-            /**
-             * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-             * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer
-             * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-             *
-             * @return int
-             */
             public function calculateMerchantCommission(
                 MerchantCommissionTransfer $merchantCommissionTransfer,
                 MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer,
@@ -400,32 +330,16 @@ class MerchantCommissionBusinessTester extends Actor
                 return $this->calculatedAmount;
             }
 
-            /**
-             * @param float $merchantCommissionAmount
-             *
-             * @return int
-             */
             public function transformAmountForPersistence(float $merchantCommissionAmount): int
             {
                 return (int)$merchantCommissionAmount;
             }
 
-            /**
-             * @param int $merchantCommissionAmount
-             *
-             * @return float
-             */
             public function transformAmountFromPersistence(int $merchantCommissionAmount): float
             {
                 return (float)$merchantCommissionAmount;
             }
 
-            /**
-             * @param int $merchantCommissionAmount
-             * @param string|null $currencyIsoCode
-             *
-             * @return string
-             */
             public function formatMerchantCommissionAmount(int $merchantCommissionAmount, ?string $currencyIsoCode = null): string
             {
                 return (string)$merchantCommissionAmount;
@@ -433,27 +347,15 @@ class MerchantCommissionBusinessTester extends Actor
         };
     }
 
-    /**
-     * @return \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Plugin\DecisionRulePluginInterface
-     */
     protected function getOrderDecisionRulePlugin(): DecisionRulePluginInterface
     {
         return new class extends AbstractPlugin implements DecisionRulePluginInterface
         {
-            /**
-             * @param \Spryker\Shared\Kernel\Transfer\TransferInterface $satisfyingTransfer
-             * @param \Generated\Shared\Transfer\RuleEngineClauseTransfer $ruleEngineClauseTransfer
-             *
-             * @return bool
-             */
             public function isSatisfiedBy(TransferInterface $satisfyingTransfer, RuleEngineClauseTransfer $ruleEngineClauseTransfer): bool
             {
                 return true;
             }
 
-            /**
-             * @return string
-             */
             public function getFieldName(): string
             {
                 return 'test-order-field';
@@ -469,9 +371,6 @@ class MerchantCommissionBusinessTester extends Actor
         };
     }
 
-    /**
-     * @return \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Plugin\CollectorRulePluginInterface
-     */
     protected function getOrderItemCollectorRulePlugin(): CollectorRulePluginInterface
     {
         return new class extends AbstractPlugin implements CollectorRulePluginInterface
@@ -487,9 +386,6 @@ class MerchantCommissionBusinessTester extends Actor
                 return [];
             }
 
-            /**
-             * @return string
-             */
             public function getFieldName(): string
             {
                 return 'test-order-item-field';
@@ -505,33 +401,21 @@ class MerchantCommissionBusinessTester extends Actor
         };
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery
-     */
     protected function getMerchantCommissionQuery(): SpyMerchantCommissionQuery
     {
         return SpyMerchantCommissionQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmountQuery
-     */
     protected function getMerchantCommissionAmountQuery(): SpyMerchantCommissionAmountQuery
     {
         return SpyMerchantCommissionAmountQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionStoreQuery
-     */
     protected function getMerchantCommissionStoreQuery(): SpyMerchantCommissionStoreQuery
     {
         return SpyMerchantCommissionStoreQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\Base\SpyMerchantCommissionMerchantQuery
-     */
     protected function getMerchantCommissionMerchantQuery(): SpyMerchantCommissionMerchantQuery
     {
         return SpyMerchantCommissionMerchantQuery::create();

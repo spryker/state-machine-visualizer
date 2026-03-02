@@ -39,9 +39,6 @@ class PickingListStartPickingResourceTest extends Unit
      */
     protected PickingListsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetTypeShouldReturnCorrectType(): void
     {
         //Act
@@ -51,9 +48,6 @@ class PickingListStartPickingResourceTest extends Unit
         $this->assertSame(PickingListsBackendApiConfig::RESOURCE_PICKING_LIST_START_PICKING, $type);
     }
 
-    /**
-     * @return void
-     */
     public function testGetParentResourceTypeShouldReturnCorrectParentResourceType(): void
     {
         // Act
@@ -63,9 +57,6 @@ class PickingListStartPickingResourceTest extends Unit
         $this->assertSame(PickingListsBackendApiConfig::RESOURCE_PICKING_LISTS, $parentResourceType);
     }
 
-    /**
-     * @return void
-     */
     public function testGetControllerShouldReturnCorrectController(): void
     {
         // Act
@@ -75,9 +66,6 @@ class PickingListStartPickingResourceTest extends Unit
         $this->assertSame(PickingListStartPickingResourceController::class, $controller);
     }
 
-    /**
-     * @return void
-     */
     public function testDeclaredMethodsShouldReturnCorrectGlueResourceMethodCollectionTransfer(): void
     {
         //Act
@@ -87,9 +75,6 @@ class PickingListStartPickingResourceTest extends Unit
         $this->assertSame('postAction', $glueResourceMethodCollectionTransfer->getPostOrFail()->getActionOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testGetRouteAuthorizationConfigurations(): void
     {
         // Act

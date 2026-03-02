@@ -36,9 +36,6 @@ class ProductRelationDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportImportsProductRelations(): void
     {
         //Arrange

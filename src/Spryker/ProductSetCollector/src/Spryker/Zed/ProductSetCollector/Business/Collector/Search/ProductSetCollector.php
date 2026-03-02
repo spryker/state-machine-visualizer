@@ -31,11 +31,6 @@ class ProductSetCollector extends AbstractSearchPropelCollector
      */
     protected $searchFacade;
 
-    /**
-     * @param \Spryker\Service\UtilDataReader\UtilDataReaderServiceInterface $utilDataReaderService
-     * @param \Spryker\Zed\Search\Dependency\Plugin\PageMapInterface $productSetPageMapPlugin
-     * @param \Spryker\Zed\ProductSetCollector\Dependency\Facade\ProductSetCollectorToSearchInterface $searchFacade
-     */
     public function __construct(
         UtilDataReaderServiceInterface $utilDataReaderService,
         PageMapInterface $productSetPageMapPlugin,

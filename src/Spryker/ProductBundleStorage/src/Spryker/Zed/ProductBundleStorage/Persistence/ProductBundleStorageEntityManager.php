@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ProductBundleStorageEntityManager extends AbstractEntityManager implements ProductBundleStorageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductBundleStorageTransfer $productBundleStorageTransfer
-     *
-     * @return void
-     */
     public function saveProductBundleStorage(ProductBundleStorageTransfer $productBundleStorageTransfer): void
     {
         $productBundleStorageEntity = $this->getFactory()

@@ -28,9 +28,6 @@ class MerchantPortalInstallDependenciesConsole extends Console
      */
     public const DESCRIPTION = 'This command will install Merchant Portal dependencies.';
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         $this->setName(static::COMMAND_NAME);
@@ -39,12 +36,6 @@ class MerchantPortalInstallDependenciesConsole extends Console
         parent::configure();
     }
 
-    /**
-     * @param \Symfony\Component\Console\Input\InputInterface $input
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->info('Install Merchant Portal dependencies');

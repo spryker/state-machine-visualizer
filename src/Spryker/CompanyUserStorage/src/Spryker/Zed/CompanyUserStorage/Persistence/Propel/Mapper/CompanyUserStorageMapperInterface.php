@@ -14,12 +14,6 @@ use Propel\Runtime\Collection\ObjectCollection;
 
 interface CompanyUserStorageMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserStorageTransfer $companyUserStorageTransfer
-     * @param \Orm\Zed\CompanyUserStorage\Persistence\SpyCompanyUserStorage $spyCompanyUserEntityTransfer
-     *
-     * @return \Orm\Zed\CompanyUserStorage\Persistence\SpyCompanyUserStorage
-     */
     public function mapCompanyUserStorageTransferToCompanyUserStorageEntity(
         CompanyUserStorageTransfer $companyUserStorageTransfer,
         SpyCompanyUserStorage $spyCompanyUserEntityTransfer
@@ -32,12 +26,6 @@ interface CompanyUserStorageMapperInterface
      */
     public function mapCompanyUserStorageEntityCollectionToSynchronizationDataTransfers(ObjectCollection $companyUserStorageEntityCollection): array;
 
-    /**
-     * @param \Orm\Zed\CompanyUserStorage\Persistence\SpyCompanyUserStorage $companyUserStorageEntity
-     * @param \Generated\Shared\Transfer\SynchronizationDataTransfer $synchronizationDataTransfer
-     *
-     * @return \Generated\Shared\Transfer\SynchronizationDataTransfer
-     */
     public function mapCompanyUserStorageEntityToSynchronizationDataTransfer(
         SpyCompanyUserStorage $companyUserStorageEntity,
         SynchronizationDataTransfer $synchronizationDataTransfer

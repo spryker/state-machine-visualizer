@@ -11,17 +11,7 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 interface OrderExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function expandOrderWithMerchantOrderData(OrderTransfer $orderTransfer): OrderTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function expandOrderWithMerchantReferences(OrderTransfer $orderTransfer): OrderTransfer;
 }

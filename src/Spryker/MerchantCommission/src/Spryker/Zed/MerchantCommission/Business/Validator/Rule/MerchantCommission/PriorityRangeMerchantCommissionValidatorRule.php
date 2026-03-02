@@ -43,9 +43,6 @@ class PriorityRangeMerchantCommissionValidatorRule implements MerchantCommission
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(ErrorAdderInterface $errorAdder)
     {
         $this->errorAdder = $errorAdder;
@@ -81,11 +78,6 @@ class PriorityRangeMerchantCommissionValidatorRule implements MerchantCommission
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param int $priority
-     *
-     * @return bool
-     */
     protected function isPriorityInRange(int $priority): bool
     {
         return $priority >= static::PRIORITY_RANGE_MIN

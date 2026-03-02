@@ -30,9 +30,6 @@ class ExpandOrderTotalsWithRemunerationTotalTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandOrderTotalsWithRemunerationTotalExpandsRemunerationTotal(): void
     {
         // Arrange
@@ -45,9 +42,6 @@ class ExpandOrderTotalsWithRemunerationTotalTest extends Unit
         $this->assertSame(600, $orderTransfer->getTotals()->getRemunerationTotal());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderTotalsWithRemunerationTotalWithoutItems(): void
     {
         // Arrange
@@ -62,9 +56,6 @@ class ExpandOrderTotalsWithRemunerationTotalTest extends Unit
         $this->assertSame(0, $orderTransfer->getTotals()->getRemunerationTotal());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderTotalsWithRemunerationTotalWithoutTotal(): void
     {
         // Arrange

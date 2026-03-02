@@ -52,11 +52,6 @@ class ArrayFilter implements ArrayFilterInterface
         return $filteredArray;
     }
 
-    /**
-     * @param array $array
-     *
-     * @return array
-     */
     public function filterOutBlankValuesRecursively(array $array): array
     {
         $filteredArray = [];

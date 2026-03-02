@@ -17,17 +17,11 @@ class PostgresIndexRemover implements PostgresIndexRemoverInterface
      */
     protected $config;
 
-    /**
-     * @param \Spryker\Zed\IndexGenerator\IndexGeneratorConfig $config
-     */
     public function __construct(IndexGeneratorConfig $config)
     {
         $this->config = $config;
     }
 
-    /**
-     * @return void
-     */
     public function removeIndexes(): void
     {
         $targetDirectory = $this->config->getTargetDirectory();

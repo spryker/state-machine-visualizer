@@ -11,11 +11,6 @@ use Symfony\Component\Form\FormEvent;
 
 interface QuoteRequestAgentFormEventsListenerInterface
 {
-    /**
-     * @param \Symfony\Component\Form\FormEvent $event
-     *
-     * @return \Symfony\Component\Form\FormEvent
-     */
     public function copySubmittedShipmentMethodPricesToItemShipmentMethods(FormEvent $event): FormEvent;
 
     /**

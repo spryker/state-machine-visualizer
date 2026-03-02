@@ -45,11 +45,6 @@ class CommentWidgetControllerProvider extends AbstractYvesControllerProvider
      */
     protected const UUID_PATTERN = '[a-zA-Z0-9-_\.]+';
 
-    /**
-     * @param \Silex\Application $app
-     *
-     * @return void
-     */
     protected function defineControllers(Application $app): void
     {
         $this->addAddCommentRoute()

@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\MerchantCommissionAmountFormatRequestTransfer;
 
 interface MerchantCommissionAmountFormatterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountFormatRequestTransfer $merchantCommissionAmountFormatRequestTransfer
-     *
-     * @return string
-     */
     public function format(MerchantCommissionAmountFormatRequestTransfer $merchantCommissionAmountFormatRequestTransfer): string;
 }

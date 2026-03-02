@@ -20,11 +20,6 @@ class PriceProductSalesOrderAmendmentDependencyProvider extends AbstractDependen
      */
     public const SERVICE_PRICE_PRODUCT_SALES_ORDER_AMENDMENT = 'SERVICE_PRICE_PRODUCT_SALES_ORDER_AMENDMENT';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -33,11 +28,6 @@ class PriceProductSalesOrderAmendmentDependencyProvider extends AbstractDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addPriceProductSalesOrderAmendmentService(Container $container): Container
     {
         $container->set(static::SERVICE_PRICE_PRODUCT_SALES_ORDER_AMENDMENT, function (Container $container) {

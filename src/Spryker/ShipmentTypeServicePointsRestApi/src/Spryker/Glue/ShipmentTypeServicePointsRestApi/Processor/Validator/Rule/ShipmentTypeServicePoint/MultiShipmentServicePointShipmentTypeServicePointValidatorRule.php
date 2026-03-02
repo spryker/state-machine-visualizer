@@ -32,11 +32,6 @@ class MultiShipmentServicePointShipmentTypeServicePointValidatorRule implements 
      */
     protected RestErrorMessageCreatorInterface $restErrorMessageCreator;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Extractor\RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Creator\RestErrorMessageCreatorInterface $restErrorMessageCreator
-     */
     public function __construct(
         ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader,
         RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor,
@@ -47,11 +42,6 @@ class MultiShipmentServicePointShipmentTypeServicePointValidatorRule implements 
         $this->restErrorMessageCreator = $restErrorMessageCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     public function validate(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): RestErrorCollectionTransfer {

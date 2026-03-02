@@ -25,10 +25,6 @@ class ProductCategoryFilterCreator implements ProductCategoryFilterCreatorInterf
      */
     protected $productCategoryFilterTransferGenerator;
 
-    /**
-     * @param \Spryker\Zed\ProductCategoryFilter\Business\Model\ProductCategoryFilterTouchInterface $productCategoryFilterTouch
-     * @param \Spryker\Zed\ProductCategoryFilter\Business\Model\ProductCategoryFilterTransferGenerator $productCategoryFilterTransferGenerator
-     */
     public function __construct(
         ProductCategoryFilterTouchInterface $productCategoryFilterTouch,
         ProductCategoryFilterTransferGenerator $productCategoryFilterTransferGenerator

@@ -25,9 +25,6 @@ use Spryker\Yves\Kernel\AbstractFactory;
  */
 class SessionFileFactory extends AbstractFactory
 {
-    /**
-     * @return \SessionHandlerInterface
-     */
     public function createSessionHandlerFile(): SessionHandlerInterface
     {
         return new SessionHandlerFile(
@@ -37,9 +34,6 @@ class SessionFileFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Saver\SessionEntitySaverInterface
-     */
     public function createSessionEntitySaver(): SessionEntitySaverInterface
     {
         return new SessionEntitySaver(
@@ -48,9 +42,6 @@ class SessionFileFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Validator\SessionEntityValidatorInterface
-     */
     public function createSessionEntityValidator(): SessionEntityValidatorInterface
     {
         return new SessionEntityValidator(
@@ -59,17 +50,11 @@ class SessionFileFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Hasher\HasherInterface
-     */
     public function createBcryptHasher(): HasherInterface
     {
         return new BcryptHasher();
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Builder\SessionEntityFileNameBuilderInterface
-     */
     public function createSessionEntityFileNameBuilder(): SessionEntityFileNameBuilderInterface
     {
         return new SessionEntityFileNameBuilder(
@@ -77,9 +62,6 @@ class SessionFileFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Dependency\Service\SessionFileToMonitoringServiceInterface
-     */
     public function getMonitoringService(): SessionFileToMonitoringServiceInterface
     {
         return $this->getProvidedDependency(SessionFileDependencyProvider::SERVICE_MONITORING);

@@ -23,10 +23,6 @@ class ProductSetUrlDeleter implements ProductSetUrlDeleterInterface
      */
     protected $urlFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Persistence\ProductSetQueryContainerInterface $productSetQueryContainer
-     * @param \Spryker\Zed\ProductSet\Dependency\Facade\ProductSetToUrlInterface $urlFacade
-     */
     public function __construct(ProductSetQueryContainerInterface $productSetQueryContainer, ProductSetToUrlInterface $urlFacade)
     {
         $this->productSetQueryContainer = $productSetQueryContainer;

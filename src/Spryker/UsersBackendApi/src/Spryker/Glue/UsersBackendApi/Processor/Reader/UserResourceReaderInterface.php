@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\UserResourceCollectionTransfer;
 
 interface UserResourceReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\UserCriteriaTransfer $userCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserResourceCollectionTransfer
-     */
     public function getUsersResources(UserCriteriaTransfer $userCriteriaTransfer): UserResourceCollectionTransfer;
 
     /**

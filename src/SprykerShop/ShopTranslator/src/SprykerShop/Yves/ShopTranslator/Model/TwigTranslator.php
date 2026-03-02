@@ -103,9 +103,6 @@ class TwigTranslator implements TranslatorInterface
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getLocale(): string
     {
         return $this->localeName;

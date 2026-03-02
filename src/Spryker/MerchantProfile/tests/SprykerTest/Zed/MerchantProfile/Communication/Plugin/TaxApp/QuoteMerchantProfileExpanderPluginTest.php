@@ -31,9 +31,6 @@ class QuoteMerchantProfileExpanderPluginTest extends Unit
      */
     protected MerchantProfileCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testQuoteItemsAreExpandedWithMerchantProfileAddressWhenQuoteItemsHaveMerchantReference(): void
     {
         // Arrange
@@ -56,9 +53,6 @@ class QuoteMerchantProfileExpanderPluginTest extends Unit
         $this->tester->assertItemTransfersAreExpandedWithMerchantProfileAddress($expandedQuoteTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testQuoteItemsAreNotExpandedWithMerchantProfileAddressWhenQuoteItemsDontHaveMerchantReference(): void
     {
         // Arrange

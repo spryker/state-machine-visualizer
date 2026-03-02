@@ -18,12 +18,6 @@ use Spryker\Glue\ServicePointsBackendApi\ServicePointsBackendApiConfig;
 
 class ServicePointMapper implements ServicePointMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointTransfer $servicePointTransfer
-     * @param \Generated\Shared\Transfer\ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointsBackendApiAttributesTransfer
-     */
     public function mapServicePointTransferToServicePointsBackendApiAttributesTransfer(
         ServicePointTransfer $servicePointTransfer,
         ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer
@@ -40,12 +34,6 @@ class ServicePointMapper implements ServicePointMapperInterface
         return $servicePointsBackendApiAttributesTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\ServicePointTransfer $servicePointTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointTransfer
-     */
     public function mapServicePointsBackendApiAttributesTransferToServicePointTransfer(
         ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer,
         ServicePointTransfer $servicePointTransfer
@@ -112,12 +100,6 @@ class ServicePointMapper implements ServicePointMapperInterface
         return $storeRelationTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointTransfer $servicePointTransfer
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function mapServicePointTransferToServicePointResourceTransfer(
         ServicePointTransfer $servicePointTransfer,
         GlueResourceTransfer $glueResourceTransfer

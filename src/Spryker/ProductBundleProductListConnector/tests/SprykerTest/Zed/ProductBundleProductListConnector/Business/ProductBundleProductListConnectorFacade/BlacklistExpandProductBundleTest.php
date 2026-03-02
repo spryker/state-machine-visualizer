@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace Spryker\Zed\ProductBundleProductListConnector\Business\ProductBundleProductListConnectorFacade;
+namespace SprykerTest\Zed\ProductBundleProductListConnector\Business\ProductBundleProductListConnectorFacade;
 
 use ArrayObject;
 use Codeception\Test\Unit;
@@ -17,7 +17,7 @@ use Spryker\Zed\ProductBundleProductListConnector\Dependency\Facade\ProductBundl
 /**
  * Auto-generated group annotations
  *
- * @group Spryker
+ * @group SprykerTest
  * @group Zed
  * @group ProductBundleProductListConnector
  * @group Business
@@ -49,9 +49,6 @@ class BlacklistExpandProductBundleTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleBlacklistShouldAddBundle(): void
     {
         //Assign
@@ -71,9 +68,6 @@ class BlacklistExpandProductBundleTest extends Unit
         $this->assertSame($expectedProductIds, $resultProductListResponseTransfer->getProductList()->getProductListProductConcreteRelation()->getProductIds());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleBlacklistShouldAddOneMessage(): void
     {
         //Assign
@@ -89,9 +83,6 @@ class BlacklistExpandProductBundleTest extends Unit
         $this->assertCount(1, $resultProductListResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleBlacklistShouldNotAddBundle(): void
     {
         //Assign
@@ -110,9 +101,6 @@ class BlacklistExpandProductBundleTest extends Unit
         $this->assertSame($expectedProductIds, $resultProductListResponseTransfer->getProductList()->getProductListProductConcreteRelation()->getProductIds());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleBlacklistShouldNotAddMessages(): void
     {
         //Assign
@@ -160,11 +148,6 @@ class BlacklistExpandProductBundleTest extends Unit
         );
     }
 
-    /**
-     * @param int $idProductConcrete
-     *
-     * @return \Generated\Shared\Transfer\ProductBundleCollectionTransfer
-     */
     protected function createProductBundleCollectionTransfer(int $idProductConcrete): ProductBundleCollectionTransfer
     {
         $productBundle = (new ProductBundleTransfer())
@@ -175,9 +158,6 @@ class BlacklistExpandProductBundleTest extends Unit
         return $productBundleCollection;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductBundleCollectionTransfer
-     */
     protected function createEmptyProductBundleCollectionTransfer(): ProductBundleCollectionTransfer
     {
         return (new ProductBundleCollectionTransfer())->setProductBundles(new ArrayObject());

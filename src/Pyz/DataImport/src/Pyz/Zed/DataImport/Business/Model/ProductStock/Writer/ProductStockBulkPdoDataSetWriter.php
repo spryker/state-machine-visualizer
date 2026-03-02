@@ -16,17 +16,11 @@ use Spryker\Zed\Propel\PropelConfig;
 
 class ProductStockBulkPdoDataSetWriter extends AbstractProductStockBulkDataSetWriter implements DataSetWriterInterface, ApplicableDatabaseEngineAwareInterface
 {
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_PGSQL;
     }
 
-    /**
-     * @return void
-     */
     protected function persistStockEntities(): void
     {
         $names = $this->dataFormatter->getCollectionDataByKey(static::$stockCollection, static::COLUMN_NAME);
@@ -40,9 +34,6 @@ class ProductStockBulkPdoDataSetWriter extends AbstractProductStockBulkDataSetWr
         $this->propelExecutor->execute($sql, $parameters);
     }
 
-    /**
-     * @return void
-     */
     protected function persistStockProductEntities(): void
     {
         $sku = $this->dataFormatter->formatPostgresArrayString(
@@ -68,9 +59,6 @@ class ProductStockBulkPdoDataSetWriter extends AbstractProductStockBulkDataSetWr
         $this->propelExecutor->execute($sql, $parameters);
     }
 
-    /**
-     * @return void
-     */
     protected function persistAvailability(): void
     {
         $skus = $this->dataFormatter->getCollectionDataByKey(static::$stockProductCollection, static::COLUMN_CONCRETE_SKU);

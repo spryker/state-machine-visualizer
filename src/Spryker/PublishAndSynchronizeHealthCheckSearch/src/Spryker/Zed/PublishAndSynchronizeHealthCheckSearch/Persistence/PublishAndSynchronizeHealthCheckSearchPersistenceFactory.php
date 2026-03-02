@@ -18,17 +18,11 @@ use Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\PublishAndSynchronizeHeal
  */
 class PublishAndSynchronizeHealthCheckSearchPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\PublishAndSynchronizeHealthCheckSearch\Persistence\SpyPublishAndSynchronizeHealthCheckSearchQuery
-     */
     public function createPublishAndSynchronizeHealthCheckSearchPropelQuery(): SpyPublishAndSynchronizeHealthCheckSearchQuery
     {
         return SpyPublishAndSynchronizeHealthCheckSearchQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\PublishAndSynchronizeHealthCheck\Persistence\SpyPublishAndSynchronizeHealthCheckQuery
-     */
     public function getPublishAndSynchronizeHealthCheckPropelQuery(): SpyPublishAndSynchronizeHealthCheckQuery
     {
         return $this->getProvidedDependency(PublishAndSynchronizeHealthCheckSearchDependencyProvider::PROPEL_PUBLISH_AND_SYNCHRONIZE_HEALTH_CHECK_QUERY);

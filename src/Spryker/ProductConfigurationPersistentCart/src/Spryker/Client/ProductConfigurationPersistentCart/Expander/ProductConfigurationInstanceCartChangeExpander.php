@@ -21,9 +21,6 @@ class ProductConfigurationInstanceCartChangeExpander implements ProductConfigura
      */
     protected ProductConfigurationPersistentCartToProductConfigurationStorageClientInterface $productConfigurationStorageClient;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationPersistentCart\Dependency\Client\ProductConfigurationPersistentCartToProductConfigurationStorageClientInterface $productConfigurationStorageClient
-     */
     public function __construct(ProductConfigurationPersistentCartToProductConfigurationStorageClientInterface $productConfigurationStorageClient)
     {
         $this->productConfigurationStorageClient = $productConfigurationStorageClient;
@@ -51,11 +48,6 @@ class ProductConfigurationInstanceCartChangeExpander implements ProductConfigura
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PersistentCartChangeTransfer $persistentCartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer
-     */
     protected function getProductConfigurationInstanceCollection(
         PersistentCartChangeTransfer $persistentCartChangeTransfer
     ): ProductConfigurationInstanceCollectionTransfer {
@@ -80,12 +72,6 @@ class ProductConfigurationInstanceCartChangeExpander implements ProductConfigura
             ->getProductConfigurationInstanceCollection($productConfigurationInstanceCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PersistentCartChangeTransfer $persistentCartChangeTransfer
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer $productConfigurationInstanceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\PersistentCartChangeTransfer
-     */
     protected function expandItemsWithProductConfigurationInstance(
         PersistentCartChangeTransfer $persistentCartChangeTransfer,
         ProductConfigurationInstanceCollectionTransfer $productConfigurationInstanceCollectionTransfer

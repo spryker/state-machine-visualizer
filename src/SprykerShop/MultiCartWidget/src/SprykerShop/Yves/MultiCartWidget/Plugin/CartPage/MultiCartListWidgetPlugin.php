@@ -19,11 +19,6 @@ use SprykerShop\Yves\MultiCartWidget\Widget\MultiCartListWidget;
  */
 class MultiCartListWidgetPlugin extends AbstractWidgetPlugin implements MultiCartListWidgetPluginInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function initialize(QuoteTransfer $quoteTransfer): void
     {
         $widget = new MultiCartListWidget($quoteTransfer);

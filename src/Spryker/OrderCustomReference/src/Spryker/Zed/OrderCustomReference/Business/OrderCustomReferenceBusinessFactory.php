@@ -19,17 +19,11 @@ use Spryker\Zed\OrderCustomReference\Business\Writer\OrderCustomReferenceWriterI
  */
 class OrderCustomReferenceBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\OrderCustomReference\Business\Writer\OrderCustomReferenceWriterInterface
-     */
     public function createOrderCustomReferenceWriter(): OrderCustomReferenceWriterInterface
     {
         return new OrderCustomReferenceWriter($this->getEntityManager(), $this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\OrderCustomReference\Business\Expander\CartReorderExpanderInterface
-     */
     public function createCartReorderExpander(): CartReorderExpanderInterface
     {
         return new CartReorderExpander();

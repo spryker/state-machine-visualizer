@@ -19,19 +19,11 @@ class DiscountCalculator implements DiscountCalculatorInterface
      */
     protected $discountFacade;
 
-    /**
-     * @param \Spryker\Zed\DiscountCalculationConnector\Dependency\Facade\DiscountCalculationToDiscountInterface $discountFacade
-     */
     public function __construct(DiscountCalculationToDiscountInterface $discountFacade)
     {
         $this->discountFacade = $discountFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $calculableObjectTransfer
-     *
-     * @return \Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     public function recalculate(CalculableObjectTransfer $calculableObjectTransfer): CalculableObjectTransfer
     {
         $calculableObjectTransfer->requireStore();
@@ -45,11 +37,6 @@ class DiscountCalculator implements DiscountCalculatorInterface
         return $this->addCalculatedDiscounts($calculableObjectTransfer, $quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $calculableObjectTransfer
-     *
-     * @return \Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     protected function removeCalculatedDiscountsForItems(CalculableObjectTransfer $calculableObjectTransfer): CalculableObjectTransfer
     {
         foreach ($calculableObjectTransfer->getItems() as $itemTransfer) {
@@ -59,11 +46,6 @@ class DiscountCalculator implements DiscountCalculatorInterface
         return $calculableObjectTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $calculableObjectTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function createQuoteTransfer(CalculableObjectTransfer $calculableObjectTransfer): QuoteTransfer
     {
         $itemTransfers = $calculableObjectTransfer->getItems();
@@ -87,12 +69,6 @@ class DiscountCalculator implements DiscountCalculatorInterface
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $calculableObjectTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     public function addCalculatedDiscounts(CalculableObjectTransfer $calculableObjectTransfer, QuoteTransfer $quoteTransfer): CalculableObjectTransfer
     {
         $itemTransfers = $quoteTransfer->getItems();

@@ -19,9 +19,6 @@ use Spryker\Zed\ProductOfferShoppingList\ProductOfferShoppingListDependencyProvi
  */
 class ProductOfferShoppingListBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOfferShoppingList\Business\Checker\ProductOfferShoppingListCheckerInterface
-     */
     public function createProductOfferShoppingListChecker(): ProductOfferShoppingListCheckerInterface
     {
         return new ProductOfferShoppingListChecker(
@@ -30,17 +27,11 @@ class ProductOfferShoppingListBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShoppingList\Dependency\Facade\ProductOfferShoppingListToProductOfferFacadeInterface
-     */
     public function getProductOfferFacade(): ProductOfferShoppingListToProductOfferFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferShoppingListDependencyProvider::FACADE_PRODUCT_OFFER);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShoppingList\Dependency\Facade\ProductOfferShoppingListToStoreFacadeInterface
-     */
     public function getStoreFacade(): ProductOfferShoppingListToStoreFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferShoppingListDependencyProvider::FACADE_STORE);

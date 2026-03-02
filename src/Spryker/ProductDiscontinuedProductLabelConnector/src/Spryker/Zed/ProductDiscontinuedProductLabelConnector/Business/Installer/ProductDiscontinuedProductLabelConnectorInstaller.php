@@ -39,12 +39,6 @@ class ProductDiscontinuedProductLabelConnectorInstaller implements ProductDiscon
      */
     protected ProductDiscontinuedProductLabelConnectorToStoreFacadeInterface $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\ProductDiscontinuedProductLabelConnectorConfig $config
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface $productLabelFacade
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToLocaleFacadeInterface $localeFacade
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         ProductDiscontinuedProductLabelConnectorConfig $config,
         ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface $productLabelFacade,
@@ -57,9 +51,6 @@ class ProductDiscontinuedProductLabelConnectorInstaller implements ProductDiscon
         $this->storeFacade = $storeFacade;
     }
 
-    /**
-     * @return void
-     */
     public function install(): void
     {
         $this->getTransactionHandler()->handleTransaction(function () {
@@ -67,9 +58,6 @@ class ProductDiscontinuedProductLabelConnectorInstaller implements ProductDiscon
         });
     }
 
-    /**
-     * @return void
-     */
     protected function executeInstallTransaction(): void
     {
         if (!$this->productLabelFacade->findLabelByLabelName($this->config->getProductDiscontinueLabelName())) {
@@ -93,11 +81,6 @@ class ProductDiscontinuedProductLabelConnectorInstaller implements ProductDiscon
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductLabelTransfer $productLabelTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductLabelTransfer
-     */
     protected function addDataToProductLabelTransfer(ProductLabelTransfer $productLabelTransfer): ProductLabelTransfer
     {
         $productLabelTransfer

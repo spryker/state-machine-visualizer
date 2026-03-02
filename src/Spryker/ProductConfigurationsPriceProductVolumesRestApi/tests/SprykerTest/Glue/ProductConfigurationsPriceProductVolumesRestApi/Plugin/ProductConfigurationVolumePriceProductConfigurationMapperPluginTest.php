@@ -43,9 +43,6 @@ class ProductConfigurationVolumePriceProductConfigurationMapperPluginTest extend
      */
     protected const CURRENCY_NAME = 'EUR';
 
-    /**
-     * @return void
-     */
     public function testMapWillMapRestCartItemProductConfigurationInstanceAttributesToProductConfigurationInstanceTransfer(): void
     {
         // Arrange

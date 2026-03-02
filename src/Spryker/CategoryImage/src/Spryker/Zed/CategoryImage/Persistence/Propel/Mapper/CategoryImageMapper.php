@@ -25,9 +25,6 @@ class CategoryImageMapper implements CategoryImageMapperInterface
      */
     protected $localeFacade;
 
-    /**
-     * @param \Spryker\Zed\CategoryImage\Dependency\Facade\CategoryImageToLocaleInterface $localeFacade
-     */
     public function __construct(CategoryImageToLocaleInterface $localeFacade)
     {
         $this->localeFacade = $localeFacade;
@@ -48,11 +45,6 @@ class CategoryImageMapper implements CategoryImageMapperInterface
         return $transferList;
     }
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet $categoryImageSetEntity
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageSetTransfer
-     */
     public function mapCategoryImageSet(SpyCategoryImageSet $categoryImageSetEntity): CategoryImageSetTransfer
     {
         $categoryImageSetTransfer = (new CategoryImageSetTransfer())
@@ -84,12 +76,6 @@ class CategoryImageMapper implements CategoryImageMapperInterface
         return $transferList;
     }
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImage $categoryImageEntity
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet $categoryImageSetEntity
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageTransfer
-     */
     public function mapCategoryImage(SpyCategoryImage $categoryImageEntity, SpyCategoryImageSet $categoryImageSetEntity): CategoryImageTransfer
     {
         $categoryImageTransfer = (new CategoryImageTransfer())
@@ -104,12 +90,6 @@ class CategoryImageMapper implements CategoryImageMapperInterface
         return $categoryImageTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImage $categoryImageEntity
-     * @param \Generated\Shared\Transfer\CategoryImageTransfer $categoryImageTransfer
-     *
-     * @return \Orm\Zed\CategoryImage\Persistence\SpyCategoryImage
-     */
     public function mapCategoryImageToEntity(
         SpyCategoryImage $categoryImageEntity,
         CategoryImageTransfer $categoryImageTransfer
@@ -121,12 +101,6 @@ class CategoryImageMapper implements CategoryImageMapperInterface
         return $categoryImageEntity;
     }
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet $categoryImageSetEntity
-     * @param \Generated\Shared\Transfer\CategoryImageSetTransfer $categoryImageSetTransfer
-     *
-     * @return \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet
-     */
     public function mapCategoryImageSetToEntity(
         SpyCategoryImageSet $categoryImageSetEntity,
         CategoryImageSetTransfer $categoryImageSetTransfer
@@ -194,9 +168,6 @@ class CategoryImageMapper implements CategoryImageMapperInterface
         $categoryImageSetTransfer->setCategoryImages(new ArrayObject($imageTransferCollection));
     }
 
-    /**
-     * @return \Propel\Runtime\ActiveQuery\Criteria
-     */
     protected function getCategoryImageSetToCategoryImageCriteria(): Criteria
     {
         $criteria = new Criteria();

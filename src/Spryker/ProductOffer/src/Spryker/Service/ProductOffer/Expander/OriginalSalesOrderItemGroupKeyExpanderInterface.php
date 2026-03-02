@@ -11,11 +11,5 @@ use Generated\Shared\Transfer\ItemTransfer;
 
 interface OriginalSalesOrderItemGroupKeyExpanderInterface
 {
-    /**
-     * @param string $groupKey
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return string
-     */
     public function expandGroupKey(string $groupKey, ItemTransfer $itemTransfer): string;
 }

@@ -37,11 +37,6 @@ class ServicePointAddressReader implements ServicePointAddressReaderInterface
      */
     protected ErrorResponseBuilderInterface $errorResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServicePointAddressResponseBuilderInterface $servicePointAddressResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServicePointAddressResponseBuilderInterface $servicePointAddressResponseBuilder,
@@ -52,11 +47,6 @@ class ServicePointAddressReader implements ServicePointAddressReaderInterface
         $this->errorResponseBuilder = $errorResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getServicePointAddressCollection(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $servicePointUuid = $this->getParentGlueResourceTransfer($glueRequestTransfer)->getIdOrFail();
@@ -81,11 +71,6 @@ class ServicePointAddressReader implements ServicePointAddressReaderInterface
         return $this->servicePointAddressResponseBuilder->createServicePointAddressResponse($servicePointAddressTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function getParentGlueResourceTransfer(GlueRequestTransfer $glueRequestTransfer): GlueResourceTransfer
     {
         /** @var \ArrayObject<int, \Generated\Shared\Transfer\GlueResourceTransfer> $parentGlueResourceTransfers */
@@ -96,11 +81,6 @@ class ServicePointAddressReader implements ServicePointAddressReaderInterface
         return $parentGlueResourceTransfer ?: new GlueResourceTransfer();
     }
 
-    /**
-     * @param string $servicePointUuid
-     *
-     * @return \Generated\Shared\Transfer\ServicePointTransfer|null
-     */
     protected function findServicePointTransfer(string $servicePointUuid): ?ServicePointTransfer
     {
         $servicePointConditionsTransfer = (new ServicePointConditionsTransfer())->addUuid($servicePointUuid);

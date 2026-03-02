@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\MerchantStorageTransfer;
 
 interface MerchantReaderInterface
 {
-    /**
-     * @param string $merchantReference
-     *
-     * @return \Generated\Shared\Transfer\MerchantStorageTransfer|null
-     */
     public function findOneByMerchantReference(string $merchantReference): ?MerchantStorageTransfer;
 }

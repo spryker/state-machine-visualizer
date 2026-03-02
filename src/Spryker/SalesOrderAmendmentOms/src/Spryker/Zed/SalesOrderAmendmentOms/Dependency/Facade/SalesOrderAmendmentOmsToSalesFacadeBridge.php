@@ -25,11 +25,6 @@ class SalesOrderAmendmentOmsToSalesFacadeBridge implements SalesOrderAmendmentOm
         $this->salesFacade = $salesFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderCriteriaTransfer $orderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderCollectionTransfer
-     */
     public function getOrderCollection(OrderCriteriaTransfer $orderCriteriaTransfer): OrderCollectionTransfer
     {
         return $this->salesFacade->getOrderCollection($orderCriteriaTransfer);

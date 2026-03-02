@@ -67,9 +67,6 @@ class CompanyRoleDataImportCommunicationTester extends Actor
         MockPermissionPlugin::class,
     ];
 
-    /**
-     * @return void
-     */
     public function prepareTestData(): void
     {
         $customerTransfer = $this->haveCustomer();

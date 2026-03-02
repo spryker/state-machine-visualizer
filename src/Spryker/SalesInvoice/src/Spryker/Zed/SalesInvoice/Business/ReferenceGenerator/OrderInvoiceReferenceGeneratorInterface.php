@@ -9,8 +9,5 @@ namespace Spryker\Zed\SalesInvoice\Business\ReferenceGenerator;
 
 interface OrderInvoiceReferenceGeneratorInterface
 {
-    /**
-     * @return string
-     */
     public function generateOrderInvoiceReference(): string;
 }

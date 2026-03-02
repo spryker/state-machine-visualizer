@@ -25,10 +25,6 @@ class ProductCategoryFilterDeleter implements ProductCategoryFilterDeleterInterf
      */
     protected $productCategoryFilterQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\ProductCategoryFilter\Persistence\ProductCategoryFilterQueryContainerInterface $productCategoryFilterQueryContainer
-     * @param \Spryker\Zed\ProductCategoryFilter\Business\Model\ProductCategoryFilterTouchInterface $productCategoryFilterTouch
-     */
     public function __construct(
         ProductCategoryFilterQueryContainerInterface $productCategoryFilterQueryContainer,
         ProductCategoryFilterTouchInterface $productCategoryFilterTouch

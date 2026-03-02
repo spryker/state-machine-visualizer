@@ -21,11 +21,6 @@ class OrderSourceWriterStep implements DataImportStepInterface
      */
     public const KEY_ORDER_SOURCE_NAME = 'order_source_name';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $orderSource = SpyOrderSourceQuery::create()

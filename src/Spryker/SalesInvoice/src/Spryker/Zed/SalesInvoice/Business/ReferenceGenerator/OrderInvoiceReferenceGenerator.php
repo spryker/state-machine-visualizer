@@ -22,10 +22,6 @@ class OrderInvoiceReferenceGenerator implements OrderInvoiceReferenceGeneratorIn
      */
     protected $sequenceNumberFacade;
 
-    /**
-     * @param \Spryker\Zed\SalesInvoice\SalesInvoiceConfig $config
-     * @param \Spryker\Zed\SalesInvoice\Dependency\Facade\SalesInvoiceToSequenceNumberFacadeInterface $sequenceNumberFacade
-     */
     public function __construct(
         SalesInvoiceConfig $config,
         SalesInvoiceToSequenceNumberFacadeInterface $sequenceNumberFacade
@@ -34,9 +30,6 @@ class OrderInvoiceReferenceGenerator implements OrderInvoiceReferenceGeneratorIn
         $this->sequenceNumberFacade = $sequenceNumberFacade;
     }
 
-    /**
-     * @return string
-     */
     public function generateOrderInvoiceReference(): string
     {
         return $this->sequenceNumberFacade->generate($this->config->getOrderInvoiceReferenceSequence());

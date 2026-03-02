@@ -32,19 +32,11 @@ class CategoriesRestApiFixtures implements FixturesBuilderInterface, FixturesCon
      */
     protected $categoryTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\CategoryTransfer
-     */
     public function getCategoryTransfer(): CategoryTransfer
     {
         return $this->categoryTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\Categories\CategoriesRestApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(CategoriesRestApiTester $I): FixturesContainerInterface
     {
         $this->createCategory($I);
@@ -52,11 +44,6 @@ class CategoriesRestApiFixtures implements FixturesBuilderInterface, FixturesCon
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\Categories\CategoriesRestApiTester $I
-     *
-     * @return void
-     */
     protected function createCategory(CategoriesRestApiTester $I): void
     {
         $storeTransfer = $I->getLocator()->store()->facade()->getCurrentStore();

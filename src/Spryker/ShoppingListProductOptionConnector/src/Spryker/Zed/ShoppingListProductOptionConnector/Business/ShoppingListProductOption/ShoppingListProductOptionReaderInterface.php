@@ -23,11 +23,6 @@ interface ShoppingListProductOptionReaderInterface
      */
     public function getShoppingListItemProductOptionsByIdShoppingListItem(ShoppingListItemTransfer $shoppingListItemTransfer): ProductOptionCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListProductOptionCollectionTransfer
-     */
     public function getShoppingListProductOptionCollectionByShoppingListItemCollection(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListProductOptionCollectionTransfer;

@@ -17,11 +17,6 @@ class CmsContentWidgetChartConnectorDependencyProvider extends AbstractBundleDep
      */
     public const PLUGIN_CMS_CHART_CONTENT_WIDGETS = 'PLUGIN_CMS_CHART_CONTENT_WIDGETS';
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -30,11 +25,6 @@ class CmsContentWidgetChartConnectorDependencyProvider extends AbstractBundleDep
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addCmsChartContentWidgetPlugins(Container $container): Container
     {
         $container->set(static::PLUGIN_CMS_CHART_CONTENT_WIDGETS, function () {

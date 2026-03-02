@@ -23,11 +23,6 @@ interface CategoryImageMapperInterface
      */
     public function mapCategoryImageSetCollection(Collection $categoryImageSetEntityCollection): array;
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet $categoryImageSetEntity
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageSetTransfer
-     */
     public function mapCategoryImageSet(SpyCategoryImageSet $categoryImageSetEntity): CategoryImageSetTransfer;
 
     /**
@@ -38,28 +33,10 @@ interface CategoryImageMapperInterface
      */
     public function mapCategoryImageCollection(ObjectCollection $categoryImageEntityCollection, ?SpyCategoryImageSet $categoryImageSetEntity): array;
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImage $categoryImageEntity
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet $categoryImageSetEntity
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageTransfer
-     */
     public function mapCategoryImage(SpyCategoryImage $categoryImageEntity, SpyCategoryImageSet $categoryImageSetEntity): CategoryImageTransfer;
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImage $categoryImageEntity
-     * @param \Generated\Shared\Transfer\CategoryImageTransfer $categoryImageTransfer
-     *
-     * @return \Orm\Zed\CategoryImage\Persistence\SpyCategoryImage
-     */
     public function mapCategoryImageToEntity(SpyCategoryImage $categoryImageEntity, CategoryImageTransfer $categoryImageTransfer): SpyCategoryImage;
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet $categoryImageSetEntity
-     * @param \Generated\Shared\Transfer\CategoryImageSetTransfer $categoryImageSetTransfer
-     *
-     * @return \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSet
-     */
     public function mapCategoryImageSetToEntity(
         SpyCategoryImageSet $categoryImageSetEntity,
         CategoryImageSetTransfer $categoryImageSetTransfer

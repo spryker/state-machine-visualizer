@@ -58,12 +58,6 @@ abstract class AbstractProductImageWriterTest extends AbstractWriterTest
      */
     protected const DEFAULT_EXTERNAL_URL_SMALL = '/small.png';
 
-    /**
-     * @param array $products
-     * @param \Orm\Zed\Locale\Persistence\SpyLocale $locale
-     *
-     * @return array
-     */
     protected function createDataSets(array $products, SpyLocale $locale): array
     {
         $result = [];
@@ -76,13 +70,6 @@ abstract class AbstractProductImageWriterTest extends AbstractWriterTest
         return $result;
     }
 
-    /**
-     * @param array $product
-     * @param \Orm\Zed\Locale\Persistence\SpyLocale $locale
-     * @param \Generated\Shared\Transfer\SpyProductImageEntityTransfer|null $productImageEntityTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSet
-     */
     protected function createDataSet(
         array $product,
         SpyLocale $locale,
@@ -122,13 +109,6 @@ abstract class AbstractProductImageWriterTest extends AbstractWriterTest
         return $dataSet;
     }
 
-    /**
-     * @param string $externalUrlLarge
-     * @param string $externalUrlSmall
-     * @param string $productImageKey
-     *
-     * @return \Generated\Shared\Transfer\SpyProductImageEntityTransfer
-     */
     protected function createProductImageEntityTransfer(
         string $externalUrlLarge,
         string $externalUrlSmall,
@@ -140,12 +120,6 @@ abstract class AbstractProductImageWriterTest extends AbstractWriterTest
             ->setProductImageKey($productImageKey);
     }
 
-    /**
-     * @param array $products
-     * @param \Orm\Zed\Locale\Persistence\SpyLocale $locale
-     *
-     * @return array
-     */
     protected function queryDataFromDB(array $products, SpyLocale $locale): array
     {
         $productImageSets = SpyProductImageSetQuery::create()
@@ -179,12 +153,6 @@ abstract class AbstractProductImageWriterTest extends AbstractWriterTest
         ];
     }
 
-    /**
-     * @param array $dataSets
-     * @param array $fetchedResult
-     *
-     * @return void
-     */
     protected function assertImportedData(array $dataSets, array $fetchedResult): void
     {
         $this->assertCount(count($dataSets), $fetchedResult['productImageSets']);
@@ -201,11 +169,6 @@ abstract class AbstractProductImageWriterTest extends AbstractWriterTest
         }
     }
 
-    /**
-     * @param int|null $limit
-     *
-     * @return array
-     */
     protected function getAbstractProducts(?int $limit = null): array
     {
         return SpyProductAbstractQuery::create()
@@ -218,9 +181,6 @@ abstract class AbstractProductImageWriterTest extends AbstractWriterTest
             ->toArray();
     }
 
-    /**
-     * @return \Orm\Zed\Locale\Persistence\SpyLocale
-     */
     protected function getLocale(): SpyLocale
     {
         return SpyLocaleQuery::create()->findOne();

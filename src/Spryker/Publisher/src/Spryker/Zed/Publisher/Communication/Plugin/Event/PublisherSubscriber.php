@@ -18,11 +18,6 @@ use Spryker\Zed\Kernel\Communication\AbstractPlugin;
  */
 class PublisherSubscriber extends AbstractPlugin implements EventSubscriberInterface
 {
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return \Spryker\Zed\Event\Dependency\EventCollectionInterface
-     */
     public function getSubscribedEvents(EventCollectionInterface $eventCollection): EventCollectionInterface
     {
         $publisherEventCollection = $this->getFacade()->getPublisherEventCollection();
@@ -30,12 +25,6 @@ class PublisherSubscriber extends AbstractPlugin implements EventSubscriberInter
         return $this->extractEventListenerCollection($eventCollection, $publisherEventCollection);
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     * @param array $publisherEventCollection
-     *
-     * @return \Spryker\Zed\Event\Dependency\EventCollectionInterface
-     */
     protected function extractEventListenerCollection(EventCollectionInterface $eventCollection, array $publisherEventCollection): EventCollectionInterface
     {
         foreach ($publisherEventCollection as $queueName => $eventsCollection) {

@@ -62,12 +62,6 @@ interface MerchantProfileToGlossaryFacadeInterface
      */
     public function deleteTranslation($keyName, LocaleTransfer $localeTransfer);
 
-    /**
-     * @param string $keyName
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     *
-     * @return \Generated\Shared\Transfer\TranslationTransfer
-     */
     public function getTranslation(string $keyName, LocaleTransfer $localeTransfer): TranslationTransfer;
 
     /**

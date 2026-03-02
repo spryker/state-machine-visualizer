@@ -37,11 +37,6 @@ class CartCodeDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_CART_CODE_POST_ADD = 'PLUGINS_CART_CODE_POST_ADD';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -54,11 +49,6 @@ class CartCodeDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addFacadeCalculation(Container $container): Container
     {
         $container->set(static::FACADE_CALCULATION, function (Container $container) {
@@ -68,11 +58,6 @@ class CartCodeDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addQuoteFacade(Container $container): Container
     {
         $container->set(static::FACADE_QUOTE, function (Container $container) {
@@ -82,11 +67,6 @@ class CartCodeDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addCartCodePlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_CART_CODE, function () {
@@ -104,11 +84,6 @@ class CartCodeDependencyProvider extends AbstractBundleDependencyProvider
         return [];
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addCartCodePostAddPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_CART_CODE_POST_ADD, function () {

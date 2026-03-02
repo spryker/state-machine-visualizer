@@ -31,11 +31,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
      */
     protected ProductOfferStorageFilterInterface $productOfferStorageFilter;
 
-    /**
-     * @param \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Dependency\Client\ProductOfferServicePointAvailabilityStorageToProductOfferStorageClientInterface $productOfferStorageClient
-     * @param \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Extractor\ProductOfferServicePointAvailabilityRequestItemExtractorInterface $productOfferServicePointAvailabilityRequestItemExtractor
-     * @param \Spryker\Client\ProductOfferServicePointAvailabilityStorage\Filter\ProductOfferStorageFilterInterface $productOfferStorageFilter
-     */
     public function __construct(
         ProductOfferServicePointAvailabilityStorageToProductOfferStorageClientInterface $productOfferStorageClient,
         ProductOfferServicePointAvailabilityRequestItemExtractorInterface $productOfferServicePointAvailabilityRequestItemExtractor,

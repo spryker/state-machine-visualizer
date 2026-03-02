@@ -20,19 +20,11 @@ class ShipmentTypeStorageReader implements ShipmentTypeStorageReaderInterface
      */
     protected ProductOfferShipmentTypeAvailabilityStorageToShipmentTypeStorageClientInterface $shipmentTypeStorageClient;
 
-    /**
-     * @param \Spryker\Client\ProductOfferShipmentTypeAvailabilityStorage\Dependency\Client\ProductOfferShipmentTypeAvailabilityStorageToShipmentTypeStorageClientInterface $shipmentTypeStorageClient
-     */
     public function __construct(ProductOfferShipmentTypeAvailabilityStorageToShipmentTypeStorageClientInterface $shipmentTypeStorageClient)
     {
         $this->shipmentTypeStorageClient = $shipmentTypeStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityConditionsTransfer $productOfferServicePointAvailabilityConditionsTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShipmentTypeStorageTransfer|null
-     */
     public function findShipmentTypeStorageByProductOfferServicePointAvailabilityConditionsTransfer(
         ProductOfferServicePointAvailabilityConditionsTransfer $productOfferServicePointAvailabilityConditionsTransfer
     ): ?ShipmentTypeStorageTransfer {

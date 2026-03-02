@@ -28,9 +28,6 @@ use Generated\Shared\Transfer\ProductSetTransfer;
  */
 class CombineProductSetImageSetTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testGetCombinedAbstractImageSets(): void
     {
         $localeTransfer = $this->tester->haveLocale();

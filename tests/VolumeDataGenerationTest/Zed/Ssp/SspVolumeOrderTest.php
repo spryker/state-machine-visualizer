@@ -59,9 +59,6 @@ class SspVolumeOrderTest extends Unit
      */
     protected SspTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGenerateOrder(): void
     {
         $serviceProductClassEntity = SpyProductClassQuery::create()->findOneByName('Service');
@@ -151,9 +148,6 @@ class SspVolumeOrderTest extends Unit
         $this->assertTrue(false, SspTester::ALL_ENTITIES_GENERATED_MESSAGE);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SspAssetTransfer
-     */
     protected function generateSspAsset(): SspAssetTransfer
     {
         $companyTransfer = $this->tester->haveCompany([]);

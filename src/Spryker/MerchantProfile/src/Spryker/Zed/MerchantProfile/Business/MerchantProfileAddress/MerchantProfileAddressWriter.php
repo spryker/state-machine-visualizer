@@ -18,29 +18,16 @@ class MerchantProfileAddressWriter implements MerchantProfileAddressWriterInterf
      */
     protected $merchantProfileEntityManager;
 
-    /**
-     * @param \Spryker\Zed\MerchantProfile\Persistence\MerchantProfileEntityManagerInterface $merchantProfileEntityManager
-     */
     public function __construct(MerchantProfileEntityManagerInterface $merchantProfileEntityManager)
     {
         $this->merchantProfileEntityManager = $merchantProfileEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     public function create(MerchantProfileAddressTransfer $merchantProfileAddressTransfer): MerchantProfileAddressTransfer
     {
         return $this->merchantProfileEntityManager->createMerchantProfileAddress($merchantProfileAddressTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     public function update(MerchantProfileAddressTransfer $merchantProfileAddressTransfer): MerchantProfileAddressTransfer
     {
         return $this->merchantProfileEntityManager->updateMerchantProfileAddress($merchantProfileAddressTransfer);
@@ -68,11 +55,6 @@ class MerchantProfileAddressWriter implements MerchantProfileAddressWriterInterf
         return $savedMerchantProfileAddressTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     protected function saveMerchantProfileAddress(MerchantProfileAddressTransfer $merchantProfileAddressTransfer): MerchantProfileAddressTransfer
     {
         if ($merchantProfileAddressTransfer->getIdMerchantProfileAddress() === null) {

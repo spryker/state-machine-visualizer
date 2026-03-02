@@ -74,12 +74,6 @@ class PaymentMethodPresentationTester extends Actor
             );
     }
 
-    /**
-     * @param string $paymentProviderName
-     * @param string $paymentMethodName
-     *
-     * @return string
-     */
     public function generatePaymentMethodKey(
         string $paymentProviderName,
         string $paymentMethodName,
@@ -95,11 +89,6 @@ class PaymentMethodPresentationTester extends Actor
         );
     }
 
-    /**
-     * @param string $paymentMethodKey
-     *
-     * @return void
-     */
     public function cleanupPaymentMethodByPaymentMethodKey(string $paymentMethodKey): void
     {
         $this->addCleanup(function () use ($paymentMethodKey): void {
@@ -119,9 +108,6 @@ class PaymentMethodPresentationTester extends Actor
         });
     }
 
-    /**
-     * @return string
-     */
     protected function getUuid(): string
     {
         return Uuid::uuid4()->toString();

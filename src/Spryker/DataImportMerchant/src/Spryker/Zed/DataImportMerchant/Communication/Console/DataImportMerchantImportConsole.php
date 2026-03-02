@@ -26,9 +26,6 @@ class DataImportMerchantImportConsole extends Console
      */
     public const COMMAND_NAME = 'data-import-merchant:import';
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         parent::configure();
@@ -37,12 +34,6 @@ class DataImportMerchantImportConsole extends Console
         $this->setDescription('Imports data from files uploaded from Merchant Portal');
     }
 
-    /**
-     * @param \Symfony\Component\Console\Input\InputInterface $input
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         try {

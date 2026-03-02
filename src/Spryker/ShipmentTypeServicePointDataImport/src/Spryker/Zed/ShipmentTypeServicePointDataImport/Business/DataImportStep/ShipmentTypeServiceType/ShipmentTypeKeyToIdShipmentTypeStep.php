@@ -73,9 +73,6 @@ class ShipmentTypeKeyToIdShipmentTypeStep implements DataImportStepInterface
         return static::$shipmentTypeIdsIndexedByShipmentTypeKey[$shipmentTypeKey];
     }
 
-    /**
-     * @return \Orm\Zed\ShipmentType\Persistence\SpyShipmentTypeQuery
-     */
     protected function getShipmentTypeQuery(): SpyShipmentTypeQuery
     {
         return SpyShipmentTypeQuery::create();

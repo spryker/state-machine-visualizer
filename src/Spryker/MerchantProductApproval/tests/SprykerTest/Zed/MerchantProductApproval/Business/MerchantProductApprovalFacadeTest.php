@@ -43,9 +43,6 @@ class MerchantProductApprovalFacadeTest extends Unit
      */
     protected const STATUS_APPROVED = 'approved';
 
-    /**
-     * @return void
-     */
     public function testExpandProductAbstractExpandsWithDefaultProductAbstractApprovalStatus(): void
     {
         // Arrange
@@ -59,9 +56,6 @@ class MerchantProductApprovalFacadeTest extends Unit
         $this->assertSame(static::STATUS_WAITING_FOR_APPROVAL, $productAbstractTransfer->getApprovalStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductAbstractDoesNotExpandWhenDefaultProductAbstractApprovalStatusIsNotDefinedInDb(): void
     {
         // Arrange
@@ -75,9 +69,6 @@ class MerchantProductApprovalFacadeTest extends Unit
         $this->assertEmpty($productAbstractTransfer->getApprovalStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductAbstractDoesNotExpandWhenApprovalStatusIsSet(): void
     {
         // Arrange
@@ -93,9 +84,6 @@ class MerchantProductApprovalFacadeTest extends Unit
         $this->assertSame(static::STATUS_APPROVED, $productAbstractTransfer->getApprovalStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductAbstractDoesNotExpandNotMerchantRelatedProduct(): void
     {
         // Arrange
@@ -108,11 +96,6 @@ class MerchantProductApprovalFacadeTest extends Unit
         $this->assertEmpty($productAbstractTransfer->getApprovalStatus());
     }
 
-    /**
-     * @param string|null $defaultProductAbstractApprovalStatus
-     *
-     * @return void
-     */
     protected function mockMerchantProductFacade(?string $defaultProductAbstractApprovalStatus): void
     {
         $merchantProductFacadeMock = $this->getMockBuilder(MerchantProductFacade::class)

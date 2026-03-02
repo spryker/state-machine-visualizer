@@ -37,11 +37,6 @@ class MerchantRelationshipReader implements MerchantRelationshipReaderInterface
      */
     protected $merchantRelationshipMapper;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToMerchantRelationshipFacadeInterface $merchantRelationshipFacade
-     * @param \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToApiFacadeInterface $apiFacade
-     * @param \Spryker\Zed\MerchantRelationshipApi\Business\Mapper\MerchantRelationshipMapperInterface $merchantRelationshipMapper
-     */
     public function __construct(
         MerchantRelationshipApiToMerchantRelationshipFacadeInterface $merchantRelationshipFacade,
         MerchantRelationshipApiToApiFacadeInterface $apiFacade,
@@ -52,11 +47,6 @@ class MerchantRelationshipReader implements MerchantRelationshipReaderInterface
         $this->merchantRelationshipMapper = $merchantRelationshipMapper;
     }
 
-    /**
-     * @param int $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     public function getMerchantRelationship(int $idMerchantRelationship): ApiItemTransfer
     {
         $merchantRelationshipCriteriaTransfer = $this->createMerchantRelationshipCriteriaTransfer($idMerchantRelationship);
@@ -92,11 +82,6 @@ class MerchantRelationshipReader implements MerchantRelationshipReaderInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiRequestTransfer $apiRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiCollectionTransfer
-     */
     public function getMerchantRelationshipCollection(ApiRequestTransfer $apiRequestTransfer): ApiCollectionTransfer
     {
         $merchantRelationshipCriteriaTransfer = $this->merchantRelationshipMapper->mapApiRequestTransferToMerchantRelationshipCriteriaTransfer(
@@ -118,13 +103,6 @@ class MerchantRelationshipReader implements MerchantRelationshipReaderInterface
         return $apiCollectionTransfer->setStatusCode(Response::HTTP_OK);
     }
 
-    /**
-     * @param int $statusCode
-     * @param \Generated\Shared\Transfer\ApiValidationErrorTransfer $apiValidationErrorTransfer
-     * @param string|null $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     protected function createApiItemWithValidationError(
         int $statusCode,
         ApiValidationErrorTransfer $apiValidationErrorTransfer,
@@ -140,11 +118,6 @@ class MerchantRelationshipReader implements MerchantRelationshipReaderInterface
             ->addValidationError($apiValidationErrorTransfer);
     }
 
-    /**
-     * @param int $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipCriteriaTransfer
-     */
     protected function createMerchantRelationshipCriteriaTransfer(int $idMerchantRelationship): MerchantRelationshipCriteriaTransfer
     {
         $merchantRelationshipConditionsTransfer = (new MerchantRelationshipConditionsTransfer())

@@ -11,13 +11,7 @@ use Generated\Shared\Transfer\RestErrorMessageTransfer;
 
 interface EntityTagRestResponseBuilderInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createPreconditionRequiredError(): RestErrorMessageTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createPreconditionFailedError(): RestErrorMessageTransfer;
 }

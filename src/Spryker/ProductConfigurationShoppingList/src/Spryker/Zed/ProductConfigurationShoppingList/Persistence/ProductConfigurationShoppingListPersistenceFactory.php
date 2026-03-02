@@ -17,9 +17,6 @@ use Spryker\Zed\ProductConfigurationShoppingList\ProductConfigurationShoppingLis
  */
 class ProductConfigurationShoppingListPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ShoppingList\Persistence\SpyShoppingListItemQuery
-     */
     public function getShoppingListItemPropelQuery(): SpyShoppingListItemQuery
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::PROPEL_QUERY_SHOPPING_LIST_ITEM);

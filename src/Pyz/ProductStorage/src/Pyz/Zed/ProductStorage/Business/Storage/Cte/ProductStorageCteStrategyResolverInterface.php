@@ -11,8 +11,5 @@ namespace Pyz\Zed\ProductStorage\Business\Storage\Cte;
 
 interface ProductStorageCteStrategyResolverInterface
 {
-    /**
-     * @return \Pyz\Zed\ProductStorage\Business\Storage\Cte\ProductStorageCteStrategyInterface
-     */
     public function resolve(): ProductStorageCteStrategyInterface;
 }

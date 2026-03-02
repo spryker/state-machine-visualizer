@@ -18,9 +18,6 @@ use Spryker\Glue\Kernel\AbstractFactory;
 
 class CmsPagesContentBannersResourceRelationshipFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Processor\Reader\ContentBannerReaderInterface
-     */
     public function createContentBannerReader(): ContentBannerReaderInterface
     {
         return new ContentBannerReader(
@@ -30,9 +27,6 @@ class CmsPagesContentBannersResourceRelationshipFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Processor\Expander\ContentBannerByCmsPageUuidResourceRelationshipExpanderInterface
-     */
     public function createContentBannerByCmsPageUuidResourceRelationshipExpander(): ContentBannerByCmsPageUuidResourceRelationshipExpanderInterface
     {
         return new ContentBannerByCmsPageUuidResourceRelationshipExpander(
@@ -40,25 +34,16 @@ class CmsPagesContentBannersResourceRelationshipFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Dependency\Client\CmsPagesContentBannersResourceRelationshipToCmsStorageClientInterface
-     */
     public function getCmsStorageClient(): CmsPagesContentBannersResourceRelationshipToCmsStorageClientInterface
     {
         return $this->getProvidedDependency(CmsPagesContentBannersResourceRelationshipDependencyProvider::CLIENT_CMS_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Dependency\Client\CmsPagesContentBannersResourceRelationshipToStoreClientInterface
-     */
     public function getStoreClient(): CmsPagesContentBannersResourceRelationshipToStoreClientInterface
     {
         return $this->getProvidedDependency(CmsPagesContentBannersResourceRelationshipDependencyProvider::CLIENT_STORE);
     }
 
-    /**
-     * @return \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Dependency\RestApiResource\CmsPagesContentBannersResourceRelationshipToContentBannersRestApiResourceInterface
-     */
     public function getContentBannerRestApiResource(): CmsPagesContentBannersResourceRelationshipToContentBannersRestApiResourceInterface
     {
         return $this->getProvidedDependency(CmsPagesContentBannersResourceRelationshipDependencyProvider::RESOURCE_CONTENT_BANNERS_REST_API);

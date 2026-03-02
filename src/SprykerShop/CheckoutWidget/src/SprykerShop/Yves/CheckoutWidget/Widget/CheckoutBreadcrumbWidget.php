@@ -16,35 +16,21 @@ use Spryker\Yves\Kernel\Widget\AbstractWidget;
  */
 class CheckoutBreadcrumbWidget extends AbstractWidget
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     */
     public function __construct(QuoteTransfer $quoteTransfer)
     {
         $this->addParameter('stepBreadcrumbs', $this->getStepBreadcrumbs($quoteTransfer));
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'CheckoutBreadcrumbWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@CheckoutWidget/views/cart-checkout-breadcrumb/cart-checkout-breadcrumb.twig';
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\StepBreadcrumbsTransfer
-     */
     protected function getStepBreadcrumbs(QuoteTransfer $quoteTransfer): StepBreadcrumbsTransfer
     {
         return $this->getFactory()

@@ -53,9 +53,6 @@ class ProductDiscontinuedFacadeTest extends Unit
      */
     protected $localeTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -65,9 +62,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->productDiscontinuedEntityManager = new ProductDiscontinuedEntityManager();
     }
 
-    /**
-     * @return void
-     */
     public function testProductCanBeDiscontinued(): void
     {
         // Arrange
@@ -82,9 +76,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertInstanceOf(ProductDiscontinuedTransfer::class, $productDiscontinuedResponseTransfer->getProductDiscontinued());
     }
 
-    /**
-     * @return void
-     */
     public function testProductCanBeUndiscontinued(): void
     {
         // Arrange
@@ -99,9 +90,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertTrue($productDiscontinuedResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductDiscontinuedByProductId(): void
     {
         // Arrange
@@ -117,9 +105,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertInstanceOf(ProductDiscontinuedTransfer::class, $productDiscontinuedResponseTransfer->getProductDiscontinued());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductDiscontinuedCollectionFilteredById(): void
     {
         // Arrange
@@ -136,9 +121,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertCount(1, $productDiscontinuedCollectionTransfer->getDiscontinuedProducts());
     }
 
-    /**
-     * @return void
-     */
     public function testProductDeactivatedAfterActiveUntilDatePassed(): void
     {
         // Arrange
@@ -157,9 +139,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertFalse($loadedProduct->getIsActive());
     }
 
-    /**
-     * @return void
-     */
     public function testLocalizedNotesCanBeAddedToProductDiscontinued(): void
     {
         // Arrange
@@ -181,9 +160,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertInstanceOf(ProductDiscontinuedNoteTransfer::class, $productDiscontinuedNoteTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function checkShoppingListItemProductIsNotDiscontinuedSuccessful(): void
     {
         // Arrange
@@ -198,9 +174,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertCount(0, $shoppingListPreAddItemCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function checkShoppingListItemProductIsNotDiscontinuedFail(): void
     {
         // Arrange
@@ -218,9 +191,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertCount(1, $shoppingListPreAddItemCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testFindProductAbstractIdsWithDiscontinuedConcreteReturnsCorrectDataWhenProductIsDiscontinued(): void
     {
         // Arrange
@@ -235,9 +205,6 @@ class ProductDiscontinuedFacadeTest extends Unit
         $this->assertContains($this->productConcrete->getFkProductAbstract(), $result);
     }
 
-    /**
-     * @return void
-     */
     public function testFindProductAbstractIdsWithDiscontinuedConcreteReturnsCorrectDataWhenProductIsNotDiscontinued(): void
     {
         // Act

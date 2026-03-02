@@ -28,11 +28,6 @@ class ProductConfigurationCartWidgetToProductConfigurationCartClientBridge imple
         $this->productConfigurationCartClient = $productConfigurationCartClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     public function isQuoteProductConfigurationValid(QuoteTransfer $quoteTransfer): bool
     {
         return $this->productConfigurationCartClient->isQuoteProductConfigurationValid($quoteTransfer);
@@ -51,11 +46,6 @@ class ProductConfigurationCartWidgetToProductConfigurationCartClientBridge imple
         return $this->productConfigurationCartClient->processProductConfiguratorCheckSumResponse($productConfiguratorResponseTransfer, $configuratorResponseData);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer
-     */
     public function resolveProductConfiguratorAccessTokenRedirect(
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
     ): ProductConfiguratorRedirectTransfer {

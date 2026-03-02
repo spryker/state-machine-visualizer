@@ -15,7 +15,7 @@ use Spryker\Glue\GlueBackendApiApplicationGlueJsonApiConventionConnector\GlueBac
 use Spryker\Glue\GlueBackendApiApplicationGlueJsonApiConventionConnector\Plugin\DocumentationGeneratorApi\RelationshipPluginsContextExpanderPlugin;
 use Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipCollectionInterface;
 use Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipPluginInterface;
-use SprykerTest\Zed\GlueBackendApiApplicationGlueJsonApiConventionConnector\GlueBackendApiApplicationGlueJsonApiConventionConnectorTester;
+use SprykerTest\Glue\GlueBackendApiApplicationGlueJsonApiConventionConnector\GlueBackendApiApplicationGlueJsonApiConventionConnectorTester;
 
 /**
  * Auto-generated group annotations
@@ -41,13 +41,10 @@ class RelationshipPluginsContextExpanderPluginTest extends Unit
     protected const RESOURCE_TYPE = 'RESOURCE_TYPE';
 
     /**
-     * @var \SprykerTest\Zed\GlueBackendApiApplicationGlueJsonApiConventionConnector\GlueBackendApiApplicationGlueJsonApiConventionConnectorTester
+     * @var \SprykerTest\Glue\GlueBackendApiApplicationGlueJsonApiConventionConnector\_support\GlueBackendApiApplicationGlueJsonApiConventionConnectorTester
      */
     protected GlueBackendApiApplicationGlueJsonApiConventionConnectorTester $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandDocumentationGenerationContextWithRelationshipInformation(): void
     {
         //Arrange
@@ -70,9 +67,6 @@ class RelationshipPluginsContextExpanderPluginTest extends Unit
         $this->assertEquals(static::RESOURCE_TYPE, $relationshipPluginsContextTransfer->getRelationship());
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer
-     */
     protected function createApiApplicationSchemaContextTransfer(): ApiApplicationSchemaContextTransfer
     {
         $customRoutesContextTransfer = new ResourceContextTransfer();
@@ -84,9 +78,6 @@ class RelationshipPluginsContextExpanderPluginTest extends Unit
         return $apiApplicationSchemaContextTransfer;
     }
 
-    /**
-     * @return \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipCollectionInterface
-     */
     protected function createResourceRelationshipCollection(): ResourceRelationshipCollectionInterface
     {
         $resourceRelationshipCollection = new ResourceRelationshipCollection();

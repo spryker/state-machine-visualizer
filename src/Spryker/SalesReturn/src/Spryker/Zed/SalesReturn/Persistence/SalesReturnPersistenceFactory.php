@@ -23,49 +23,31 @@ use Spryker\Zed\SalesReturn\SalesReturnDependencyProvider;
  */
 class SalesReturnPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturnQuery
-     */
     public function getSalesReturnPropelQuery(): SpySalesReturnQuery
     {
         return SpySalesReturnQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturnItemQuery
-     */
     public function getSalesReturnItemPropelQuery(): SpySalesReturnItemQuery
     {
         return SpySalesReturnItemQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturnReasonQuery
-     */
     public function getSalesReturnReasonPropelQuery(): SpySalesReturnReasonQuery
     {
         return SpySalesReturnReasonQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Persistence\Propel\Mapper\ReturnReasonMapper
-     */
     public function createReturnReasonMapper(): ReturnReasonMapper
     {
         return new ReturnReasonMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Persistence\Propel\Mapper\ReturnMapper
-     */
     public function createReturnMapper(): ReturnMapper
     {
         return new ReturnMapper();
     }
 
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery
-     */
     public function getSalesOrderItemPropelQuery(): SpySalesOrderItemQuery
     {
         return $this->getProvidedDependency(SalesReturnDependencyProvider::PROPEL_QUERY_SALES_ORDER_ITEM);

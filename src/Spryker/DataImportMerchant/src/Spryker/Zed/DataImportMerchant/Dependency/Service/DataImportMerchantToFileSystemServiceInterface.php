@@ -13,10 +13,5 @@ use Generated\Shared\Transfer\FileSystemContentTransfer;
 
 interface DataImportMerchantToFileSystemServiceInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\FileSystemContentTransfer $fileSystemContentTransfer
-     *
-     * @return void
-     */
     public function write(FileSystemContentTransfer $fileSystemContentTransfer): void;
 }

@@ -15,10 +15,5 @@ use Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Mapper\QuoteMapperInte
  */
 interface QuoteMapperStrategyResolverInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Mapper\QuoteMapperInterface
-     */
     public function resolve(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): QuoteMapperInterface;
 }

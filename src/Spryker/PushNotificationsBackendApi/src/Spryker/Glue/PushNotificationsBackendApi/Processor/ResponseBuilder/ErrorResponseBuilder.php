@@ -32,10 +32,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
      */
     protected PushNotificationTranslatorInterface $pushNotificationTranslator;
 
-    /**
-     * @param \Spryker\Glue\PushNotificationsBackendApi\PushNotificationsBackendApiConfig $pushNotificationsBackendApiConfig
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\Translator\PushNotificationTranslatorInterface $pushNotificationTranslator
-     */
     public function __construct(
         PushNotificationsBackendApiConfig $pushNotificationsBackendApiConfig,
         PushNotificationTranslatorInterface $pushNotificationTranslator
@@ -76,12 +72,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
         return $this->setGlueResponseHttpStatus($glueResponseTransfer);
     }
 
-    /**
-     * @param string $errorMessage
-     * @param string|null $localeName
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createErrorResponseFromErrorMessage(string $errorMessage, ?string $localeName = null): GlueResponseTransfer
     {
         $errorTransfer = (new ErrorTransfer())->setMessage($errorMessage);
@@ -113,11 +103,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
             ->setMessage($translations[$glossaryKey]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResponseTransfer $glueResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     protected function setGlueResponseHttpStatus(GlueResponseTransfer $glueResponseTransfer): GlueResponseTransfer
     {
         $glueErrorTransfers = $glueResponseTransfer->getErrors();
@@ -135,11 +120,6 @@ class ErrorResponseBuilder implements ErrorResponseBuilderInterface
         );
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\GlueErrorTransfer
-     */
     protected function createUnknownGlueErrorTransfer(string $message): GlueErrorTransfer
     {
         return (new GlueErrorTransfer())

@@ -38,11 +38,6 @@ class ProductBundleStorageWriter implements ProductBundleStorageWriterInterface
      */
     protected $productBundleStorageEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ProductBundleStorage\Dependency\Facade\ProductBundleStorageToEventBehaviorFacadeInterface $eventBehaviorFacade
-     * @param \Spryker\Zed\ProductBundleStorage\Dependency\Facade\ProductBundleStorageToProductBundleFacadeInterface $productBundleFacade
-     * @param \Spryker\Zed\ProductBundleStorage\Persistence\ProductBundleStorageEntityManagerInterface $productBundleStorageEntityManager
-     */
     public function __construct(
         ProductBundleStorageToEventBehaviorFacadeInterface $eventBehaviorFacade,
         ProductBundleStorageToProductBundleFacadeInterface $productBundleFacade,

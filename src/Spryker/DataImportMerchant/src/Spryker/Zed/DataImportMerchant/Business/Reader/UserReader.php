@@ -14,9 +14,6 @@ use Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToUserFac
 
 class UserReader implements UserReaderInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToUserFacadeInterface $userFacade
-     */
     public function __construct(protected DataImportMerchantToUserFacadeInterface $userFacade)
     {
     }

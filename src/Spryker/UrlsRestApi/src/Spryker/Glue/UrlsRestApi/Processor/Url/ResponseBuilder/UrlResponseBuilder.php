@@ -21,17 +21,11 @@ class UrlResponseBuilder implements UrlResponseBuilderInterface
      */
     protected $restResourceBuilder;
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceBuilderInterface $restResourceBuilder
-     */
     public function __construct(RestResourceBuilderInterface $restResourceBuilder)
     {
         $this->restResourceBuilder = $restResourceBuilder;
     }
 
-    /**
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function createUrlRequestParamMissingErrorResponse(): RestResponseInterface
     {
         return $this->restResourceBuilder->createRestResponse()
@@ -43,9 +37,6 @@ class UrlResponseBuilder implements UrlResponseBuilderInterface
             );
     }
 
-    /**
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function createUrlNotFoundErrorResponse(): RestResponseInterface
     {
         return $this->restResourceBuilder->createRestResponse()
@@ -57,11 +48,6 @@ class UrlResponseBuilder implements UrlResponseBuilderInterface
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestUrlResolverAttributesTransfer $restUrlResolverAttributesTransfer
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function createUrlResolverResourceResponse(
         RestUrlResolverAttributesTransfer $restUrlResolverAttributesTransfer
     ): RestResponseInterface {

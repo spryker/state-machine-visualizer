@@ -199,11 +199,6 @@ class ProductOfferStorageWriter implements ProductOfferStorageWriterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return void
-     */
     protected function deleteProductOfferReferenceByStore(ProductOfferTransfer $productOfferTransfer): void
     {
         $productOfferReferencesToRemoveGroupedByStoreName = $this->getProductOfferReferenceToRemoveGroupedByStoreName($productOfferTransfer);
@@ -269,11 +264,6 @@ class ProductOfferStorageWriter implements ProductOfferStorageWriterInterface
         return $productOfferReferences;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCollectionTransfer $productOfferCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     protected function executeProductOfferStorageFilterPlugins(
         ProductOfferCollectionTransfer $productOfferCollectionTransfer
     ): ProductOfferCollectionTransfer {

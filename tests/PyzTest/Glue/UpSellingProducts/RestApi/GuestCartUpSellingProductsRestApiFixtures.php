@@ -59,43 +59,26 @@ class GuestCartUpSellingProductsRestApiFixtures implements FixturesBuilderInterf
      */
     protected $guestQuoteTransfer;
 
-    /**
-     * @return string
-     */
     public function getGuestCustomerReference(): string
     {
         return $this->guestCustomerReference;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getUpSellingProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->upSellingProductConcreteTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function getGuestQuoteTransfer(): QuoteTransfer
     {
         return $this->guestQuoteTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\UpSellingProducts\UpSellingProductsApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(UpSellingProductsApiTester $I): FixturesContainerInterface
     {
         $I->truncateSalesOrderThresholds();
@@ -107,11 +90,6 @@ class GuestCartUpSellingProductsRestApiFixtures implements FixturesBuilderInterf
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\UpSellingProducts\UpSellingProductsApiTester $I
-     *
-     * @return void
-     */
     protected function createGuestQuoteWithProduct(UpSellingProductsApiTester $I): void
     {
         $this->productConcreteTransfer = $I->haveFullProduct();
@@ -122,21 +100,11 @@ class GuestCartUpSellingProductsRestApiFixtures implements FixturesBuilderInterf
         $this->guestQuoteTransfer = $this->createPersistentQuote($I, $customerTransfer, [$this->productConcreteTransfer]);
     }
 
-    /**
-     * @param \PyzTest\Glue\UpSellingProducts\UpSellingProductsApiTester $I
-     *
-     * @return void
-     */
     protected function createUpSellingProduct(UpSellingProductsApiTester $I): void
     {
         $this->upSellingProductConcreteTransfer = $I->haveFullProduct();
     }
 
-    /**
-     * @param \PyzTest\Glue\UpSellingProducts\UpSellingProductsApiTester $I
-     *
-     * @return void
-     */
     protected function createRelationBetweenProducts(UpSellingProductsApiTester $I): void
     {
         $storeTransfer = $I->haveStore([

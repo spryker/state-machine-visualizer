@@ -11,8 +11,5 @@ namespace Pyz\Zed\UrlStorage\Business\Storage\Cte;
 
 interface UrlStorageCteStrategyResolverInterface
 {
-    /**
-     * @return \Pyz\Zed\UrlStorage\Business\Storage\Cte\UrlStorageCteInterface
-     */
     public function resolve(): UrlStorageCteInterface;
 }

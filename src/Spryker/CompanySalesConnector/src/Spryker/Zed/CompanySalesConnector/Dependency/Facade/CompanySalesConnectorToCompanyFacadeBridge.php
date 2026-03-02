@@ -24,11 +24,6 @@ class CompanySalesConnectorToCompanyFacadeBridge implements CompanySalesConnecto
         $this->companyFacade = $companyFacade;
     }
 
-    /**
-     * @param int $idCompany
-     *
-     * @return \Generated\Shared\Transfer\CompanyTransfer|null
-     */
     public function findCompanyById(int $idCompany): ?CompanyTransfer
     {
         return $this->companyFacade->findCompanyById($idCompany);

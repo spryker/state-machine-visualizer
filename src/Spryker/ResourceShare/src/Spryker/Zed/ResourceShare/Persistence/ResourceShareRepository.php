@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class ResourceShareRepository extends AbstractRepository implements ResourceShareRepositoryInterface
 {
-    /**
-     * @param string $uuid
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareTransfer|null
-     */
     public function findResourceShareByUuid(string $uuid): ?ResourceShareTransfer
     {
         $resourceShareEntity = $this->getFactory()

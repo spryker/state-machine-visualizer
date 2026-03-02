@@ -14,11 +14,6 @@ use Generated\Shared\Transfer\ProductDiscontinuedTransfer;
 
 interface ProductDiscontinuedRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedTransfer|null
-     */
     public function findProductDiscontinuedByProductId(ProductDiscontinuedTransfer $productDiscontinuedTransfer): ?ProductDiscontinuedTransfer;
 
     /**
@@ -35,18 +30,8 @@ interface ProductDiscontinuedRepositoryInterface
      */
     public function isAnyProductConcreteDiscontinued(array $productIds): bool;
 
-    /**
-     * @param int $batchSize
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer
-     */
     public function findProductsToDeactivate(int $batchSize = 1000): ProductDiscontinuedCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCriteriaFilterTransfer $criteriaFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer
-     */
     public function findProductDiscontinuedCollection(
         ProductDiscontinuedCriteriaFilterTransfer $criteriaFilterTransfer
     ): ProductDiscontinuedCollectionTransfer;
@@ -63,11 +48,6 @@ interface ProductDiscontinuedRepositoryInterface
      */
     public function findProductAbstractIdsWithDiscontinuedConcrete(): array;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCriteriaTransfer $productDiscontinuedCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer
-     */
     public function getProductDiscontinuedCollection(
         ProductDiscontinuedCriteriaTransfer $productDiscontinuedCriteriaTransfer
     ): ProductDiscontinuedCollectionTransfer;

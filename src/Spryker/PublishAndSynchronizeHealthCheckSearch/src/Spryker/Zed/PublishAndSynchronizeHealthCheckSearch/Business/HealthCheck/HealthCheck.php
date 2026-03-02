@@ -29,10 +29,6 @@ class HealthCheck implements HealthCheckInterface
      */
     protected $publishAndSynchronizeHealthCheckSearchConfig;
 
-    /**
-     * @param \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Dependency\Client\PublishAndSynchronizeHealthCheckSearchToSearchClientInterface $searchClient
-     * @param \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\PublishAndSynchronizeHealthCheckSearchConfig $publishAndSynchronizeHealthCheckSearchConfig
-     */
     public function __construct(
         PublishAndSynchronizeHealthCheckSearchToSearchClientInterface $searchClient,
         PublishAndSynchronizeHealthCheckSearchConfig $publishAndSynchronizeHealthCheckSearchConfig
@@ -41,9 +37,6 @@ class HealthCheck implements HealthCheckInterface
         $this->publishAndSynchronizeHealthCheckSearchConfig = $publishAndSynchronizeHealthCheckSearchConfig;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\HealthCheckServiceResponseTransfer
-     */
     public function performHealthCheck(): HealthCheckServiceResponseTransfer
     {
         $healthCheckServiceResponseTransfer = new HealthCheckServiceResponseTransfer();
@@ -99,12 +92,6 @@ class HealthCheck implements HealthCheckInterface
         return true;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\HealthCheckServiceResponseTransfer $healthCheckServiceResponseTransfer
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\HealthCheckServiceResponseTransfer
-     */
     protected function failedResponse(
         HealthCheckServiceResponseTransfer $healthCheckServiceResponseTransfer,
         string $message

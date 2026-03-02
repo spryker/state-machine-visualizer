@@ -42,11 +42,6 @@ class CustomerRestorePasswordCest
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $I): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -64,11 +59,6 @@ class CustomerRestorePasswordCest
         $I->confirmCustomer($this->customerTransfer);
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerRestorePasswordUpdatesCustomerPassword(CustomerApiTester $I): void
     {
         $I->markTestSkipped('The positive test is skipped till a Glue test bootstrap is introduced.');
@@ -147,9 +137,6 @@ class CustomerRestorePasswordCest
         }
     }
 
-    /**
-     * @return array
-     */
     protected function requestPatchCustomerPasswordFailsValidationDataProvider(): array
     {
         return [

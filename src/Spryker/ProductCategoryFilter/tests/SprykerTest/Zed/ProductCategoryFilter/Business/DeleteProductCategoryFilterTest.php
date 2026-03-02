@@ -24,9 +24,6 @@ use Spryker\Shared\ProductCategoryFilter\ProductCategoryFilterConfig;
  */
 class DeleteProductCategoryFilterTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testDeleteProductCategoryFiltersRemovesFromDatabase(): void
     {
         // Arrange

@@ -41,12 +41,6 @@ class ServiceTypeUpdater implements ServiceTypeUpdaterInterface
      */
     protected ErrorResponseBuilderInterface $errorResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServiceTypeMapperInterface $serviceTypeMapper
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServiceTypeResponseBuilderInterface $serviceTypeResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServiceTypeMapperInterface $serviceTypeMapper,
@@ -59,11 +53,6 @@ class ServiceTypeUpdater implements ServiceTypeUpdaterInterface
         $this->errorResponseBuilder = $errorResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updateServiceType(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         if (!$this->isRequestedEntityValid($glueRequestTransfer)) {
@@ -109,11 +98,6 @@ class ServiceTypeUpdater implements ServiceTypeUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return bool
-     */
     protected function isRequestedEntityValid(GlueRequestTransfer $glueRequestTransfer): bool
     {
         $glueResourceTransfer = $glueRequestTransfer->getResourceOrFail();
@@ -123,11 +107,6 @@ class ServiceTypeUpdater implements ServiceTypeUpdaterInterface
             && array_filter($glueResourceTransfer->getAttributesOrFail()->modifiedToArray());
     }
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeTransfer|null
-     */
     protected function findServiceType(string $uuid): ?ServiceTypeTransfer
     {
         $serviceTypeConditionsTransfer = (new ServiceTypeConditionsTransfer())->addUuid($uuid);
@@ -141,11 +120,6 @@ class ServiceTypeUpdater implements ServiceTypeUpdaterInterface
         return $serviceTypeTransfers->getIterator()->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeTransfer $serviceTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeCollectionRequestTransfer
-     */
     protected function createServiceTypeCollectionRequestTransfer(
         ServiceTypeTransfer $serviceTypeTransfer
     ): ServiceTypeCollectionRequestTransfer {

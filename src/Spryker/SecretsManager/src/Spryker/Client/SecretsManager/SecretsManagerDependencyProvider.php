@@ -19,11 +19,6 @@ class SecretsManagerDependencyProvider extends AbstractDependencyProvider
      */
     public const PLUGIN_SECRETS_MANAGER_PROVIDER = 'PLUGIN_SECRETS_MANAGER_PROVIDER';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -32,11 +27,6 @@ class SecretsManagerDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addSecretsManagerProviderPlugin(Container $container): Container
     {
         $container->set(static::PLUGIN_SECRETS_MANAGER_PROVIDER, function () {

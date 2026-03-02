@@ -15,11 +15,6 @@ use Generated\Shared\Transfer\ProductRelationTypeTransfer;
  */
 interface ProductRelationEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer
-     */
     public function createProductRelation(ProductRelationTransfer $productRelationTransfer): ProductRelationTransfer;
 
     /**
@@ -52,38 +47,13 @@ interface ProductRelationEntityManagerInterface
         int $idProductRelation
     ): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTypeTransfer $productRelationTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTypeTransfer
-     */
     public function saveProductRelationType(ProductRelationTypeTransfer $productRelationTypeTransfer): ProductRelationTypeTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer|null
-     */
     public function updateProductRelation(ProductRelationTransfer $productRelationTransfer): ?ProductRelationTransfer;
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     public function removeRelatedProductsByIdProductRelation(int $idProductRelation): void;
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     public function deleteProductRelationById(int $idProductRelation): void;
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     public function deleteProductRelationStoresByIdProductRelation(int $idProductRelation): void;
 }

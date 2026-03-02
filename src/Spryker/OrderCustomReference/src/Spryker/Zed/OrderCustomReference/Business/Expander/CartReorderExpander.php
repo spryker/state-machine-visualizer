@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\CartReorderTransfer;
 
 class CartReorderExpander implements CartReorderExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderTransfer $cartReorderTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartReorderTransfer
-     */
     public function expandCartReorderQuoteWithOrderCustomReference(CartReorderTransfer $cartReorderTransfer): CartReorderTransfer
     {
         if ($cartReorderTransfer->getOrderOrFail()->getOrderCustomReference() === null) {

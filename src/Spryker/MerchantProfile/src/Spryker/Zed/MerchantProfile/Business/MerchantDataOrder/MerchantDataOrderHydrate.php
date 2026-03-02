@@ -20,9 +20,6 @@ class MerchantDataOrderHydrate implements MerchantDataOrderInterface
      */
     protected MerchantProfileRepositoryInterface $merchantProfileRepository;
 
-    /**
-     * @param \Spryker\Zed\MerchantProfile\Persistence\MerchantProfileRepositoryInterface $merchantProfileRepository
-     */
     public function __construct(MerchantProfileRepositoryInterface $merchantProfileRepository)
     {
         $this->merchantProfileRepository = $merchantProfileRepository;

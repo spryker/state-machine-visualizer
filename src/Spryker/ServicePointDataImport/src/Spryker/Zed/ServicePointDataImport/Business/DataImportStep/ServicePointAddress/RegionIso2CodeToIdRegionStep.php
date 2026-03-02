@@ -21,11 +21,6 @@ class RegionIso2CodeToIdRegionStep implements DataImportStepInterface
      */
     protected array $regionIdsIndexedByRegionIso2Code = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         /** @var string $regionIso2Code */
@@ -65,9 +60,6 @@ class RegionIso2CodeToIdRegionStep implements DataImportStepInterface
         return $idRegion;
     }
 
-    /**
-     * @return \Orm\Zed\Country\Persistence\SpyRegionQuery
-     */
     protected function getRegionQuery(): SpyRegionQuery
     {
         return SpyRegionQuery::create();

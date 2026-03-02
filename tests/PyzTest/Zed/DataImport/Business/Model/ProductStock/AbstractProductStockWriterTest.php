@@ -50,12 +50,6 @@ abstract class AbstractProductStockWriterTest extends AbstractWriterTest
         1234,
     ];
 
-    /**
-     * @param array $productSkus
-     * @param array $warehouses
-     *
-     * @return array
-     */
     protected function createDataSets(array $productSkus, array $warehouses): array
     {
         $result = [];
@@ -79,12 +73,6 @@ abstract class AbstractProductStockWriterTest extends AbstractWriterTest
         return $result;
     }
 
-    /**
-     * @param array $skus
-     * @param array $warehouses
-     *
-     * @return array
-     */
     protected function queryDataFromDB(array $skus, array $warehouses): array
     {
         $stockProducts = SpyStockProductQuery::create()
@@ -124,12 +112,6 @@ abstract class AbstractProductStockWriterTest extends AbstractWriterTest
         ];
     }
 
-    /**
-     * @param array $dataSets
-     * @param array $fetchedResult
-     *
-     * @return void
-     */
     protected function assertImportedData(array $dataSets, array $fetchedResult): void
     {
         $dataSetsCount = count($dataSets);
@@ -162,9 +144,6 @@ abstract class AbstractProductStockWriterTest extends AbstractWriterTest
         }
     }
 
-    /**
-     * @return array
-     */
     protected function getProductsSkus(): array
     {
         return SpyProductQuery::create()

@@ -48,12 +48,6 @@ class OrderInvoiceEmailSender implements OrderInvoiceEmailSenderInterface
      */
     protected $salesFacade;
 
-    /**
-     * @param \Spryker\Zed\SalesInvoice\Persistence\SalesInvoiceEntityManagerInterface $entityManager
-     * @param \Spryker\Zed\SalesInvoice\Business\Reader\OrderInvoiceReaderInterface $orderInvoiceReader
-     * @param \Spryker\Zed\SalesInvoice\Dependency\Facade\SalesInvoiceToSalesFacadeInterface $salesFacade
-     * @param \Spryker\Zed\SalesInvoice\Dependency\Facade\SalesInvoiceToMailFacadeInterface $mailFacade
-     */
     public function __construct(
         SalesInvoiceEntityManagerInterface $entityManager,
         OrderInvoiceReaderInterface $orderInvoiceReader,
@@ -66,11 +60,6 @@ class OrderInvoiceEmailSender implements OrderInvoiceEmailSenderInterface
         $this->salesFacade = $salesFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceSendRequestTransfer $orderInvoiceSendRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceSendResponseTransfer
-     */
     public function sendOrderInvoices(OrderInvoiceSendRequestTransfer $orderInvoiceSendRequestTransfer): OrderInvoiceSendResponseTransfer
     {
         $orderInvoiceCollectionTransfer = $this->getOrderInvoices($orderInvoiceSendRequestTransfer);
@@ -91,11 +80,6 @@ class OrderInvoiceEmailSender implements OrderInvoiceEmailSenderInterface
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceSendRequestTransfer $orderInvoiceSendRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer
-     */
     protected function getOrderInvoices(OrderInvoiceSendRequestTransfer $orderInvoiceSendRequestTransfer): OrderInvoiceCollectionTransfer
     {
         $orderInvoiceCriteriaTransfer = (new OrderInvoiceCriteriaTransfer())
@@ -115,12 +99,6 @@ class OrderInvoiceEmailSender implements OrderInvoiceEmailSenderInterface
         return $this->orderInvoiceReader->getOrderInvoices($orderInvoiceCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return void
-     */
     protected function handleMail(OrderInvoiceTransfer $orderInvoiceTransfer, OrderTransfer $orderTransfer): void
     {
         $mailTransfer = (new MailTransfer())

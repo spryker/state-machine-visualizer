@@ -32,11 +32,6 @@ class UtilSanitizeDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Service\Kernel\Container $container
-     *
-     * @return \Spryker\Service\Kernel\Container
-     */
     protected function addStringSanitizerPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_STRING_SANITIZER, function () {

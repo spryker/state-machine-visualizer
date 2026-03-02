@@ -19,11 +19,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class SalesInvoiceRepository extends AbstractRepository implements SalesInvoiceRepositoryInterface
 {
-    /**
-     * @param int $orderId
-     *
-     * @return bool
-     */
     public function checkOrderInvoiceExistenceByOrderId(int $orderId): bool
     {
         return $this->getFactory()
@@ -32,11 +27,6 @@ class SalesInvoiceRepository extends AbstractRepository implements SalesInvoiceR
             ->exists();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer
-     */
     public function getOrderInvoices(OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer): OrderInvoiceCollectionTransfer
     {
         $salesOrderInvoiceQuery = $this->getFactory()
@@ -60,12 +50,6 @@ class SalesInvoiceRepository extends AbstractRepository implements SalesInvoiceR
         return $orderInvoiceCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer
-     * @param \Orm\Zed\SalesInvoice\Persistence\SpySalesOrderInvoiceQuery $salesOrderInvoiceQuery
-     *
-     * @return void
-     */
     protected function applyOrderInvoiceCriteria(
         OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer,
         SpySalesOrderInvoiceQuery $salesOrderInvoiceQuery

@@ -36,9 +36,6 @@ class ServicePointDataImportCommunicationTester extends Actor
 {
     use _generated\ServicePointDataImportCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureServicePointTablesAreEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getServiceQuery());
@@ -47,41 +44,26 @@ class ServicePointDataImportCommunicationTester extends Actor
         $this->ensureDatabaseTableIsEmpty($this->getServicePointStoreQuery());
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServicePointQuery
-     */
     public function getServicePointQuery(): SpyServicePointQuery
     {
         return SpyServicePointQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServicePointStoreQuery
-     */
     public function getServicePointStoreQuery(): SpyServicePointStoreQuery
     {
         return SpyServicePointStoreQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\Base\SpyServicePointAddressQuery
-     */
     public function getServicePointAddressQuery(): SpyServicePointAddressQuery
     {
         return SpyServicePointAddressQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServiceTypeQuery
-     */
     public function getServiceTypeQuery(): SpyServiceTypeQuery
     {
         return SpyServiceTypeQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServiceQuery
-     */
     public function getServiceQuery(): SpyServiceQuery
     {
         return SpyServiceQuery::create();

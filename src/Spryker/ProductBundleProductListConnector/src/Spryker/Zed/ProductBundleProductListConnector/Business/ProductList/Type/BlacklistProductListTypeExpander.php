@@ -49,10 +49,6 @@ class BlacklistProductListTypeExpander implements ProductListTypeExpanderInterfa
      */
     protected $productFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductBundleProductListConnector\Dependency\Facade\ProductBundleProductListConnectorToProductBundleFacadeInterface $productBundleFacade
-     * @param \Spryker\Zed\ProductBundleProductListConnector\Dependency\Facade\ProductBundleProductListConnectorToProductFacadeInterface $productFacade
-     */
     public function __construct(
         ProductBundleProductListConnectorToProductBundleFacadeInterface $productBundleFacade,
         ProductBundleProductListConnectorToProductFacadeInterface $productFacade
@@ -61,21 +57,11 @@ class BlacklistProductListTypeExpander implements ProductListTypeExpanderInterfa
         $this->productFacade = $productFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return bool
-     */
     public function isApplicable(ProductListTransfer $productListTransfer): bool
     {
         return $productListTransfer->getType() === static::PRODUCT_LIST_TYPE_BLACKLIST;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductListResponseTransfer $productListResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function expand(ProductListResponseTransfer $productListResponseTransfer): ProductListResponseTransfer
     {
         foreach ($productListResponseTransfer->getProductList()->getProductListProductConcreteRelation()->getProductIds() as $idProductConcrete) {
@@ -85,12 +71,6 @@ class BlacklistProductListTypeExpander implements ProductListTypeExpanderInterfa
         return $productListResponseTransfer;
     }
 
-    /**
-     * @param int $idProductConcrete
-     * @param \Generated\Shared\Transfer\ProductListResponseTransfer $productListResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     protected function expandProductListByIdProductConcrete(
         int $idProductConcrete,
         ProductListResponseTransfer $productListResponseTransfer
@@ -112,13 +92,6 @@ class BlacklistProductListTypeExpander implements ProductListTypeExpanderInterfa
         );
     }
 
-    /**
-     * @param int $idProductConcreteBundled
-     * @param \Generated\Shared\Transfer\ProductBundleCollectionTransfer $productBundleCollectionTransfer
-     * @param \Generated\Shared\Transfer\ProductListResponseTransfer $productListResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     protected function expandProductListWithBundleProduct(
         int $idProductConcreteBundled,
         ProductBundleCollectionTransfer $productBundleCollectionTransfer,
@@ -145,12 +118,6 @@ class BlacklistProductListTypeExpander implements ProductListTypeExpanderInterfa
         return $productListResponseTransfer;
     }
 
-    /**
-     * @param int $idProductConcreteBundle
-     * @param int $idProductConcreteBundled
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function generateMessageTransfer(int $idProductConcreteBundle, int $idProductConcreteBundled): MessageTransfer
     {
         return (new MessageTransfer())

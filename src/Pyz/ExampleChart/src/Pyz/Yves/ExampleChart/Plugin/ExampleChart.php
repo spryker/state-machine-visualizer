@@ -17,9 +17,6 @@ use Spryker\Yves\Kernel\AbstractPlugin;
 
 class ExampleChart extends AbstractPlugin implements ChartPluginInterface
 {
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return 'testChart';
@@ -45,17 +42,11 @@ class ExampleChart extends AbstractPlugin implements ChartPluginInterface
 
     // phpcs:enable
 
-    /**
-     * @return \Generated\Shared\Transfer\ChartLayoutTransfer
-     */
     public function getChartLayout(): ChartLayoutTransfer
     {
         return new ChartLayoutTransfer();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ChartDataTraceTransfer
-     */
     protected function getTrace(): ChartDataTraceTransfer
     {
         $trace = new ChartDataTraceTransfer();

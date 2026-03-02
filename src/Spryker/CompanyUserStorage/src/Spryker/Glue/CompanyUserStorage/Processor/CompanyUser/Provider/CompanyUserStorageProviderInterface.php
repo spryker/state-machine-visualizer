@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CompanyUserTransfer;
 
 interface CompanyUserStorageProviderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function provideCompanyUserFromStorage(CompanyUserTransfer $companyUserTransfer): CompanyUserTransfer;
 }

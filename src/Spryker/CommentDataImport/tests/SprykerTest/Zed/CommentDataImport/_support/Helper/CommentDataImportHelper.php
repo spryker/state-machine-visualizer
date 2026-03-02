@@ -12,9 +12,6 @@ use Orm\Zed\Comment\Persistence\SpyCommentQuery;
 
 class CommentDataImportHelper extends Module
 {
-    /**
-     * @return void
-     */
     public function assertCommentDatabaseTablesContainsData(): void
     {
         $commentQuery = $this->getCommentQuery();
@@ -25,9 +22,6 @@ class CommentDataImportHelper extends Module
         );
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentQuery
-     */
     protected function getCommentQuery(): SpyCommentQuery
     {
         return SpyCommentQuery::create();

@@ -15,17 +15,11 @@ use Spryker\Client\ShoppingListProductOptionConnector\Mapper\ShoppingListItemToI
 
 class ShoppingListProductOptionConnectorFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ShoppingListProductOptionConnector\Mapper\QuoteItemToItemMapperInterface
-     */
     public function createQuoteItemToItemMapper(): QuoteItemToItemMapperInterface
     {
         return new QuoteItemToItemMapper();
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListProductOptionConnector\Mapper\ShoppingListItemToItemMapperInterface
-     */
     public function createShoppingListItemToItemMapper(): ShoppingListItemToItemMapperInterface
     {
         return new ShoppingListItemToItemMapper();

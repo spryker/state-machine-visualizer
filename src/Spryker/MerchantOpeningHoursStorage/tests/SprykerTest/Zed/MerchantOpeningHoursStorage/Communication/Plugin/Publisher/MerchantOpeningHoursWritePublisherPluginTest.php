@@ -36,9 +36,6 @@ class MerchantOpeningHoursWritePublisherPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -62,9 +59,6 @@ class MerchantOpeningHoursWritePublisherPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testMerchantOpeningHoursWritePublisherPluginStoresData(): void
     {
         // Arrange

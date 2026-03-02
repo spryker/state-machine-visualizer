@@ -12,23 +12,11 @@ use Generated\Shared\Transfer\PushNotificationProviderTransfer;
 
 interface PushNotificationProviderMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderTransfer $pushNotificationProviderTransfer
-     * @param \Generated\Shared\Transfer\PushNotificationProvidersBackendApiAttributesTransfer $pushNotificationProvidersBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProvidersBackendApiAttributesTransfer
-     */
     public function mapPushNotificationProviderTransferToPushNotificationProvidersBackendApiAttributesTransfer(
         PushNotificationProviderTransfer $pushNotificationProviderTransfer,
         PushNotificationProvidersBackendApiAttributesTransfer $pushNotificationProvidersBackendApiAttributesTransfer
     ): PushNotificationProvidersBackendApiAttributesTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProvidersBackendApiAttributesTransfer $pushNotificationProvidersBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\PushNotificationProviderTransfer $pushNotificationProviderTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderTransfer
-     */
     public function mapPushNotificationProvidersBackendApiAttributesTransferToPushNotificationProviderTransfer(
         PushNotificationProvidersBackendApiAttributesTransfer $pushNotificationProvidersBackendApiAttributesTransfer,
         PushNotificationProviderTransfer $pushNotificationProviderTransfer

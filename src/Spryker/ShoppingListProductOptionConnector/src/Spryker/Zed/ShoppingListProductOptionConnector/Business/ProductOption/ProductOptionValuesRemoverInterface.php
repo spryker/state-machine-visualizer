@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ProductOptionGroupTransfer;
 
 interface ProductOptionValuesRemoverInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOptionGroupTransfer $productOptionGroupTransfer
-     *
-     * @return void
-     */
     public function deleteShoppingListItemProductOptionsByRemovedProductOptionValues(ProductOptionGroupTransfer $productOptionGroupTransfer): void;
 }

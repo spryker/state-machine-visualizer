@@ -37,11 +37,6 @@ class ShipmentTypeStorageReader implements ShipmentTypeStorageReaderInterface
      */
     protected static ?ShipmentTypeStorageCollectionTransfer $shipmentTypeStorageCollectionTransfer = null;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\ShipmentTypeServicePointsRestApiConfig $shipmentTypeServicePointsRestApiConfig
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToStoreClientInterface $storeClient
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToShipmentTypeStorageClientInterface $shipmentTypeStorageClient
-     */
     public function __construct(
         ShipmentTypeServicePointsRestApiConfig $shipmentTypeServicePointsRestApiConfig,
         ShipmentTypeServicePointsRestApiToStoreClientInterface $storeClient,
@@ -79,9 +74,6 @@ class ShipmentTypeStorageReader implements ShipmentTypeStorageReaderInterface
         return $shipmentTypeStorageTransfersIndexedByIdShipmentMethod;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShipmentTypeStorageCollectionTransfer
-     */
     protected function getShipmentTypeStorageCollectionTransfer(): ShipmentTypeStorageCollectionTransfer
     {
         if (static::$shipmentTypeStorageCollectionTransfer === null) {
@@ -95,9 +87,6 @@ class ShipmentTypeStorageReader implements ShipmentTypeStorageReaderInterface
         return static::$shipmentTypeStorageCollectionTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShipmentTypeStorageCriteriaTransfer
-     */
     protected function createShipmentTypeStorageCriteriaTransfer(): ShipmentTypeStorageCriteriaTransfer
     {
         $shipmentTypeStorageConditionsTransfer = (new ShipmentTypeStorageConditionsTransfer())
@@ -107,11 +96,6 @@ class ShipmentTypeStorageReader implements ShipmentTypeStorageReaderInterface
             ->setShipmentTypeStorageConditions($shipmentTypeStorageConditionsTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentTypeStorageTransfer $shipmentTypeStorageTransfer
-     *
-     * @return bool
-     */
     protected function isApplicable(ShipmentTypeStorageTransfer $shipmentTypeStorageTransfer): bool
     {
         return in_array(

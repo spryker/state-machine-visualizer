@@ -34,65 +34,41 @@ class MerchantCommissionDataImportCommunicationTester extends Actor
 {
     use _generated\MerchantCommissionDataImportCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureMerchantCommissionGroupTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getMerchantCommissionGroupQuery());
     }
 
-    /**
-     * @return void
-     */
     public function ensureMerchantCommissionTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getMerchantCommissionQuery());
     }
 
-    /**
-     * @return void
-     */
     public function ensureMerchantCommissionAmountTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getMerchantCommissionAmountQuery());
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionGroupQuery
-     */
     public function getMerchantCommissionGroupQuery(): SpyMerchantCommissionGroupQuery
     {
         return SpyMerchantCommissionGroupQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery
-     */
     public function getMerchantCommissionQuery(): SpyMerchantCommissionQuery
     {
         return SpyMerchantCommissionQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmountQuery
-     */
     public function getMerchantCommissionAmountQuery(): SpyMerchantCommissionAmountQuery
     {
         return SpyMerchantCommissionAmountQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionMerchantQuery
-     */
     public function getMerchantCommissionMerchantQuery(): SpyMerchantCommissionMerchantQuery
     {
         return SpyMerchantCommissionMerchantQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionStoreQuery
-     */
     public function getMerchantCommissionStoreQuery(): SpyMerchantCommissionStoreQuery
     {
         return SpyMerchantCommissionStoreQuery::create();

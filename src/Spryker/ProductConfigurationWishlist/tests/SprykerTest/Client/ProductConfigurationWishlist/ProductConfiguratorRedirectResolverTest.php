@@ -42,9 +42,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
      */
     protected const GLOSSARY_KEY_WISHLIST_PRODUCT_CONFIGURATION_NOT_FOUND = 'product_configuration_wishlist.error.configuration_not_found';
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithoutProductConfiguratorRequestData(): void
     {
         // Arrange
@@ -58,9 +55,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
             ->resolveProductConfiguratorAccessTokenRedirect($productConfiguratorRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithoutWishlistItemId(): void
     {
         // Arrange
@@ -75,9 +69,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
             ->resolveProductConfiguratorAccessTokenRedirect($productConfiguratorRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithoutWishlistItemConfiguration(): void
     {
         // Arrange
@@ -100,9 +91,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithWishlistItemConfiguration(): void
     {
         // Arrange
@@ -124,9 +112,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
         $this->assertTrue($productConfiguratorRedirectTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectEnsureStaticQuantity(): void
     {
         // Arrange
@@ -152,9 +137,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
             ->resolveProductConfiguratorAccessTokenRedirect($productConfiguratorRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectEnsureStaticQuantityForAnyItems(): void
     {
         // Arrange

@@ -41,9 +41,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
      */
     protected ProductConfigurationShoppingListClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemsWithProductConfigurationExpandsItemWithCinfiguration(): void
     {
         // Arrange
@@ -73,9 +70,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemsWithProductConfigurationExpandsItemWithoutCinfiguration(): void
     {
         // Arrange
@@ -94,9 +88,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
         $this->assertNull($shoppingListTransfer->getItems()->offsetGet(0)->getProductConfigurationInstanceData());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemsWithProductConfigurationExpandsItemWithoutItems(): void
     {
         // Arrange
@@ -111,9 +102,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
         $this->assertCount(0, $shoppingListTransfer->getItems());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemsWithProductConfigurationExpandsItemWithoutMandatorySkuField(): void
     {
         // Arrange
@@ -144,11 +132,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
             ->getMock();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer $productConfigurationInstanceCollectionTransfer
-     *
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToProductConfigurationStorageClientInterface
-     */
     protected function createProductConfigurationStorageClientMock(
         ProductConfigurationInstanceCollectionTransfer $productConfigurationInstanceCollectionTransfer
     ): ProductConfigurationShoppingListToProductConfigurationStorageClientInterface {
@@ -167,9 +150,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
         return $productConfigurationStorageClientMock;
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Dependency\Service\ProductConfigurationShoppingListToUtilEncodingServiceInterface
-     */
     protected function createProductConfigurationShoppingListToUtilEncodingServiceInterfaceMock(): ProductConfigurationShoppingListToUtilEncodingServiceInterface
     {
         $productConfigurationShoppingListToUtilEncodingServiceInterfaceMock = $this

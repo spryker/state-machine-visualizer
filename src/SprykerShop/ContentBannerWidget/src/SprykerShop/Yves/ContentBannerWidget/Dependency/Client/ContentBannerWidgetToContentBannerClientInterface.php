@@ -11,11 +11,5 @@ use Generated\Shared\Transfer\ContentBannerTypeTransfer;
 
 interface ContentBannerWidgetToContentBannerClientInterface
 {
-    /**
-     * @param string $contentKey
-     * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\ContentBannerTypeTransfer|null
-     */
     public function executeBannerTypeByKey(string $contentKey, string $localeName): ?ContentBannerTypeTransfer;
 }

@@ -73,11 +73,6 @@ class SalesOrdersBackendApiTester extends Actor
         return $this->havePickingList($pickingListTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListItemTransfer
-     */
     public function createPickingListItemTransfer(
         ItemTransfer $itemTransfer
     ): PickingListItemTransfer {
@@ -86,9 +81,6 @@ class SalesOrdersBackendApiTester extends Actor
         ]))->build();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function createSaveOrderTransferWithTwoItems(): SaveOrderTransfer
     {
         $stockData = $this->haveStock()->toArray();

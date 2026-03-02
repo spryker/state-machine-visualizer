@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ReturnTransfer;
 
 interface MerchantReturnCreatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer
-     */
     public function preCreate(ReturnTransfer $returnTransfer): ReturnTransfer;
 }

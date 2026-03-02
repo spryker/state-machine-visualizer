@@ -47,35 +47,21 @@ class UrlsRestApiFixtures implements FixturesBuilderInterface, FixturesContainer
      */
     protected $categoryUrlTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductUrlTransfer
-     */
     public function getProductUrlTransfer(): ProductUrlTransfer
     {
         return $this->productUrlTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\UrlTransfer
-     */
     public function getCategoryUrlTransfer(): UrlTransfer
     {
         return $this->categoryUrlTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\Urls\UrlsRestApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(UrlsRestApiTester $I): FixturesContainerInterface
     {
         $this->createProductConcrete($I);
@@ -85,21 +71,11 @@ class UrlsRestApiFixtures implements FixturesBuilderInterface, FixturesContainer
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\Urls\UrlsRestApiTester $I
-     *
-     * @return void
-     */
     protected function createProductConcrete(UrlsRestApiTester $I): void
     {
         $this->productConcreteTransfer = $I->haveFullProduct();
     }
 
-    /**
-     * @param \PyzTest\Glue\Urls\UrlsRestApiTester $I
-     *
-     * @return void
-     */
     protected function createProductUrl(UrlsRestApiTester $I): void
     {
         $productAbstractTransfer = (new ProductAbstractTransfer())
@@ -108,11 +84,6 @@ class UrlsRestApiFixtures implements FixturesBuilderInterface, FixturesContainer
         $this->productUrlTransfer = $I->getProductFacade()->getProductUrl($productAbstractTransfer);
     }
 
-    /**
-     * @param \PyzTest\Glue\Urls\UrlsRestApiTester $I
-     *
-     * @return void
-     */
     protected function createCategoryUrl(UrlsRestApiTester $I): void
     {
         $categoryTransfer = $I->haveLocalizedCategory();

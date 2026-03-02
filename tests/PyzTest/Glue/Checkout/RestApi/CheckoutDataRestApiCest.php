@@ -33,11 +33,6 @@ class CheckoutDataRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(CheckoutApiTester $I): void
     {
         $I->loadFixtures(PaymentMethodsFixtures::class);

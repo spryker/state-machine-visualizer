@@ -24,21 +24,11 @@ class ProductApprovalGuiToProductFacadeBridge implements ProductApprovalGuiToPro
         $this->productFacade = $productFacade;
     }
 
-    /**
-     * @param int $idProductAbstract
-     *
-     * @return \Generated\Shared\Transfer\ProductAbstractTransfer|null
-     */
     public function findProductAbstractById(int $idProductAbstract): ?ProductAbstractTransfer
     {
         return $this->productFacade->findProductAbstractById($idProductAbstract);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return int
-     */
     public function saveProductAbstract(ProductAbstractTransfer $productAbstractTransfer): int
     {
         return $this->productFacade->saveProductAbstract($productAbstractTransfer);

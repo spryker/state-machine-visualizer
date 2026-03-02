@@ -26,9 +26,6 @@ use Generated\Shared\Transfer\ProductImageTransfer;
  */
 class ProductAbstractManagerTest extends ProductTestAbstract
 {
-    /**
-     * @return void
-     */
     public function testCreateProductAbstractShouldCreateProductAbstractAndTriggerPlugins(): void
     {
         $idProductAbstract = $this->productAbstractManager->createProductAbstract($this->productAbstractTransfer);
@@ -38,9 +35,6 @@ class ProductAbstractManagerTest extends ProductTestAbstract
         $this->assertCreateProductAbstract($this->productAbstractTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testSaveProductAbstractShouldUpdateProductAbstractAndTriggerPlugins(): void
     {
         $idProductAbstract = $this->productAbstractManager->createProductAbstract($this->productAbstractTransfer);
@@ -58,9 +52,6 @@ class ProductAbstractManagerTest extends ProductTestAbstract
         $this->assertSaveProductAbstract($this->productAbstractTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductAbstractByIdShouldReturnFullyLoadedTransferObject(): void
     {
         $this->setupDefaultProducts();
@@ -72,9 +63,6 @@ class ProductAbstractManagerTest extends ProductTestAbstract
         $this->assertReadProductAbstract($productAbstract);
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductAbstractByIdsShouldReturnFullyLoadedTransferObjectsIndexedByProductAbstractIds(): void
     {
         // Arrange
@@ -89,11 +77,6 @@ class ProductAbstractManagerTest extends ProductTestAbstract
         $this->assertReadProductAbstract($productAbstractCollection[$this->productAbstractTransfer->getIdProductAbstract()]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return void
-     */
     protected function assertCreateProductAbstract(ProductAbstractTransfer $productAbstractTransfer): void
     {
         $createdProductEntity = $this->productQueryContainer
@@ -105,11 +88,6 @@ class ProductAbstractManagerTest extends ProductTestAbstract
         $this->assertSame($productAbstractTransfer->getSku(), $createdProductEntity->getSku());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return void
-     */
     protected function assertSaveProductAbstract(ProductAbstractTransfer $productAbstractTransfer): void
     {
         $updatedProductEntity = $this->productQueryContainer
@@ -127,22 +105,12 @@ class ProductAbstractManagerTest extends ProductTestAbstract
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return void
-     */
     protected function assertReadProductAbstract(ProductAbstractTransfer $productAbstractTransfer): void
     {
         $this->assertProductPrice($productAbstractTransfer);
         $this->assertProductImages($productAbstractTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return void
-     */
     protected function assertProductPrice(ProductAbstractTransfer $productAbstractTransfer): void
     {
         foreach ($productAbstractTransfer->getPrices() as $priceProductTransfer) {
@@ -152,11 +120,6 @@ class ProductAbstractManagerTest extends ProductTestAbstract
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return void
-     */
     protected function assertProductImages(ProductAbstractTransfer $productAbstractTransfer): void
     {
         /** @var array<\Generated\Shared\Transfer\ProductImageSetTransfer> $imageSetCollection */

@@ -22,20 +22,11 @@ class PriceProductVolumeMapper implements PriceProductVolumeMapperInterface
      */
     protected $priceProductVolumeClient;
 
-    /**
-     * @param \Spryker\Glue\PriceProductVolumesRestApi\Dependency\Client\PriceProductVolumesRestApiToPriceProductVolumeClientInterface $priceProductVolumeClient
-     */
     public function __construct(PriceProductVolumesRestApiToPriceProductVolumeClientInterface $priceProductVolumeClient)
     {
         $this->priceProductVolumeClient = $priceProductVolumeClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CurrentProductPriceTransfer $currentProductPriceTransfer
-     * @param \Generated\Shared\Transfer\RestProductPriceAttributesTransfer $restProductPriceAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestProductPriceAttributesTransfer
-     */
     public function mapPriceProductVolumeDataToRestProductPricesAttributes(
         CurrentProductPriceTransfer $currentProductPriceTransfer,
         RestProductPriceAttributesTransfer $restProductPriceAttributesTransfer
@@ -56,11 +47,6 @@ class PriceProductVolumeMapper implements PriceProductVolumeMapperInterface
         return $restProductPriceAttributesTransfer->setVolumePrices(new ArrayObject($restProductPriceVolumesAttributesTransfers));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CurrentProductPriceTransfer $currentProductPriceTransfer
-     *
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     protected function createPriceProductTransfer(CurrentProductPriceTransfer $currentProductPriceTransfer): PriceProductTransfer
     {
         $moneyValueTransfer = (new MoneyValueTransfer())
@@ -94,12 +80,6 @@ class PriceProductVolumeMapper implements PriceProductVolumeMapperInterface
         return $restProductPriceVolumesAttributesTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     * @param \Generated\Shared\Transfer\RestProductPriceVolumesAttributesTransfer $restProductPriceVolumesAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestProductPriceVolumesAttributesTransfer
-     */
     protected function mapPriceProductTransferToRestProductPriceVolumesAttributesTransfer(
         PriceProductTransfer $priceProductTransfer,
         RestProductPriceVolumesAttributesTransfer $restProductPriceVolumesAttributesTransfer

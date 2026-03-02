@@ -37,12 +37,6 @@ class MerchantCommissionCalculator implements MerchantCommissionCalculatorInterf
      */
     protected MerchantCommissionConfig $merchantCommissionConfig;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionReaderInterface $merchantCommissionReader
-     * @param \Spryker\Zed\MerchantCommission\Business\Filter\MerchantCommissionFilterInterface $merchantCommissionFilter
-     * @param \Spryker\Zed\MerchantCommission\Business\Calculator\MerchantCommissionItemCalculatorInterface $merchantCommissionItemCalculator
-     * @param \Spryker\Zed\MerchantCommission\MerchantCommissionConfig $merchantCommissionConfig
-     */
     public function __construct(
         MerchantCommissionReaderInterface $merchantCommissionReader,
         MerchantCommissionFilterInterface $merchantCommissionFilter,
@@ -55,11 +49,6 @@ class MerchantCommissionCalculator implements MerchantCommissionCalculatorInterf
         $this->merchantCommissionConfig = $merchantCommissionConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCalculationResponseTransfer
-     */
     public function calculateMerchantCommission(
         MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
     ): MerchantCommissionCalculationResponseTransfer {
@@ -105,11 +94,6 @@ class MerchantCommissionCalculator implements MerchantCommissionCalculatorInterf
         return array_diff($merchantReferences, $this->merchantCommissionConfig->getExcludedMerchantsFromCommission()) !== [];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationResponseTransfer $merchantCommissionCalculationResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCalculationResponseTransfer
-     */
     protected function calculateMerchantCommissionAmountTotals(
         MerchantCommissionCalculationResponseTransfer $merchantCommissionCalculationResponseTransfer
     ): MerchantCommissionCalculationResponseTransfer {
@@ -145,11 +129,6 @@ class MerchantCommissionCalculator implements MerchantCommissionCalculatorInterf
         return $groupedMerchantCommissionCalculationRequestItemTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCalculationResponseTransfer
-     */
     protected function createMerchantCommissionCalculationResponseTransfer(
         MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
     ): MerchantCommissionCalculationResponseTransfer {

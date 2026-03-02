@@ -35,9 +35,6 @@ class MerchantCommissionCommunicationTester extends Actor
      */
     protected const LOCALE_EN_US = 'en_US';
 
-    /**
-     * @return void
-     */
     public function setStoreLocale(): void
     {
         if ($this->isDynamicStoreEnabled() === false) {

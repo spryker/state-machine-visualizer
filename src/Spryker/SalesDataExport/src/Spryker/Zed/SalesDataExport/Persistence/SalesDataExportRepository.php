@@ -190,13 +190,6 @@ class SalesDataExportRepository extends AbstractRepository implements SalesDataE
         return $dataExportBatchTransfer->setData($data);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function getOrderExpenseData(DataExportConfigurationTransfer $dataExportConfigurationTransfer, int $offset, int $limit): DataExportBatchTransfer
     {
         $selectedColumns = $this->getSalesExpenseSelectedColumns($dataExportConfigurationTransfer);
@@ -239,12 +232,6 @@ class SalesDataExportRepository extends AbstractRepository implements SalesDataE
         return $dataExportBatchTransfer->setData($data);
     }
 
-    /**
-     * @param array $filterCriteria
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrderQuery $salesOrderQuery
-     *
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderQuery
-     */
     protected function applyFilterCriteriaToSalesOrderQuery(array $filterCriteria, SpySalesOrderQuery $salesOrderQuery): SpySalesOrderQuery
     {
         if (isset($filterCriteria[static::FILTER_CRITERIA_KEY_STORE_NAME])) {
@@ -268,12 +255,6 @@ class SalesDataExportRepository extends AbstractRepository implements SalesDataE
         return $salesOrderQuery;
     }
 
-    /**
-     * @param array $filterCriteria
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery $salesOrderItemQuery
-     *
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery
-     */
     protected function applyFilterCriteriaToSalesOrderItemQuery(array $filterCriteria, SpySalesOrderItemQuery $salesOrderItemQuery): SpySalesOrderItemQuery
     {
         if (isset($filterCriteria[static::FILTER_CRITERIA_KEY_STORE_NAME])) {
@@ -300,12 +281,6 @@ class SalesDataExportRepository extends AbstractRepository implements SalesDataE
         return $salesOrderItemQuery;
     }
 
-    /**
-     * @param array $filterCriteria
-     * @param \Orm\Zed\Sales\Persistence\SpySalesExpenseQuery $salesExpenseQuery
-     *
-     * @return \Orm\Zed\Sales\Persistence\SpySalesExpenseQuery
-     */
     protected function applyFilterCriteriaToSalesExpenseQuery(array $filterCriteria, SpySalesExpenseQuery $salesExpenseQuery): SpySalesExpenseQuery
     {
         if (isset($filterCriteria[static::FILTER_CRITERIA_KEY_STORE_NAME])) {

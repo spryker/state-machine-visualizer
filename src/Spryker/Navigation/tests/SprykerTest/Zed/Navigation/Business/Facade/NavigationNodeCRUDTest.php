@@ -48,9 +48,6 @@ class NavigationNodeCRUDTest extends Unit
      */
     protected $navigationTransfer;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -60,9 +57,6 @@ class NavigationNodeCRUDTest extends Unit
         $this->setUpNavigationTransfer();
     }
 
-    /**
-     * @return void
-     */
     public function testCreateNewNavigationNodePersistsToDatabase(): void
     {
         $navigationNodeTransfer = new NavigationNodeTransfer();
@@ -87,9 +81,6 @@ class NavigationNodeCRUDTest extends Unit
         $this->assertGreaterThan(0, $navigationNodeTransfer->getNavigationNodeLocalizedAttributes()[1]->getIdNavigationNodeLocalizedAttributes(), 'Navigation node localized attributes should have ID after creation (locale: ef_GH).');
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateExistingNavigationNodePersistsToDatabase(): void
     {
         $navigationNodeEntity = $this->createNavigationNodeEntity(false);
@@ -123,9 +114,6 @@ class NavigationNodeCRUDTest extends Unit
         $this->assertSame('http://example.com/ab/1-edited', $actualNavigationNodeEntity->getSpyNavigationNodeLocalizedAttributess()[0]->getExternalUrl(), 'Navigation node localized attributes should have new external URL after update.');
     }
 
-    /**
-     * @return void
-     */
     public function testReadExistingNavigationNodeReadsFromDatabase(): void
     {
         $navigationNodeEntity = $this->createNavigationNodeEntity(true);
@@ -153,9 +141,6 @@ class NavigationNodeCRUDTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteExistingNavigationNodeDeletesFromDatabase(): void
     {
         $navigationNodeEntity = $this->createNavigationNodeEntity(true);
@@ -185,9 +170,6 @@ class NavigationNodeCRUDTest extends Unit
         $this->assertSame(0, $actualNavigationNodeLocalizedAttributesCount, 'Navigation entity localized attributes should not be in database after deletion.');
     }
 
-    /**
-     * @return void
-     */
     public function testDetachUrlFromNavigationNodesPersistsChangedToDatabase(): void
     {
         $idLocale = $this->createLocale('ab_CD');
@@ -218,9 +200,6 @@ class NavigationNodeCRUDTest extends Unit
         $this->assertSame(0, $actualCount, 'No navigation entity should exist with previously detached URL entity.');
     }
 
-    /**
-     * @return void
-     */
     protected function setUpNavigationTransfer(): void
     {
         $navigationEntity = $this->createNavigationEntity('test-navigation-1', 'Test navigation 1', true);
@@ -228,13 +207,6 @@ class NavigationNodeCRUDTest extends Unit
         $this->navigationTransfer->fromArray($navigationEntity->toArray(), true);
     }
 
-    /**
-     * @param string $key
-     * @param string $name
-     * @param bool $isActive
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigation
-     */
     protected function createNavigationEntity(string $key, string $name, bool $isActive): SpyNavigation
     {
         $navigationEntity = new SpyNavigation();
@@ -247,13 +219,6 @@ class NavigationNodeCRUDTest extends Unit
         return $navigationEntity;
     }
 
-    /**
-     * @param int $idLocale
-     * @param string $nodeTitle
-     * @param string $externalUrl
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeLocalizedAttributesTransfer
-     */
     protected function createNavigationNodeLocalizedAttributesTransfer(
         int $idLocale,
         string $nodeTitle,
@@ -268,11 +233,6 @@ class NavigationNodeCRUDTest extends Unit
         return $navigationNodeLocalizedAttributesTransfer;
     }
 
-    /**
-     * @param string $localeName
-     *
-     * @return int
-     */
     protected function createLocale(string $localeName): int
     {
         $localeEntity = new SpyLocale();
@@ -283,11 +243,6 @@ class NavigationNodeCRUDTest extends Unit
         return $localeEntity->getIdLocale();
     }
 
-    /**
-     * @param bool $isActive
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigationNode
-     */
     protected function createNavigationNodeEntity(bool $isActive): SpyNavigationNode
     {
         $navigationNodeEntity = new SpyNavigationNode();

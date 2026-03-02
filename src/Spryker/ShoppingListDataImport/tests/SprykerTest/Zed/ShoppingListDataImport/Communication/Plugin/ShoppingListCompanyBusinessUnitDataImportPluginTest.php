@@ -67,9 +67,6 @@ class ShoppingListCompanyBusinessUnitDataImportPluginTest extends Unit
      */
     protected $shoppingListTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -108,9 +105,6 @@ class ShoppingListCompanyBusinessUnitDataImportPluginTest extends Unit
         ]);
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::setUp();
@@ -118,9 +112,6 @@ class ShoppingListCompanyBusinessUnitDataImportPluginTest extends Unit
         $this->tester->deleteShoppingList($this->shoppingListTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         $this->tester->ensureShoppingListCompanyBusinessUnitDatabaseTableIsEmpty();
@@ -143,9 +134,6 @@ class ShoppingListCompanyBusinessUnitDataImportPluginTest extends Unit
         $this->tester->assertShoppingListCompanyBusinessUnitDatabaseTablesContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenShoppingListNotFoundByKey(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -168,9 +156,6 @@ class ShoppingListCompanyBusinessUnitDataImportPluginTest extends Unit
         $shoppingListCompanyBusinessUnitDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenCompanyUserNotFoundByKey(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -193,9 +178,6 @@ class ShoppingListCompanyBusinessUnitDataImportPluginTest extends Unit
         $shoppingListCompanyBusinessUnitDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenPermissionGroupNotFoundByName(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -218,9 +200,6 @@ class ShoppingListCompanyBusinessUnitDataImportPluginTest extends Unit
         $shoppingListCompanyBusinessUnitDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Act

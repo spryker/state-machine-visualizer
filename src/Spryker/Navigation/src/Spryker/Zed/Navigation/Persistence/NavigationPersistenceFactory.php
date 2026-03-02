@@ -44,9 +44,6 @@ class NavigationPersistenceFactory extends AbstractPersistenceFactory
         return SpyNavigationNodeLocalizedAttributesQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\Navigation\Persistence\Mapper\NavigationMapper
-     */
     public function createNavigationMapper(): NavigationMapper
     {
         return new NavigationMapper();

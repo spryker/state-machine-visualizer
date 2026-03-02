@@ -37,11 +37,6 @@ class PriceProductOfferGuiCommunicationTester extends Actor
      */
     protected const DIMENSION_TYPE_PRODUCT_OFFER = 'PRODUCT_OFFER';
 
-    /**
-     * @param array $priceProductOverride
-     *
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     public function createPriceProductWithOffer(array $priceProductOverride = []): PriceProductTransfer
     {
         $priceProductTransfer = $this->havePriceProduct($priceProductOverride);

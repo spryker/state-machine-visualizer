@@ -36,12 +36,6 @@ class ProductDetailPageProductConfiguratorResponseProcessor implements ProductDe
      */
     protected $productDetailPageBackUrlResolver;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductConfigurationClientInterface $productConfigurationClient
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductConfigurationStorageClientInterface $productConfigurationStorageClient
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Validator\ProductConfiguratorResponseValidatorInterface $productConfiguratorResponseValidator
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Resolver\ProductDetailPageBackUrlResolverInterface $productDetailPageBackUrlResolver
-     */
     public function __construct(
         ProductConfiguratorGatewayPageToProductConfigurationClientInterface $productConfigurationClient,
         ProductConfiguratorGatewayPageToProductConfigurationStorageClientInterface $productConfigurationStorageClient,

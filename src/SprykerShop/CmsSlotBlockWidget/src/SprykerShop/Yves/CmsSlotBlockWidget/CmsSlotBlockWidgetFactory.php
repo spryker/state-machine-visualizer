@@ -19,9 +19,6 @@ use Twig\Environment;
  */
 class CmsSlotBlockWidgetFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\CmsSlotBlockWidget\Business\CmsSlotBlockWidgetDataProviderInterface
-     */
     public function createCmsSlotBlockWidgetDataProvider(): CmsSlotBlockWidgetDataProviderInterface
     {
         return new CmsSlotBlockWidgetDataProvider(
@@ -32,25 +29,16 @@ class CmsSlotBlockWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\CmsSlotBlockWidget\Dependency\Client\CmsSlotBlockWidgetToCmsSlotBlockStorageClientInterface
-     */
     public function getCmsSlotBlockStorageClient(): CmsSlotBlockWidgetToCmsSlotBlockStorageClientInterface
     {
         return $this->getProvidedDependency(CmsSlotBlockWidgetDependencyProvider::CLIENT_CMS_SLOT_BLOCK_STORAGE);
     }
 
-    /**
-     * @return \SprykerShop\Yves\CmsSlotBlockWidget\Dependency\Client\CmsSlotBlockWidgetToCmsSlotBlockClientInterface
-     */
     public function getCmsSlotBlockClient(): CmsSlotBlockWidgetToCmsSlotBlockClientInterface
     {
         return $this->getProvidedDependency(CmsSlotBlockWidgetDependencyProvider::CLIENT_CMS_SLOT_BLOCK);
     }
 
-    /**
-     * @return \Twig\Environment
-     */
     public function getTwigEnvironment(): Environment
     {
         return $this->getProvidedDependency(CmsSlotBlockWidgetDependencyProvider::SERVICE_TWIG);

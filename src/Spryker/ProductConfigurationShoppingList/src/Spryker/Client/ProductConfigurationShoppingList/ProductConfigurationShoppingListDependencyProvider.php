@@ -45,11 +45,6 @@ class ProductConfigurationShoppingListDependencyProvider extends AbstractDepende
      */
     public const SERVICE_UTIL_ENCODING = 'SERVICE_UTIL_ENCODING';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -63,11 +58,6 @@ class ProductConfigurationShoppingListDependencyProvider extends AbstractDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductConfigurationStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_PRODUCT_CONFIGURATION_STORAGE, function (Container $container) {
@@ -79,11 +69,6 @@ class ProductConfigurationShoppingListDependencyProvider extends AbstractDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addShoppingListClient(Container $container): Container
     {
         $container->set(static::CLIENT_SHOPPING_LIST, function (Container $container) {
@@ -95,11 +80,6 @@ class ProductConfigurationShoppingListDependencyProvider extends AbstractDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addProductConfigurationClient(Container $container): Container
     {
         $container->set(static::CLIENT_PRODUCT_CONFIGURATION, function (Container $container) {
@@ -111,11 +91,6 @@ class ProductConfigurationShoppingListDependencyProvider extends AbstractDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addCustomerClient(Container $container): Container
     {
         $container->set(static::CLIENT_CUSTOMER, function (Container $container) {
@@ -127,11 +102,6 @@ class ProductConfigurationShoppingListDependencyProvider extends AbstractDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container) {

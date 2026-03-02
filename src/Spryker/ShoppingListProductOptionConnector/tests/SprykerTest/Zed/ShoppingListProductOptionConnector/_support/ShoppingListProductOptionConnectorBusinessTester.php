@@ -42,19 +42,11 @@ class ShoppingListProductOptionConnectorBusinessTester extends Actor
      */
     protected const DEFAULT_CURRENCY = 'EUR';
 
-    /**
-     * @return void
-     */
     public function addDependencies(): void
     {
         $this->setDependency(ProductOptionDependencyProvider::FACADE_CURRENCY, $this->createProductOptionToCurrencyFacadeMock());
     }
 
-    /**
-     * @param array $override
-     *
-     * @return \Generated\Shared\Transfer\ProductOptionValueTransfer
-     */
     public function createProductOptionGroupValueTransfer(array $override): ProductOptionValueTransfer
     {
         $productOptionGroupTransfer = $this->haveProductOptionGroupWithValues(
@@ -67,12 +59,6 @@ class ShoppingListProductOptionConnectorBusinessTester extends Actor
         return $productOptionValueTransfer;
     }
 
-    /**
-     * @param int $idShoppingListItem
-     * @param int $idProductOptionValue
-     *
-     * @return void
-     */
     public function assureShoppingListProductOptionConnector(int $idShoppingListItem, int $idProductOptionValue): void
     {
         (new SpyShoppingListProductOptionQuery())
@@ -82,11 +68,6 @@ class ShoppingListProductOptionConnectorBusinessTester extends Actor
             ->save();
     }
 
-    /**
-     * @param int $idShoppingListItem
-     *
-     * @return void
-     */
     public function cleanUpShoppingListProductOptionConnectorByIdShoppingListItem(int $idShoppingListItem): void
     {
         $shoppingListItemTransfer = (new ShoppingListItemTransfer())
@@ -96,11 +77,6 @@ class ShoppingListProductOptionConnectorBusinessTester extends Actor
             ->saveShoppingListItemProductOptions($shoppingListItemTransfer);
     }
 
-    /**
-     * @param array $override
-     *
-     * @return array
-     */
     protected function getOverrideGroup(array $override): array
     {
         $isGroupActive = $override[ProductOptionGroupTransfer::ACTIVE] ?? true;
@@ -110,11 +86,6 @@ class ShoppingListProductOptionConnectorBusinessTester extends Actor
         ];
     }
 
-    /**
-     * @param array $override
-     *
-     * @return array
-     */
     protected function getOverrideValues(array $override): array
     {
         $sku = $override[ProductOptionValueTransfer::SKU];
@@ -131,9 +102,6 @@ class ShoppingListProductOptionConnectorBusinessTester extends Actor
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOption\Dependency\Facade\ProductOptionToCurrencyFacadeInterface
-     */
     protected function createProductOptionToCurrencyFacadeMock(): ProductOptionToCurrencyFacadeInterface
     {
         $currencyTransfer = (new CurrencyTransfer())->setCode(static::DEFAULT_CURRENCY);

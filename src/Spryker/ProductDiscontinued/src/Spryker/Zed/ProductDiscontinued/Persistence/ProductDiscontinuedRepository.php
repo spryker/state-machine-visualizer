@@ -55,11 +55,6 @@ class ProductDiscontinuedRepository extends AbstractRepository implements Produc
         return null;
     }
 
-    /**
-     * @param array $productIds
-     *
-     * @return bool
-     */
     public function areAllConcreteProductsDiscontinued(array $productIds): bool
     {
         return ($this->getFactory()
@@ -81,11 +76,6 @@ class ProductDiscontinuedRepository extends AbstractRepository implements Produc
             ->exists();
     }
 
-    /**
-     * @param int $batchSize
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer
-     */
     public function findProductsToDeactivate(int $batchSize = 1000): ProductDiscontinuedCollectionTransfer
     {
         $isPoolingEnabled = $this->isInstancePoolingEnabled();
@@ -233,12 +223,6 @@ class ProductDiscontinuedRepository extends AbstractRepository implements Produc
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCriteriaTransfer $productDiscontinuedCriteriaTransfer
-     * @param \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinuedQuery $productDiscontinuedQuery
-     *
-     * @return \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinuedQuery
-     */
     protected function applyProductDiscontinuedConditions(
         ProductDiscontinuedCriteriaTransfer $productDiscontinuedCriteriaTransfer,
         SpyProductDiscontinuedQuery $productDiscontinuedQuery
@@ -268,12 +252,6 @@ class ProductDiscontinuedRepository extends AbstractRepository implements Produc
         return $productDiscontinuedQuery;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     * @param \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinuedQuery $productDiscontinuedQuery
-     *
-     * @return \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinuedQuery
-     */
     protected function applyProductDiscontinuedPagination(
         PaginationTransfer $paginationTransfer,
         SpyProductDiscontinuedQuery $productDiscontinuedQuery

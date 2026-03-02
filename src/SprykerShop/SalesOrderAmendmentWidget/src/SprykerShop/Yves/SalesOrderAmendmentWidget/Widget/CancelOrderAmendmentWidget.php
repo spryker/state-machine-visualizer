@@ -30,9 +30,6 @@ class CancelOrderAmendmentWidget extends AbstractWidget
      */
     protected const PARAMETER_IS_VISIBLE = 'isVisible';
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     */
     public function __construct(QuoteTransfer $quoteTransfer)
     {
         $this->addFormParameter();
@@ -40,45 +37,26 @@ class CancelOrderAmendmentWidget extends AbstractWidget
         $this->addIsVisibleParameter($quoteTransfer);
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'CancelOrderAmendmentWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@SalesOrderAmendmentWidget/views/cancel-order-amendment/cancel-order-amendment.twig';
     }
 
-    /**
-     * @return void
-     */
     protected function addFormParameter(): void
     {
         $this->addParameter(static::PARAMETER_FORM, $this->getFactory()->getCancelOrderAmendmentForm()->createView());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     protected function addQuoteParameter(QuoteTransfer $quoteTransfer): void
     {
         $this->addParameter(static::PARAMETER_QUOTE, $quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     protected function addIsVisibleParameter(QuoteTransfer $quoteTransfer): void
     {
         $this->addParameter(static::PARAMETER_IS_VISIBLE, (bool)$quoteTransfer->getAmendmentOrderReference());

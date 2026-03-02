@@ -18,9 +18,6 @@ class ProductCategoryFilterTouch implements ProductCategoryFilterTouchInterface
      */
     protected $touchFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductCategoryFilter\Dependency\Facade\ProductCategoryFilterToTouchFacadeInterface $touchFacade
-     */
     public function __construct(ProductCategoryFilterToTouchFacadeInterface $touchFacade)
     {
         $this->touchFacade = $touchFacade;

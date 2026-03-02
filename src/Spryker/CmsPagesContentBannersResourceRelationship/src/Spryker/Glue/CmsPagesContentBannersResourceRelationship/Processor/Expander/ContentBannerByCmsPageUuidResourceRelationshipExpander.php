@@ -17,9 +17,6 @@ class ContentBannerByCmsPageUuidResourceRelationshipExpander implements ContentB
      */
     protected $contentBannerReader;
 
-    /**
-     * @param \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Processor\Reader\ContentBannerReaderInterface $contentBannerReader
-     */
     public function __construct(ContentBannerReaderInterface $contentBannerReader)
     {
         $this->contentBannerReader = $contentBannerReader;

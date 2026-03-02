@@ -61,11 +61,6 @@ class ProductConfigurationShoppingListBusinessTester extends Actor
         return $encodedString;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcreteTransfer|null $productConcreteTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     public function createShoppingListItem(?ProductConcreteTransfer $productConcreteTransfer = null): ShoppingListItemTransfer
     {
         $productConcreteTransfer = $productConcreteTransfer ?? $this->haveProduct();
@@ -96,11 +91,6 @@ class ProductConfigurationShoppingListBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return string|null
-     */
     public function findProductConfigurationData(ShoppingListItemTransfer $shoppingListItemTransfer): ?string
     {
         /** @phpstan-return string|null */
@@ -110,11 +100,6 @@ class ProductConfigurationShoppingListBusinessTester extends Actor
             ->findOne();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return void
-     */
     public function updateProductConfigurationData(ShoppingListItemTransfer $shoppingListItemTransfer): void
     {
         (SpyShoppingListItemQuery::create())

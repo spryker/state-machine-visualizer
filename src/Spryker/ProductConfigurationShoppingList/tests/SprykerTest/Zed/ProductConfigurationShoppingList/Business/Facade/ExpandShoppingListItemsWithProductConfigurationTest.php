@@ -30,9 +30,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
      */
     protected ProductConfigurationShoppingListBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemsWithProductConfigurationCopiesDataToDecodedInstanceFormat(): void
     {
         // Arrange
@@ -57,9 +54,6 @@ class ExpandShoppingListItemsWithProductConfigurationTest extends Unit
         $this->assertSame(5, $productConfigurationInstanceTransfer->getQuantity());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemsWithProductConfigurationDoesNothingForItemsWithoutData(): void
     {
         // Arrange

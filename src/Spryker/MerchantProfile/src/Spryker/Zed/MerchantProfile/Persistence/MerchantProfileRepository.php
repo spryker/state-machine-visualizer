@@ -28,11 +28,6 @@ class MerchantProfileRepository extends AbstractRepository implements MerchantPr
      */
     protected const COL_MERCHANT_REFERENCE = 'merchant_reference';
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileCriteriaTransfer $merchantProfileCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer|null
-     */
     public function findOne(MerchantProfileCriteriaTransfer $merchantProfileCriteriaTransfer): ?MerchantProfileTransfer
     {
         $merchantProfileEntity = $this->applyFilters(
@@ -49,11 +44,6 @@ class MerchantProfileRepository extends AbstractRepository implements MerchantPr
             ->mapMerchantProfileEntityToMerchantProfileTransfer($merchantProfileEntity, new MerchantProfileTransfer());
     }
 
-    /**
-     * @param array $merchantReferences
-     *
-     * @return array
-     */
     public function findMerchantProfileAddressesCollectionIndexedByMerchantReference(array $merchantReferences): array
     {
         $merchantProfileQueryAddress = $this->getFactory()
@@ -78,11 +68,6 @@ class MerchantProfileRepository extends AbstractRepository implements MerchantPr
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileCriteriaTransfer $merchantProfileCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileCollectionTransfer
-     */
     public function get(MerchantProfileCriteriaTransfer $merchantProfileCriteriaTransfer): MerchantProfileCollectionTransfer
     {
         /** @var \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileQuery $merchantProfileQuery */
@@ -103,12 +88,6 @@ class MerchantProfileRepository extends AbstractRepository implements MerchantPr
             ->mapMerchantProfileEntityCollectionToMerchantProfileCollectionTransfer($merchantProfileEntityCollection);
     }
 
-    /**
-     * @param \Propel\Runtime\ActiveQuery\ModelCriteria $modelCriteria
-     * @param \Generated\Shared\Transfer\FilterTransfer|null $filterTransfer
-     *
-     * @return \Propel\Runtime\ActiveQuery\ModelCriteria
-     */
     public function buildQueryFromCriteria(ModelCriteria $modelCriteria, ?FilterTransfer $filterTransfer = null): ModelCriteria
     {
         $modelCriteria = parent::buildQueryFromCriteria($modelCriteria, $filterTransfer);
@@ -117,12 +96,6 @@ class MerchantProfileRepository extends AbstractRepository implements MerchantPr
         return $modelCriteria;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileQuery $merchantProfileQuery
-     * @param \Generated\Shared\Transfer\MerchantProfileCriteriaTransfer $merchantProfileCriteriaTransfer
-     *
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileQuery
-     */
     protected function applyFilters(
         SpyMerchantProfileQuery $merchantProfileQuery,
         MerchantProfileCriteriaTransfer $merchantProfileCriteriaTransfer

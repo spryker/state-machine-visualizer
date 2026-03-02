@@ -35,12 +35,6 @@ class MerchantRelationRequestSearchFormDataProvider
      */
     protected MerchantRelationRequestPageConfig $merchantRelationRequestPageConfig;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\MerchantSearchReaderInterface $merchantSearchReader
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyBusinessUnitReaderInterface $companyBusinessUnitReader
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyUserReaderInterface $companyUserReader
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\MerchantRelationRequestPageConfig $merchantRelationRequestPageConfig
-     */
     public function __construct(
         MerchantSearchReaderInterface $merchantSearchReader,
         CompanyBusinessUnitReaderInterface $companyBusinessUnitReader,

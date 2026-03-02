@@ -17,19 +17,11 @@ class MerchantCommissionAmountFormatter implements MerchantCommissionAmountForma
      */
     protected MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Resolver\MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver
-     */
     public function __construct(MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver)
     {
         $this->merchantCommissionCalculatorPluginResolver = $merchantCommissionCalculatorPluginResolver;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountFormatRequestTransfer $merchantCommissionAmountFormatRequestTransfer
-     *
-     * @return string
-     */
     public function format(MerchantCommissionAmountFormatRequestTransfer $merchantCommissionAmountFormatRequestTransfer): string
     {
         $merchantCommissionCalculatorPlugin = $this->merchantCommissionCalculatorPluginResolver->getMerchantCommissionCalculatorPlugin(

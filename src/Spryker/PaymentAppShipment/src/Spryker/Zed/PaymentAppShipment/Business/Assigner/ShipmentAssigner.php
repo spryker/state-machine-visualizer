@@ -21,20 +21,11 @@ class ShipmentAssigner implements ShipmentAssignerInterface
      */
     protected PaymentAppShipmentConfig $paymentAppShipmentConfig;
 
-    /**
-     * @param \Spryker\Zed\PaymentAppShipment\PaymentAppShipmentConfig $paymentAppShipmentConfig
-     */
     public function __construct(PaymentAppShipmentConfig $paymentAppShipmentConfig)
     {
         $this->paymentAppShipmentConfig = $paymentAppShipmentConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function assignShipmentToQuoteItems(
         QuoteTransfer $quoteTransfer,
         ShipmentTransfer $shipmentTransfer

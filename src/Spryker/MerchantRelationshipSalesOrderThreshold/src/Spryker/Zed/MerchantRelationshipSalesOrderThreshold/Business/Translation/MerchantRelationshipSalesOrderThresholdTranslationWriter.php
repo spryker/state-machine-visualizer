@@ -20,20 +20,12 @@ class MerchantRelationshipSalesOrderThresholdTranslationWriter implements Mercha
      */
     protected $glossaryFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Dependency\Facade\MerchantRelationshipSalesOrderThresholdToGlossaryFacadeInterface $glossaryFacade
-     */
     public function __construct(
         MerchantRelationshipSalesOrderThresholdToGlossaryFacadeInterface $glossaryFacade
     ) {
         $this->glossaryFacade = $glossaryFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer
-     */
     public function saveLocalizedMessages(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
     ): MerchantRelationshipSalesOrderThresholdTransfer {
@@ -47,11 +39,6 @@ class MerchantRelationshipSalesOrderThresholdTranslationWriter implements Mercha
         return $merchantRelationshipSalesOrderThresholdTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return void
-     */
     public function deleteLocalizedMessages(MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer): void
     {
         foreach ($merchantRelationshipSalesOrderThresholdTransfer->getLocalizedMessages() as $localizedMessageTransfer) {

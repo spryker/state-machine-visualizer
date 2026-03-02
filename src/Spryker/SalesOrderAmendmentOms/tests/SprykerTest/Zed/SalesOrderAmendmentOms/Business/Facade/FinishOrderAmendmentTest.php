@@ -41,9 +41,6 @@ class FinishOrderAmendmentTest extends Unit
      */
     protected const ORDER_ITEM_STATE_ORDER_AMENDMENT = 'order amendment';
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -51,9 +48,6 @@ class FinishOrderAmendmentTest extends Unit
         $this->tester->configureOrderAmendmentTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldFinishOrderAmendmentWhenAmendableOrderReferenceIsProvided(): void
     {
         // Arrange
@@ -79,9 +73,6 @@ class FinishOrderAmendmentTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenAmendableOrderReferenceIsNotProvided(): void
     {
         // Assert

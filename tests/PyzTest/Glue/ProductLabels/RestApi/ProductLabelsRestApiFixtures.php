@@ -45,35 +45,21 @@ class ProductLabelsRestApiFixtures implements FixturesBuilderInterface, Fixtures
      */
     protected $productLabelTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransferWithLabel(): ProductConcreteTransfer
     {
         return $this->productConcreteTransferWithLabel;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductLabelTransfer
-     */
     public function getProductLabelTransfer(): ProductLabelTransfer
     {
         return $this->productLabelTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\ProductLabels\ProductLabelsApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(ProductLabelsApiTester $I): FixturesContainerInterface
     {
         $this->createProductConcrete($I);
@@ -82,21 +68,11 @@ class ProductLabelsRestApiFixtures implements FixturesBuilderInterface, Fixtures
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\ProductLabels\ProductLabelsApiTester $I
-     *
-     * @return void
-     */
     protected function createProductConcrete(ProductLabelsApiTester $I): void
     {
         $this->productConcreteTransfer = $I->haveFullProduct();
     }
 
-    /**
-     * @param \PyzTest\Glue\ProductLabels\ProductLabelsApiTester $I
-     *
-     * @return void
-     */
     protected function createProductConcreteWithProductLabelRelationship(ProductLabelsApiTester $I): void
     {
         $this->productConcreteTransferWithLabel = $I->haveFullProduct();

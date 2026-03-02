@@ -26,9 +26,6 @@ class ShipmentTypeServiceTypeResourceRelationshipExpander implements ShipmentTyp
      */
     protected ServiceTypeReaderInterface $serviceTypeReader;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ServiceTypeReaderInterface $serviceTypeReader
-     */
     public function __construct(ServiceTypeReaderInterface $serviceTypeReader)
     {
         $this->serviceTypeReader = $serviceTypeReader;
@@ -112,11 +109,6 @@ class ShipmentTypeServiceTypeResourceRelationshipExpander implements ShipmentTyp
         return array_unique(array_filter($serviceTypeUuids));
     }
 
-    /**
-     * @param \Spryker\Shared\Kernel\Transfer\AbstractTransfer|null $shipmentTypeRestResourcePayload
-     *
-     * @return bool
-     */
     protected function isServiceTypeDataProvided(?AbstractTransfer $shipmentTypeRestResourcePayload): bool
     {
         return $shipmentTypeRestResourcePayload instanceof ShipmentTypeStorageTransfer

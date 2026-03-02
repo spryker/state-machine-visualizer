@@ -24,12 +24,6 @@ class CmsSlotBlockWidgetToCmsSlotBlockStorageClientBridge implements CmsSlotBloc
         $this->cmsSlotBlockStorageClient = $cmsSlotBlockStorageClient;
     }
 
-    /**
-     * @param string $cmsSlotTemplatePath
-     * @param string $cmsSlotKey
-     *
-     * @return \Generated\Shared\Transfer\CmsSlotBlockCollectionTransfer
-     */
     public function getCmsSlotBlockCollection(
         string $cmsSlotTemplatePath,
         string $cmsSlotKey

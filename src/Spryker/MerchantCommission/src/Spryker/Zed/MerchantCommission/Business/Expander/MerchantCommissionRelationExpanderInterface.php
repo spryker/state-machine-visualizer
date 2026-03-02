@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\MerchantCommissionCriteriaTransfer;
 
 interface MerchantCommissionRelationExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function expandMerchantCommissionCollection(
         MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer,
         MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer

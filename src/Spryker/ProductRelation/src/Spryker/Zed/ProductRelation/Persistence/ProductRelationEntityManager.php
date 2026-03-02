@@ -22,11 +22,6 @@ class ProductRelationEntityManager extends AbstractEntityManager implements Prod
 {
     use ActiveRecordBatchProcessorTrait;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer
-     */
     public function createProductRelation(ProductRelationTransfer $productRelationTransfer): ProductRelationTransfer
     {
         $productRelationMapper = $this->getFactory()
@@ -108,11 +103,6 @@ class ProductRelationEntityManager extends AbstractEntityManager implements Prod
         $productRelationStoreCollection->delete();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTypeTransfer $productRelationTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTypeTransfer
-     */
     public function saveProductRelationType(ProductRelationTypeTransfer $productRelationTypeTransfer): ProductRelationTypeTransfer
     {
         $productRelationTypeEntity = $this->getFactory()
@@ -130,11 +120,6 @@ class ProductRelationEntityManager extends AbstractEntityManager implements Prod
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer|null
-     */
     public function updateProductRelation(ProductRelationTransfer $productRelationTransfer): ?ProductRelationTransfer
     {
         $productRelationEntity = $this->getFactory()
@@ -160,11 +145,6 @@ class ProductRelationEntityManager extends AbstractEntityManager implements Prod
         );
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     public function removeRelatedProductsByIdProductRelation(int $idProductRelation): void
     {
         /** @var \Propel\Runtime\Collection\ObjectCollection $productRelationProductAbstractCollection */
@@ -176,11 +156,6 @@ class ProductRelationEntityManager extends AbstractEntityManager implements Prod
         $productRelationProductAbstractCollection->delete();
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     public function deleteProductRelationById(int $idProductRelation): void
     {
         $this->getFactory()
@@ -190,11 +165,6 @@ class ProductRelationEntityManager extends AbstractEntityManager implements Prod
             ->delete();
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     public function deleteProductRelationStoresByIdProductRelation(int $idProductRelation): void
     {
         /** @var \Propel\Runtime\Collection\ObjectCollection $productRelationStoreCollection */
@@ -206,9 +176,6 @@ class ProductRelationEntityManager extends AbstractEntityManager implements Prod
         $productRelationStoreCollection->delete();
     }
 
-    /**
-     * @return \Orm\Zed\ProductRelation\Persistence\SpyProductRelationProductAbstract
-     */
     protected function createProductRelationProductAbstractEntity(): SpyProductRelationProductAbstract
     {
         return new SpyProductRelationProductAbstract();

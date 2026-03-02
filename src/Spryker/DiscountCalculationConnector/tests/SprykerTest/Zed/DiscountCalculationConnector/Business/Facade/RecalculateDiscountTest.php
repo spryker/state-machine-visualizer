@@ -59,9 +59,6 @@ class RecalculateDiscountTest extends Unit
      */
     protected $storeTransfer;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -70,9 +67,6 @@ class RecalculateDiscountTest extends Unit
         $this->currencyTransfer = $this->tester->haveCurrencyTransfer([CurrencyTransfer::CODE => static::CURRENCY_CODE]);
     }
 
-    /**
-     * @return void
-     */
     public function testRecalculateDiscountsRecalculatesChecksRequiredStoreProperty(): void
     {
         // Arrange
@@ -86,9 +80,6 @@ class RecalculateDiscountTest extends Unit
         $this->tester->getFacade()->recalculateDiscounts($calculableObjectTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testRecalculateDiscountsRecalculatesWithAlreadyCalculatedDiscounts(): void
     {
         // Arrange
@@ -110,9 +101,6 @@ class RecalculateDiscountTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testRecalculateDiscountsRecalculatesWithAlreadyCalculatedDiscountsAndRealDiscounts(): void
     {
         // Arrange
@@ -129,9 +117,6 @@ class RecalculateDiscountTest extends Unit
         $this->assertEmpty($calculableObjectTransfer->getItems()->offsetGet(0)->getCalculatedDiscounts());
     }
 
-    /**
-     * @return void
-     */
     public function testRecalculateDiscountsChecksOrderReferenceExpansion(): void
     {
         // Arrange
@@ -154,9 +139,6 @@ class RecalculateDiscountTest extends Unit
         $this->tester->getFacade()->recalculateDiscounts($calculableObjectTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testRecalculateDiscountsChecksOrderReferenceExpansionWithoutOrder(): void
     {
         // Arrange
@@ -178,11 +160,6 @@ class RecalculateDiscountTest extends Unit
         $this->tester->getFacade()->recalculateDiscounts($calculableObjectTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     protected function createCalculableObjectTransfer(StoreTransfer $storeTransfer): CalculableObjectTransfer
     {
         $firstProductConcrete = $this->tester->haveProduct();

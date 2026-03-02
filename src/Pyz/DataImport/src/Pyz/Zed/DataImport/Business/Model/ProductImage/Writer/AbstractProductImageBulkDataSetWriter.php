@@ -55,12 +55,6 @@ abstract class AbstractProductImageBulkDataSetWriter implements DataSetWriterInt
      */
     protected static $productImageDataCollection = [];
 
-    /**
-     * @param \Pyz\Zed\DataImport\Business\Model\ProductImage\Writer\Sql\ProductImageSqlInterface $productImageSql
-     * @param \Pyz\Zed\DataImport\Business\Model\PropelExecutorInterface $propelExecutor
-     * @param \Pyz\Zed\DataImport\Business\Model\DataFormatter\DataImportDataFormatterInterface $dataFormatter
-     * @param \Spryker\Zed\DataImport\DataImportConfig $dataImportConfig
-     */
     public function __construct(
         ProductImageSqlInterface $productImageSql,
         PropelExecutorInterface $propelExecutor,
@@ -73,11 +67,6 @@ abstract class AbstractProductImageBulkDataSetWriter implements DataSetWriterInt
         $this->dataImportConfig = $dataImportConfig;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->collectProductImageData($dataSet);
@@ -89,9 +78,6 @@ abstract class AbstractProductImageBulkDataSetWriter implements DataSetWriterInt
         $this->flush();
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         if (!static::$productImageDataCollection) {
@@ -106,9 +92,6 @@ abstract class AbstractProductImageBulkDataSetWriter implements DataSetWriterInt
         $this->triggerEventsForUpdatedImageSets($touchedProductImages);
     }
 
-    /**
-     * @return void
-     */
     abstract protected function persistProductImageSets(): void;
 
     /**
@@ -116,9 +99,6 @@ abstract class AbstractProductImageBulkDataSetWriter implements DataSetWriterInt
      */
     abstract protected function persistProductImages(): array;
 
-    /**
-     * @return void
-     */
     abstract protected function persistProductImageSetRelations(): void;
 
     /**
@@ -154,11 +134,6 @@ abstract class AbstractProductImageBulkDataSetWriter implements DataSetWriterInt
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectProductImageData(DataSetInterface $dataSet): void
     {
         $productImageData = $dataSet[ProductImageHydratorStep::DATA_PRODUCT_IMAGE_SET_TRANSFER]->modifiedToArray();
@@ -169,9 +144,6 @@ abstract class AbstractProductImageBulkDataSetWriter implements DataSetWriterInt
         static::$productImageDataCollection[] = $productImageData;
     }
 
-    /**
-     * @return void
-     */
     protected function flushCollectedData(): void
     {
         static::$productImageDataCollection = [];

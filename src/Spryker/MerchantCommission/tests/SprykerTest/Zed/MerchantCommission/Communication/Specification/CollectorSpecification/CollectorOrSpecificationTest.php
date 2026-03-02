@@ -27,9 +27,6 @@ use Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\Colle
  */
 class CollectorOrSpecificationTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testCollectShouldMergedUniqueDataFromBothCollections(): void
     {
         // Arrange
@@ -51,9 +48,6 @@ class CollectorOrSpecificationTest extends Unit
         $this->assertCount(5, $collected);
     }
 
-    /**
-     * @return void
-     */
     public function testCollectShouldMergedSameDataFromBothCollections(): void
     {
         // Arrange
@@ -72,12 +66,6 @@ class CollectorOrSpecificationTest extends Unit
         $this->assertCount(2, $collected);
     }
 
-    /**
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\CollectorRuleSpecificationInterface $leftNode
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\CollectorRuleSpecificationInterface $rightNode
-     *
-     * @return \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\CollectorRuleSpecificationInterface
-     */
     protected function createCollectorOrSpecification(
         CollectorRuleSpecificationInterface $leftNode,
         CollectorRuleSpecificationInterface $rightNode

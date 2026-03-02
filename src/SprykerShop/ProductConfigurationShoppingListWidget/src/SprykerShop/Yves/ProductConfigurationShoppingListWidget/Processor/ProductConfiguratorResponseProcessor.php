@@ -36,10 +36,6 @@ class ProductConfiguratorResponseProcessor implements ProductConfiguratorRespons
      */
     protected ChainRouterInterface $router;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfigurationShoppingListWidget\Dependency\Client\ProductConfigurationShoppingListWidgetToProductConfigurationShoppingListClientInterface $productConfigurationShoppingListClient
-     * @param \Symfony\Cmf\Component\Routing\ChainRouterInterface $router
-     */
     public function __construct(
         ProductConfigurationShoppingListWidgetToProductConfigurationShoppingListClientInterface $productConfigurationShoppingListClient,
         ChainRouterInterface $router

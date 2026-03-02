@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ReturnTransfer;
 
 interface ReturnReferenceGeneratorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return string
-     */
     public function generateReturnReference(ReturnTransfer $returnTransfer): string;
 }

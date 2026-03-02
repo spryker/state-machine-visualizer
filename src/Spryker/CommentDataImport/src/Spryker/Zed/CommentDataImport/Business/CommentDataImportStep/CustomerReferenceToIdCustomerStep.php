@@ -21,11 +21,6 @@ class CustomerReferenceToIdCustomerStep implements DataImportStepInterface
      */
     protected $idCustomerBuffer;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $customerReference = $dataSet[CommentDataSetInterface::COLUMN_CUSTOMER_REFERENCE];
@@ -33,11 +28,6 @@ class CustomerReferenceToIdCustomerStep implements DataImportStepInterface
         $dataSet[CommentDataSetInterface::ID_CUSTOMER] = $this->getIdCustomerByReference($customerReference);
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return int
-     */
     protected function getIdCustomerByReference(string $customerReference): int
     {
         if (isset($this->idCustomerBuffer[$customerReference])) {
@@ -70,9 +60,6 @@ class CustomerReferenceToIdCustomerStep implements DataImportStepInterface
         return $idCustomer;
     }
 
-    /**
-     * @return \Orm\Zed\Customer\Persistence\SpyCustomerQuery
-     */
     protected function createCustomerQuery(): SpyCustomerQuery
     {
         return SpyCustomerQuery::create();

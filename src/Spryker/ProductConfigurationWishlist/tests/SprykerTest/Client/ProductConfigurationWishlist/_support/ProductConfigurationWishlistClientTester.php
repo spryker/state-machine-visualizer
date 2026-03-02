@@ -37,11 +37,6 @@ class ProductConfigurationWishlistClientTester extends Actor
 {
     use _generated\ProductConfigurationWishlistClientTesterActions;
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer
-     */
     public function createProductConfigurationInstance(array $seedData = []): ProductConfigurationInstanceTransfer
     {
         /** @var \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer */
@@ -50,12 +45,6 @@ class ProductConfigurationWishlistClientTester extends Actor
         return $productConfigurationInstanceTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer|null $productConfigurationInstanceTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistMoveToCartRequestCollectionTransfer
-     */
     public function createWishlistMoveToCartRequestCollectionWithProductConfigurationInstance(
         CustomerTransfer $customerTransfer,
         ?ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer = null
@@ -71,12 +60,6 @@ class ProductConfigurationWishlistClientTester extends Actor
             ->addRequest($wishListMoveToCartRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer|null $productConfigurationInstanceTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistItemTransfer
-     */
     protected function createWishlistItemWithProductConfigurationInstance(
         CustomerTransfer $customerTransfer,
         ?ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer = null

@@ -25,11 +25,6 @@ class ProductOfferServicePointAvailabilityCalculatorStorageToProductOfferService
         $this->productOfferServicePointAvailabilityStorageClient = $productOfferServicePointAvailabilityStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     public function getProductOfferServicePointAvailabilityCollection(
         ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
     ): ProductOfferServicePointAvailabilityCollectionTransfer {

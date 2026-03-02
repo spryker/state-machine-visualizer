@@ -22,11 +22,6 @@ class NavigationDataHelper extends Module
     use DataCleanupHelperTrait;
     use LocatorHelperTrait;
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\NavigationTransfer
-     */
     public function haveNavigation(array $seedData = []): NavigationTransfer
     {
         $navigationTransfer = $this->generateNavigationTransfer($seedData);
@@ -40,11 +35,6 @@ class NavigationDataHelper extends Module
         return $navigationTransfer;
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeTransfer
-     */
     public function haveNavigationNode(array $seedData = []): NavigationNodeTransfer
     {
         $navigationNodeTransfer = $this->generateNavigationNodeTransfer($seedData);
@@ -54,11 +44,6 @@ class NavigationDataHelper extends Module
         return $navigationNodeTransfer;
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeTransfer
-     */
     public function haveLocalizedNavigationNode(array $seedData = []): NavigationNodeTransfer
     {
         $navigationNodeTransfer = $this->generateLocalizedNavigationNodeTransfer($seedData);
@@ -68,19 +53,11 @@ class NavigationDataHelper extends Module
         return $navigationNodeTransfer;
     }
 
-    /**
-     * @return \Spryker\Zed\Navigation\Business\NavigationFacadeInterface
-     */
     protected function getNavigationFacade(): NavigationFacadeInterface
     {
         return $this->getLocator()->navigation()->facade();
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\NavigationTransfer
-     */
     protected function generateNavigationTransfer(array $seedData = []): NavigationTransfer
     {
         $navigationTransfer = (new NavigationBuilder($seedData))->build();
@@ -89,11 +66,6 @@ class NavigationDataHelper extends Module
         return $navigationTransfer;
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeTransfer
-     */
     protected function generateNavigationNodeTransfer(array $seedData): NavigationNodeTransfer
     {
         $navigationNodeTransfer = (new NavigationNodeBuilder($seedData))->build();
@@ -101,11 +73,6 @@ class NavigationDataHelper extends Module
         return $navigationNodeTransfer;
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeTransfer
-     */
     protected function generateLocalizedNavigationNodeTransfer(array $seedData = []): NavigationNodeTransfer
     {
         $navigationNodeTransfer = $this->generateNavigationNodeTransfer($seedData);
@@ -116,11 +83,6 @@ class NavigationDataHelper extends Module
         return $navigationNodeTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\NavigationTransfer $navigationTransfer
-     *
-     * @return void
-     */
     protected function cleanupNavigation(NavigationTransfer $navigationTransfer): void
     {
         $this->getNavigationFacade()->deleteNavigation($navigationTransfer);

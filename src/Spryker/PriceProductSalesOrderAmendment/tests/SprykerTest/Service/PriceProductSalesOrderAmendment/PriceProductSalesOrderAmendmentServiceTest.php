@@ -29,9 +29,6 @@ class PriceProductSalesOrderAmendmentServiceTest extends Unit
      */
     protected PriceProductSalesOrderAmendmentTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldThrowNullValueExceptionWhenItemSkuIsNotSet(): void
     {
         // Assert
@@ -42,9 +39,6 @@ class PriceProductSalesOrderAmendmentServiceTest extends Unit
         $this->tester->getService()->buildOriginalSalesOrderItemPriceGroupKey(new ItemTransfer());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldUseItemSkuToToBuildTheKey(): void
     {
         // Arrange
@@ -57,9 +51,6 @@ class PriceProductSalesOrderAmendmentServiceTest extends Unit
         $this->assertSame('sku', $groupKey);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExecuteOriginalSalesOrderItemPriceGroupKeyExpanderPlugins(): void
     {
         // Arrange
@@ -73,9 +64,6 @@ class PriceProductSalesOrderAmendmentServiceTest extends Unit
         $this->tester->getService()->buildOriginalSalesOrderItemPriceGroupKey($itemTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnOriginalSalesOrderItemPriceBasedOnOriginalSalesOrderItemBestPriceConfig(): void
     {
         // Arrange
@@ -88,9 +76,6 @@ class PriceProductSalesOrderAmendmentServiceTest extends Unit
         $this->assertSame(100, $unitPrice);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnDefaultPriceBasedOnOriginalSalesOrderItemBestPriceConfig(): void
     {
         // Arrange
@@ -103,9 +88,6 @@ class PriceProductSalesOrderAmendmentServiceTest extends Unit
         $this->assertSame(100, $unitPrice);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnOriginalSalesOrderItemEvenIfDefaultPriceIsLess(): void
     {
         // Arrange
@@ -118,9 +100,6 @@ class PriceProductSalesOrderAmendmentServiceTest extends Unit
         $this->assertSame(200, $unitPrice);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnOriginalSalesOrderItemEvenIfDefaultPriceIsBigger(): void
     {
         // Arrange

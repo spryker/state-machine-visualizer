@@ -72,9 +72,6 @@ class QuoteRequestAgentPageRouteProviderPluginTest extends Unit
         }
     }
 
-    /**
-     * @return array
-     */
     public function referenceProvider(): array
     {
         return [

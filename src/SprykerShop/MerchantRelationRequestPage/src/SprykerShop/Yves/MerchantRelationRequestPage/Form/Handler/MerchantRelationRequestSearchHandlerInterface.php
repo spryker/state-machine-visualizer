@@ -13,12 +13,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 interface MerchantRelationRequestSearchHandlerInterface
 {
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param \Symfony\Component\Form\FormInterface $merchantRelationRequestSearchForm
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationRequestCollectionTransfer
-     */
     public function handleSearchFormSubmit(
         Request $request,
         FormInterface $merchantRelationRequestSearchForm

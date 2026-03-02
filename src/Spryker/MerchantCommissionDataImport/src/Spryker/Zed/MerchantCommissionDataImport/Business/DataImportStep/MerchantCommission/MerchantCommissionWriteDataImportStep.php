@@ -25,11 +25,6 @@ class MerchantCommissionWriteDataImportStep implements DataImportStepInterface
         MerchantCommissionDataSetInterface::COLUMN_IS_ACTIVE,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->assertNoEmptyRequiredColumns($dataSet);
@@ -62,9 +57,6 @@ class MerchantCommissionWriteDataImportStep implements DataImportStepInterface
         }
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery
-     */
     protected function getMerchantCommissionQuery(): SpyMerchantCommissionQuery
     {
         return SpyMerchantCommissionQuery::create();

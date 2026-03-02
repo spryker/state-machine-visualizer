@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ReclamationTransfer;
 
 interface ReclamationMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function mapOrderTransferToReclamationTransfer(
         OrderTransfer $orderTransfer,
         ReclamationTransfer $reclamationTransfer

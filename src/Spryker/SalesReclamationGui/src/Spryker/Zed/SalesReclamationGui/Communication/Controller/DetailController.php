@@ -74,11 +74,6 @@ class DetailController extends AbstractController
         ]);
     }
 
-    /**
-     * @param int $idReclamation
-     *
-     * @return string
-     */
     protected function createRedirectLink(int $idReclamation): string
     {
         $redirectUrlParams = [
@@ -88,11 +83,6 @@ class DetailController extends AbstractController
         return Url::generate(static::ROUTE_REDIRECT, $redirectUrlParams);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function closeAction(Request $request): RedirectResponse
     {
         $form = $this->getFactory()->getCloseReclamationForm()->handleRequest($request);

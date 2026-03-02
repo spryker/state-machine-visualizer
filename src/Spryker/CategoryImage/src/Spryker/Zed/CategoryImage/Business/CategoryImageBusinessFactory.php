@@ -26,9 +26,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class CategoryImageBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CategoryImage\Business\ImageSet\ImageSetReaderInterface
-     */
     public function createImageSetReader(): ImageSetReaderInterface
     {
         return new ImageSetReader(
@@ -36,9 +33,6 @@ class CategoryImageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryImage\Business\ImageSet\CategoryExpanderInterface
-     */
     public function createCategoryExpander(): CategoryExpanderInterface
     {
         return new CategoryExpander(
@@ -46,9 +40,6 @@ class CategoryImageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryImage\Business\ImageSet\ImageSetCreatorInterface
-     */
     public function createImageSetCreator(): ImageSetCreatorInterface
     {
         return new ImageSetCreator(
@@ -56,9 +47,6 @@ class CategoryImageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryImage\Business\ImageSet\ImageSetUpdaterInterface
-     */
     public function createImageSetUpdated(): ImageSetUpdaterInterface
     {
         return new ImageSetUpdater(
@@ -67,9 +55,6 @@ class CategoryImageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryImage\Business\ImageSet\ImageSetDeleterInterface
-     */
     public function createImageSetDeleter(): ImageSetDeleterInterface
     {
         return new ImageSetDeleter(

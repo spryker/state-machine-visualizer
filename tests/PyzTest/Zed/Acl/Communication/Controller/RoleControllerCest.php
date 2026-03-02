@@ -24,11 +24,6 @@ use PyzTest\Zed\Acl\AclCommunicationTester;
  */
 class RoleControllerCest
 {
-    /**
-     * @param \PyzTest\Zed\Acl\AclCommunicationTester $i
-     *
-     * @return void
-     */
     public function _before(AclCommunicationTester $i): void
     {
         $i->amLoggedInUser();

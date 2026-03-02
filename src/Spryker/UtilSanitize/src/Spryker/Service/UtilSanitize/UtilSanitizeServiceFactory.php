@@ -34,9 +34,6 @@ class UtilSanitizeServiceFactory extends AbstractServiceFactory
         return new ArrayFilter();
     }
 
-    /**
-     * @return \Spryker\Service\UtilSanitize\Model\StringSanitizerInterface
-     */
     public function createStringSanitizer(): StringSanitizerInterface
     {
         return new StringSanitizer(

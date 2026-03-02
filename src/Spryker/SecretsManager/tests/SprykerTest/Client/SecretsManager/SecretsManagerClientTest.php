@@ -29,9 +29,6 @@ class SecretsManagerClientTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testCreateSecretCallsCorrespondingPluginMethodWithCorrectDataIfPluginProvided(): void
     {
         // Arrange
@@ -52,9 +49,6 @@ class SecretsManagerClientTest extends Unit
         $this->assertSame($createSecretResponse, $isSuccessful);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateSecretThrowsExceptionIfNoPluginProvided(): void
     {
         // Arrange
@@ -67,9 +61,6 @@ class SecretsManagerClientTest extends Unit
         $this->tester->getClient()->createSecret($secretTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetSecretCallsCorrespondingPluginMethodWithCorrectDataIfPluginProvided(): void
     {
         // Arrange
@@ -92,9 +83,6 @@ class SecretsManagerClientTest extends Unit
         $this->assertSame($getSecretResponse, $receivedSecretTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetSecretThrowsExceptionIfNoPluginProvided(): void
     {
         // Arrange

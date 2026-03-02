@@ -25,11 +25,6 @@ use Spryker\Zed\LocaleDataImport\LocaleDataImportDependencyProvider;
  */
 class LocaleDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getLocaleStoreDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -48,11 +43,6 @@ class LocaleDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getDefaultLocaleStoreDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -70,33 +60,21 @@ class LocaleDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createLocaleStoreWriterStep(): DataImportStepInterface
     {
         return new LocaleStoreWriterStep($this->getLocaleStorePropelQuery());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createDefaultLocaleStoreWriterStep(): DataImportStepInterface
     {
         return new DefaultLocaleStoreWriterStep($this->getStorePropelQuery());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createStoreNameToIdStoreStep(): DataImportStepInterface
     {
         return new StoreNameToIdStoreStep($this->getStorePropelQuery());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createLocaleNameToIdLocaleStep(): DataImportStepInterface
     {
         return new LocaleNameToIdLocaleStep($this->getLocalePropelQuery());

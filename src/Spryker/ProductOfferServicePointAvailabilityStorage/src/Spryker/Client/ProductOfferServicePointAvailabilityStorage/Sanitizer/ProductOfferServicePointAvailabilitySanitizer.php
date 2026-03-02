@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTran
 
 class ProductOfferServicePointAvailabilitySanitizer implements ProductOfferServicePointAvailabilitySanitizerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     public function sanitizeProductOfferStorage(
         ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer
     ): ProductOfferServicePointAvailabilityCollectionTransfer {

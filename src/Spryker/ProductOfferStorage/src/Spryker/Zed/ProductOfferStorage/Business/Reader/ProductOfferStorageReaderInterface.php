@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductOfferCollectionTransfer;
 
 interface ProductOfferStorageReaderInterface
 {
-    /**
-     * @param array $productOfferIds
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function getProductOfferSellableCollectionByProductOfferIds(array $productOfferIds): ProductOfferCollectionTransfer;
 
     /**

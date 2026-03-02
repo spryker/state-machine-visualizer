@@ -40,9 +40,6 @@ class UtilValidateServiceTest extends Unit
      */
     protected $utilValidateService;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -69,9 +66,6 @@ class UtilValidateServiceTest extends Unit
         $this->assertSame($expectedResult, $actualResult);
     }
 
-    /**
-     * @return array
-     */
     public function invalidEmailFormats(): array
     {
         return [
@@ -106,9 +100,6 @@ class UtilValidateServiceTest extends Unit
         $this->assertSame($expectedResult, $actualResult);
     }
 
-    /**
-     * @return array
-     */
     public function validEmailFormats(): array
     {
         return [
@@ -116,9 +107,6 @@ class UtilValidateServiceTest extends Unit
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testIsEmailFormatValidCallsBehaveStateless(): void
     {
         // Assign

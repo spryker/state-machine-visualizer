@@ -35,10 +35,6 @@ class IsReturnableSetter implements IsReturnableSetterInterface
      */
     protected $utilDateTimeService;
 
-    /**
-     * @param \Spryker\Zed\SalesReturn\SalesReturnConfig $salesReturnConfig
-     * @param \Spryker\Zed\SalesReturn\Dependency\Service\SalesReturnToUtilDateTimeServiceInterface $utilDateTimeService
-     */
     public function __construct(
         SalesReturnConfig $salesReturnConfig,
         SalesReturnToUtilDateTimeServiceInterface $utilDateTimeService
@@ -65,11 +61,6 @@ class IsReturnableSetter implements IsReturnableSetterInterface
         return $itemTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return void
-     */
     protected function addReturnPolicyMessage(ItemTransfer $itemTransfer): void
     {
         if (!$itemTransfer->getCreatedAt()) {
@@ -113,11 +104,6 @@ class IsReturnableSetter implements IsReturnableSetterInterface
         return $itemTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return bool
-     */
     protected function isOrderItemPassedGlobalReturnableNumberOfDays(ItemTransfer $itemTransfer): bool
     {
         if (!$itemTransfer->getCreatedAt()) {

@@ -35,9 +35,6 @@ class OrderAmendmentProductDiscontinuedCartPreCheckPluginTest extends Unit
      */
     protected ProductDiscontinuedCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckShouldReturnSuccessResponseForNotDiscontinuedProducts(): void
     {
         // Arrange
@@ -56,9 +53,6 @@ class OrderAmendmentProductDiscontinuedCartPreCheckPluginTest extends Unit
         $this->assertEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShouldReturnFailedResponseWithErrorsForDiscontinuedProducts(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class OrderAmendmentProductDiscontinuedCartPreCheckPluginTest extends Unit
         $this->assertNotEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShouldReturnSuccessResponseForDiscontinuedProductsFromOriginalOrder(): void
     {
         // Arrange

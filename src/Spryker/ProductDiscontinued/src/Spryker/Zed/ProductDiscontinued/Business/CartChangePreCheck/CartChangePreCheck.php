@@ -37,9 +37,6 @@ class CartChangePreCheck implements CartChangePreCheckInterface
      */
     protected $productDiscontinuedRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinued\Persistence\ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository
-     */
     public function __construct(ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository)
     {
         $this->productDiscontinuedRepository = $productDiscontinuedRepository;
@@ -111,11 +108,6 @@ class CartChangePreCheck implements CartChangePreCheckInterface
         return isset($indexedProductDiscontinuedTransfers[$itemTransfer->getSku()]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function createItemIsDiscontinuedMessageTransfer(ItemTransfer $itemTransfer): MessageTransfer
     {
         $messageTransfer = new MessageTransfer();

@@ -17,12 +17,6 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class CommentTagController extends CommentWidgetAbstractController
 {
-    /**
-     * @param string $uuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function addAction(string $uuid, Request $request): RedirectResponse
     {
         $response = $this->executeAddAction($uuid, $request);
@@ -30,12 +24,6 @@ class CommentTagController extends CommentWidgetAbstractController
         return $response;
     }
 
-    /**
-     * @param string $uuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function removeAction(string $uuid, Request $request): RedirectResponse
     {
         $response = $this->executeRemoveAction($uuid, $request);
@@ -43,12 +31,6 @@ class CommentTagController extends CommentWidgetAbstractController
         return $response;
     }
 
-    /**
-     * @param string $uuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeAddAction(string $uuid, Request $request): RedirectResponse
     {
         $returnUrl = (string)$request->query->get(static::PARAMETER_RETURN_URL);
@@ -68,12 +50,6 @@ class CommentTagController extends CommentWidgetAbstractController
         return $this->redirectResponseExternal($returnUrl);
     }
 
-    /**
-     * @param string $uuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeRemoveAction(string $uuid, Request $request): RedirectResponse
     {
         $returnUrl = (string)$request->query->get(static::PARAMETER_RETURN_URL);

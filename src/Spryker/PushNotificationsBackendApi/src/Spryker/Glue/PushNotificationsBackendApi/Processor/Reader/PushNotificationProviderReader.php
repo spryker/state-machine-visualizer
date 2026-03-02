@@ -35,11 +35,6 @@ class PushNotificationProviderReader implements PushNotificationProviderReaderIn
      */
     protected ErrorResponseBuilderInterface $errorResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Dependency\Facade\PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\PushNotificationProviderResponseBuilderInterface $pushNotificationProviderResponseBuilder
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     */
     public function __construct(
         PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade,
         PushNotificationProviderResponseBuilderInterface $pushNotificationProviderResponseBuilder,
@@ -50,11 +45,6 @@ class PushNotificationProviderReader implements PushNotificationProviderReaderIn
         $this->errorResponseBuilder = $errorResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getPushNotificationProviderCollection(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $pushNotificationProviderCriteriaTransfer = (new PushNotificationProviderCriteriaTransfer())
@@ -69,11 +59,6 @@ class PushNotificationProviderReader implements PushNotificationProviderReaderIn
         return $this->pushNotificationProviderResponseBuilder->createPushNotificationProviderResponse($pushNotificationProviderTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getPushNotificationProvider(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $pushNotificationProviderConditionsTransfer = (new PushNotificationProviderConditionsTransfer())
@@ -98,11 +83,6 @@ class PushNotificationProviderReader implements PushNotificationProviderReaderIn
         );
     }
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderTransfer|null
-     */
     public function findPushNotificationProviderByUuid(string $uuid): ?PushNotificationProviderTransfer
     {
         $pushNotificationProviderConditionsTransfer = (new PushNotificationProviderConditionsTransfer())->addUuid($uuid);

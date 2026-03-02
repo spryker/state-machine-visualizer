@@ -66,9 +66,6 @@ class CompanyRoleDataImportConfig extends DataImportConfig
         );
     }
 
-    /**
-     * @return string
-     */
     protected function getModuleDataImportDirectory(): string
     {
         return implode(DIRECTORY_SEPARATOR, [
@@ -78,9 +75,6 @@ class CompanyRoleDataImportConfig extends DataImportConfig
         ]) . DIRECTORY_SEPARATOR;
     }
 
-    /**
-     * @return string
-     */
     protected function getModuleRoot(): string
     {
         /** @phpstan-var non-empty-string */

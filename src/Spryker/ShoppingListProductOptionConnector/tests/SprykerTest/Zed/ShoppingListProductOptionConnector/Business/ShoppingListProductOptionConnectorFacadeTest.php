@@ -78,9 +78,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
      */
     protected $productConcreteTransferUnassigned;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -102,9 +99,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->prepareData();
     }
 
-    /**
-     * @return void
-     */
     protected function prepareData(): void
     {
         $customerTransfer = $this->tester->haveCustomer();
@@ -174,9 +168,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
          */
     }
 
-    /**
-     * @return void
-     */
     public function testSaveShoppingListItemProductOptionsAssignedToGroupSavesWithSetUpActiveOptions(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -218,9 +209,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->assertSameSize($actualResult->getProductOptions(), $expectedResult);
     }
 
-    /**
-     * @return void
-     */
     public function testSaveShoppingListItemProductOptionsUnassignedToAnyGroupSavesWithoutAnyOfSetUpOptions(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -262,9 +250,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->assertSameSize($actualResult->getProductOptions(), $expectedResult);
     }
 
-    /**
-     * @return void
-     */
     public function testSaveShoppingListItemProductOptionsSavesWithoutSetUpOptions(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -285,9 +270,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->assertEmpty($actualResult->getProductOptions());
     }
 
-    /**
-     * @return void
-     */
     public function testSaveShoppingListItemProductOptionsAssignedToGroupRemovesOldOptionAndSavesOnlyNewActiveOption(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -335,9 +317,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteShoppingListItemProductOptionsByRemovedProductOptionValuesRemovesMarkedForRemovalProductOptions(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -381,9 +360,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemWithProductOptionsAssignedToGroupExpandsOnlyWithActiveOptions(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -410,9 +386,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testExpandItemWithProductOption(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -436,9 +409,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testExpandItemWithoutProductOption(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -457,9 +427,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemWithProductOptions(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -493,9 +460,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testMapCartItemProductOptionToShoppingListItemProductOption(): void
     {
         // Prepare
@@ -516,9 +480,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->assertContains($productOptionTransfer, $actualResult->getProductOptions());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveShoppingListItemProductOptions(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -547,9 +508,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->assertEmpty($actualResult->getProductOptions());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemWithProductOptionsFirstUnassignedToGroupAndHadHadNotOptionsThenAssignedAgainExpandsAgainWithOption(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -594,9 +552,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemWithProductOptionsFirstInactiveGroupHadHadNotOptionsThenActiveAgainExpandsAgainWithOption(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -641,9 +596,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testSaveShoppingListItemProductOptionsForShoppingListItemCollectionSaveProductOptions(): void
     {
         // Arrange
@@ -676,9 +628,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->assertSameSize($productOptionValueIds, $productOptionEntities);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandShoppingListItemCollectionWithProductOptionsExpandsTransfer(): void
     {
         if ($this->tester->isDynamicStoreEnabled()) {
@@ -722,17 +671,11 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         $this->assertSameSize($productOptionTransfers, $expectedResult);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOption\Business\ProductOptionFacadeInterface
-     */
     protected function getProductOptionFacade(): ProductOptionFacadeInterface
     {
         return $this->tester->getLocator()->productOption()->facade();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     protected function getAssignedShoppingListItemCopy(): ShoppingListItemTransfer
     {
         return (new ShoppingListItemTransfer())
@@ -755,9 +698,6 @@ class ShoppingListProductOptionConnectorFacadeTest extends Unit
         return $shoppingListItemCollectionTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     protected function getUnassignedShoppingListItemCopy(): ShoppingListItemTransfer
     {
         return (new ShoppingListItemTransfer())

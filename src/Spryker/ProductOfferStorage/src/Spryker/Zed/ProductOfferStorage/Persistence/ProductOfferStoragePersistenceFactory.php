@@ -21,25 +21,16 @@ use Spryker\Zed\ProductOfferStorage\ProductOfferStorageDependencyProvider;
  */
 class ProductOfferStoragePersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ProductOfferStorage\Persistence\SpyProductConcreteProductOffersStorageQuery
-     */
     public function createProductConcreteProductOffersStoragePropelQuery(): SpyProductConcreteProductOffersStorageQuery
     {
         return SpyProductConcreteProductOffersStorageQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferStorage\Persistence\SpyProductOfferStorageQuery
-     */
     public function createProductOfferStoragePropelQuery(): SpyProductOfferStorageQuery
     {
         return SpyProductOfferStorageQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Persistence\Propel\Mapper\ProductOfferStorageMapper
-     */
     public function createProductOfferStorageMapper(): ProductOfferStorageMapper
     {
         return new ProductOfferStorageMapper(
@@ -47,9 +38,6 @@ class ProductOfferStoragePersistenceFactory extends AbstractPersistenceFactory
         );
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     public function getProductOfferPropelQuery(): SpyProductOfferQuery
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::PROPEL_QUERY_PRODUCT_OFFER);

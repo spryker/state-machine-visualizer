@@ -39,12 +39,6 @@ class ShipmentTypeServicePointDataImportCommunicationTester extends Actor
     use _generated\ShipmentTypeServicePointDataImportCommunicationTesterActions;
     use StaticVariablesHelper;
 
-    /**
-     * @param int $idShipmentType
-     * @param int $idServiceType
-     *
-     * @return \Orm\Zed\ShipmentTypeServicePoint\Persistence\SpyShipmentTypeServiceType|null
-     */
     public function findShipmentTypeServiceType(int $idShipmentType, int $idServiceType): ?SpyShipmentTypeServiceType
     {
         return $this->getShipmentTypeServiceTypeQuery()
@@ -53,9 +47,6 @@ class ShipmentTypeServicePointDataImportCommunicationTester extends Actor
             ->findOne();
     }
 
-    /**
-     * @return void
-     */
     public function cleanUpTestData(): void
     {
         $this->cleanupStaticCache(ShipmentTypeKeyToIdShipmentTypeStep::class, 'shipmentTypeIdsIndexedByShipmentTypeKey', []);
@@ -72,19 +63,11 @@ class ShipmentTypeServicePointDataImportCommunicationTester extends Actor
             ->delete();
     }
 
-    /**
-     * @return void
-     */
     public function ensureShipmentTypeServiceTypeTableIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getShipmentTypeServiceTypeQuery());
     }
 
-    /**
-     * @param string $datasetFileName
-     *
-     * @return \Generated\Shared\Transfer\DataImporterConfigurationTransfer
-     */
     public function createDataImporterConfigurationTransfer(string $datasetFileName): DataImporterConfigurationTransfer
     {
         $dataImporterReaderConfigurationTransfer = (new DataImporterReaderConfigurationTransfer())
@@ -94,25 +77,16 @@ class ShipmentTypeServicePointDataImportCommunicationTester extends Actor
             ->setReaderConfiguration($dataImporterReaderConfigurationTransfer);
     }
 
-    /**
-     * @return \Orm\Zed\ShipmentTypeServicePoint\Persistence\SpyShipmentTypeServiceTypeQuery
-     */
     public function getShipmentTypeServiceTypeQuery(): SpyShipmentTypeServiceTypeQuery
     {
         return SpyShipmentTypeServiceTypeQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ShipmentType\Persistence\SpyShipmentTypeQuery
-     */
     protected function getShipmentTypeQuery(): SpyShipmentTypeQuery
     {
         return SpyShipmentTypeQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServiceTypeQuery
-     */
     protected function getServiceTypeQuery(): SpyServiceTypeQuery
     {
         return SpyServiceTypeQuery::create();

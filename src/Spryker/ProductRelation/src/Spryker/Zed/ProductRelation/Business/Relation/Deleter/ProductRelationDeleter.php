@@ -40,11 +40,6 @@ class ProductRelationDeleter implements ProductRelationDeleterInterface
      */
     protected $touchFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationRepositoryInterface $productRelationRepository
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationEntityManagerInterface $productRelationEntityManager
-     * @param \Spryker\Zed\ProductRelation\Dependency\Facade\ProductRelationToTouchInterface $touchFacade
-     */
     public function __construct(
         ProductRelationRepositoryInterface $productRelationRepository,
         ProductRelationEntityManagerInterface $productRelationEntityManager,
@@ -55,11 +50,6 @@ class ProductRelationDeleter implements ProductRelationDeleterInterface
         $this->touchFacade = $touchFacade;
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     public function deleteProductRelation(int $idProductRelation): ProductRelationResponseTransfer
     {
         return $this->getTransactionHandler()->handleTransaction(function () use ($idProductRelation) {
@@ -67,11 +57,6 @@ class ProductRelationDeleter implements ProductRelationDeleterInterface
         });
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     protected function executeDeleteProductRelationTransaction(int $idProductRelation): ProductRelationResponseTransfer
     {
         $productRelationResponseTransfer = $this->createProductRelationResponseTransfer();
@@ -91,11 +76,6 @@ class ProductRelationDeleter implements ProductRelationDeleterInterface
         return $productRelationResponseTransfer->setIsSuccessful(true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     protected function touchRelationDeleted(ProductRelationTransfer $productRelationTransfer): void
     {
         $this->touchFacade->touchDeleted(
@@ -104,42 +84,24 @@ class ProductRelationDeleter implements ProductRelationDeleterInterface
         );
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     protected function removeRelatedProducts(int $idProductRelation): void
     {
         $this->productRelationEntityManager
             ->removeRelatedProductsByIdProductRelation($idProductRelation);
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return void
-     */
     protected function removeStoreRelations(int $idProductRelation): void
     {
         $this->productRelationEntityManager
             ->deleteProductRelationStoresByIdProductRelation($idProductRelation);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     protected function createProductRelationResponseTransfer(): ProductRelationResponseTransfer
     {
         return (new ProductRelationResponseTransfer())
             ->setIsSuccessful(false);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function getErrorMessageTransfer(string $message): MessageTransfer
     {
         return (new MessageTransfer())->setValue($message);

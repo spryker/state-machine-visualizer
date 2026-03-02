@@ -50,9 +50,6 @@ class ContentFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFindContentById(): void
     {
         $contentTransfer = $this->tester->haveContent();
@@ -61,9 +58,6 @@ class ContentFacadeTest extends Unit
         $this->assertNotNull($foundContentTransfer->getIdContent());
     }
 
-    /**
-     * @return void
-     */
     public function testFindContentByKey(): void
     {
         $contentTransfer = $this->tester->haveContent();
@@ -72,9 +66,6 @@ class ContentFacadeTest extends Unit
         $this->assertNotNull($foundContentTransfer->getIdContent());
     }
 
-    /**
-     * @return void
-     */
     public function testCreate(): void
     {
         $contentTransfer = (new ContentBuilder(
@@ -92,9 +83,6 @@ class ContentFacadeTest extends Unit
         $this->assertNotNull($createdContentTransfer->getIdContent());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateContentWithProvidedKeyHasSameKey(): void
     {
         $contentTransfer = (new ContentBuilder(
@@ -112,9 +100,6 @@ class ContentFacadeTest extends Unit
         $this->assertSame(static::KEY, $createdContentTransfer->getKey());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateContentWithEmptyKeyGeneratesKey(): void
     {
         $contentTransfer = (new ContentBuilder(
@@ -131,9 +116,6 @@ class ContentFacadeTest extends Unit
         $this->assertNotNull($createdContentTransfer->getKey());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdate(): void
     {
         $contentTransfer = $this->tester->haveContent();
@@ -152,9 +134,6 @@ class ContentFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testValidateSuccess(): void
     {
         $contentTransfer = new ContentTransfer();
@@ -167,9 +146,6 @@ class ContentFacadeTest extends Unit
         $this->assertTrue($validationResponse->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateFailsOnEmptyName(): void
     {
         $contentTransfer = new ContentTransfer();
@@ -182,9 +158,6 @@ class ContentFacadeTest extends Unit
         $this->assertFalse($validationResponse->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateFailsOnVeryLongDescription(): void
     {
         $contentTransfer = new ContentTransfer();
@@ -197,9 +170,6 @@ class ContentFacadeTest extends Unit
         $this->assertFalse($validationResponse->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateFailsOnIncorrectlyFormattedKey(): void
     {
         $contentTransfer = new ContentTransfer();
@@ -212,9 +182,6 @@ class ContentFacadeTest extends Unit
         $this->assertFalse($validationResponse->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testGetContentByKeysReturnCorrectResult(): void
     {
         // Arrange
@@ -231,9 +198,6 @@ class ContentFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetContentByKeysReturnEmptyArray(): void
     {
         // Arrange

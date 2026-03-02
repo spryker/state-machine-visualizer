@@ -29,9 +29,6 @@ use Symfony\Component\Form\FormInterface;
  */
 class ProductConfigurationCartWidgetFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationCartWidget\Resolver\ProductConfigurationTemplateResolverInterface
-     */
     public function createProductConfigurationTemplateResolver(): ProductConfigurationTemplateResolverInterface
     {
         return new ProductConfigurationTemplateResolver(
@@ -39,9 +36,6 @@ class ProductConfigurationCartWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormInterface
-     */
     public function getProductConfigurationButtonForm(): FormInterface
     {
         return $this->getFormFactory()->createNamed(
@@ -50,25 +44,16 @@ class ProductConfigurationCartWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationCartWidget\Form\DataProvider\ProductConfigurationButtonFormDataProvider
-     */
     public function createProductConfigurationButtonFormDataProvider(): ProductConfigurationButtonFormDataProvider
     {
         return new ProductConfigurationButtonFormDataProvider($this->getConfig());
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationCartWidget\Expander\CartPageProductConfiguratorRequestDataFormExpanderInterface
-     */
     public function createCartPageProductConfiguratorRequestDataFormExpander(): CartPageProductConfiguratorRequestDataFormExpanderInterface
     {
         return new CartPageProductConfiguratorRequestDataFormExpander($this->getConfig());
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationCartWidget\Processor\ProductConfiguratorResponseProcessorInterface
-     */
     public function createProductConfiguratorResponseProcessor(): ProductConfiguratorResponseProcessorInterface
     {
         return new ProductConfiguratorResponseProcessor(
@@ -77,9 +62,6 @@ class ProductConfigurationCartWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationCartWidget\Checker\CartPageApplicabilityCheckerInterface
-     */
     public function createCartPageApplicabilityChecker(): CartPageApplicabilityCheckerInterface
     {
         return new CartPageApplicabilityChecker(
@@ -87,17 +69,11 @@ class ProductConfigurationCartWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormFactoryInterface
-     */
     public function getFormFactory(): FormFactoryInterface
     {
         return $this->getProvidedDependency(ApplicationConstants::FORM_FACTORY);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfigurationCartWidget\Dependency\Client\ProductConfigurationCartWidgetToProductConfigurationCartClientInterface
-     */
     public function getProductConfigurationCartClient(): ProductConfigurationCartWidgetToProductConfigurationCartClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationCartWidgetDependencyProvider::CLIENT_PRODUCT_CONFIGURATION_CART);
@@ -111,9 +87,6 @@ class ProductConfigurationCartWidgetFactory extends AbstractFactory
         return $this->getProvidedDependency(ProductConfigurationCartWidgetDependencyProvider::PLUGINS_CART_PRODUCT_CONFIGURATION_RENDER_STRATEGY);
     }
 
-    /**
-     * @return \Symfony\Cmf\Component\Routing\ChainRouterInterface
-     */
     public function getRouter(): ChainRouterInterface
     {
         return $this->getProvidedDependency(ProductConfigurationCartWidgetDependencyProvider::SERVICE_ROUTER);

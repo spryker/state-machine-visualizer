@@ -41,12 +41,6 @@ class ProductRelationCreator implements ProductRelationCreatorInterface
      */
     protected $productRelationStoreRelationUpdater;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationEntityManagerInterface $productRelationEntityManager
-     * @param \Spryker\Zed\ProductRelation\Dependency\Facade\ProductRelationToTouchInterface $touchFacade
-     * @param \Spryker\Zed\ProductRelation\Business\Relation\Updater\RelatedProductUpdaterInterface $relatedProductUpdater
-     * @param \Spryker\Zed\ProductRelation\Business\Relation\Updater\ProductRelationStoreRelationUpdaterInterface $productRelationStoreRelationUpdater
-     */
     public function __construct(
         ProductRelationEntityManagerInterface $productRelationEntityManager,
         ProductRelationToTouchInterface $touchFacade,
@@ -59,11 +53,6 @@ class ProductRelationCreator implements ProductRelationCreatorInterface
         $this->productRelationStoreRelationUpdater = $productRelationStoreRelationUpdater;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     public function createProductRelation(ProductRelationTransfer $productRelationTransfer): ProductRelationResponseTransfer
     {
         $productRelationTransfer->requireProductRelationType()
@@ -74,11 +63,6 @@ class ProductRelationCreator implements ProductRelationCreatorInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     protected function executeCreateProductRelationTransaction(
         ProductRelationTransfer $productRelationTransfer
     ): ProductRelationResponseTransfer {
@@ -97,32 +81,17 @@ class ProductRelationCreator implements ProductRelationCreatorInterface
             ->setProductRelation($productRelationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     protected function updateAllRelatedProducts(
         ProductRelationTransfer $productRelationTransfer
     ): void {
         $this->relatedProductUpdater->updateAllRelatedProducts($productRelationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     *
-     * @return void
-     */
     protected function updateStoreRelations(StoreRelationTransfer $storeRelationTransfer): void
     {
         $this->productRelationStoreRelationUpdater->update($storeRelationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer
-     */
     protected function createProductRelationWithType(
         ProductRelationTransfer $productRelationTransfer
     ): ProductRelationTransfer {
@@ -134,20 +103,12 @@ class ProductRelationCreator implements ProductRelationCreatorInterface
             ->createProductRelation($productRelationTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     protected function createProductRelationResponseTransfer(): ProductRelationResponseTransfer
     {
         return (new ProductRelationResponseTransfer())
             ->setIsSuccessful(false);
     }
 
-    /**
-     * @param int $idProductAbstract
-     *
-     * @return void
-     */
     protected function touchRelationActive(int $idProductAbstract): void
     {
         $this->touchFacade->touchActive(

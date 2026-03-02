@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ContentValidationResponseTransfer;
 
 interface ContentFileListValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ContentFileListTermTransfer $contentFileListTermTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentValidationResponseTransfer
-     */
     public function validate(
         ContentFileListTermTransfer $contentFileListTermTransfer
     ): ContentValidationResponseTransfer;

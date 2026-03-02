@@ -63,9 +63,6 @@ class CollectByItemSkuTest extends Unit
      */
     protected MerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testReturnsCollectsItemsBySku(): void
     {
         // Arrange
@@ -89,9 +86,6 @@ class CollectByItemSkuTest extends Unit
         $this->assertSame(static::TEST_SKU_1, $merchantCommissionCalculationRequestItemTransfers[0]->getSkuOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsEmptyArrayWhenNoItemSatisfiesClause(): void
     {
         // Arrange

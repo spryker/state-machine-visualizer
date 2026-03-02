@@ -18,9 +18,6 @@ use Spryker\Shared\SessionFile\Hasher\HasherInterface;
  */
 class SessionFileFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Shared\SessionFile\Handler\SessionAccountHandlerFileInterface
-     */
     public function createSessionCustomerFileHandler(): SessionAccountHandlerFileInterface
     {
         return new SessionCustomerHandlerFile(
@@ -29,9 +26,6 @@ class SessionFileFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Hasher\HasherInterface
-     */
     protected function createFileHasher(): HasherInterface
     {
         return new BcryptHasher();

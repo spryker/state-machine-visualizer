@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ApiItemTransfer;
 
 interface MerchantRelationshipCreatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     public function createMerchantRelationship(ApiDataTransfer $apiDataTransfer): ApiItemTransfer;
 }

@@ -28,18 +28,12 @@ class ProductDiscontinuedProductLabelConnectorFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
         $this->tester->getFacade()->installProductDiscontinuedProductLabelConnector();
     }
 
-    /**
-     * @return void
-     */
     public function testFindProductsToAssignShouldReturnValidResults(): void
     {
         // Arrange
@@ -63,9 +57,6 @@ class ProductDiscontinuedProductLabelConnectorFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateAbstractProductWithDiscontinuedLabel(): void
     {
         // Arrange

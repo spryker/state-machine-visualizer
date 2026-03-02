@@ -25,27 +25,16 @@ use Spryker\Zed\Kernel\Communication\AbstractPlugin;
  */
 class ProductStockPropelWriterPlugin extends AbstractPlugin implements DataSetWriterPluginInterface, DataSetWriterPluginApplicableAwareInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->getFacade()->writeProductStockDataSet($dataSet);
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->getFacade()->flushProductStockDataImporter();
     }
 
-    /**
-     * @inheritDoc
-     */
     public function isApplicable(): bool
     {
         return !$this->getConfig()->isBulkEnabled();

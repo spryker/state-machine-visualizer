@@ -17,9 +17,6 @@ class AgentConfigurationSettingsExpander implements AgentConfigurationSettingsEx
      */
     protected SecurityBlockerStorefrontAgentConfig $securityBlockerStorefrontAgentConfig;
 
-    /**
-     * @param \Spryker\Client\SecurityBlockerStorefrontAgent\SecurityBlockerStorefrontAgentConfig $securityBlockerStorefrontAgentConfig
-     */
     public function __construct(SecurityBlockerStorefrontAgentConfig $securityBlockerStorefrontAgentConfig)
     {
         $this->securityBlockerStorefrontAgentConfig = $securityBlockerStorefrontAgentConfig;

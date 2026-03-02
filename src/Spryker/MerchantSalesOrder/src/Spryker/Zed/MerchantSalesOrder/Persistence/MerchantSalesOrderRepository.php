@@ -33,11 +33,6 @@ use Spryker\Zed\PropelOrm\Business\Runtime\ActiveQuery\Criteria;
  */
 class MerchantSalesOrderRepository extends AbstractRepository implements MerchantSalesOrderRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     public function getMerchantOrderCollection(
         MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
     ): MerchantOrderCollectionTransfer {
@@ -125,11 +120,6 @@ class MerchantSalesOrderRepository extends AbstractRepository implements Merchan
             ->find();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer|null
-     */
     public function findMerchantOrder(
         MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
     ): ?MerchantOrderTransfer {
@@ -323,11 +313,6 @@ class MerchantSalesOrderRepository extends AbstractRepository implements Merchan
         return $query;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderItemCriteriaTransfer $merchantOrderItemCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemTransfer|null
-     */
     public function findMerchantOrderItem(
         MerchantOrderItemCriteriaTransfer $merchantOrderItemCriteriaTransfer
     ): ?MerchantOrderItemTransfer {
@@ -351,11 +336,6 @@ class MerchantSalesOrderRepository extends AbstractRepository implements Merchan
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
-     *
-     * @return int
-     */
     public function getMerchantOrdersCount(MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer): int
     {
         return $this->applyMerchantOrderFilters(
@@ -364,11 +344,6 @@ class MerchantSalesOrderRepository extends AbstractRepository implements Merchan
         )->distinct()->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderItemCriteriaTransfer $merchantOrderItemCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemCollectionTransfer
-     */
     public function getMerchantOrderItemCollection(MerchantOrderItemCriteriaTransfer $merchantOrderItemCriteriaTransfer): MerchantOrderItemCollectionTransfer
     {
         $merchantSalesOrderItemQuery = $this->getFactory()->createMerchantSalesOrderItemQuery();

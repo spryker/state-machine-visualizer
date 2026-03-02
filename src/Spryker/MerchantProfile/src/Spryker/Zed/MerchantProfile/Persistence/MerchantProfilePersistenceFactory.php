@@ -22,33 +22,21 @@ use Spryker\Zed\MerchantProfile\Persistence\Propel\Mapper\MerchantProfileMapperI
  */
 class MerchantProfilePersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileQuery
-     */
     public function createMerchantProfileQuery(): SpyMerchantProfileQuery
     {
         return SpyMerchantProfileQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Persistence\Propel\Mapper\MerchantProfileMapperInterface
-     */
     public function createPropelMerchantProfileMapper(): MerchantProfileMapperInterface
     {
         return new MerchantProfileMapper($this->createMerchantProfileAddressMapper());
     }
 
-    /**
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddressQuery
-     */
     public function createMerchantProfileAddressQuery(): SpyMerchantProfileAddressQuery
     {
         return SpyMerchantProfileAddressQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Persistence\Propel\Mapper\MerchantProfileAddressMapperInterface
-     */
     public function createMerchantProfileAddressMapper(): MerchantProfileAddressMapperInterface
     {
         return new MerchantProfileAddressMapper();

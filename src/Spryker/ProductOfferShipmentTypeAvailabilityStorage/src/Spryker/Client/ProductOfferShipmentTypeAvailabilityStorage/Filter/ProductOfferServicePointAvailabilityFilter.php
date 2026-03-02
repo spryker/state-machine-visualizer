@@ -28,20 +28,11 @@ class ProductOfferServicePointAvailabilityFilter implements ProductOfferServiceP
      */
     protected ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader;
 
-    /**
-     * @param \Spryker\Client\ProductOfferShipmentTypeAvailabilityStorage\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
-     */
     public function __construct(ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader)
     {
         $this->shipmentTypeStorageReader = $shipmentTypeStorageReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     public function filterProductOfferServicePointAvailabilityCollection(
         ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer,
         ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer
@@ -75,12 +66,6 @@ class ProductOfferServicePointAvailabilityFilter implements ProductOfferServiceP
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer $productOfferServicePointAvailabilityResponseItemTransfer
-     * @param \Generated\Shared\Transfer\ShipmentTypeStorageTransfer $shipmentTypeStorageTransfer
-     *
-     * @return bool
-     */
     protected function hasShipmentTypeUuid(
         ProductOfferServicePointAvailabilityResponseItemTransfer $productOfferServicePointAvailabilityResponseItemTransfer,
         ShipmentTypeStorageTransfer $shipmentTypeStorageTransfer

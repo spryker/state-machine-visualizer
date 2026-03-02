@@ -46,9 +46,6 @@ class UpdateMerchantOrderTotalsTest extends Unit
      */
     protected MerchantSalesOrderBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantOrderTotalShouldAssertRequiredIdSalesOrder(): void
     {
         // Arrange
@@ -63,9 +60,6 @@ class UpdateMerchantOrderTotalsTest extends Unit
         $this->tester->getFacade()->updateMerchantOrderTotals($orderTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantOrderTotalShouldAssertRequiredTotals(): void
     {
         // Arrange
@@ -80,9 +74,6 @@ class UpdateMerchantOrderTotalsTest extends Unit
         $this->tester->getFacade()->updateMerchantOrderTotals($orderTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantOrderTotalShouldExpectNotEmptyMerchantReferences(): void
     {
         // Arrange
@@ -103,9 +94,6 @@ class UpdateMerchantOrderTotalsTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantOrderTotalShouldExpectNotNullableMerchantReferences(): void
     {
         // Arrange
@@ -126,9 +114,6 @@ class UpdateMerchantOrderTotalsTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantOrderTotalShouldUpdateMerchantOrderTotals(): void
     {
         // Arrange

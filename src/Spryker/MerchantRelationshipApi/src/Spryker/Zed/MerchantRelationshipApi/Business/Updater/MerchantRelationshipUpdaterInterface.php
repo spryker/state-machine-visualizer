@@ -12,11 +12,5 @@ use Generated\Shared\Transfer\ApiItemTransfer;
 
 interface MerchantRelationshipUpdaterInterface
 {
-    /**
-     * @param int $idMerchantRelationship
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     public function updateMerchantRelationship(int $idMerchantRelationship, ApiDataTransfer $apiDataTransfer): ApiItemTransfer;
 }

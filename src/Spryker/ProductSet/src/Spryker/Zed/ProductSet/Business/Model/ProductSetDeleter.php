@@ -38,12 +38,6 @@ class ProductSetDeleter implements ProductSetDeleterInterface
      */
     protected $productSetImageDeleter;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Business\Model\ProductSetEntityReaderInterface $productSetEntityReader
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\ProductSetDataDeleterInterface $productSetDataDeleter
-     * @param \Spryker\Zed\ProductSet\Business\Model\Image\ProductSetImageDeleterInterface $productSetImageDeleter
-     * @param \Spryker\Zed\ProductSet\Business\Model\Touch\ProductSetTouchInterface $productSetTouch
-     */
     public function __construct(
         ProductSetEntityReaderInterface $productSetEntityReader,
         ProductSetDataDeleterInterface $productSetDataDeleter,

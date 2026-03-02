@@ -40,9 +40,6 @@ class ExpandCartChangeShipmentWithMerchantReferenceTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandCartChangeShipmentWithMerchantReferenceExpandsItemShipmentWithMerchantReference(): void
     {
         // Arrange
@@ -66,9 +63,6 @@ class ExpandCartChangeShipmentWithMerchantReferenceTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandCartChangeShipmentWithMerchantReferenceExpandsItemShipmentWithoutShipment(): void
     {
         // Arrange

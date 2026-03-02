@@ -18,11 +18,6 @@ class MerchantReturnValidator implements MerchantReturnValidatorInterface
      */
     protected const ERROR_MESSAGE_MERCHANT_RETURN_ITEMS_FROM_DIFFERENT_MERCHANTS = 'merchant_sales_return.message.items_from_different_merchant_detected';
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     public function validate(ReturnCreateRequestTransfer $returnCreateRequestTransfer): ReturnResponseTransfer
     {
         $returnResponseTransfer = (new ReturnResponseTransfer())
@@ -48,12 +43,6 @@ class MerchantReturnValidator implements MerchantReturnValidatorInterface
         return $returnResponseTransfer;
     }
 
-    /**
-     * @param string $message
-     * @param \Generated\Shared\Transfer\ReturnResponseTransfer $returnResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     protected function addErrorMessageToResponse(
         string $message,
         ReturnResponseTransfer $returnResponseTransfer

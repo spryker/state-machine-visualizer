@@ -29,13 +29,6 @@ interface ProductLabelWidgetToProductLabelStorageClientInterface
      */
     public function findLabels(array $idProductLabels, $localeName, string $storeName);
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     * @param string $localeName
-     * @param string $storeName
-     *
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
-     */
     public function expandProductView(
         ProductViewTransfer $productViewTransfer,
         string $localeName,

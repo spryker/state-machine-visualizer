@@ -20,9 +20,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
  */
 class DataImportMerchantPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Persistence\Mapper\DataImportMerchantFileMapper
-     */
     public function createDataImportMerchantFileMapper(): DataImportMerchantFileMapper
     {
         return new DataImportMerchantFileMapper(
@@ -30,17 +27,11 @@ class DataImportMerchantPersistenceFactory extends AbstractPersistenceFactory
         );
     }
 
-    /**
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery
-     */
     public function createDataImportMerchantFileQuery(): SpyDataImportMerchantFileQuery
     {
         return SpyDataImportMerchantFileQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): DataImportMerchantToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(DataImportMerchantDependencyProvider::SERVICE_UTIL_ENCODING);

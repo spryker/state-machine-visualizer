@@ -20,9 +20,6 @@ use Symfony\Component\HttpFoundation\RequestStack;
  */
 class ProductDetailPageReviewWidget extends AbstractWidget
 {
-    /**
-     * @param int $idProductAbstract
-     */
     public function __construct(int $idProductAbstract)
     {
         $form = $this->getProductReviewForm($idProductAbstract);
@@ -49,17 +46,11 @@ class ProductDetailPageReviewWidget extends AbstractWidget
             ->addParameter('maximumRating', $this->getFactory()->getProductReviewClient()->getMaximumRating());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'ProductDetailPageReviewWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@ProductReviewWidget/views/pdp-review/pdp-review.twig';
@@ -77,9 +68,6 @@ class ProductDetailPageReviewWidget extends AbstractWidget
             ->findProductAbstractReview($idProductAbstract);
     }
 
-    /**
-     * @return int
-     */
     protected function getMaximumRating(): int
     {
         return $this->getFactory()
@@ -87,11 +75,6 @@ class ProductDetailPageReviewWidget extends AbstractWidget
             ->getMaximumRating();
     }
 
-    /**
-     * @param int $idProductAbstract
-     *
-     * @return \Symfony\Component\Form\FormInterface
-     */
     protected function getProductReviewForm(int $idProductAbstract): FormInterface
     {
         $request = $this->getCurrentRequest();
@@ -101,25 +84,16 @@ class ProductDetailPageReviewWidget extends AbstractWidget
             ->handleRequest($request);
     }
 
-    /**
-     * @return \Symfony\Component\HttpFoundation\Request
-     */
     protected function getCurrentRequest(): Request
     {
         return $this->getRequestStack()->getCurrentRequest();
     }
 
-    /**
-     * @return \Symfony\Component\HttpFoundation\RequestStack
-     */
     protected function getRequestStack(): RequestStack
     {
         return $this->getGlobalContainer()->get('request_stack');
     }
 
-    /**
-     * @return bool
-     */
     protected function hasCustomer(): bool
     {
         $customer = $this->getFactory()->getCustomerClient()->getCustomer();
@@ -127,12 +101,6 @@ class ProductDetailPageReviewWidget extends AbstractWidget
         return $customer !== null;
     }
 
-    /**
-     * @param int $idProductAbstract
-     * @param \Symfony\Component\HttpFoundation\Request $parentRequest
-     *
-     * @return array
-     */
     protected function findProductReviews(int $idProductAbstract, Request $parentRequest): array
     {
         $productReviewSearchRequestTransfer = new ProductReviewSearchRequestTransfer();

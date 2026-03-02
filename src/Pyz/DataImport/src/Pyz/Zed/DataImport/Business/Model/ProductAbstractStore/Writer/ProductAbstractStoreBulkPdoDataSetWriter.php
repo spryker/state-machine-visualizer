@@ -19,17 +19,11 @@ class ProductAbstractStoreBulkPdoDataSetWriter extends AbstractProductAbstractSt
      */
     public const COLUMN_ABSTRACT_SKU = 'product_abstract_sku';
 
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_PGSQL;
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductStoreEntities(): void
     {
         $abstractSku = $this->dataFormatter->formatPostgresArrayString(

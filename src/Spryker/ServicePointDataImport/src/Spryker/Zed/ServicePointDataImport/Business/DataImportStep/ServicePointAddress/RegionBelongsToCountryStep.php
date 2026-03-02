@@ -35,11 +35,6 @@ class RegionBelongsToCountryStep implements DataImportStepInterface
         ));
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isRegionBelongsToCountry(DataSetInterface $dataSet): bool
     {
         return $this->getRegionQuery()
@@ -48,9 +43,6 @@ class RegionBelongsToCountryStep implements DataImportStepInterface
             ->exists();
     }
 
-    /**
-     * @return \Orm\Zed\Country\Persistence\SpyRegionQuery
-     */
     protected function getRegionQuery(): SpyRegionQuery
     {
         return SpyRegionQuery::create();

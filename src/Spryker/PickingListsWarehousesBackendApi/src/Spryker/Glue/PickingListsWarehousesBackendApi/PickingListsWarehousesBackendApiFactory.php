@@ -19,9 +19,6 @@ use Spryker\Glue\PickingListsWarehousesBackendApi\Processor\Reader\PickingListWa
 
 class PickingListsWarehousesBackendApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\PickingListsWarehousesBackendApi\Processor\Expander\PickingListWarehouseResourceRelationshipExpanderInterface
-     */
     public function createPickingListWarehouseResourceRelationshipExpander(): PickingListWarehouseResourceRelationshipExpanderInterface
     {
         return new PickingListWarehouseResourceRelationshipExpander(
@@ -30,9 +27,6 @@ class PickingListsWarehousesBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsWarehousesBackendApi\Processor\Reader\PickingListWarehouseResourceRelationshipReaderInterface
-     */
     public function createPickingListWarehouseResourceRelationshipReader(): PickingListWarehouseResourceRelationshipReaderInterface
     {
         return new PickingListWarehouseResourceRelationshipReader(
@@ -41,25 +35,16 @@ class PickingListsWarehousesBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsWarehousesBackendApi\Processor\Filter\PickingListResourceFilterInterface
-     */
     public function createPickingListResourceFilter(): PickingListResourceFilterInterface
     {
         return new PickingListResourceFilter();
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsWarehousesBackendApi\Dependency\Resource\PickingListsWarehousesBackendApiToWarehousesBackendApiResourceInterface
-     */
     public function getWarehousesBackendApiResource(): PickingListsWarehousesBackendApiToWarehousesBackendApiResourceInterface
     {
         return $this->getProvidedDependency(PickingListsWarehousesBackendApiDependencyProvider::RESOURCE_WAREHOUSES_BACKEND_API);
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsWarehousesBackendApi\Dependency\Facade\PickingListsWarehousesBackendApiToPickingListFacadeInterface
-     */
     public function getPickingListFacade(): PickingListsWarehousesBackendApiToPickingListFacadeInterface
     {
         return $this->getProvidedDependency(PickingListsWarehousesBackendApiDependencyProvider::FACADE_PICKING_LIST);

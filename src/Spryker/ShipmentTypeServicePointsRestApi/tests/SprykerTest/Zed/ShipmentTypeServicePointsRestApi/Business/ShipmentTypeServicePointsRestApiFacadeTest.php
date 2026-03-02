@@ -45,9 +45,6 @@ class ShipmentTypeServicePointsRestApiFacadeTest extends Unit
      */
     protected ShipmentTypeServicePointsRestApiBusinessTesterAlias $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -56,9 +53,6 @@ class ShipmentTypeServicePointsRestApiFacadeTest extends Unit
         $this->tester->setUpShipmentTypeShipmentMethodCollectionExpanderPluginDependency();
     }
 
-    /**
-     * @return void
-     */
     public function testMapCustomerAddressDataToShippingAddressesExpandsQuoteLevelShippingAddressWithCustomerData(): void
     {
         // Arrange
@@ -90,9 +84,6 @@ class ShipmentTypeServicePointsRestApiFacadeTest extends Unit
         $this->assertSame($customerTransfer->getSalutationOrFail(), $quoteTransfer->getShippingAddressOrFail()->getSalutation());
     }
 
-    /**
-     * @return void
-     */
     public function testMapCustomerAddressDataToShippingAddressesExpandsQuoteLevelShipmentShippingAddressWithCustomerData(): void
     {
         // Arrange
@@ -124,9 +115,6 @@ class ShipmentTypeServicePointsRestApiFacadeTest extends Unit
         $this->assertSame($customerTransfer->getSalutationOrFail(), $shippingAddressTransfer->getSalutation());
     }
 
-    /**
-     * @return void
-     */
     public function testMapCustomerAddressDataToShippingAddressesExpandsItemLevelShippingAddressWithCustomerData(): void
     {
         // Arrange
@@ -158,9 +146,6 @@ class ShipmentTypeServicePointsRestApiFacadeTest extends Unit
         $this->assertSame($customerTransfer->getSalutationOrFail(), $shippingAddressTransfer->getSalutation());
     }
 
-    /**
-     * @return void
-     */
     public function testMapCustomerAddressDataToShippingAddressesDoesNothingWhenCustomerDataIsSetInShippingAddress(): void
     {
         // Arrange

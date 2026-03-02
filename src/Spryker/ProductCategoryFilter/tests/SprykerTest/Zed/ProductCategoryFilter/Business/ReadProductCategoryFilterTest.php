@@ -23,9 +23,6 @@ use Codeception\Test\Unit;
  */
 class ReadProductCategoryFilterTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testReadProductCategoryFiltersFetchesFromDatabase(): void
     {
         // Arrange
@@ -39,9 +36,6 @@ class ReadProductCategoryFilterTest extends Unit
         $this->assertSame($productCategoryFilter->getFkCategory(), $productCategoryFilterFromDb->getFkCategory(), 'Product category filter related to correct category');
     }
 
-    /**
-     * @return void
-     */
     public function testGetAllProductCategoriesWithFiltersFromDatabase(): void
     {
         // Arrange

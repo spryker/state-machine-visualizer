@@ -33,11 +33,6 @@ class LocaleDataImportDependencyProvider extends DataImportDependencyProvider
      */
     public const PROPEL_QUERY_STORE = 'PROPEL_QUERY_STORE';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -49,11 +44,6 @@ class LocaleDataImportDependencyProvider extends DataImportDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addLocalePropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_LOCALE, $container->factory(function (): SpyLocaleQuery {
@@ -63,11 +53,6 @@ class LocaleDataImportDependencyProvider extends DataImportDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addLocaleStorePropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_LOCALE_STORE, $container->factory(function (): SpyLocaleStoreQuery {
@@ -77,11 +62,6 @@ class LocaleDataImportDependencyProvider extends DataImportDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addStorePropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_STORE, $container->factory(function (): SpyStoreQuery {

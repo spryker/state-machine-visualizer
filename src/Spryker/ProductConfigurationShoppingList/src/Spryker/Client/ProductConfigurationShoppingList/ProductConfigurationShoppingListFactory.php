@@ -32,9 +32,6 @@ use Spryker\Client\ProductConfigurationShoppingList\Validator\ProductConfigurato
 
 class ProductConfigurationShoppingListFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Resolver\ProductConfiguratorRedirectResolverInterface
-     */
     public function createProductConfiguratorRedirectResolver(): ProductConfiguratorRedirectResolverInterface
     {
         return new ProductConfiguratorRedirectResolver(
@@ -43,9 +40,6 @@ class ProductConfigurationShoppingListFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Expander\ProductConfigurationExpanderInterface
-     */
     public function createProductConfigurationExpander(): ProductConfigurationExpanderInterface
     {
         return new ProductConfigurationExpander(
@@ -54,17 +48,11 @@ class ProductConfigurationShoppingListFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Expander\ProductViewExpanderInterface
-     */
     public function createProductViewExpander(): ProductViewExpanderInterface
     {
         return new ProductViewExpander();
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Validator\ProductConfiguratorResponseValidatorInterface
-     */
     public function createProductConfiguratorResponseValidator(): ProductConfiguratorResponseValidatorInterface
     {
         return new ProductConfiguratorResponseValidator(
@@ -72,9 +60,6 @@ class ProductConfigurationShoppingListFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Processor\ProductConfiguratorResponseProcessorInterface
-     */
     public function createProductConfiguratorResponseProcessor(): ProductConfiguratorResponseProcessorInterface
     {
         return new ProductConfiguratorResponseProcessor(
@@ -84,9 +69,6 @@ class ProductConfigurationShoppingListFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Updater\ShoppingListItemProductConfigurationUpdaterInterface
-     */
     public function createShoppingListItemProductConfigurationUpdater(): ShoppingListItemProductConfigurationUpdaterInterface
     {
         return new ShoppingListItemProductConfigurationUpdater(
@@ -95,9 +77,6 @@ class ProductConfigurationShoppingListFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Adder\ProductConfigurationAdderInterface
-     */
     public function createProductConfigurationAdder(): ProductConfigurationAdderInterface
     {
         return new ProductConfigurationAdder(
@@ -105,49 +84,31 @@ class ProductConfigurationShoppingListFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Replicator\ProductConfigurationReplicatorInterface
-     */
     public function createProductConfigurationReplicator(): ProductConfigurationReplicatorInterface
     {
         return new ProductConfigurationReplicator();
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToProductConfigurationStorageClientInterface
-     */
     public function getProductConfigurationStorageClient(): ProductConfigurationShoppingListToProductConfigurationStorageClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::CLIENT_PRODUCT_CONFIGURATION_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToShoppingListClientInterface
-     */
     public function getShoppingListClient(): ProductConfigurationShoppingListToShoppingListClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::CLIENT_SHOPPING_LIST);
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToProductConfigurationClientInterface
-     */
     public function getProductConfigurationClient(): ProductConfigurationShoppingListToProductConfigurationClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::CLIENT_PRODUCT_CONFIGURATION);
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToCustomerClientInterface
-     */
     public function getCustomerClient(): ProductConfigurationShoppingListToCustomerClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::CLIENT_CUSTOMER);
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationShoppingList\Dependency\Service\ProductConfigurationShoppingListToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): ProductConfigurationShoppingListToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(ProductConfigurationShoppingListDependencyProvider::SERVICE_UTIL_ENCODING);

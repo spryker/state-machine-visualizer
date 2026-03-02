@@ -54,11 +54,6 @@ class InvalidatedCustomerAccessTokenValidator implements InvalidatedCustomerAcce
      */
     protected OauthCustomerValidationToOauthServiceInterface $oauthService;
 
-    /**
-     * @param \Spryker\Client\OauthCustomerValidation\Mapper\OauthCustomerValidationMapperInterface $oauthCustomerValidationMapper
-     * @param \Spryker\Client\OauthCustomerValidation\Dependency\Client\OauthCustomerValidationToCustomerStorageClientInterface $customerStorageClient
-     * @param \Spryker\Client\OauthCustomerValidation\Dependency\Service\OauthCustomerValidationToOauthServiceInterface $oauthService
-     */
     public function __construct(
         OauthCustomerValidationMapperInterface $oauthCustomerValidationMapper,
         OauthCustomerValidationToCustomerStorageClientInterface $customerStorageClient,
@@ -69,12 +64,6 @@ class InvalidatedCustomerAccessTokenValidator implements InvalidatedCustomerAcce
         $this->oauthService = $oauthService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthAccessTokenValidationRequestTransfer $oauthAccessTokenValidationRequestTransfer
-     * @param \Generated\Shared\Transfer\OauthAccessTokenValidationResponseTransfer $oauthAccessTokenValidationResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthAccessTokenValidationResponseTransfer
-     */
     public function validateInvalidatedCustomerAccessToken(
         OauthAccessTokenValidationRequestTransfer $oauthAccessTokenValidationRequestTransfer,
         OauthAccessTokenValidationResponseTransfer $oauthAccessTokenValidationResponseTransfer
@@ -129,11 +118,6 @@ class InvalidatedCustomerAccessTokenValidator implements InvalidatedCustomerAcce
         return $oauthAccessTokenValidationResponseTransfer;
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return \Generated\Shared\Transfer\InvalidatedCustomerCriteriaTransfer
-     */
     protected function createInvalidatedCustomerCriteriaTransfer(
         string $customerReference
     ): InvalidatedCustomerCriteriaTransfer {
@@ -144,11 +128,6 @@ class InvalidatedCustomerAccessTokenValidator implements InvalidatedCustomerAcce
             ->setInvalidatedCustomerConditions($invalidatedCustomerConditionsTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthAccessTokenValidationResponseTransfer $oauthAccessTokenValidationResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthAccessTokenValidationResponseTransfer
-     */
     protected function setError(
         OauthAccessTokenValidationResponseTransfer $oauthAccessTokenValidationResponseTransfer
     ): OauthAccessTokenValidationResponseTransfer {
@@ -161,12 +140,6 @@ class InvalidatedCustomerAccessTokenValidator implements InvalidatedCustomerAcce
         return $oauthAccessTokenValidationResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\InvalidatedCustomerTransfer $invalidatedCustomerTransfer
-     * @param \Generated\Shared\Transfer\OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer
-     *
-     * @return bool
-     */
     protected function isPasswordUpdated(
         InvalidatedCustomerTransfer $invalidatedCustomerTransfer,
         OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer

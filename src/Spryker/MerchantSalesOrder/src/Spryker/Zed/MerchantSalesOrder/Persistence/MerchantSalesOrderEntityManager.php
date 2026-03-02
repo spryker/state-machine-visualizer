@@ -20,11 +20,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class MerchantSalesOrderEntityManager extends AbstractEntityManager implements MerchantSalesOrderEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function createMerchantOrder(MerchantOrderTransfer $merchantOrderTransfer): MerchantOrderTransfer
     {
         $merchantSalesOrderMapper = $this->getFactory()->createMerchantSalesOrderMapper();
@@ -42,11 +37,6 @@ class MerchantSalesOrderEntityManager extends AbstractEntityManager implements M
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderItemTransfer $merchantOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemTransfer
-     */
     public function createMerchantOrderItem(MerchantOrderItemTransfer $merchantOrderItemTransfer): MerchantOrderItemTransfer
     {
         $merchantSalesOrderMapper = $this->getFactory()->createMerchantSalesOrderMapper();
@@ -65,12 +55,6 @@ class MerchantSalesOrderEntityManager extends AbstractEntityManager implements M
         );
     }
 
-    /**
-     * @param int $idMerchantOrder
-     * @param \Generated\Shared\Transfer\TotalsTransfer $totalsTransfer
-     *
-     * @return \Generated\Shared\Transfer\TotalsTransfer
-     */
     public function createMerchantOrderTotals(int $idMerchantOrder, TotalsTransfer $totalsTransfer): TotalsTransfer
     {
         $merchantSalesOrderMapper = $this->getFactory()->createMerchantSalesOrderMapper();
@@ -89,12 +73,6 @@ class MerchantSalesOrderEntityManager extends AbstractEntityManager implements M
         );
     }
 
-    /**
-     * @param int $idMerchantOrder
-     * @param \Generated\Shared\Transfer\TotalsTransfer $totalsTransfer
-     *
-     * @return \Generated\Shared\Transfer\TotalsTransfer
-     */
     public function updateMerchantOrderTotals(int $idMerchantOrder, TotalsTransfer $totalsTransfer): TotalsTransfer
     {
         $merchantSalesOrderMapper = $this->getFactory()->createMerchantSalesOrderMapper();
@@ -122,11 +100,6 @@ class MerchantSalesOrderEntityManager extends AbstractEntityManager implements M
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderItemTransfer $merchantOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemTransfer
-     */
     public function updateMerchantOrderItem(MerchantOrderItemTransfer $merchantOrderItemTransfer): MerchantOrderItemTransfer
     {
         $merchantSalesOrderItemEntity = $this->getFactory()->createMerchantSalesOrderItemQuery()

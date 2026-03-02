@@ -43,9 +43,6 @@ class MerchantSearchReader implements MerchantSearchReaderInterface
      */
     protected MerchantRelationRequestPageToMerchantSearchClientInterface $merchantSearchClient;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToMerchantSearchClientInterface $merchantSearchClient
-     */
     public function __construct(MerchantRelationRequestPageToMerchantSearchClientInterface $merchantSearchClient)
     {
         $this->merchantSearchClient = $merchantSearchClient;
@@ -73,11 +70,6 @@ class MerchantSearchReader implements MerchantSearchReaderInterface
         return $indexedMerchantSearchTransfers;
     }
 
-    /**
-     * @param int $offset
-     *
-     * @return \Generated\Shared\Transfer\MerchantSearchRequestTransfer
-     */
     protected function createMerchantSearchRequest(int $offset): MerchantSearchRequestTransfer
     {
         return (new MerchantSearchRequestTransfer())->setRequestParameters([

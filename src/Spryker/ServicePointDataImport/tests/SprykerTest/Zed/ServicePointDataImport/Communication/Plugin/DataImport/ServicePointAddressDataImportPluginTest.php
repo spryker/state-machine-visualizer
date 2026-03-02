@@ -33,9 +33,6 @@ class ServicePointAddressDataImportPluginTest extends Unit
      */
     protected ServicePointDataImportCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -43,9 +40,6 @@ class ServicePointAddressDataImportPluginTest extends Unit
         $this->tester->ensureServicePointTablesAreEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         // Arrange
@@ -67,9 +61,6 @@ class ServicePointAddressDataImportPluginTest extends Unit
         $this->assertCount(2, $this->tester->getServicePointAddressQuery());
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsExpectedType(): void
     {
         // Arrange

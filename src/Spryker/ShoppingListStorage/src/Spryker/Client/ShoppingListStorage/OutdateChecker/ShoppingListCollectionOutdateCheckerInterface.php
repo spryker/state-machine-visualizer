@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ShoppingListSessionTransfer;
 
 interface ShoppingListCollectionOutdateCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListSessionTransfer $shoppingListSession
-     *
-     * @return bool
-     */
     public function isShoppingListCollectionOutdated(ShoppingListSessionTransfer $shoppingListSession): bool;
 }

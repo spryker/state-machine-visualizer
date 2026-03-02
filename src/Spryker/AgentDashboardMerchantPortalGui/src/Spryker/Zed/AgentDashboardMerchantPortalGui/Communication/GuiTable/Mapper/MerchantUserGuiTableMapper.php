@@ -77,12 +77,6 @@ class MerchantUserGuiTableMapper implements MerchantUserGuiTableMapperInterface
         MerchantUserGuiTableConfigurationProvider::COL_KEY_STATUS => self::COL_USER_STATUS,
     ];
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantUserTableCriteriaTransfer $merchantUserTableCriteriaTransfer
-     * @param \Generated\Shared\Transfer\MerchantUserCriteriaTransfer $merchantUserCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantUserCriteriaTransfer
-     */
     public function mapMerchantUserTableCriteriaTransferToMerchantUserCriteriaTransfer(
         MerchantUserTableCriteriaTransfer $merchantUserTableCriteriaTransfer,
         MerchantUserCriteriaTransfer $merchantUserCriteriaTransfer
@@ -110,12 +104,6 @@ class MerchantUserGuiTableMapper implements MerchantUserGuiTableMapperInterface
         return $merchantUserCriteriaTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantUserCollectionTransfer $merchantUserCollectionTransfer
-     * @param \Generated\Shared\Transfer\GuiTableDataResponseTransfer $guiTableDataResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\GuiTableDataResponseTransfer
-     */
     public function mapMerchantUserCollectionTransferToGuiTableDataResponseTransfer(
         MerchantUserCollectionTransfer $merchantUserCollectionTransfer,
         GuiTableDataResponseTransfer $guiTableDataResponseTransfer

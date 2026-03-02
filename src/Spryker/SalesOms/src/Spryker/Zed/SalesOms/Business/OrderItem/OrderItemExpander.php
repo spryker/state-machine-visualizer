@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer;
 
 class OrderItemExpander implements OrderItemExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer
-     */
     public function expandOrderItemWithReference(
         SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer,
         ItemTransfer $itemTransfer
@@ -29,21 +23,11 @@ class OrderItemExpander implements OrderItemExpanderInterface
         return $salesOrderItemEntityTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer
-     *
-     * @return string
-     */
     protected function generateOrderItemReference(SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer): string
     {
         return md5(uniqid($this->getUniqueKeyFromEntity($salesOrderItemEntityTransfer)));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer
-     *
-     * @return string
-     */
     protected function getUniqueKeyFromEntity(SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer): string
     {
         return implode(

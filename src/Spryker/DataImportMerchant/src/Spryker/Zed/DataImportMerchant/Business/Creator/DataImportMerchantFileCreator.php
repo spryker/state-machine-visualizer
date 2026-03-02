@@ -41,11 +41,6 @@ class DataImportMerchantFileCreator implements DataImportMerchantFileCreatorInte
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function createDataImportMerchantFileCollection(
         DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {
@@ -83,11 +78,6 @@ class DataImportMerchantFileCreator implements DataImportMerchantFileCreatorInte
         return $dataImportMerchantFileCollectionResponseTransfer->setDataImportMerchantFiles($mergedDataImportMerchantFileTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredFields(DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer): void
     {
         $dataImportMerchantFileCollectionRequestTransfer
@@ -99,11 +89,6 @@ class DataImportMerchantFileCreator implements DataImportMerchantFileCreatorInte
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredDataImportMerchantFileFields(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): void
     {
         $dataImportMerchantFileTransfer
@@ -115,11 +100,6 @@ class DataImportMerchantFileCreator implements DataImportMerchantFileCreatorInte
         $this->assertRequiredFileInfoFields($dataImportMerchantFileTransfer->getFileInfoOrFail());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileInfoTransfer $dataImportMerchantFileInfoTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredFileInfoFields(DataImportMerchantFileInfoTransfer $dataImportMerchantFileInfoTransfer): void
     {
         $dataImportMerchantFileInfoTransfer
@@ -150,11 +130,6 @@ class DataImportMerchantFileCreator implements DataImportMerchantFileCreatorInte
         return $persistedDataImportMerchantFileTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer
-     */
     protected function executeDataImportMerchantFileRequestExpanderPlugins(
         DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
     ): DataImportMerchantFileCollectionRequestTransfer {

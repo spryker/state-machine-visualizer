@@ -17,12 +17,6 @@ use Propel\Runtime\Collection\Collection;
 
 class ReturnMapper
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     * @param \Orm\Zed\SalesReturn\Persistence\SpySalesReturn $salesReturnEntity
-     *
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturn
-     */
     public function mapReturnTransferToSalesReturnEntity(ReturnTransfer $returnTransfer, SpySalesReturn $salesReturnEntity): SpySalesReturn
     {
         $salesReturnEntity->fromArray($returnTransfer->modifiedToArray());
@@ -30,12 +24,6 @@ class ReturnMapper
         return $salesReturnEntity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnItemTransfer $returnItemTransfer
-     * @param \Orm\Zed\SalesReturn\Persistence\SpySalesReturnItem $salesReturnItemEntity
-     *
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturnItem
-     */
     public function mapReturnItemTransferToSalesReturnItemEntity(
         ReturnItemTransfer $returnItemTransfer,
         SpySalesReturnItem $salesReturnItemEntity
@@ -48,11 +36,6 @@ class ReturnMapper
         return $salesReturnItemEntity;
     }
 
-    /**
-     * @param \Propel\Runtime\Collection\Collection $salesReturnEntities
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     public function mapReturnEntityCollectionToReturnCollectionTransfer(Collection $salesReturnEntities): ReturnCollectionTransfer
     {
         $returnCollectionTransfer = new ReturnCollectionTransfer();

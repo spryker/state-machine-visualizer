@@ -57,43 +57,26 @@ class CompanyBusinessUnitAddressCheckoutDataRestApiFixtures implements FixturesB
      */
     protected CompanyUnitAddressTransfer $companyUnitAddressTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function getQuoteTransfer(): QuoteTransfer
     {
         return $this->quoteTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerTransfer(): CustomerTransfer
     {
         return $this->customerTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function getCompanyUserTransfer(): CompanyUserTransfer
     {
         return $this->companyUserTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CompanyUnitAddressTransfer
-     */
     public function getCompanyUnitAddressTransfer(): CompanyUnitAddressTransfer
     {
         return $this->companyUnitAddressTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(CheckoutApiTester $I): FixturesContainerInterface
     {
         $I->truncateSalesOrderThresholds();
@@ -112,12 +95,6 @@ class CompanyBusinessUnitAddressCheckoutDataRestApiFixtures implements FixturesB
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return void
-     */
     protected function buildCompanyUserAccount(
         CheckoutApiTester $I,
         CustomerTransfer $customerTransfer,
@@ -147,11 +124,6 @@ class CompanyBusinessUnitAddressCheckoutDataRestApiFixtures implements FixturesB
         ]);
     }
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function createPersistentQuoteWithItemsAndItemLevelShipment(CheckoutApiTester $I): QuoteTransfer
     {
         $shipmentTypeTransfer = $I->haveShipmentType([
@@ -179,11 +151,6 @@ class CompanyBusinessUnitAddressCheckoutDataRestApiFixtures implements FixturesB
         );
     }
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
-     */
     protected function mockCompanyPostSavePlugins(CheckoutApiTester $I): void
     {
         $I->setDependency(CompanyDependencyProvider::COMPANY_POST_SAVE_PLUGINS, []);

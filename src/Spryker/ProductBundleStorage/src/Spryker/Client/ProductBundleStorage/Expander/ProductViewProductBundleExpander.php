@@ -32,11 +32,6 @@ class ProductViewProductBundleExpander implements ProductViewProductBundleExpand
      */
     protected ProductBundleStorageMapperInterface $productBundleStorageMapper;
 
-    /**
-     * @param \Spryker\Client\ProductBundleStorage\Reader\ProductBundleStorageReaderInterface $productBundleStorageReader
-     * @param \Spryker\Client\ProductBundleStorage\Dependency\Client\ProductBundleStorageToProductStorageClientInterface $productStorageClient
-     * @param \Spryker\Client\ProductBundleStorage\Mapper\ProductBundleStorageMapperInterface $productBundleStorageMapper
-     */
     public function __construct(
         ProductBundleStorageReaderInterface $productBundleStorageReader,
         ProductBundleStorageToProductStorageClientInterface $productStorageClient,
@@ -122,11 +117,6 @@ class ProductViewProductBundleExpander implements ProductViewProductBundleExpand
         return $productConcreteIds;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductBundleStorageTransfer|null
-     */
     protected function getProductBundleStorageTransfer(ProductViewTransfer $productViewTransfer): ?ProductBundleStorageTransfer
     {
         $productConcreteIds = [$productViewTransfer->getIdProductConcreteOrFail()];

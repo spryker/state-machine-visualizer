@@ -34,12 +34,6 @@ class CustomerPresentationTester extends Actor
 {
     use _generated\CustomerPresentationTesterActions;
 
-    /**
-     * @param string $email
-     * @param string $password
-     *
-     * @return void
-     */
     public function submitLoginForm(string $email, string $password): void
     {
         $i = $this;
@@ -49,9 +43,6 @@ class CustomerPresentationTester extends Actor
         ]);
     }
 
-    /**
-     * @return void
-     */
     public function fillOutRegistrationForm(): void
     {
         $i = $this;
@@ -66,11 +57,6 @@ class CustomerPresentationTester extends Actor
         $i->click(CustomerRegistrationPage::FORM_FIELD_SELECTOR_ACCEPT_TERMS);
     }
 
-    /**
-     * @param string $uri
-     *
-     * @return void
-     */
     public function seeCurrentUrlEquals(string $uri): void
     {
         if ($this->getLocator()->store()->facade()->isDynamicStoreEnabled() === true) {

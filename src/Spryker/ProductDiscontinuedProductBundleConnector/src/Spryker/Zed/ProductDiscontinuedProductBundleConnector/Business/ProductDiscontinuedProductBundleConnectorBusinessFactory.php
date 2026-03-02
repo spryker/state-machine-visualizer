@@ -22,9 +22,6 @@ use Spryker\Zed\ProductDiscontinuedProductBundleConnector\ProductDiscontinuedPro
  */
 class ProductDiscontinuedProductBundleConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Business\ProductBundleDiscontinued\ProductBundleDiscontinuedWriterInterface
-     */
     public function createProductBundleDiscontinuedWriter(): ProductBundleDiscontinuedWriterInterface
     {
         return new ProductBundleDiscontinuedWriter(
@@ -33,9 +30,6 @@ class ProductDiscontinuedProductBundleConnectorBusinessFactory extends AbstractB
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Business\ProductBundleDiscontinued\ProductBundleDiscontinuedReader
-     */
     public function createProductBundleDiscontinuedReader(): ProductBundleDiscontinuedReader
     {
         return new ProductBundleDiscontinuedReader(
@@ -44,17 +38,11 @@ class ProductDiscontinuedProductBundleConnectorBusinessFactory extends AbstractB
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Dependency\Facade\ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeInterface
-     */
     public function getProductDiscontinuedFacade(): ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductBundleConnectorDependencyProvider::FACADE_PRODUCT_DISCONTINUED);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Dependency\Facade\ProductDiscontinuedProductBundleConnectorToProductBundleFacadeInterface
-     */
     public function getProductBundleFacade(): ProductDiscontinuedProductBundleConnectorToProductBundleFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductBundleConnectorDependencyProvider::FACADE_PRODUCT_BUNDLE);

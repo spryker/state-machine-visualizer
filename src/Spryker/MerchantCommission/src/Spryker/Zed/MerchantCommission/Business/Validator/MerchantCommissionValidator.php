@@ -37,11 +37,6 @@ class MerchantCommissionValidator implements MerchantCommissionValidatorInterfac
         $this->validatorRules = $validatorRules;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer
-     */
     public function validate(
         MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
     ): MerchantCommissionCollectionResponseTransfer {
@@ -90,12 +85,6 @@ class MerchantCommissionValidator implements MerchantCommissionValidatorInterfac
         return (bool)$errorTransfers->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer $merchantCommissionCollectionResponseTransfer
-     * @param \Generated\Shared\Transfer\ErrorCollectionTransfer $errorCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer
-     */
     protected function mergeErrors(
         MerchantCommissionCollectionResponseTransfer $merchantCommissionCollectionResponseTransfer,
         ErrorCollectionTransfer $errorCollectionTransfer

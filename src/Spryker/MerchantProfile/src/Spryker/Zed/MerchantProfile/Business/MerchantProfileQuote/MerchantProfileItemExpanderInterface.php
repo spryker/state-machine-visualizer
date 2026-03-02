@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 interface MerchantProfileItemExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer|\Generated\Shared\Transfer\CalculableObjectTransfer $transfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer|\Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     public function expand(OrderTransfer|CalculableObjectTransfer $transfer): OrderTransfer|CalculableObjectTransfer;
 }

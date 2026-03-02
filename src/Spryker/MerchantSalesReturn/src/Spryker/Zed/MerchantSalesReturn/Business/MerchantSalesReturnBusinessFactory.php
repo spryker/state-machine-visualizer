@@ -22,33 +22,21 @@ use Spryker\Zed\MerchantSalesReturn\MerchantSalesReturnDependencyProvider;
  */
 class MerchantSalesReturnBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantSalesReturn\Business\Creator\MerchantReturnCreatorInterface
-     */
     public function createMerchantReturnPreCreator(): MerchantReturnCreatorInterface
     {
         return new MerchantReturnCreator($this->getMerchantSalesOrderFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesReturn\Business\Validator\MerchantReturnValidatorInterface
-     */
     public function createMerchantReturnValidator(): MerchantReturnValidatorInterface
     {
         return new MerchantReturnValidator();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesReturn\Business\Expander\MerchantReturnExpanderInterface
-     */
     public function createMerchantReturnExpander(): MerchantReturnExpanderInterface
     {
         return new MerchantReturnExpander($this->getMerchantSalesOrderFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesReturn\Dependency\Facade\MerchantSalesReturnToMerchantSalesOrderFacadeInterface
-     */
     public function getMerchantSalesOrderFacade(): MerchantSalesReturnToMerchantSalesOrderFacadeInterface
     {
         return $this->getProvidedDependency(MerchantSalesReturnDependencyProvider::FACADE_MERCHANT_SALES_ORDER);

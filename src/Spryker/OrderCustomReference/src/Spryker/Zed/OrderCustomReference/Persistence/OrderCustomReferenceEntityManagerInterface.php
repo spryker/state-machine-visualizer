@@ -11,11 +11,5 @@ use Generated\Shared\Transfer\OrderCustomReferenceResponseTransfer;
 
 interface OrderCustomReferenceEntityManagerInterface
 {
-    /**
-     * @param int $idSalesOrder
-     * @param string $orderCustomReference
-     *
-     * @return \Generated\Shared\Transfer\OrderCustomReferenceResponseTransfer
-     */
     public function saveOrderCustomReference(int $idSalesOrder, string $orderCustomReference): OrderCustomReferenceResponseTransfer;
 }

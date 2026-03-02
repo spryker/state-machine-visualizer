@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CommentTransfer;
 
 interface CommentCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CommentTransfer $commentTransfer
-     *
-     * @return bool
-     */
     public function checkCommentMessageLength(CommentTransfer $commentTransfer): bool;
 }

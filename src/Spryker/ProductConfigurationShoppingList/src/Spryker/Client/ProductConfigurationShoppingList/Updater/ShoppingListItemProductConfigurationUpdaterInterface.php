@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransf
 
 interface ShoppingListItemProductConfigurationUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer
-     */
     public function updateShoppingListItemProductConfiguration(
         ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
     ): ProductConfiguratorResponseProcessorResponseTransfer;

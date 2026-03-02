@@ -26,10 +26,6 @@ class MerchantRelationshipReader implements MerchantRelationshipReaderInterface
      */
     protected $merchantRelationshipFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Persistence\MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Dependency\Facade\MerchantRelationshipProductListToMerchantRelationshipFacadeInterface $merchantRelationshipFacade
-     */
     public function __construct(
         MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository,
         MerchantRelationshipProductListToMerchantRelationshipFacadeInterface $merchantRelationshipFacade

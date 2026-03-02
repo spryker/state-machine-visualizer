@@ -11,8 +11,5 @@ use Generated\Shared\Transfer\CompanyUserTransfer;
 
 interface MerchantRelationRequestPageToCompanyUserClientInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer|null
-     */
     public function findCompanyUser(): ?CompanyUserTransfer;
 }

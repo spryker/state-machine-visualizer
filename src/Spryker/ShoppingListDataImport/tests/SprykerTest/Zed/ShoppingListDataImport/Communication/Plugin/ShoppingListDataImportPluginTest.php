@@ -41,9 +41,6 @@ class ShoppingListDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         $this->tester->ensureShoppingListDatabaseTableIsEmpty();
@@ -69,9 +66,6 @@ class ShoppingListDataImportPluginTest extends Unit
         $this->tester->assertShoppingListDatabaseTablesContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenCustomerNotFound(): void
     {
         $this->tester->ensureShoppingListDatabaseTableIsEmpty();
@@ -94,9 +88,6 @@ class ShoppingListDataImportPluginTest extends Unit
         $shoppingListDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Act

@@ -46,9 +46,6 @@ class ProductAbstractGroupsCollectorQueryTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testPrepareShouldReturnAbstractGroupsTouchQueryGroupedByAbstractProductId(): void
     {
         // Arrange

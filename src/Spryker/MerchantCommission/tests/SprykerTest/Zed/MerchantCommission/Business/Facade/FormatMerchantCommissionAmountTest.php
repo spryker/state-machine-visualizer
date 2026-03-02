@@ -43,9 +43,6 @@ class FormatMerchantCommissionAmountTest extends Unit
      */
     protected MerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldTransformMerchantCommissionAmount(): void
     {
         // Arrange
@@ -68,11 +65,6 @@ class FormatMerchantCommissionAmountTest extends Unit
         $this->assertSame($expectedFormattedAmount, $formattedAmount);
     }
 
-    /**
-     * @param string $formattedAmount
-     *
-     * @return \Spryker\Zed\MerchantCommissionExtension\Communication\Dependency\Plugin\MerchantCommissionCalculatorPluginInterface
-     */
     protected function createMerchantCommissionCalculatorPluginMock(string $formattedAmount): MerchantCommissionCalculatorPluginInterface
     {
         $merchantCommissionCalculatorPluginMock = $this->getMockBuilder(MerchantCommissionCalculatorPluginInterface::class)

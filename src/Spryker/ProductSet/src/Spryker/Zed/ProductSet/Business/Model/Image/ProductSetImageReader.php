@@ -24,10 +24,6 @@ class ProductSetImageReader implements ProductSetImageReaderInterface
      */
     protected $productImageFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Persistence\ProductSetQueryContainerInterface $productSetQueryContainer
-     * @param \Spryker\Zed\ProductSet\Dependency\Facade\ProductSetToProductImageInterface $productImageFacade
-     */
     public function __construct(ProductSetQueryContainerInterface $productSetQueryContainer, ProductSetToProductImageInterface $productImageFacade)
     {
         $this->productSetQueryContainer = $productSetQueryContainer;

@@ -66,11 +66,6 @@ class CodeClearer implements CodeClearerInterface
         return $this->createResponse($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function executePlugins(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         foreach ($this->cartCodePlugins as $cartCodePlugin) {
@@ -80,11 +75,6 @@ class CodeClearer implements CodeClearerInterface
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeOperationResultTransfer
-     */
     protected function createResponse(QuoteTransfer $quoteTransfer): CartCodeOperationResultTransfer
     {
         $cartCodeOperationResultTransfer = new CartCodeOperationResultTransfer();

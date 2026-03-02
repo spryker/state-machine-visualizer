@@ -16,9 +16,6 @@ use Spryker\Glue\UrlsRestApi\Processor\Url\ResponseBuilder\UrlResponseBuilderInt
 
 class UrlsRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\UrlsRestApi\Processor\Url\Resolver\UrlResolverInterface
-     */
     public function createUrlResolver(): UrlResolverInterface
     {
         return new UrlResolver(
@@ -28,17 +25,11 @@ class UrlsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\UrlsRestApi\Processor\Url\ResponseBuilder\UrlResponseBuilderInterface
-     */
     public function createUrlResponseBuilder(): UrlResponseBuilderInterface
     {
         return new UrlResponseBuilder($this->getResourceBuilder());
     }
 
-    /**
-     * @return \Spryker\Glue\UrlsRestApi\Dependency\Client\UrlsRestApiToUrlStorageClientInterface
-     */
     public function getUrlStorageClient(): UrlsRestApiToUrlStorageClientInterface
     {
         return $this->getProvidedDependency(UrlsRestApiDependencyProvider::CLIENT_URL_STORAGE);

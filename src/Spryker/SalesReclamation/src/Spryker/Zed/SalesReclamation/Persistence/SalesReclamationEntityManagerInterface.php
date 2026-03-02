@@ -15,18 +15,8 @@ use Generated\Shared\Transfer\ReclamationTransfer;
  */
 interface SalesReclamationEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function saveReclamation(ReclamationTransfer $reclamationTransfer): ReclamationTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationItemTransfer $reclamationItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationItemTransfer
-     */
     public function saveReclamationItem(ReclamationItemTransfer $reclamationItemTransfer): ReclamationItemTransfer;
 
     /**

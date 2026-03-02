@@ -33,11 +33,6 @@ class CmsSlotBlockWidgetDependencyProvider extends AbstractBundleDependencyProvi
      */
     public const SERVICE_TWIG = 'twig';
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = $this->addCmsSlotBlockStorageClient($container);
@@ -47,11 +42,6 @@ class CmsSlotBlockWidgetDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addCmsSlotBlockStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_CMS_SLOT_BLOCK_STORAGE, function (Container $container) {
@@ -63,11 +53,6 @@ class CmsSlotBlockWidgetDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addCmsSlotBlockClient(Container $container): Container
     {
         $container->set(static::CLIENT_CMS_SLOT_BLOCK, function (Container $container) {
@@ -79,11 +64,6 @@ class CmsSlotBlockWidgetDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addTwigEnvironment(Container $container): Container
     {
         $container->set(static::SERVICE_TWIG, function (ContainerInterface $container) {

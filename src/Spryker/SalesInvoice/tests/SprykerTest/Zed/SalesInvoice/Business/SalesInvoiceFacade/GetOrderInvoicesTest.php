@@ -38,9 +38,6 @@ class GetOrderInvoicesTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -52,9 +49,6 @@ class GetOrderInvoicesTest extends Unit
         $this->tester->setDependency(SalesInvoiceDependencyProvider::TWIG_ENVIRONMENT, $this->getTwigEnvironmentMock());
     }
 
-    /**
-     * @return void
-     */
     public function testGetOrderInvoicesReturnsUnprocessedInvoicesIfEmailSentCriteriaIsFalse(): void
     {
         // Arrange
@@ -74,9 +68,6 @@ class GetOrderInvoicesTest extends Unit
         $this->assertCount(static::INVOICE_NUMBER, $orderInvoiceCollectionTransfer->getOrderInvoices());
     }
 
-    /**
-     * @return void
-     */
     public function testGetOrderInvoicesReturnsProcessedInvoicesIfEmailSentCriteriaIsTrue(): void
     {
         // Arrange
@@ -96,9 +87,6 @@ class GetOrderInvoicesTest extends Unit
         $this->assertCount(1, $orderInvoiceCollectionTransfer->getOrderInvoices());
     }
 
-    /**
-     * @return void
-     */
     public function testGetOrderInvoicesReturnsInvoicesWithCriteriaByOrderId(): void
     {
         // Arrange
@@ -119,9 +107,6 @@ class GetOrderInvoicesTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testGetOrderInvoicesExpandsWithRenderedInvoiceTemplate(): void
     {
         // Arrange
@@ -141,9 +126,6 @@ class GetOrderInvoicesTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testGetOrderInvoicesOrderInvoicesExpanderPluginExecuted(): void
     {
         // Arrange
@@ -161,9 +143,6 @@ class GetOrderInvoicesTest extends Unit
         }
     }
 
-    /**
-     * @return \Twig\Environment
-     */
     protected function getTwigEnvironmentMock(): Environment
     {
         $twigEnvironmentMock = $this->getMockBuilder(Environment::class)

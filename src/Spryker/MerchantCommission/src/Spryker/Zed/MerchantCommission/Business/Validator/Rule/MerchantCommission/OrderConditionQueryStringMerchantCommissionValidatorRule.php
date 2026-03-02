@@ -38,10 +38,6 @@ class OrderConditionQueryStringMerchantCommissionValidatorRule extends AbstractQ
      */
     protected MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\MerchantCommissionConfig $merchantCommissionConfig
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade
-     */
     public function __construct(
         MerchantCommissionConfig $merchantCommissionConfig,
         MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade
@@ -77,9 +73,6 @@ class OrderConditionQueryStringMerchantCommissionValidatorRule extends AbstractQ
         );
     }
 
-    /**
-     * @return string
-     */
     protected function getFieldName(): string
     {
         return static::FIELD_ORDER_CONDITION;

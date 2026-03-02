@@ -18,17 +18,11 @@ use Spryker\Zed\Vault\Persistence\Propel\Mapper\VaultDepositMapper;
  */
 class VaultPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Vault\Persistence\SpyVaultDepositQuery
-     */
     public function createVaultDepositPropelQuery(): SpyVaultDepositQuery
     {
         return SpyVaultDepositQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\Vault\Persistence\Propel\Mapper\VaultDepositMapper
-     */
     public function createVaultDepositMapper(): VaultDepositMapper
     {
         return new VaultDepositMapper();

@@ -15,12 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class ProductSetRepository extends AbstractRepository implements ProductSetRepositoryInterface
 {
-    /**
-     * @param int $idProductSet
-     * @param int|null $idLocale
-     *
-     * @return \Generated\Shared\Transfer\UrlTransfer|null
-     */
     public function findProductSetUrl(int $idProductSet, ?int $idLocale): ?UrlTransfer
     {
         $query = $this->getFactory()

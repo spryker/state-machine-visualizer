@@ -25,11 +25,6 @@ class ProductListExpander implements ProductListExpanderInterface
         $this->productListTypeExpanderList = $productListTypeExpanderList;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function expandProductListWithProductBundle(ProductListTransfer $productListTransfer): ProductListResponseTransfer
     {
         $productListResponseTransfer = (new ProductListResponseTransfer())

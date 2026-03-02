@@ -264,11 +264,6 @@ class ProductConcreteOffersStorageWriter implements ProductConcreteOffersStorage
         return $productConcreteSkus;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCollectionTransfer $productOfferCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     protected function executeProductOfferStorageFilterPlugins(
         ProductOfferCollectionTransfer $productOfferCollectionTransfer
     ): ProductOfferCollectionTransfer {

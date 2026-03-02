@@ -17,9 +17,6 @@ use Spryker\Glue\ProductConfigurationsPriceProductVolumesRestApi\Processor\Mappe
 
 class ProductConfigurationsPriceProductVolumesRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\ProductConfigurationsPriceProductVolumesRestApi\Processor\Mapper\RestProductConfigurationPriceProductVolumeMapperInterface
-     */
     public function createRestProductConfigurationPriceProductVolumeMapper(): RestProductConfigurationPriceProductVolumeMapperInterface
     {
         return new RestProductConfigurationPriceProductVolumeMapper(
@@ -28,25 +25,16 @@ class ProductConfigurationsPriceProductVolumesRestApiFactory extends AbstractFac
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ProductConfigurationsPriceProductVolumesRestApi\Processor\Mapper\ProductConfigurationPriceProductVolumeMapperInterface
-     */
     public function createProductConfigurationPriceProductVolumeMapper(): ProductConfigurationPriceProductVolumeMapperInterface
     {
         return new ProductConfigurationPriceProductVolumeMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\ProductConfigurationsPriceProductVolumesRestApi\Dependency\Service\ProductConfigurationsPriceProductVolumesRestApiToProductConfigurationServiceInterface
-     */
     public function getProductConfigurationService(): ProductConfigurationsPriceProductVolumesRestApiToProductConfigurationServiceInterface
     {
         return $this->getProvidedDependency(ProductConfigurationsPriceProductVolumesRestApiDependencyProvider::SERVICE_PRODUCT_CONFIGURATION);
     }
 
-    /**
-     * @return \Spryker\Glue\ProductConfigurationsPriceProductVolumesRestApi\Dependency\Service\ProductConfigurationsPriceProductVolumesRestApiToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): ProductConfigurationsPriceProductVolumesRestApiToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(ProductConfigurationsPriceProductVolumesRestApiDependencyProvider::SERVICE_UTIL_ENCODING);

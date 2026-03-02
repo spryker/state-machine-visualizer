@@ -63,9 +63,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGetMerchantRelationshipWillReturnCorrectMerchantRelationship(): void
     {
         // Arrange
@@ -89,9 +86,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetNonExistingMerchantRelationshipWillReturnEmptyData(): void
     {
         // Act
@@ -103,9 +97,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertEmpty($apiItemTransfer->getData());
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantRelationshipCollectionWithoutAnyFilteringWillReturnPaginatedCollection(): void
     {
         // Arrange
@@ -124,9 +115,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertSame(2, $apiCollectionTransfer->getPagination()->getPage());
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantRelationshipCollectionFilteringByIdsWillReturnFilteredCollection(): void
     {
         // Arrange
@@ -149,9 +137,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertNotEmpty($apiCollectionTransfer->getPagination());
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantRelationshipCollectionSortingByNameDescWillReturnSortedCollection(): void
     {
         // Arrange
@@ -169,9 +154,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertCollectionOrder($merchantRelationshipTransfer, $apiCollectionTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantRelationshipCollectionSortingByNameAscWillReturnSortedCollection(): void
     {
         // Arrange
@@ -189,9 +171,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertCollectionOrder($merchantRelationshipTransfer, $apiCollectionTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateMerchantRelationshipWillCreateMerchantRelationshipSuccessfully(): void
     {
         // Arrange
@@ -218,9 +197,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertSame($companyBusinessUnitTransfer->getFkCompany(), $apiItemTransfer->getData()[MerchantRelationshipApiTransfer::ID_COMPANY]);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateMerchantRelationshipWithNonExistingMerchantWillReturnError(): void
     {
         // Arrange
@@ -250,9 +226,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateMerchantRelationshipWithNonExistingCompanyBusinessUnitWillReturnError(): void
     {
         // Arrange
@@ -275,9 +248,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantRelationshipWillUpdateMerchantRelationshipSuccessfully(): void
     {
         // Arrange
@@ -352,9 +322,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateNonExistingMerchantRelationshipWillReturnError(): void
     {
         $apiItemTransfer = $this->tester->getFacade()->updateMerchantRelationship(
@@ -365,9 +332,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertSame(Response::HTTP_NOT_FOUND, $apiItemTransfer->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateWillNotReturnErrorsWhenRequiredPropertiesAreSet(): void
     {
         // Arrange
@@ -389,9 +353,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertEmpty($apiValidationErrorTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testValidateWillReturnErrorsIfRequestDataIsEmpty(): void
     {
         // Arrange
@@ -404,9 +365,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertNotEmpty($apiValidationErrorTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteMerchantRelationshipWillRemoveExistingMerchantRelationship(): void
     {
         // Arrange
@@ -422,9 +380,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertSame(Response::HTTP_NO_CONTENT, $apiItemTransfer->getStatusCode());
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteWillDoNothingWithNonExistingMerchantRelationship(): void
     {
         // Act
@@ -435,12 +390,6 @@ class MerchantRelationshipApiFacadeTest extends Unit
         $this->assertNull($apiItemTransfer->getId());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\ApiCollectionTransfer $apiCollectionTransfer
-     *
-     * @return void
-     */
     protected function assertCollectionOrder(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         ApiCollectionTransfer $apiCollectionTransfer

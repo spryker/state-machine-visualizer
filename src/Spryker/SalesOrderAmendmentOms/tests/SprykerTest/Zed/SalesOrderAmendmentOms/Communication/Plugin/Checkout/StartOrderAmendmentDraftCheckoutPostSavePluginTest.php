@@ -42,9 +42,6 @@ class StartOrderAmendmentDraftCheckoutPostSavePluginTest extends Unit
      */
     protected SalesOrderAmendmentOmsCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -52,9 +49,6 @@ class StartOrderAmendmentDraftCheckoutPostSavePluginTest extends Unit
         $this->tester->configureOrderAmendmentTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteHookShouldTriggerOrderAmendmentStart(): void
     {
         // Arrange
@@ -78,9 +72,6 @@ class StartOrderAmendmentDraftCheckoutPostSavePluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteHookShouldDoNothingWhenAmendmentOrderReferenceIsNotSet(): void
     {
         // Arrange

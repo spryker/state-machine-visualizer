@@ -17,9 +17,6 @@ class MergedSchemaFinder implements MergedSchemaFinderInterface
      */
     protected $propelFacade;
 
-    /**
-     * @param \Spryker\Zed\IndexGenerator\Dependency\Facade\IndexGeneratorToPropelFacadeInterface $propelFacade
-     */
     public function __construct(IndexGeneratorToPropelFacadeInterface $propelFacade)
     {
         $this->propelFacade = $propelFacade;
@@ -36,9 +33,6 @@ class MergedSchemaFinder implements MergedSchemaFinderInterface
         return $finder;
     }
 
-    /**
-     * @return string
-     */
     protected function getSchemaDirectory(): string
     {
         return $this->propelFacade->getSchemaDirectory();

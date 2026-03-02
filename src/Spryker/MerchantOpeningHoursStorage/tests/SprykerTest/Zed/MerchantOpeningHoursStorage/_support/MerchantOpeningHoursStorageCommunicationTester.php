@@ -40,9 +40,6 @@ class MerchantOpeningHoursStorageCommunicationTester extends Actor
 {
     use _generated\MerchantOpeningHoursStorageCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureMerchantOpeningHoursTablesIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getDateSchedulePropelQuery());
@@ -52,11 +49,6 @@ class MerchantOpeningHoursStorageCommunicationTester extends Actor
         $this->ensureDatabaseTableIsEmpty($this->getMerchantOpeningHoursStoragePropelQuery());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursDateSchedule
-     */
     public function createMerchantOpeningHoursDateSchedule(MerchantTransfer $merchantTransfer): SpyMerchantOpeningHoursDateSchedule
     {
         $dateScheduleEntity = $this->createDateSchedule();
@@ -70,11 +62,6 @@ class MerchantOpeningHoursStorageCommunicationTester extends Actor
         return $merchantOpeningHoursDateScheduleEntity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursWeekdaySchedule
-     */
     public function createMerchantOpeningHoursWeekdaySchedule(MerchantTransfer $merchantTransfer): SpyMerchantOpeningHoursWeekdaySchedule
     {
         $weekdayScheduleEntity = $this->createWeekdaySchedule();
@@ -88,11 +75,6 @@ class MerchantOpeningHoursStorageCommunicationTester extends Actor
         return $merchantOpeningHoursWeekdayScheduleEntity;
     }
 
-    /**
-     * @param int $fkMerchant
-     *
-     * @return \Orm\Zed\MerchantOpeningHoursStorage\Persistence\SpyMerchantOpeningHoursStorage|null
-     */
     public function findMerchantOpeningHoursByFkMerchant(int $fkMerchant): ?SpyMerchantOpeningHoursStorage
     {
         return $this->getMerchantOpeningHoursStoragePropelQuery()
@@ -100,9 +82,6 @@ class MerchantOpeningHoursStorageCommunicationTester extends Actor
             ->findOne();
     }
 
-    /**
-     * @return \Orm\Zed\WeekdaySchedule\Persistence\SpyDateSchedule
-     */
     protected function createDateSchedule(): SpyDateSchedule
     {
         $dateScheduleTransfer = (new DateScheduleBuilder())->build();
@@ -117,9 +96,6 @@ class MerchantOpeningHoursStorageCommunicationTester extends Actor
         return $dateScheduleEntity;
     }
 
-    /**
-     * @return \Orm\Zed\WeekdaySchedule\Persistence\SpyWeekdaySchedule
-     */
     protected function createWeekdaySchedule(): SpyWeekdaySchedule
     {
         $weekdaySchedule = (new WeekdayScheduleBuilder())->build();
@@ -133,41 +109,26 @@ class MerchantOpeningHoursStorageCommunicationTester extends Actor
         return $weekdayScheduleEntity;
     }
 
-    /**
-     * @return \Orm\Zed\WeekdaySchedule\Persistence\SpyDateScheduleQuery
-     */
     protected function getDateSchedulePropelQuery(): SpyDateScheduleQuery
     {
         return SpyDateScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\WeekdaySchedule\Persistence\SpyWeekdayScheduleQuery
-     */
     protected function getWeekdaySchedulePropelQuery(): SpyWeekdayScheduleQuery
     {
         return SpyWeekdayScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursDateScheduleQuery
-     */
     protected function getMerchantOpeningHoursDateSchedulePropelQuery(): SpyMerchantOpeningHoursDateScheduleQuery
     {
         return SpyMerchantOpeningHoursDateScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursWeekdayScheduleQuery
-     */
     protected function getMerchantOpeningHoursWeekdaySchedulePropelQuery(): SpyMerchantOpeningHoursWeekdayScheduleQuery
     {
         return SpyMerchantOpeningHoursWeekdayScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHoursStorage\Persistence\SpyMerchantOpeningHoursStorageQuery
-     */
     protected function getMerchantOpeningHoursStoragePropelQuery(): SpyMerchantOpeningHoursStorageQuery
     {
         return SpyMerchantOpeningHoursStorageQuery::create();

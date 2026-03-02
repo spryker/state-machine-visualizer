@@ -22,11 +22,6 @@ class QuoteRequestAgentCheckoutController extends QuoteRequestAgentAbstractContr
      */
     protected const EXIT_VALUE = '_exit';
 
-    /**
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function convertToCartAction(string $quoteRequestReference): RedirectResponse
     {
         $response = $this->executeConvertToCartActionAction($quoteRequestReference);
@@ -34,11 +29,6 @@ class QuoteRequestAgentCheckoutController extends QuoteRequestAgentAbstractContr
         return $response;
     }
 
-    /**
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeConvertToCartActionAction(string $quoteRequestReference): RedirectResponse
     {
         $quoteRequestTransfer = $this->getQuoteRequestByReference($quoteRequestReference);

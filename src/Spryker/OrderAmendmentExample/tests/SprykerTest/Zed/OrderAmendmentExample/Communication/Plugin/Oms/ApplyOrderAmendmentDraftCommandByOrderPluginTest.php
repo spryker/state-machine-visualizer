@@ -102,9 +102,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
      */
     protected MockObject $checkoutFacadeMock;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -114,9 +111,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         $this->checkoutFacadeMock = $this->getMockBuilder(OrderAmendmentExampleToCheckoutFacadeInterface::class)->getMock();
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldReturnEmptyArrayWhenAmendmentQuoteNotFound(): void
     {
         // Arrange
@@ -136,9 +130,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         $this->assertSame([], $result);
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldExecuteCheckoutWithPreparedQuoteWhenAmendmentQuoteFound(): void
     {
         // Arrange
@@ -170,9 +161,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         $plugin->run([], $this->createSalesOrderMock(), new ReadOnlyArrayObject());
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldHandleExceptionDuringCheckout(): void
     {
         // Arrange
@@ -205,9 +193,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         $plugin->run([], $this->createSalesOrderMock(), new ReadOnlyArrayObject());
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldHandleUnsuccessfulCheckoutWithError(): void
     {
         // Arrange
@@ -242,9 +227,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         $plugin->run([], $this->createSalesOrderMock(), new ReadOnlyArrayObject());
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldReturnSameOrderItemsOnSuccessfulCheckoutWhenNoItemsRemoved(): void
     {
         // Arrange
@@ -280,9 +262,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         $this->assertCount(2, $result[static::RETURN_DATA_UPDATED_ORDER_ITEMS]);
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldReturnFilteredOrderItemsOnSuccessfulCheckoutWhenItemRemoved(): void
     {
         // Arrange
@@ -316,9 +295,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         $this->assertCount(1, $result[static::RETURN_DATA_UPDATED_ORDER_ITEMS]);
     }
 
-    /**
-     * @return \Spryker\Zed\OrderAmendmentExample\Communication\Plugin\Oms\ApplyOrderAmendmentDraftCommandByOrderPlugin
-     */
     protected function createPlugin(): ApplyOrderAmendmentDraftCommandByOrderPlugin
     {
         $plugin = new ApplyOrderAmendmentDraftCommandByOrderPlugin();
@@ -339,9 +315,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         return $orderEntityMock;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer
-     */
     protected function createSalesOrderAmendmentQuoteTransfer(): SalesOrderAmendmentQuoteTransfer
     {
         return (new SalesOrderAmendmentQuoteTransfer())
@@ -361,9 +334,6 @@ class ApplyOrderAmendmentDraftCommandByOrderPluginTest extends Unit
         return $salesOrderItemMock;
     }
 
-    /**
-     * @return \Spryker\Zed\OrderAmendmentExample\Business\OrderAmendmentExampleBusinessFactory
-     */
     protected function createBusinessFactory(): OrderAmendmentExampleBusinessFactory
     {
         $businessFactory = new OrderAmendmentExampleBusinessFactory();

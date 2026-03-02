@@ -32,10 +32,6 @@ class CategoryTreePublisher implements CategoryTreePublisherInterface
      */
     protected CategoryDynamicEntityConnectorToEventFacadeInterface $eventFacade;
 
-    /**
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\CategoryDynamicEntityConnectorConfig $categoryDynamicEntityConnectorConfig
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\Dependency\Facade\CategoryDynamicEntityConnectorToEventFacadeInterface $eventFacade
-     */
     public function __construct(
         CategoryDynamicEntityConnectorConfig $categoryDynamicEntityConnectorConfig,
         CategoryDynamicEntityConnectorToEventFacadeInterface $eventFacade
@@ -44,11 +40,6 @@ class CategoryTreePublisher implements CategoryTreePublisherInterface
         $this->eventFacade = $eventFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DynamicEntityPostEditResponseTransfer
-     */
     public function publishCategoryTreeOnCreateByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): DynamicEntityPostEditResponseTransfer {
@@ -58,11 +49,6 @@ class CategoryTreePublisher implements CategoryTreePublisherInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DynamicEntityPostEditResponseTransfer
-     */
     public function publishCategoryTreeOnUpdateByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): DynamicEntityPostEditResponseTransfer {

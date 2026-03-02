@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\WishlistTransfer;
 
 interface ProductConfigurationWishlistCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\WishlistTransfer $wishlistTransfer
-     *
-     * @return bool
-     */
     public function hasConfigurableProductItems(WishlistTransfer $wishlistTransfer): bool;
 }

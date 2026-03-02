@@ -22,20 +22,12 @@ class ShoppingListProductOptionWriter implements ShoppingListProductOptionWriter
      */
     protected $shoppingListProductOptionEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ShoppingListProductOptionConnector\Persistence\ShoppingListProductOptionConnectorEntityManagerInterface $shoppingListProductOptionEntityManager
-     */
     public function __construct(
         ShoppingListProductOptionConnectorEntityManagerInterface $shoppingListProductOptionEntityManager
     ) {
         $this->shoppingListProductOptionEntityManager = $shoppingListProductOptionEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     public function saveShoppingListItemProductOptions(ShoppingListItemTransfer $shoppingListItemTransfer): ShoppingListItemTransfer
     {
         $this->getTransactionHandler()->handleTransaction(function () use ($shoppingListItemTransfer) {
@@ -45,11 +37,6 @@ class ShoppingListProductOptionWriter implements ShoppingListProductOptionWriter
         return $shoppingListItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer
-     */
     public function saveShoppingListItemProductOptionsInBulk(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListItemCollectionTransfer {
@@ -60,22 +47,12 @@ class ShoppingListProductOptionWriter implements ShoppingListProductOptionWriter
         });
     }
 
-    /**
-     * @param int $idShoppingListItem
-     *
-     * @return void
-     */
     public function removeShoppingListItemProductOptions(int $idShoppingListItem): void
     {
         $this->shoppingListProductOptionEntityManager
             ->removeShoppingListItemProductOptions($idShoppingListItem);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return void
-     */
     protected function executeSaveShoppingListItemProductOptionsTransaction(ShoppingListItemTransfer $shoppingListItemTransfer): void
     {
         $shoppingListItemTransfer->requireIdShoppingListItem();
@@ -109,11 +86,6 @@ class ShoppingListProductOptionWriter implements ShoppingListProductOptionWriter
             ->removeShoppingListItemProductOptionsByShoppingListItemIds($shoppingListItemIds);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return void
-     */
     protected function executeSaveShoppingListItemProductOptionsTransactionInBulk(ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer): void
     {
         $this->removeShoppingListItemProductOptionsInBulk($shoppingListItemCollectionTransfer->getItems());

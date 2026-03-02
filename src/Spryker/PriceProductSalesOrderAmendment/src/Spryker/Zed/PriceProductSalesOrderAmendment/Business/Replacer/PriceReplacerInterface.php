@@ -12,13 +12,6 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 interface PriceReplacerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param int $originalSalesOrderItemUnitPrice
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function replaceOriginalSalesOrderItemUnitPrice(
         ItemTransfer $itemTransfer,
         QuoteTransfer $quoteTransfer,

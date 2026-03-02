@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace SprykerTest\Service\ProductOffer\Service\Plugin\SalesOrderAmendment;
+namespace SprykerTest\Service\ProductOffer\Plugin\SalesOrderAmendment;
 
 use Codeception\Test\Unit;
 use Generated\Shared\Transfer\ItemTransfer;
@@ -17,7 +17,6 @@ use Spryker\Service\ProductOffer\Plugin\SalesOrderAmendment\ProductOfferOriginal
  * @group SprykerTest
  * @group Service
  * @group ProductOffer
- * @group Service
  * @group Plugin
  * @group SalesOrderAmendment
  * @group ProductOfferOriginalSalesOrderItemGroupKeyExpanderPluginTest
@@ -25,9 +24,6 @@ use Spryker\Service\ProductOffer\Plugin\SalesOrderAmendment\ProductOfferOriginal
  */
 class ProductOfferOriginalSalesOrderItemGroupKeyExpanderPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenItemProductOfferReferenceIsNotSet(): void
     {
         // Arrange
@@ -41,9 +37,6 @@ class ProductOfferOriginalSalesOrderItemGroupKeyExpanderPluginTest extends Unit
         $this->assertSame($groupKey, $expandedGroupKey);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExpandItemWithProductOfferReferenceWhenItIsSet(): void
     {
         // Arrange

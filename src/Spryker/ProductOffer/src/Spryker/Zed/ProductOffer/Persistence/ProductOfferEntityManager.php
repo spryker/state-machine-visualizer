@@ -16,11 +16,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ProductOfferEntityManager extends AbstractEntityManager implements ProductOfferEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function createProductOffer(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         $productOfferEntity = $this->getFactory()
@@ -38,11 +33,6 @@ class ProductOfferEntityManager extends AbstractEntityManager implements Product
             ->mapProductOfferEntityToProductOfferTransfer($productOfferEntity, $productOfferTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function updateProductOffer(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         $productOfferEntity = $this->getFactory()
@@ -59,11 +49,6 @@ class ProductOfferEntityManager extends AbstractEntityManager implements Product
             ->mapProductOfferEntityToProductOfferTransfer($productOfferEntity, $productOfferTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function createProductOfferStores(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         $productOfferTransfer->requireIdProductOffer();

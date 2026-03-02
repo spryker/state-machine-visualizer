@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ProductConfigurationShoppingListEntityManager extends AbstractEntityManager implements ProductConfigurationShoppingListEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return void
-     */
     public function updateProductConfigurationData(ShoppingListItemTransfer $shoppingListItemTransfer): void
     {
         $shoppingListItemEntity = $this->getFactory()

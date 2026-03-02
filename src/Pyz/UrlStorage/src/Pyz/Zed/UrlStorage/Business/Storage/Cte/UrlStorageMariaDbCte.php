@@ -39,9 +39,6 @@ class UrlStorageMariaDbCte implements UrlStorageCteInterface
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

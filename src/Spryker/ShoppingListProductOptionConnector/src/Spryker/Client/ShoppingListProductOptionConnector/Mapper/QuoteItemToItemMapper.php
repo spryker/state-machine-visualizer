@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ProductOptionTransfer;
 
 class QuoteItemToItemMapper implements QuoteItemToItemMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $quoteItemTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function map(ItemTransfer $quoteItemTransfer, ItemTransfer $itemTransfer): ItemTransfer
     {
         if ($this->haveSameProductOptions($quoteItemTransfer, $itemTransfer)) {
@@ -27,12 +21,6 @@ class QuoteItemToItemMapper implements QuoteItemToItemMapperInterface
         return $itemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $quoteItemTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return bool
-     */
     protected function haveSameProductOptions(ItemTransfer $quoteItemTransfer, ItemTransfer $itemTransfer): bool
     {
         if ($quoteItemTransfer->getProductOptions()->count() !== $itemTransfer->getProductOptions()->count()) {

@@ -41,13 +41,6 @@ class VaultWriter implements VaultWriterInterface
      */
     protected $initialVectorConverter;
 
-    /**
-     * @param \Spryker\Zed\Vault\VaultConfig $vaultConfig
-     * @param \Spryker\Zed\Vault\Dependency\Service\VaultToUtilEncryptionServiceInterface $utilEncryptionService
-     * @param \Spryker\Zed\Vault\Persistence\VaultEntityManagerInterface $vaultEntityManager
-     * @param \Spryker\Zed\Vault\Persistence\VaultRepositoryInterface $vaultRepository
-     * @param \Spryker\Zed\Vault\Business\Converter\InitialVectorConverterInterface $initialVectorConverter
-     */
     public function __construct(
         VaultConfig $vaultConfig,
         VaultToUtilEncryptionServiceInterface $utilEncryptionService,
@@ -62,13 +55,6 @@ class VaultWriter implements VaultWriterInterface
         $this->initialVectorConverter = $initialVectorConverter;
     }
 
-    /**
-     * @param string $dataType
-     * @param string $dataKey
-     * @param string $data
-     *
-     * @return bool
-     */
     public function store(string $dataType, string $dataKey, string $data): bool
     {
         $encryptInitVector = $this->generateOpenSslEncryptInitVector();
@@ -89,9 +75,6 @@ class VaultWriter implements VaultWriterInterface
         return $this->vaultEntityManager->createVaultDeposit($vaultDepositTransfer);
     }
 
-    /**
-     * @return string
-     */
     protected function generateOpenSslEncryptInitVector(): string
     {
         if ($this->vaultConfig->useByteStringForEncryptionInitializationVector()) {
@@ -101,14 +84,6 @@ class VaultWriter implements VaultWriterInterface
         return $this->utilEncryptionService->generateOpenSslEncryptInitVector();
     }
 
-    /**
-     * @param string $encryptedString
-     * @param string $dataKey
-     * @param string $encryptInitVector
-     * @param string $dataType
-     *
-     * @return \Generated\Shared\Transfer\VaultDepositTransfer
-     */
     protected function createVaultDepositTransfer(string $encryptedString, string $dataKey, string $encryptInitVector, string $dataType): VaultDepositTransfer
     {
         if ($this->vaultConfig->useByteStringForEncryptionInitializationVector()) {

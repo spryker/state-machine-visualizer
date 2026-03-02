@@ -30,10 +30,6 @@ class ResponseCreator implements ResponseCreatorInterface
      */
     protected WarehouseUsersBackendApiConfig $warehouseUsersBackendApiConfig;
 
-    /**
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Mapper\WarehouseUserAssignmentMapperInterface $warehouseUserAssignmentMapper
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\WarehouseUsersBackendApiConfig $warehouseUsersBackendApiConfig
-     */
     public function __construct(
         WarehouseUserAssignmentMapperInterface $warehouseUserAssignmentMapper,
         WarehouseUsersBackendApiConfig $warehouseUsersBackendApiConfig
@@ -97,9 +93,6 @@ class ResponseCreator implements ResponseCreatorInterface
         return $glueResponseTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createWarehouseUserAssignmentNotFoundErrorResponse(): GlueResponseTransfer
     {
         return (new GlueResponseTransfer())
@@ -111,9 +104,6 @@ class ResponseCreator implements ResponseCreatorInterface
             ));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createWarehouseUserAssignmentForbiddenErrorResponse(): GlueResponseTransfer
     {
         return (new GlueResponseTransfer())
@@ -125,19 +115,11 @@ class ResponseCreator implements ResponseCreatorInterface
             ));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createNoContentResponse(): GlueResponseTransfer
     {
         return (new GlueResponseTransfer())->setHttpStatus(Response::HTTP_NO_CONTENT);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function createWarehouseUserAssignmentsResourceTransfer(
         WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
     ): GlueResourceTransfer {
@@ -153,13 +135,6 @@ class ResponseCreator implements ResponseCreatorInterface
             ->setAttributes($warehouseUserAssignmentsBackendApiAttributesTransfer);
     }
 
-    /**
-     * @param string $message
-     * @param int $status
-     * @param string $code
-     *
-     * @return \Generated\Shared\Transfer\GlueErrorTransfer
-     */
     protected function createGlueErrorTransfer(string $message, int $status, string $code): GlueErrorTransfer
     {
         return (new GlueErrorTransfer())

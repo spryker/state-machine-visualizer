@@ -29,25 +29,16 @@ class MiniCartWidget extends AbstractWidget
         $this->addWidgets($this->getFactory()->getViewExtendWidgetPlugins());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'MiniCartWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MultiCartWidget/views/mini-cart/mini-cart.twig';
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function getActiveCart(): QuoteTransfer
     {
         return $this->getFactory()->createMiniCartWidgetDataProvider()->getActiveCart();
@@ -61,9 +52,6 @@ class MiniCartWidget extends AbstractWidget
         return $this->getFactory()->createMiniCartWidgetDataProvider()->getInActiveQuoteList();
     }
 
-    /**
-     * @return bool
-     */
     protected function isMultiCartAllowed(): bool
     {
         return $this->getFactory()->createMiniCartWidgetDataProvider()->isMultiCartAllowed();

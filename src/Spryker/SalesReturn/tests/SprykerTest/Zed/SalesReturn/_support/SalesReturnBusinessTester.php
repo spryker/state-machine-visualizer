@@ -45,9 +45,6 @@ class SalesReturnBusinessTester extends Actor
      */
     protected const SHIPPED_STATE_NAME = 'shipped';
 
-    /**
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function createOrderWithFakeRemuneration(): OrderTransfer
     {
         $itemTransfers = [
@@ -64,20 +61,11 @@ class SalesReturnBusinessTester extends Actor
             ->setTotals(new TotalsTransfer());
     }
 
-    /**
-     * @return void
-     */
     public function ensureReturnReasonTablesIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getSalesReturnReasonQuery());
     }
 
-    /**
-     * @param string $stateMachineProcessName
-     * @param \Generated\Shared\Transfer\CustomerTransfer|null $customerTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer|null
-     */
     public function createReturnByStateMachineProcessName(
         string $stateMachineProcessName,
         ?CustomerTransfer $customerTransfer = null
@@ -131,11 +119,6 @@ class SalesReturnBusinessTester extends Actor
             ->setItems($saveOrderTransfer->getOrderItems());
     }
 
-    /**
-     * @param string $omsProcessName
-     *
-     * @return \Generated\Shared\Transfer\ReturnCreateRequestTransfer
-     */
     public function getReturnCreateRequestTransfer(string $omsProcessName): ReturnCreateRequestTransfer
     {
         $orderTransfer = $this->createOrderByStateMachineProcessName($omsProcessName);
@@ -152,13 +135,6 @@ class SalesReturnBusinessTester extends Actor
             ->addReturnItem($returnItemTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param array $currencyData
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function buildFakeQuote(CustomerTransfer $customerTransfer, StoreTransfer $storeTransfer, array $currencyData): QuoteTransfer
     {
         $quoteTransfer = (new QuoteBuilder())
@@ -177,9 +153,6 @@ class SalesReturnBusinessTester extends Actor
         return $quoteTransfer;
     }
 
-    /**
-     * @return \Orm\Zed\SalesReturn\Persistence\SpySalesReturnReasonQuery
-     */
     protected function getSalesReturnReasonQuery(): SpySalesReturnReasonQuery
     {
         return SpySalesReturnReasonQuery::create();

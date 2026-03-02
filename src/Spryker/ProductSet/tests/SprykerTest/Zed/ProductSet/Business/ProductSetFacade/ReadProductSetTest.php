@@ -25,9 +25,6 @@ use Generated\Shared\Transfer\ProductSetTransfer;
  */
 class ReadProductSetTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testReadProductSetHasLocalizedData(): void
     {
         // Arrange
@@ -55,9 +52,6 @@ class ReadProductSetTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReadProductSetHasUrl(): void
     {
         // Arrange
@@ -89,9 +83,6 @@ class ReadProductSetTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReadProductSetHasImages(): void
     {
         // Arrange
@@ -119,9 +110,6 @@ class ReadProductSetTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReadProductSetHasProductIdsInCorrectOrder(): void
     {
         // Arrange

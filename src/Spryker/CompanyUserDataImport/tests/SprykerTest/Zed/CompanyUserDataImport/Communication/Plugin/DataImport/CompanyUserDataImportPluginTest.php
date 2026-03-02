@@ -51,9 +51,6 @@ class CompanyUserDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         // Arrange
@@ -77,9 +74,6 @@ class CompanyUserDataImportPluginTest extends Unit
         $this->tester->assertCompanyUserTableContainRecords(['ComUser--1', 'ComUser--2']);
     }
 
-    /**
-     * @return void
-     */
     public function testImportWithInvalidDataThrowsException(): void
     {
         // Arrange
@@ -102,18 +96,12 @@ class CompanyUserDataImportPluginTest extends Unit
         $dataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $dataImportPlugin = new CompanyUserDataImportPlugin();
         $this->assertSame(CompanyUserDataImportConfig::IMPORT_TYPE_COMPANY_USER, $dataImportPlugin->getImportType());
     }
 
-    /**
-     * @return void
-     */
     protected function prepareTestData(): void
     {
         $this->tester->createCustomerPreservingCustomerReference([

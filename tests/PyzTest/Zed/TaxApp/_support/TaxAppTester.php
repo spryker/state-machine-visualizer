@@ -39,19 +39,11 @@ class TaxAppTester extends Actor
 {
     use _generated\TaxAppTesterActions;
 
-    /**
-     * @return bool
-     */
     public function seeThatDynamicStoreEnabled(): bool
     {
         return $this->getLocator()->store()->facade()->isDynamicStoreEnabled();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     public function assertTaxAppConfigExistsForStore(StoreTransfer $storeTransfer): void
     {
         $taxAppConfigEntity = $this->getTaxAppConfigEntity($storeTransfer);
@@ -59,11 +51,6 @@ class TaxAppTester extends Actor
         $this->assertNotNull($taxAppConfigEntity);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     public function assertTaxAppConfigIsRemovedForStore(StoreTransfer $storeTransfer): void
     {
         $taxAppConfigEntity = $this->getTaxAppConfigEntity($storeTransfer);
@@ -96,11 +83,6 @@ class TaxAppTester extends Actor
             ->build();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     public function removeTaxAppConfigForStore(StoreTransfer $storeTransfer): void
     {
         (new SpyTaxAppConfigQuery())
@@ -108,11 +90,6 @@ class TaxAppTester extends Actor
             ->delete();
     }
 
-    /**
-     * @param \Spryker\Shared\Kernel\Transfer\TransferInterface $configureTaxAppMessage
-     *
-     * @return void
-     */
     public function handleTaxAppMessage(TransferInterface $configureTaxAppMessage): void
     {
         $channelName = 'tax-commands';
@@ -126,11 +103,6 @@ class TaxAppTester extends Actor
         $this->resetInMemoryMessages();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Orm\Zed\TaxApp\Persistence\SpyTaxAppConfig|null
-     */
     protected function getTaxAppConfigEntity(StoreTransfer $storeTransfer): ?SpyTaxAppConfig
     {
         return (new SpyTaxAppConfigQuery())

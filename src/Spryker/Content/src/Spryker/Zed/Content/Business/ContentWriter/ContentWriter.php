@@ -23,10 +23,6 @@ class ContentWriter implements ContentWriterInterface
      */
     protected $contentKeyProvider;
 
-    /**
-     * @param \Spryker\Zed\Content\Persistence\ContentEntityManagerInterface $contentEntityManager
-     * @param \Spryker\Zed\Content\Business\KeyProvider\ContentKeyProviderInterface $contentKeyProvider
-     */
     public function __construct(
         ContentEntityManagerInterface $contentEntityManager,
         ContentKeyProviderInterface $contentKeyProvider
@@ -35,11 +31,6 @@ class ContentWriter implements ContentWriterInterface
         $this->contentKeyProvider = $contentKeyProvider;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentTransfer $contentTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentTransfer
-     */
     public function create(ContentTransfer $contentTransfer): ContentTransfer
     {
         $contentTransfer->requireName()
@@ -54,11 +45,6 @@ class ContentWriter implements ContentWriterInterface
         return $this->contentEntityManager->saveContent($contentTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentTransfer $contentTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentTransfer
-     */
     public function update(ContentTransfer $contentTransfer): ContentTransfer
     {
         $contentTransfer->requireIdContent();
