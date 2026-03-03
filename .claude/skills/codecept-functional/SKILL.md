@@ -78,6 +78,11 @@ $this->tester->haveAvailabilityConcrete($sku, $store);
 protected const string STORE_NAME_DE = 'DE';
 ```
 
+**Generate data builders** when a transfer has no existing builder:
+```bash
+docker/sdk testing console transfer:databuilder:generate
+```
+
 ## Setup & Teardown
 
 ```php
@@ -91,6 +96,28 @@ protected function setUp(): void
 // ❌ Never do this
 public static function setUpBeforeClass(): void // DON'T
 ```
+
+## Data Cleanup
+
+When `TransactionHelper` cannot be used (e.g. tests with `@disableTransaction`), register cleanup callbacks in helper `have*()` methods to prevent DB pollution across tests:
+
+```php
+public function havePriceProduct(array $seed = []): PriceProductTransfer
+{
+    $transfer = $this->getFacade()->createPriceForProduct(
+        (new PriceProductBuilder($seed))->build()
+    );
+
+    $this->getDataCleanupHelper()->_addCleanup(function () use ($transfer): void {
+        $this->cleanupPriceProductStore($transfer->getIdPriceProduct());
+        $this->cleanupPriceProduct($transfer->getIdPriceProduct());
+    });
+
+    return $transfer;
+}
+```
+
+`DataCleanupHelper` must be enabled in `codeception.yml` for this to work.
 
 ## DO NOT Mock Internal Components
 
@@ -158,7 +185,9 @@ use Codeception\Test\Unit;
  * @group Zed
  * @group Checkout
  * @group Business
+ * @group Facade
  * @group CheckoutFacadeTest
+ * Add your own group annotations below this line
  */
 class CheckoutFacadeTest extends Unit
 {
@@ -271,8 +300,15 @@ public function testPluginWithConfig(): void
 namespace: SprykerTest\Zed\[Module]
 paths:
     tests: .
+    data: ../../../_data
     support: _support
     output: ../../../_output
+
+coverage:
+    enabled: true
+    remote: false
+    whitelist: { include: ['../../../../src/*'] }
+
 suites:
     Business:
         path: Business
@@ -281,6 +317,7 @@ suites:
             enabled:
                 - Asserts
                 - \SprykerTest\Shared\Testify\Helper\{Environment,ConfigHelper,LocatorHelper,DependencyHelper}
+                - \SprykerTest\Shared\Testify\Helper\DataCleanupHelper
                 - \SprykerTest\Zed\Testify\Helper\Business\BusinessHelper
                 - \SprykerTest\Shared\Propel\Helper\TransactionHelper
 ```
@@ -314,13 +351,24 @@ class [Module]Helper extends Module
 ```
 tests/{PyzTest,SprykerTest}/
 ├── Zed/Module/
-│   ├── Business/        # Facade/Business tests
-│   ├── Communication/   # Controller/Plugin tests
-│   ├── Persistence/     # Repository/EntityManager tests
-│   ├── _support/        # Helpers and tester
+│   ├── Business/
+│   │   └── Facade/          # Facade tests
+│   ├── Communication/        # Controller/Plugin tests
+│   ├── Persistence/          # Repository/EntityManager tests
+│   ├── _support/
+│   │   ├── Helper/           # Custom helpers
+│   │   └── PageObject/       # Page objects for UI tests
+│   └── codeception.yml
+├── Client/Module/
+│   └── codeception.yml
+├── Service/Module/
+│   └── codeception.yml
+├── Glue/Module/
+│   └── codeception.yml
+├── Shared/Module/
 │   └── codeception.yml
 └── Yves/Module/
-    ├── Presentation/    # UI/JavaScript tests
+    ├── Presentation/         # UI/JavaScript tests
     └── codeception.yml
 ```
 
@@ -395,12 +443,48 @@ $this->tester->assertStorageNotHasKey('storage:key');
 
 **Troubleshooting**: Add `@disableTransaction` if `PropelException` about transactions
 
+## New Module Test Setup
+
+When adding tests to a new module, follow this checklist:
+
+1. Create the directory structure (see above)
+2. Create `codeception.yml` with suites and helpers
+3. Create the tester class in `_support/`
+4. Create helper classes in `_support/Helper/` if needed
+5. **Build** to generate tester actions: `docker/sdk testing codecept build -c tests/SprykerTest/Zed/YourModule`
+6. Write test classes following the AAA pattern
+7. Run tests to verify
+
+**Always run `codecept build` after**: creating a new module, adding helpers, or changing `codeception.yml`.
+
 ## Running Tests
 
 **Build tests** (after adding helpers/changes):
 ```bash
 docker/sdk testing codecept build -c path/to/codeception.yml
+```
+
+**Run all tests in a module:**
+```bash
 docker/sdk testing codecept run -c path/to/codeception.yml
+```
+
+**Run a specific suite:**
+```bash
 docker/sdk testing codecept run -c path/to/codeception.yml -g Business
+```
+
+**Run a specific test file:**
+```bash
+docker/sdk testing codecept run -c path/to/codeception.yml tests/SprykerTest/Zed/ModuleName/Business/SomeFacadeTest.php
+```
+
+**Run a single test method:**
+```bash
+docker/sdk testing codecept run -c path/to/codeception.yml tests/SprykerTest/Zed/ModuleName/Business/SomeFacadeTest.php::testSpecificMethod
+```
+
+**Verbose output:**
+```bash
 docker/sdk testing codecept run -c path/to/codeception.yml -vvv
 ```
