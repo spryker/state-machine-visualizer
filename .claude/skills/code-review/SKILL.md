@@ -12,3 +12,12 @@ description: Use when code review is requested
 5. Combine the code review results and provide it to the User
 6. Create an interactive selection interface in the terminal for User to choose which exact issues to fix from the code review (do not group them in selection).
 7. Suggest planning to fix code review issues
+
+# Output Format
+
+When reporting issues, always use the clickable file path format:
+- Format: `<path_from_git_root>:<line_number>`
+- Example: `src/Spryker/Session/src/Spryker/Yves/Session/SessionConfig.php:10`
+
+
+This format is recognized by most IDEs and terminals, allowing users to click and navigate directly to the issue location.
