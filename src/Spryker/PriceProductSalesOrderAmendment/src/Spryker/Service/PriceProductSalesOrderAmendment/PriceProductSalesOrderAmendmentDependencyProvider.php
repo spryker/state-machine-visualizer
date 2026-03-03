@@ -7,7 +7,7 @@
 
 namespace Spryker\Service\PriceProductSalesOrderAmendment;
 
-use Spryker\Service\Container\Container;
+use Spryker\Service\Kernel\Container;
 use Spryker\Service\Kernel\AbstractBundleDependencyProvider;
 
 /**
