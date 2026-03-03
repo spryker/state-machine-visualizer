@@ -15,5 +15,5 @@ class ProductRelationListPage
 
     public const string SELECTOR_SEARCH_INPUT = '#product-relation-table_filter input';
 
-    public const string SELECTOR_FIRST_ID_CELL = '#product-relation-table tbody tr:first-child td:first-child';
+    public const string SELECTOR_PROCESSING = '#product-relation-table_processing';
 }
