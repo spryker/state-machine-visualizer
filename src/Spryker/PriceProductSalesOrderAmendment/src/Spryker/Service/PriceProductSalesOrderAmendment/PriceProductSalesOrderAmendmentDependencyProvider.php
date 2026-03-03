@@ -7,8 +7,8 @@
 
 namespace Spryker\Service\PriceProductSalesOrderAmendment;
 
-use Spryker\Service\Kernel\Container;
 use Spryker\Service\Kernel\AbstractBundleDependencyProvider;
+use Spryker\Service\Kernel\Container;
 
 /**
  * @method \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentConfig getConfig()
