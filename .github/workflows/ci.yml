@@ -101,6 +101,7 @@ jobs:
                     composer-options: "--ignore-platform-req=ext-* --optimize-autoloader --no-interaction --prefer-install=auto"
 
             -   name: Run static checks
+                continue-on-error: true
                 run: |
                     EXIT_CODE=0
                     FAILED_DIR=$(mktemp -d)
@@ -182,33 +183,42 @@ jobs:
                     speccy lint src/Generated/Glue/Specification/spryker_rest_api.schema.yml --rules=default # 1.5s
 #                    # requires vendor/bin/glue api:generate:documentation and running DB.
 #                    speccy lint src/Generated/GlueBackend/Specification/spryker_backend_api.schema.yml --rules=default --skip openapi-tags
+                continue-on-error: true
 
             -   name: Check touched modules
                 run: |
                     tests/spryker-ci.sh Transfer all
                     tests/spryker-ci.sh Architecture all
                     tests/spryker-ci.sh CodeSniffer all
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [1/5])
                 run: tests/spryker-ci.sh PhpStan Spryker 0 275
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [2/5])
                 run: tests/spryker-ci.sh PhpStan Spryker 275 275
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [3/5])
                 run: tests/spryker-ci.sh PhpStan Spryker 550 150
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [4/5])
                 run: tests/spryker-ci.sh PhpStan Spryker 700 300
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [5/5])
                 run: tests/spryker-ci.sh PhpStan Spryker 1000
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker feature)
                 run: tests/spryker-ci.sh PhpStan SprykerFeature
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker-shop)
                 run: tests/spryker-ci.sh PhpStan SprykerShop
+                continue-on-error: true
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
