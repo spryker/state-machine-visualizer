@@ -133,9 +133,15 @@ class ProductRelationPresentationTester extends Actor
     {
         $this->amOnPage(ProductRelationListPage::URL);
         $this->fillField(ProductRelationListPage::SELECTOR_SEARCH_INPUT, $key);
+
+        // Wait for DataTables to finish reloading after the filter is applied
+        $this->waitForElementNotVisible(ProductRelationListPage::SELECTOR_PROCESSING, 10);
         $this->waitForElement(sprintf('//*[@id="product-relation-table"]//td[normalize-space()="%s"]', $key), 10);
 
-        $id = (int)$this->grabTextFrom(ProductRelationListPage::SELECTOR_FIRST_ID_CELL);
+        // Grab ID from the row that contains the key, not just the first row, to avoid race conditions
+        $id = (int)$this->grabTextFrom(
+            sprintf('//*[@id="product-relation-table"]//tr[.//td[normalize-space()="%s"]]/td[1]', $key),
+        );
 
         $this->amOnPage(sprintf(ProductRelationDeletePage::URL, $id));
         $this->click(ProductRelationDeletePage::BUTTON_DELETE_CONFIRM);
