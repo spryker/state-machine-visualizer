@@ -70,12 +70,12 @@ jobs:
             -   name: Run Acceptance Tests
                 id: run_api_tests
                 run: |
-                    docker/sdk testing codecept run -c codeception.acceptance.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.acceptance.yml
 
             -   name: Run API Tests
                 id: run_tests
                 run: |
-                    docker/sdk testing codecept run -c codeception.api.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.api.yml
 
             -   name: Save PHP logs
                 if: always() && (steps.run_tests.outcome == 'failure' || steps.run_api_tests.outcome == 'failure')
@@ -242,18 +242,18 @@ jobs:
                     contains(github.event.pull_request.labels.*.name, 'run-compatibility-ci')
                     || github.ref == 'refs/heads/master'
                 run: |
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.stage0.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.stage1.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional2.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.stage2.yml
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.glue.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.stage0.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.stage1.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional2.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.stage2.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.glue.yml
 
             -   name: Run Functional Tests (SSP)
                 if: >
                     github.ref == 'refs/heads/master'
                 run: |
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.feature.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.feature.yml
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
@@ -499,25 +499,25 @@ jobs:
                     composer dump-autoload -o -a --apcu > /dev/null 2>&1
 
             -   name: Run PHPStan (spryker/spryker [1/5])
-                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 0,275
+                run: vendor/bin/console code:phpstan -m Spryker.all -v -o 0,275
 
             -   name: Run PHPStan (spryker/spryker [2/5])
-                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 275,275
+                run: vendor/bin/console code:phpstan -m Spryker.all -v -o 275,275
 
             -   name: Run PHPStan (spryker/spryker [3/5])
-                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 550,150
+                run: vendor/bin/console code:phpstan -m Spryker.all -v -o 550,150
 
             -   name: Run PHPStan (spryker/spryker [4/5])
-                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 700,300
+                run: vendor/bin/console code:phpstan -m Spryker.all -v -o 700,300
 
             -   name: Run PHPStan (spryker/spryker [5/5])
-                run: vendor/bin/console --no-ansi code:phpstan -m Spryker.all -v -o 1000
+                run: vendor/bin/console code:phpstan -m Spryker.all -v -o 1000
 
             -   name: Run PHPStan (spryker/spryker feature)
-                run: vendor/bin/console --no-ansi code:phpstan -m SprykerFeature.all -v
+                run: vendor/bin/console code:phpstan -m SprykerFeature.all -v
 
             -   name: Run PHPStan (spryker/spryker-shop)
-                run: vendor/bin/console --no-ansi code:phpstan -m SprykerShop.all -v
+                run: vendor/bin/console code:phpstan -m SprykerShop.all -v
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications

@@ -531,7 +531,7 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master'
                 run: |
-                    docker/sdk testing codecept run -c codeception.api.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.api.yml
 
             # 9-10 min
             -   name: Run Acceptance Tests
@@ -539,15 +539,15 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 run: |
-                    docker/sdk testing codecept run -c codeception.acceptance.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.acceptance.yml
 
             # 4 min
             -   name: Run Presentation Tests for changed modules
                 id: presentation-tests
                 if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
-                    docker/sdk testing codecept run -c codeception.acceptance.project.yml
-                    docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --group=Presentation --enableChange
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.acceptance.project.yml
+                    docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --group=Presentation --enableChange --ext=DotReporter
 
             -   name: Save PHP logs
                 if: always() && (steps.api-tests.outcome == 'failure' || steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure')
@@ -625,8 +625,8 @@ jobs:
             -   name: Run Functional Tests for project and changed modules
                 if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
-                    docker/sdk testing codecept run -c codeception.functional.project.yml
-                    docker/sdk testing codecept run -c vendor/spryker-eco/algolia
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.project.yml
+                    docker/sdk testing codecept run --ext DotReporter -c vendor/spryker-eco/algolia
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
 
             # 30 sec
@@ -634,7 +634,7 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master'
                 run: |
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.feature.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.feature.yml
 
             # 15-16 min. WARNING: dont run `composer dump -o -a` before (it breaks PropelOrm QueryBuilderTest & ObjectBuilderTest)
             -   name: Run Functional Tests
@@ -643,13 +643,13 @@ jobs:
                 run: |
                     docker/sdk testing '
                         EXIT_CODE=0
-                        echo "codecept run -c codeception.functional.glue.yml" && codecept run -c codeception.functional.glue.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.stage0.yml" && codecept run -c codeception.functional.stage0.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.stage1.yml" && codecept run -c codeception.functional.stage1.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.yml" && codecept run -c codeception.functional.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional2.yml" && codecept run -c codeception.functional2.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.stage2.yml" && codecept run -c codeception.functional.stage2.yml || EXIT_CODE=1
-                        echo "codecept run -c vendor/spryker-eco/algolia" && codecept run -c vendor/spryker-eco/algolia || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.glue.yml" && codecept run --ext DotReporter -c codeception.functional.glue.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage0.yml" && codecept run --ext DotReporter -c codeception.functional.stage0.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage1.yml" && codecept run --ext DotReporter -c codeception.functional.stage1.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.yml" && codecept run --ext DotReporter -c codeception.functional.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional2.yml" && codecept run --ext DotReporter -c codeception.functional2.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage2.yml" && codecept run --ext DotReporter -c codeception.functional.stage2.yml || EXIT_CODE=1
+                        echo "codecept run -c vendor/spryker-eco/algolia" && codecept run --ext DotReporter -c vendor/spryker-eco/algolia || EXIT_CODE=1
                         exit $EXIT_CODE
                     '
 
