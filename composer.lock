@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3c169733239ea6a90eab954fd71dba3e",
+    "content-hash": "afdceac3482adeb71441a00dfb7b8f77",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -24022,12 +24022,13 @@
         },
         {
             "name": "spryker/robotframework-suite-tests",
-            "version": "dev-bugfix/cc-37330/master-fixed-data-exchange-flickery-test",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/robotframework-suite-tests.git",
-                "reference": "cc07c5fcfca10d8c70ce3562c19f0da3588b47d8"
+                "reference": "3bfd65da0aae59e1bcc59be6a778adf394f7c0b6"
             },
+            "default-branch": true,
             "bin": [
                 "bin/run-robot-suite-tests.sh"
             ],
@@ -24036,7 +24037,7 @@
                 "MIT"
             ],
             "description": "Automated tests for the Robot Framework",
-            "time": "2026-03-05T12:42:19+00:00"
+            "time": "2026-03-05T16:14:53+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
