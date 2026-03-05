@@ -24026,7 +24026,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/robotframework-suite-tests.git",
-                "reference": "caaaf5d64b7f404b0c3f4032dbb69a9f197aa352"
+                "reference": "cc07c5fcfca10d8c70ce3562c19f0da3588b47d8"
             },
             "bin": [
                 "bin/run-robot-suite-tests.sh"
@@ -24036,7 +24036,7 @@
                 "MIT"
             ],
             "description": "Automated tests for the Robot Framework",
-            "time": "2026-03-05T11:46:10+00:00"
+            "time": "2026-03-05T12:42:19+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
