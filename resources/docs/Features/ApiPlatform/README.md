@@ -231,6 +231,9 @@ resource:
     processor: string               # Fully qualified class name implementing ProcessorInterface
     paginationEnabled: boolean      # Enable pagination
     paginationItemsPerPage: integer # Items per page
+    paginationMaximumItemsPerPage: integer # Maximum items per page a client can request
+    paginationClientEnabled: boolean # Allow clients to toggle pagination via query parameter
+    paginationClientItemsPerPage: boolean # Allow clients to set items per page via query parameter
     operations:                     # Array of operations
         - type: Get|GetCollection|Post|Patch|Delete
           validationGroups: []      # Optional validation groups
@@ -243,6 +246,7 @@ resource:
             readable: boolean       # Can be read via API
             identifier: boolean     # Is resource identifier
             required: boolean       # Required on create
+            default: mixed          # Default value for the property
             openapiContext:         # OpenAPI documentation
                 example: mixed
 ```

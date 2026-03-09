@@ -119,8 +119,8 @@ RobotDynamicUiSuite() {
         include="--include smokeAND${groups// / --include smokeAND} "
     fi
 
-    echo "Running pabot: docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --runemptysuite ${include} -s '*'.tests.parallel_ui.suite ."
-    if ! docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --runemptysuite ${include} -s '*'.tests.parallel_ui.suite .; then
+    echo "Running pabot: docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit --listener resources/libraries/failure_detail_listener.py -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --runemptysuite ${include} -s '*'.tests.parallel_ui.suite ."
+    if ! docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit --listener resources/libraries/failure_detail_listener.py -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --runemptysuite ${include} -s '*'.tests.parallel_ui.suite .; then
         EXITCODE=1
         if [[ -n "$groups" ]]; then
             FAILED_MODULES+=($groups)
@@ -140,8 +140,8 @@ RobotStaticUiSuite() {
         include="--include static-setANDsmokeAND${groups// / --include static-setANDsmokeAND} "
     fi
 
-    echo "Running pabot: docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --runemptysuite ${include} -s '*'.tests.parallel_ui.suite ."
-    if ! docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --runemptysuite ${include} -s '*'.tests.parallel_ui.suite .; then
+    echo "Running pabot: docker/sdk exec robot-framework robot --listener resources/libraries/failure_detail_listener.py -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --runemptysuite ${include} -s '*'.tests.parallel_ui.suite ."
+    if ! docker/sdk exec robot-framework robot --listener resources/libraries/failure_detail_listener.py -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --exclude skip-due-to-issueORskip-due-to-refactoring --runemptysuite ${include} -s '*'.tests.parallel_ui.suite .; then
         EXITCODE=1
         if [[ -n "$groups" ]]; then
             FAILED_MODULES+=($groups)
@@ -160,8 +160,8 @@ RobotApiSuite() {
         include="--include ${groups// /OR}"
     fi
 
-    echo "Running pabot: docker/sdk exec robot-framework robot -v env:api_suite -v dms:true -v docker:true -d results --runemptysuite --exclude skip-due-to-issueORskip-due-to-refactoring ${include} -s '*'.tests.api.suite ."
-    if ! docker/sdk exec robot-framework robot -v env:api_suite -v dms:true -v docker:true -d results --runemptysuite --exclude skip-due-to-issueORskip-due-to-refactoring ${include} -s '*'.tests.api.suite .; then
+    echo "Running pabot: docker/sdk exec robot-framework robot --listener resources/libraries/failure_detail_listener.py -v env:api_suite -v dms:true -v docker:true -d results --runemptysuite --exclude skip-due-to-issueORskip-due-to-refactoring ${include} -s '*'.tests.api.suite ."
+    if ! docker/sdk exec robot-framework robot --listener resources/libraries/failure_detail_listener.py -v env:api_suite -v dms:true -v docker:true -d results --runemptysuite --exclude skip-due-to-issueORskip-due-to-refactoring ${include} -s '*'.tests.api.suite .; then
         EXITCODE=1
         if [[ -n "$groups" ]]; then
             FAILED_MODULES+=($groups)
