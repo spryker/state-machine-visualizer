@@ -581,7 +581,7 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master'
                 run: |
-                    docker/sdk testing codecept run -c codeception.api.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.api.yml
 
             # 9-10 min
             -   name: Run Acceptance Tests
@@ -589,15 +589,15 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 run: |
-                    docker/sdk testing codecept run -c codeception.acceptance.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.acceptance.yml
 
             # 4 min
             -   name: Run Presentation Tests for changed modules
                 id: presentation-tests
                 if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
-                    docker/sdk testing codecept run -c codeception.acceptance.project.yml
-                    docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --group=Presentation --enableChange
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.acceptance.project.yml
+                    docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --group=Presentation --enableChange --ext=DotReporter
 
             -   name: Save PHP logs
                 if: always() && (steps.api-tests.outcome == 'failure' || steps.presentation-tests.outcome == 'failure' || steps.acceptance-tests.outcome == 'failure')
@@ -675,8 +675,8 @@ jobs:
             -   name: Run Functional Tests for project and changed modules
                 if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
-                    docker/sdk testing codecept run -c codeception.functional.project.yml
-                    docker/sdk testing codecept run -c vendor/spryker-eco/algolia
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.project.yml
+                    docker/sdk testing codecept run --ext DotReporter -c vendor/spryker-eco/algolia
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
 
             # 30 sec
@@ -684,7 +684,7 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master'
                 run: |
-                    docker/sdk testing codecept run --no-ansi -c codeception.functional.feature.yml
+                    docker/sdk testing codecept run --ext DotReporter -c codeception.functional.feature.yml
 
             # 15-16 min. WARNING: dont run `composer dump -o -a` before (it breaks PropelOrm QueryBuilderTest & ObjectBuilderTest)
             -   name: Run Functional Tests
@@ -693,13 +693,13 @@ jobs:
                 run: |
                     docker/sdk testing '
                         EXIT_CODE=0
-                        echo "codecept run -c codeception.functional.glue.yml" && codecept run -c codeception.functional.glue.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.stage0.yml" && codecept run -c codeception.functional.stage0.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.stage1.yml" && codecept run -c codeception.functional.stage1.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.yml" && codecept run -c codeception.functional.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional2.yml" && codecept run -c codeception.functional2.yml || EXIT_CODE=1
-                        echo "codecept run -c codeception.functional.stage2.yml" && codecept run -c codeception.functional.stage2.yml || EXIT_CODE=1
-                        echo "codecept run -c vendor/spryker-eco/algolia" && codecept run -c vendor/spryker-eco/algolia || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.glue.yml" && codecept run --ext DotReporter -c codeception.functional.glue.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage0.yml" && codecept run --ext DotReporter -c codeception.functional.stage0.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage1.yml" && codecept run --ext DotReporter -c codeception.functional.stage1.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.yml" && codecept run --ext DotReporter -c codeception.functional.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional2.yml" && codecept run --ext DotReporter -c codeception.functional2.yml || EXIT_CODE=1
+                        echo "codecept run -c codeception.functional.stage2.yml" && codecept run --ext DotReporter -c codeception.functional.stage2.yml || EXIT_CODE=1
+                        echo "codecept run -c vendor/spryker-eco/algolia" && codecept run --ext DotReporter -c vendor/spryker-eco/algolia || EXIT_CODE=1
                         exit $EXIT_CODE
                     '
 
@@ -752,13 +752,19 @@ jobs:
                 if: >
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 run: |
-                    docker/sdk exec robot-framework robot -v env:api_suite -v dms:true -v docker:true -d results --console verbose --exclude skip-due-to-issueORskip-due-to-refactoring -s '*'.tests.api.suite .
+                    docker/sdk exec robot-framework robot --listener resources/libraries/failure_detail_listener.py -v env:api_suite -v dms:true -v docker:true -d results --console verbose --exclude skip-due-to-issueORskip-due-to-refactoring -s '*'.tests.api.suite .
 
             -   name: Run Context Api Tests
                 id: tests_only_changed
                 if: ${{ github.ref != 'refs/heads/master' && !contains(github.event.pull_request.labels.*.name, 'without-context') }}
                 run: |
                     tests/spryker-ci.sh RobotApiSuite all
+
+            -   name: Generate Robot Test Summary
+                if: always() && (steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure')
+                run: |
+                    docker/sdk exec robot-framework python resources/libraries/generate_failure_summary.py results/output.xml > /tmp/robot-summary.md 2>/dev/null || true
+                    cat /tmp/robot-summary.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
 
             -   name: Save PHP logs
                 if: always() && (steps.tests.outcome == 'failure' || steps.tests_only_changed.outcome == 'failure')
@@ -845,7 +851,7 @@ jobs:
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 continue-on-error: true
                 run: |
-                    docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --console verbose --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --include smoke -s '*'.tests.parallel_ui.suite .
+                    docker/sdk exec robot-framework pabot --processes $(nproc) --testlevelsplit --listener resources/libraries/failure_detail_listener.py -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/dynamic_set --console verbose --exclude skip-due-to-issueORskip-due-to-refactoringORstatic-set --include smoke -s '*'.tests.parallel_ui.suite .
 
             -   name: Run Static Smoke UI Tests
                 id: static_smoke_ui_tests
@@ -853,7 +859,7 @@ jobs:
                     github.ref == 'refs/heads/master' || contains(github.event.pull_request.labels.*.name, 'without-context')
                 continue-on-error: true
                 run: |
-                    docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --console verbose --exclude skip-due-to-issueORskip-due-to-refactoring --include static-setANDsmoke -s '*'.tests.parallel_ui.suite .
+                    docker/sdk exec robot-framework robot --listener resources/libraries/failure_detail_listener.py -v env:ui_suite -v docker:True -v headless:true -v ignore_console:false -v dms:true -d results/static_set --console verbose --exclude skip-due-to-issueORskip-due-to-refactoring --include static-setANDsmoke -s '*'.tests.parallel_ui.suite .
 
             -   name: Run Context Dynamic Smoke UI Tests
                 id: dynamic_smoke_ui_tests_only_changed
@@ -879,12 +885,18 @@ jobs:
                 id: rerun_failed_tests
                 if: always() && steps.merge_initial_results.outcome != 'success'
                 run: |
-                    docker/sdk exec robot-framework robot -v env:ui_suite -v docker:True -v dms:true -v headless:true -v ignore_console:false -d results/rerun --console verbose --runemptysuite --rerunfailed results/output.xml --output rerun.xml -s '*'.tests.parallel_ui.suite .
+                    docker/sdk exec robot-framework robot --listener resources/libraries/failure_detail_listener.py -v env:ui_suite -v docker:True -v dms:true -v headless:true -v ignore_console:false -d results/rerun --console verbose --runemptysuite --rerunfailed results/output.xml --output rerun.xml -s '*'.tests.parallel_ui.suite .
 
             -   name: Merge Final Test Results
                 if: always() && steps.rerun_failed_tests.outcome != 'skipped'
                 run: |
                     docker/sdk exec robot-framework rebot -d results --merge results/output.xml results/rerun/rerun.xml
+
+            -   name: Generate Robot Test Summary
+                if: always() && (steps.rerun_failed_tests.outcome == 'skipped' || steps.rerun_failed_tests.outcome == 'failure')
+                run: |
+                    docker/sdk exec robot-framework python resources/libraries/generate_failure_summary.py results/output.xml > /tmp/robot-summary.md 2>/dev/null || true
+                    cat /tmp/robot-summary.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
 
             -   name: Save PHP logs
                 if: always() && (steps.rerun_failed_tests.outcome == 'skipped' || steps.rerun_failed_tests.outcome == 'failure')
@@ -1006,6 +1018,12 @@ jobs:
                 if: steps.ssp_tests.outcome == 'failure'
                 run: |
                     AWS_DEFAULT_REGION=${{env.ROBOT_TESTS_ARTIFACTS_BUCKET_REGION}} AWS_ACCESS_KEY_ID=${{ secrets.ROBOT_TESTS_ARTIFACTS_KEY }} AWS_SECRET_ACCESS_KEY=${{ secrets.ROBOT_TESTS_ARTIFACTS_SECRET }} aws s3 cp .cypress s3://${{vars.ROBOT_TESTS_ARTIFACTS_BUCKET}}/suite/dms-on/cypress/${GITHUB_RUN_ID}/PHP8.4MariaDB/ssp/ --recursive
+
+            -   name: Generate Cypress Test Summary
+                if: always() && (steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure')
+                run: |
+                    python3 tests/cypress-tests/generate_failure_summary.py .cypress > /tmp/cypress-summary.md 2>/dev/null || true
+                    cat /tmp/cypress-summary.md >> $GITHUB_STEP_SUMMARY 2>/dev/null || true
 
             -   name: Save PHP logs
                 if: steps.core_tests.outcome == 'failure' || steps.core_tests_context.outcome == 'failure' || steps.ssp_tests.outcome == 'failure'

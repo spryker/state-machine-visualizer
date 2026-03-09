@@ -8,10 +8,12 @@ use Spryker\ComposableBackofficeUi\SprykerComposableBackofficeUiBundle;
 use Spryker\FalconUi\SprykerFalconUiBundle;
 use Spryker\KernelFeature\SprykerKernelFeatureBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
+use Symfony\Bundle\SecurityBundle\SecurityBundle;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 
 return [
     FrameworkBundle::class => ['all' => true],
+    SecurityBundle::class => ['all' => true],
     TwigBundle::class => ['all' => true],
     ApiPlatformBundle::class => ['all' => true],
     SprykerApiPlatformBundle::class => ['all' => true],
