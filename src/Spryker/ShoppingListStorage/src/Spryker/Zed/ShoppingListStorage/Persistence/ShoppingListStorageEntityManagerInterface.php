@@ -11,10 +11,5 @@ use Orm\Zed\ShoppingListStorage\Persistence\SpyShoppingListCustomerStorage;
 
 interface ShoppingListStorageEntityManagerInterface
 {
-    /**
-     * @param \Orm\Zed\ShoppingListStorage\Persistence\SpyShoppingListCustomerStorage $shoppingListCustomerStorageEntity
-     *
-     * @return void
-     */
     public function saveShoppingListCustomerStorage(SpyShoppingListCustomerStorage $shoppingListCustomerStorageEntity): void;
 }

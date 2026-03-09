@@ -16,20 +16,10 @@ use Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\ShipmentTy
  */
 interface ShipmentTypeServicePointStrategyResolverInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Expander\ServicePointAddressExpanderInterface
-     */
     public function resolveAddressExpander(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): ServicePointAddressExpanderInterface;
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\ShipmentTypeServicePointValidatorInterface
-     */
     public function resolveValidator(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): ShipmentTypeServicePointValidatorInterface;

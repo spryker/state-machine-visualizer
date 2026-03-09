@@ -24,10 +24,6 @@ class ServiceTypeReader implements ServiceTypeReaderInterface
      */
     protected ServiceTypeResourceBuilderInterface $serviceTypeResourceBuilder;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Resource\ShipmentTypeServicePointsRestApiToServicePointsRestApiResourceInterface $servicePointsRestApiResource
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Builder\ServiceTypeResourceBuilderInterface $serviceTypeResourceBuilder
-     */
     public function __construct(
         ShipmentTypeServicePointsRestApiToServicePointsRestApiResourceInterface $servicePointsRestApiResource,
         ServiceTypeResourceBuilderInterface $serviceTypeResourceBuilder

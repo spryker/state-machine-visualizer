@@ -133,11 +133,6 @@ class ShoppingListStorageRepository extends AbstractRepository implements Shoppi
         return $this->buildQueryFromCriteria($query, $filterTransfer)->find();
     }
 
-    /**
-     * @param \Orm\Zed\ShoppingList\Persistence\SpyShoppingListQuery $shoppingListQuery
-     *
-     * @return void
-     */
     protected function addCompanyUserCustomerReferences(SpyShoppingListQuery $shoppingListQuery): void
     {
         $shoppingListQuery
@@ -149,11 +144,6 @@ class ShoppingListStorageRepository extends AbstractRepository implements Shoppi
             ->endUse();
     }
 
-    /**
-     * @param \Orm\Zed\ShoppingList\Persistence\SpyShoppingListQuery $shoppingListQuery
-     *
-     * @return void
-     */
     protected function addCompanyBusinessUnitCustomerReferences(SpyShoppingListQuery $shoppingListQuery): void
     {
         $shoppingListQuery

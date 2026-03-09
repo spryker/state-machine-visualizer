@@ -33,11 +33,6 @@ class ProductRelationRepository extends AbstractRepository implements ProductRel
      */
     protected const COL_ASSIGNED_CATEGORIES = 'assignedCategories';
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationCriteriaTransfer $productRelationCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer|null
-     */
     public function findProductRelationByCriteria(
         ProductRelationCriteriaTransfer $productRelationCriteriaTransfer
     ): ?ProductRelationTransfer {
@@ -100,11 +95,6 @@ class ProductRelationRepository extends AbstractRepository implements ProductRel
             ->findOne();
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer|null
-     */
     public function findProductRelationById(int $idProductRelation): ?ProductRelationTransfer
     {
         $productRelationEntity = $this->getFactory()
@@ -124,11 +114,6 @@ class ProductRelationRepository extends AbstractRepository implements ProductRel
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return int
-     */
     public function getRelatedProductsCount(ProductRelationTransfer $productRelationTransfer): int
     {
         return $this->getFactory()->getProductRelationQueryContainer()
@@ -157,11 +142,6 @@ class ProductRelationRepository extends AbstractRepository implements ProductRel
             );
     }
 
-    /**
-     * @param int $idProductRelation
-     *
-     * @return \Generated\Shared\Transfer\StoreRelationTransfer
-     */
     public function getStoreRelationByIdProductRelation(int $idProductRelation): StoreRelationTransfer
     {
         $productRelationStoreEntities = $this->getFactory()
@@ -201,9 +181,6 @@ class ProductRelationRepository extends AbstractRepository implements ProductRel
             ->mapProductRelationEntitiesToProductRelationTransfers($productRelationEntities, []);
     }
 
-    /**
-     * @return int
-     */
     public function getActiveProductRelationCount(): int
     {
         return $this->getFactory()
@@ -295,11 +272,6 @@ class ProductRelationRepository extends AbstractRepository implements ProductRel
             ->mapProductRelationEntitiesToProductRelationTransfers($productRelationEntities, []);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationCriteriaTransfer $productRelationCriteriaTransfer
-     *
-     * @return array
-     */
     public function getStoresByProductRelationCriteria(ProductRelationCriteriaTransfer $productRelationCriteriaTransfer): array
     {
         return $this->getFactory()->createProductRelationStoreQuery()

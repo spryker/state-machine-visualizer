@@ -30,11 +30,6 @@ class ProductConfiguratorResponseProcessor implements ProductConfiguratorRespons
      */
     protected ShoppingListItemProductConfigurationUpdaterInterface $shoppingListItemProductConfigurationUpdater;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToProductConfigurationClientInterface $productConfigurationClient
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Validator\ProductConfiguratorResponseValidatorInterface $productConfiguratorResponseValidator
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Updater\ShoppingListItemProductConfigurationUpdaterInterface $shoppingListItemProductConfigurationUpdater
-     */
     public function __construct(
         ProductConfigurationShoppingListToProductConfigurationClientInterface $productConfigurationClient,
         ProductConfiguratorResponseValidatorInterface $productConfiguratorResponseValidator,

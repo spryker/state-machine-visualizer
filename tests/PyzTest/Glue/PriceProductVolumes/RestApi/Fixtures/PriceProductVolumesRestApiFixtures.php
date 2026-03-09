@@ -50,19 +50,11 @@ class PriceProductVolumesRestApiFixtures implements FixturesBuilderInterface, Fi
      */
     protected $productConcreteTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\PriceProductVolumes\PriceProductVolumesApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(PriceProductVolumesApiTester $I): FixturesContainerInterface
     {
         $this->createProductConcrete($I);
@@ -71,21 +63,11 @@ class PriceProductVolumesRestApiFixtures implements FixturesBuilderInterface, Fi
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\PriceProductVolumes\PriceProductVolumesApiTester $I
-     *
-     * @return void
-     */
     protected function createProductConcrete(PriceProductVolumesApiTester $I): void
     {
         $this->productConcreteTransfer = $I->haveFullProduct();
     }
 
-    /**
-     * @param \PyzTest\Glue\PriceProductVolumes\PriceProductVolumesApiTester $I
-     *
-     * @return void
-     */
     protected function createPriceProduct(PriceProductVolumesApiTester $I): void
     {
         $I->havePriceProduct([
@@ -96,9 +78,6 @@ class PriceProductVolumesRestApiFixtures implements FixturesBuilderInterface, Fi
         ]);
     }
 
-    /**
-     * @return string
-     */
     protected function createVolumePriceData(): string
     {
         return json_encode([

@@ -67,9 +67,6 @@ class LocaleStoreDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportWillImportLocaleStoreRelationshipsDataSuccessful(): void
     {
         // Arrange
@@ -100,9 +97,6 @@ class LocaleStoreDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportWillImportLocaleStoreRelationshipsDataWithUnknownLocaleName(): void
     {
         $this->expectException(DataImportException::class);
@@ -126,9 +120,6 @@ class LocaleStoreDataImportPluginTest extends Unit
         $localeStoreDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportWillImportLocaleStoreRelationshipsDataWithUnknownStoreName(): void
     {
         $this->expectException(DataImportException::class);
@@ -152,9 +143,6 @@ class LocaleStoreDataImportPluginTest extends Unit
         $localeStoreDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsExpectedTypeOfImporter(): void
     {
         //Assign

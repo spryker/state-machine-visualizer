@@ -45,11 +45,6 @@ class CompanyUserStorageToCompanyUserFacadeBridge implements CompanyUserStorageT
         return $this->companyUserFacade->findActiveCompanyUserIdsByCompanyIds($companyIds);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
-     */
     public function getRawCompanyUsersByCriteria(CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer): CompanyUserCollectionTransfer
     {
         return $this->companyUserFacade->getRawCompanyUsersByCriteria($companyUserCriteriaFilterTransfer);

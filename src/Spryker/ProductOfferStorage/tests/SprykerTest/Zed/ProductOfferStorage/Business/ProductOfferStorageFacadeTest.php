@@ -44,9 +44,6 @@ class ProductOfferStorageFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -61,9 +58,6 @@ class ProductOfferStorageFacadeTest extends Unit
         $this->tester->clearProductOfferDataFromStorage();
     }
 
-    /**
-     * @return void
-     */
     public function testWriteProductConcreteProductOffersStorageCollectionByProductEvents(): void
     {
         // Assign
@@ -92,9 +86,6 @@ class ProductOfferStorageFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteProductConcreteProductOffersStorageCollectionByProductEvents(): void
     {
         // Assign
@@ -115,9 +106,6 @@ class ProductOfferStorageFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteProductOfferStorageCollectionByProductOfferEvents(): void
     {
         // Assign
@@ -143,9 +131,6 @@ class ProductOfferStorageFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testWriteProductConcreteProductOffersStorageCollectionByProductOfferStoreEventsPublishesDeStoreSuccessfuly(): void
     {
         // Arrange
@@ -171,9 +156,6 @@ class ProductOfferStorageFacadeTest extends Unit
         $this->assertSame($productConcreteProductOffersStorageData[0]->getData()[0], mb_strtolower($productOfferTransfer->getProductOfferReference()));
     }
 
-    /**
-     * @return void
-     */
     public function testWriteProductConcreteProductOffersStorageCollectionByProductOfferStoreEventsPublishesAtStoreAndRemovesDeSuccessfuly(): void
     {
         // Arrange

@@ -24,17 +24,11 @@ class QuickOrderPageWidget extends AbstractWidget
             ->addParameter('isMultiCartAllowed', $this->isMultiCartAllowed());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'QuickOrderPageWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MultiCartWidget/views/quick-order-page/quick-order-page.twig';
@@ -63,11 +57,6 @@ class QuickOrderPageWidget extends AbstractWidget
         return $quoteTransferCollection;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteEditable(QuoteTransfer $quoteTransfer): bool
     {
         return $this->getFactory()
@@ -75,9 +64,6 @@ class QuickOrderPageWidget extends AbstractWidget
             ->isQuoteEditable($quoteTransfer);
     }
 
-    /**
-     * @return bool
-     */
     protected function isMultiCartAllowed(): bool
     {
         return $this->getFactory()

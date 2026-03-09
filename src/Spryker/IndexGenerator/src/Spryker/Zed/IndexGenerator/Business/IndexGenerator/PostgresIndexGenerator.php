@@ -29,19 +29,12 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
      */
     protected $foreignKeysProvider;
 
-    /**
-     * @param \Spryker\Zed\IndexGenerator\IndexGeneratorConfig $config
-     * @param \Spryker\Zed\IndexGenerator\Business\ForeignKeysProvider\ForeignKeysProviderInterface $foreignKeysProvider
-     */
     public function __construct(IndexGeneratorConfig $config, ForeignKeysProviderInterface $foreignKeysProvider)
     {
         $this->config = $config;
         $this->foreignKeysProvider = $foreignKeysProvider;
     }
 
-    /**
-     * @return void
-     */
     public function generateIndexes(): void
     {
         $this->generateSchemaFiles();
@@ -58,9 +51,6 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         return $finder->in($targetDirectory)->files();
     }
 
-    /**
-     * @return void
-     */
     protected function generateSchemaFiles(): void
     {
         foreach ($this->getForeignKeyList() as $foreignKeyFileTransfer) {
@@ -76,11 +66,6 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         return $this->foreignKeysProvider->getForeignKeyList();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ForeignKeyFileTransfer $foreignKeyFileTransfer
-     *
-     * @return void
-     */
     protected function generateSchemaFile(ForeignKeyFileTransfer $foreignKeyFileTransfer): void
     {
         $domDocument = $this->createDomDocument($foreignKeyFileTransfer);
@@ -106,22 +91,11 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         return $foreignKeyTableTransferCollection;
     }
 
-    /**
-     * @param \DOMDocument $document
-     * @param string $fileName
-     *
-     * @return int
-     */
     protected function saveDocument(DOMDocument $document, string $fileName): int
     {
         return (int)$document->save($this->getTargetDirectory() . DIRECTORY_SEPARATOR . $fileName);
     }
 
-    /**
-     * @param \DOMDocument $domDocument
-     *
-     * @return bool
-     */
     protected function isDocumentEmpty(DOMDocument $domDocument): bool
     {
         /** @var \DOMElement $element */
@@ -130,11 +104,6 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         return !$element->hasChildNodes();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ForeignKeyFileTransfer $foreignKeyFile
-     *
-     * @return \DOMDocument
-     */
     protected function createDomDocument(ForeignKeyFileTransfer $foreignKeyFile): DOMDocument
     {
         $baseXml = sprintf($this->getFileHeader(), $foreignKeyFile->getNamespace(), $foreignKeyFile->getPackage());
@@ -146,12 +115,6 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         return $domDocument;
     }
 
-    /**
-     * @param string $tableName
-     * @param string $indexColumnName
-     *
-     * @return string
-     */
     protected function getIndexName(string $tableName, string $indexColumnName): string
     {
         $indexName = sprintf('index-%s-%s', $tableName, $indexColumnName);
@@ -164,19 +127,11 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         return $indexName;
     }
 
-    /**
-     * @param string $indexName
-     *
-     * @return bool
-     */
     protected function isLongerThanIndexNameMaxLength(string $indexName): bool
     {
         return (mb_strlen($indexName) > PropelConfig::POSTGRES_INDEX_NAME_MAX_LENGTH);
     }
 
-    /**
-     * @return string
-     */
     protected function getTargetDirectory(): string
     {
         $targetDirectory = $this->config->getTargetDirectory();
@@ -187,9 +142,6 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         return $targetDirectory;
     }
 
-    /**
-     * @return string
-     */
     protected function getFileHeader(): string
     {
         return '<database xmlns="spryker:schema-01"
@@ -221,13 +173,6 @@ class PostgresIndexGenerator implements PostgresIndexGeneratorInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ForeignKeyTableTransfer $foreignKeyTableTransfer
-     * @param \DOMElement $tableElement
-     * @param \DOMDocument $domDocument
-     *
-     * @return void
-     */
     protected function addForeignKeyTableColumnElements(
         ForeignKeyTableTransfer $foreignKeyTableTransfer,
         DOMElement $tableElement,

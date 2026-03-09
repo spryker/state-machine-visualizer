@@ -33,9 +33,6 @@ class ShipmentCheckoutPreCheckTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenQuoteShipmentIsDefinedAndMethodIsActive(): void
     {
         // Arrange
@@ -56,9 +53,6 @@ class ShipmentCheckoutPreCheckTest extends Unit
         $this->assertTrue($result, 'The shipment check should return true, false given');
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenQuoteShipmentIsDefinedAndMethodIsInactive(): void
     {
         // Arrange
@@ -79,9 +73,6 @@ class ShipmentCheckoutPreCheckTest extends Unit
         $this->assertFalse($result, 'The shipment check should return false, true given');
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenQuoteHasMultipleShipmentsAndAllMethodsAreActive(): void
     {
         // Arrange
@@ -111,9 +102,6 @@ class ShipmentCheckoutPreCheckTest extends Unit
         $this->assertTrue($result, 'The shipment check should return true, false given');
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenQuoteHasTwoItemsWithSameShipmentAndMethodIsInactive(): void
     {
         // Arrange
@@ -143,9 +131,6 @@ class ShipmentCheckoutPreCheckTest extends Unit
         $this->assertFalse($result, 'The shipment check should return false, true given');
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShipmentWhenQuoteHasTwoItemsWithDifferentShipmentsAndAllMethodsAreInactive(): void
     {
         // Arrange
@@ -175,12 +160,6 @@ class ShipmentCheckoutPreCheckTest extends Unit
         $this->assertFalse($result, 'The shipment check should return false, true given');
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     * @param bool $isActive
-     *
-     * @return \Generated\Shared\Transfer\ShipmentTransfer
-     */
     public function addShipmentMethodTransfer(ShipmentTransfer $shipmentTransfer, bool $isActive): ShipmentTransfer
     {
         $shipmentMethodTransfer = $this->tester->haveShipmentMethod([ShipmentMethodTransfer::IS_ACTIVE => $isActive]);

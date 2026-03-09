@@ -66,11 +66,6 @@ class ProductDiscontinuedWriter implements ProductDiscontinuedWriterInterface
         $this->productDiscontinuedPreDeleteCheckPlugins = $productDiscontinuedPreDeleteCheckPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function create(ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer): ProductDiscontinuedResponseTransfer
     {
         $productDiscontinuedTransfer = (new ProductDiscontinuedTransfer())
@@ -84,11 +79,6 @@ class ProductDiscontinuedWriter implements ProductDiscontinuedWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function delete(ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer): ProductDiscontinuedResponseTransfer
     {
         $productDiscontinuedTransfer = (new ProductDiscontinuedTransfer())
@@ -109,11 +99,6 @@ class ProductDiscontinuedWriter implements ProductDiscontinuedWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinuedRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     protected function executeCreateTransaction(
         ProductDiscontinueRequestTransfer $productDiscontinuedRequestTransfer
     ): ProductDiscontinuedResponseTransfer {
@@ -130,11 +115,6 @@ class ProductDiscontinuedWriter implements ProductDiscontinuedWriterInterface
             ->setIsSuccessful(true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     protected function executeDeleteTransaction(
         ProductDiscontinuedTransfer $productDiscontinuedTransfer
     ): ProductDiscontinuedResponseTransfer {
@@ -149,9 +129,6 @@ class ProductDiscontinuedWriter implements ProductDiscontinuedWriterInterface
         return (new ProductDiscontinuedResponseTransfer())->setIsSuccessful(true);
     }
 
-    /**
-     * @return string
-     */
     protected function getActiveUntilDate(): string
     {
         return date(
@@ -160,11 +137,6 @@ class ProductDiscontinuedWriter implements ProductDiscontinuedWriterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     protected function executeProductDiscontinuedPreDeleteCheckPlugins(
         ProductDiscontinuedTransfer $productDiscontinuedTransfer
     ): ProductDiscontinuedResponseTransfer {

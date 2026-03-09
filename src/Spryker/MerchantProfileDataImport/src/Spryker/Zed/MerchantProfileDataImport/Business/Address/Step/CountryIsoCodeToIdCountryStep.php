@@ -21,11 +21,6 @@ class CountryIsoCodeToIdCountryStep implements DataImportStepInterface
      */
     protected $idCountryCache = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $iso2Code = $this->findIso2Code($dataSet);
@@ -39,11 +34,6 @@ class CountryIsoCodeToIdCountryStep implements DataImportStepInterface
         $dataSet[MerchantProfileAddressDataSetInterface::ID_COUNTRY] = $idCountry;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return string|null
-     */
     protected function findIso2Code(DataSetInterface $dataSet): ?string
     {
         if (!empty($dataSet[MerchantProfileAddressDataSetInterface::COUNTRY_ISO2_CODE])) {
@@ -53,11 +43,6 @@ class CountryIsoCodeToIdCountryStep implements DataImportStepInterface
         return null;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return string|null
-     */
     protected function findIso3Code(DataSetInterface $dataSet): ?string
     {
         if (!empty($dataSet[MerchantProfileAddressDataSetInterface::COUNTRY_ISO3_CODE])) {
@@ -67,12 +52,6 @@ class CountryIsoCodeToIdCountryStep implements DataImportStepInterface
         return null;
     }
 
-    /**
-     * @param string|null $iso2Code
-     * @param string|null $iso3Code
-     *
-     * @return int|null
-     */
     protected function findIdCountryFromCache(?string $iso2Code, ?string $iso3Code): ?int
     {
         if ($iso2Code !== null && isset($this->idCountryCache[$iso2Code])) {
@@ -119,13 +98,6 @@ class CountryIsoCodeToIdCountryStep implements DataImportStepInterface
         return $idCountry;
     }
 
-    /**
-     * @param int $idCountry
-     * @param string|null $iso2Code
-     * @param string|null $iso3Code
-     *
-     * @return void
-     */
     protected function addIdCountryToCache(int $idCountry, ?string $iso2Code, ?string $iso3Code): void
     {
         if ($iso2Code !== null) {

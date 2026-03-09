@@ -26,11 +26,6 @@ class MerchantCommissionRelationCreator implements MerchantCommissionRelationCre
      */
     protected MerchantCommissionStoreCreatorInterface $merchantCommissionStoreCreator;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionAmountCreatorInterface $merchantCommissionAmountCreator
-     * @param \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionMerchantCreatorInterface $merchantCommissionMerchantCreator
-     * @param \Spryker\Zed\MerchantCommission\Business\Creator\MerchantCommissionStoreCreatorInterface $merchantCommissionStoreCreator
-     */
     public function __construct(
         MerchantCommissionAmountCreatorInterface $merchantCommissionAmountCreator,
         MerchantCommissionMerchantCreatorInterface $merchantCommissionMerchantCreator,
@@ -41,11 +36,6 @@ class MerchantCommissionRelationCreator implements MerchantCommissionRelationCre
         $this->merchantCommissionStoreCreator = $merchantCommissionStoreCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function createMerchantCommissionRelations(MerchantCommissionTransfer $merchantCommissionTransfer): MerchantCommissionTransfer
     {
         if ($merchantCommissionTransfer->getMerchantCommissionAmounts()->count() !== 0) {

@@ -35,9 +35,6 @@ class SalesInvoiceConfig extends AbstractBundleConfig
             );
     }
 
-    /**
-     * @return string
-     */
     protected function getOrderInvoiceReferencePrefix(): string
     {
         return $this->getSharedConfig()->getOrderInvoiceSequence() . '-';

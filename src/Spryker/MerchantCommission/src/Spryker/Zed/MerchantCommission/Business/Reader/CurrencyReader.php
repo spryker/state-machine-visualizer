@@ -19,9 +19,6 @@ class CurrencyReader implements CurrencyReaderInterface
      */
     protected MerchantCommissionToCurrencyFacadeInterface $currencyFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToCurrencyFacadeInterface $currencyFacade
-     */
     public function __construct(MerchantCommissionToCurrencyFacadeInterface $currencyFacade)
     {
         $this->currencyFacade = $currencyFacade;

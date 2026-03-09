@@ -15,9 +15,6 @@ use Spryker\Shared\Chart\Dependency\Plugin\ChartPluginInterface;
 
 class ExampleChart implements ChartPluginInterface
 {
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return 'testChart';
@@ -42,9 +39,6 @@ class ExampleChart implements ChartPluginInterface
 
     // phpcs:enable
 
-    /**
-     * @return \Generated\Shared\Transfer\ChartDataTraceTransfer
-     */
     protected function getTrace(): ChartDataTraceTransfer
     {
         $trace = new ChartDataTraceTransfer();

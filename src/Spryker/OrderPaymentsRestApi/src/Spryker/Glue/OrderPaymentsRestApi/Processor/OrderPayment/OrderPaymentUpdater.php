@@ -33,11 +33,6 @@ class OrderPaymentUpdater implements OrderPaymentUpdaterInterface
      */
     protected $orderPaymentMapper;
 
-    /**
-     * @param \Spryker\Glue\OrderPaymentsRestApi\Processor\RestResponseBuilder\OrderPaymentRestResponseBuilderInterface $orderPaymentRestResponseBuilder
-     * @param \Spryker\Client\OrderPaymentsRestApi\OrderPaymentsRestApiClientInterface $orderPaymentsRestApiClient
-     * @param \Spryker\Glue\OrderPaymentsRestApi\Processor\OrderPayment\OrderPaymentMapperInterface $orderPaymentMapper
-     */
     public function __construct(
         OrderPaymentRestResponseBuilderInterface $orderPaymentRestResponseBuilder,
         OrderPaymentsRestApiClientInterface $orderPaymentsRestApiClient,
@@ -48,12 +43,6 @@ class OrderPaymentUpdater implements OrderPaymentUpdaterInterface
         $this->orderPaymentMapper = $orderPaymentMapper;
     }
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\Request\Data\RestRequestInterface $restRequest
-     * @param \Generated\Shared\Transfer\RestOrderPaymentsAttributesTransfer $restOrderPaymentsAttributesTransfer
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function updateOrderPayment(
         RestRequestInterface $restRequest,
         RestOrderPaymentsAttributesTransfer $restOrderPaymentsAttributesTransfer

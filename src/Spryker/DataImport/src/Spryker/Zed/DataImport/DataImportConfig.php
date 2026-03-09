@@ -230,7 +230,8 @@ class DataImportConfig extends AbstractBundleConfig
     public function buildImporterConfigurationByDataImportConfigAction(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
     ): DataImporterConfigurationTransfer {
-        $dataImportReaderConfigurationTransfer = $dataImportConfigurationActionTransfer->getDataImporterConfiguration()?->getReaderConfiguration();
+        $dataImporterConfigurationTransfer = $dataImportConfigurationActionTransfer->getDataImporterConfiguration();
+        $dataImportReaderConfigurationTransfer = $dataImporterConfigurationTransfer?->getReaderConfiguration();
         if ($dataImportReaderConfigurationTransfer === null) {
             $dataImportReaderConfigurationTransfer = new DataImporterReaderConfigurationTransfer();
             $dataImportReaderConfigurationTransfer
@@ -262,13 +263,6 @@ class DataImportConfig extends AbstractBundleConfig
         return $this->get(DataImportConstants::OTHER_SOURCE_ENABLED, false);
     }
 
-    /**
-     * @param string $queueName
-     * @param string $importType
-     * @param array $queueConsumerOptions
-     *
-     * @return \Generated\Shared\Transfer\QueueDataImporterConfigurationTransfer
-     */
     protected function buildQueueDataImporterConfiguration(
         string $queueName,
         string $importType,

@@ -91,12 +91,6 @@ class MerchantCommissionMapper
         return $merchantCommissionGroupCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommission $merchantCommissionEntity
-     *
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommission
-     */
     public function mapMerchantCommissionTransferToMerchantCommissionEntity(
         MerchantCommissionTransfer $merchantCommissionTransfer,
         SpyMerchantCommission $merchantCommissionEntity
@@ -109,12 +103,6 @@ class MerchantCommissionMapper
         return $merchantCommissionEntity;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommission $merchantCommissionEntity
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function mapMerchantCommissionEntityToMerchantCommissionTransfer(
         SpyMerchantCommission $merchantCommissionEntity,
         MerchantCommissionTransfer $merchantCommissionTransfer
@@ -129,12 +117,6 @@ class MerchantCommissionMapper
         return $merchantCommissionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmount $merchantCommissionAmountEntity
-     *
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmount
-     */
     public function mapMerchantCommissionAmountTransferToMerchantCommissionAmountEntity(
         MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer,
         SpyMerchantCommissionAmount $merchantCommissionAmountEntity
@@ -145,12 +127,6 @@ class MerchantCommissionMapper
         return $merchantCommissionAmountEntity;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmount $merchantCommissionAmountEntity
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountTransfer
-     */
     public function mapMerchantCommissionAmountEntityToMerchantCommissionAmountTransfer(
         SpyMerchantCommissionAmount $merchantCommissionAmountEntity,
         MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
@@ -165,12 +141,6 @@ class MerchantCommissionMapper
         return $merchantCommissionAmountTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmount $merchantCommissionAmountEntity
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountTransfer
-     */
     protected function mapMerchantCommissionAmountEntityToMerchantCommissionAmountTransferWithRelations(
         SpyMerchantCommissionAmount $merchantCommissionAmountEntity,
         MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
@@ -186,12 +156,6 @@ class MerchantCommissionMapper
         return $merchantCommissionAmountTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommission $merchantCommissionEntity
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     protected function mapMerchantCommissionEntityToMerchantCommissionTransferWithRelations(
         SpyMerchantCommission $merchantCommissionEntity,
         MerchantCommissionTransfer $merchantCommissionTransfer
@@ -216,12 +180,6 @@ class MerchantCommissionMapper
         );
     }
 
-    /**
-     * @param \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionGroup $merchantCommissionGroupEntity
-     * @param \Generated\Shared\Transfer\MerchantCommissionGroupTransfer $merchantCommissionGroupTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionGroupTransfer
-     */
     protected function mapMerchantCommissionGroupEntityToMerchantCommissionGroupTransfer(
         SpyMerchantCommissionGroup $merchantCommissionGroupEntity,
         MerchantCommissionGroupTransfer $merchantCommissionGroupTransfer
@@ -268,12 +226,6 @@ class MerchantCommissionMapper
         return $merchantCommissionTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\Currency\Persistence\SpyCurrency $currencyEntity
-     * @param \Generated\Shared\Transfer\CurrencyTransfer $currencyTransfer
-     *
-     * @return \Generated\Shared\Transfer\CurrencyTransfer
-     */
     public function mapCurrencyEntityToCurrencyTransfer(SpyCurrency $currencyEntity, CurrencyTransfer $currencyTransfer): CurrencyTransfer
     {
         return $currencyTransfer->fromArray($currencyEntity->toArray(), true);

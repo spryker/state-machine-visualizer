@@ -42,9 +42,6 @@ class StartOrderAmendmentTest extends Unit
      */
     protected const ORDER_ITEM_STATE_ORDER_AMENDMENT = 'order amendment';
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -52,9 +49,6 @@ class StartOrderAmendmentTest extends Unit
         $this->tester->configureOrderAmendmentTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldStartOrderAmendmentWhenAmendableOrderReferenceIsProvided(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class StartOrderAmendmentTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenAmendableOrderReferenceIsNotProvided(): void
     {
         // Arrange

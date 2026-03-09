@@ -18,11 +18,6 @@ class ProductCategoryFilterHelper extends Module
 {
     use LocatorHelperTrait;
 
-    /**
-     * @param array $override
-     *
-     * @return \Generated\Shared\Transfer\ProductCategoryFilterTransfer
-     */
     public function haveProductCategoryFilter(array $override = []): ProductCategoryFilterTransfer
     {
         $categoryDataHelper = $this->getCategoryDataHelper();

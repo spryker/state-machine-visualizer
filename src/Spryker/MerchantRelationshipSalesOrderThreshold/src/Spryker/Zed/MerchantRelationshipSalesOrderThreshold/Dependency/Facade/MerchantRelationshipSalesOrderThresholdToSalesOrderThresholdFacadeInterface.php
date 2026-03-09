@@ -12,20 +12,10 @@ use Generated\Shared\Transfer\SalesOrderThresholdValueTransfer;
 
 interface MerchantRelationshipSalesOrderThresholdToSalesOrderThresholdFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderThresholdValueTransfer $salesOrderThresholdValueTransfer
-     *
-     * @return bool
-     */
     public function isThresholdValid(
         SalesOrderThresholdValueTransfer $salesOrderThresholdValueTransfer
     ): bool;
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderThresholdTypeTransfer $salesOrderThresholdTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderThresholdTypeTransfer
-     */
     public function getSalesOrderThresholdTypeByKey(
         SalesOrderThresholdTypeTransfer $salesOrderThresholdTypeTransfer
     ): SalesOrderThresholdTypeTransfer;

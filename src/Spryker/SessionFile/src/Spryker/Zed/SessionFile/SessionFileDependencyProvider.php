@@ -21,11 +21,6 @@ class SessionFileDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const SERVICE_MONITORING = 'SERVICE_MONITORING';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         $container = $this->addMonitoringService($container);
@@ -33,11 +28,6 @@ class SessionFileDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMonitoringService(Container $container): Container
     {
         $container->set(static::SERVICE_MONITORING, function (Container $container) {

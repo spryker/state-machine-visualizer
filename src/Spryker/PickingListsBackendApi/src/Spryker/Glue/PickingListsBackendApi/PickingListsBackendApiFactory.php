@@ -45,9 +45,6 @@ use Spryker\Glue\PickingListsBackendApi\Processor\Updater\PickingListUpdaterInte
  */
 class PickingListsBackendApiFactory extends AbstractBackendApiFactory
 {
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Updater\PickingListUpdaterInterface
-     */
     public function createPickingListUpdater(): PickingListUpdaterInterface
     {
         return new PickingListUpdater(
@@ -58,9 +55,6 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Updater\PickingListItemUpdaterInterface
-     */
     public function createPickingListItemUpdater(): PickingListItemUpdaterInterface
     {
         return new PickingListItemUpdater(
@@ -73,9 +67,6 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListMapperInterface
-     */
     public function createPickingListMapper(): PickingListMapperInterface
     {
         return new PickingListMapper(
@@ -85,41 +76,26 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListItemMapperInterface
-     */
     public function createPickingListItemMapper(): PickingListItemMapperInterface
     {
         return new PickingListItemMapper($this->getApiPickingListItemAttributesMapperPlugins());
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Grouper\PickingListItemGrouperInterface
-     */
     public function createPickingListItemGrouper(): PickingListItemGrouperInterface
     {
         return new PickingListItemGrouper();
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListRequestMapperInterface
-     */
     public function createPickingListRequestMapper(): PickingListRequestMapperInterface
     {
         return new PickingListRequestMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\UserMapperInterface
-     */
     public function createUserMapper(): UserMapperInterface
     {
         return new UserMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Creator\PickingListResponseCreatorInterface
-     */
     public function createPickingListResponseCreator(): PickingListResponseCreatorInterface
     {
         return new PickingListResponseCreator(
@@ -129,9 +105,6 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Reader\GlossaryReaderInterface
-     */
     public function createGlossaryReader(): GlossaryReaderInterface
     {
         return new GlossaryReader(
@@ -139,9 +112,6 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Reader\PickingListReaderInterface
-     */
     public function createPickingListReader(): PickingListReaderInterface
     {
         return new PickingListReader(
@@ -152,9 +122,6 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Expander\PickingListConditionsExpanderInterface
-     */
     public function createPickingListConditionsExpander(): PickingListConditionsExpanderInterface
     {
         return new PickingListConditionsExpander(
@@ -163,9 +130,6 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Expander\PickingListRelationshipExpanderInterface
-     */
     public function createPickingListRelationshipExpander(): PickingListRelationshipExpanderInterface
     {
         return new PickingListRelationshipExpander(
@@ -174,9 +138,6 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Reader\WarehouseUserAssignmentReader
-     */
     public function createWarehouseUserAssignmentReader(): WarehouseUserAssignmentReader
     {
         return new WarehouseUserAssignmentReader(
@@ -184,41 +145,26 @@ class PickingListsBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Processor\Extractor\WarehouseUserAssignmentExtractorInterface
-     */
     public function createWarehouseUserAssignmentExtractor(): WarehouseUserAssignmentExtractorInterface
     {
         return new WarehouseUserAssignmentExtractor();
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Dependency\Facade\PickingListsBackendApiToPickingListFacadeInterface
-     */
     public function getPickingListFacade(): PickingListsBackendApiToPickingListFacadeInterface
     {
         return $this->getProvidedDependency(PickingListsBackendApiDependencyProvider::FACADE_PICKING_LIST);
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Dependency\Facade\PickingListsBackendApiToWarehouseUserFacadeInterface
-     */
     public function getWarehouseUserFacade(): PickingListsBackendApiToWarehouseUserFacadeInterface
     {
         return $this->getProvidedDependency(PickingListsBackendApiDependencyProvider::FACADE_WAREHOUSE_USER);
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Dependency\Service\PickingListsBackendApiToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): PickingListsBackendApiToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(PickingListsBackendApiDependencyProvider::SERVICE_UTIL_ENCODING);
     }
 
-    /**
-     * @return \Spryker\Glue\PickingListsBackendApi\Dependency\Client\PickingListsBackendApiToGlossaryStorageClientInterface
-     */
     public function getGlossaryStorageClient(): PickingListsBackendApiToGlossaryStorageClientInterface
     {
         return $this->getProvidedDependency(PickingListsBackendApiDependencyProvider::CLIENT_GLOSSARY_STORAGE);

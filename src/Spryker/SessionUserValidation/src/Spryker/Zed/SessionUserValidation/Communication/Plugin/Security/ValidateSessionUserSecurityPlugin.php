@@ -60,11 +60,6 @@ class ValidateSessionUserSecurityPlugin extends AbstractPlugin implements Securi
         return $securityBuilder;
     }
 
-    /**
-     * @param \Spryker\Shared\SecurityExtension\Configuration\SecurityBuilderInterface $securityBuilder
-     *
-     * @return \Spryker\Shared\SecurityExtension\Configuration\SecurityBuilderInterface
-     */
     protected function extendUserFirewall(SecurityBuilderInterface $securityBuilder): SecurityBuilderInterface
     {
         $userFirewallConfiguration = $this->findFirewall(static::SECURITY_USER_FIREWALL_NAME, $securityBuilder);
@@ -82,11 +77,6 @@ class ValidateSessionUserSecurityPlugin extends AbstractPlugin implements Securi
         return $securityBuilder;
     }
 
-    /**
-     * @param \Spryker\Service\Container\ContainerInterface $container
-     *
-     * @return \Spryker\Service\Container\ContainerInterface
-     */
     protected function addAuthenticationListenerFactory(ContainerInterface $container): ContainerInterface
     {
         $container->set(
@@ -114,11 +104,6 @@ class ValidateSessionUserSecurityPlugin extends AbstractPlugin implements Securi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Service\Container\ContainerInterface $container
-     *
-     * @return \Spryker\Service\Container\ContainerInterface
-     */
     protected function addAuthenticationListenerPrototype(ContainerInterface $container): ContainerInterface
     {
         $container->set('security.authentication_listener.user_session_validator._proto', $container->protect(function ($providerKey) use ($container) {

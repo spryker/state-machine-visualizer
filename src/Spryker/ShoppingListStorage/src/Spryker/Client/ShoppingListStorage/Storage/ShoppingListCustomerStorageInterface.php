@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ShoppingListCustomerStorageTransfer;
 
 interface ShoppingListCustomerStorageInterface
 {
-    /**
-     * @param string $customerReference
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListCustomerStorageTransfer|null
-     */
     public function getShoppingListCustomerStorageByCustomerReference(string $customerReference): ?ShoppingListCustomerStorageTransfer;
 }

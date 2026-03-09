@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\ProductDiscontinuedTransfer;
 
 interface ProductBundleDiscontinuedWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return void
-     */
     public function discontinueRelatedBundle(ProductDiscontinuedTransfer $productDiscontinuedTransfer): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcreteTransfer $productConcreteTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function discontinueProductBundleByBundledProducts(ProductConcreteTransfer $productConcreteTransfer): ProductConcreteTransfer;
 }

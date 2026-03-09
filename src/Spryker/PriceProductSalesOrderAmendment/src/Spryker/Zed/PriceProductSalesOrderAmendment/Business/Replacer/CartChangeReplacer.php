@@ -14,21 +14,12 @@ use Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendm
 
 class CartChangeReplacer implements CartChangeReplacerInterface
 {
-    /**
-     * @param \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService
-     * @param \Spryker\Zed\PriceProductSalesOrderAmendment\Business\Replacer\PriceReplacerInterface $priceReplacer
-     */
     public function __construct(
         protected PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService,
         protected PriceReplacerInterface $priceReplacer
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartChangeTransfer $cartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartChangeTransfer
-     */
     public function replaceOriginalSalesOrderItemPrices(CartChangeTransfer $cartChangeTransfer): CartChangeTransfer
     {
         $quoteTransfer = $cartChangeTransfer->getQuoteOrFail();
@@ -50,12 +41,6 @@ class CartChangeReplacer implements CartChangeReplacerInterface
         return $cartChangeTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return int|null
-     */
     protected function findOriginalSalesOrderItemUnitPrice(
         QuoteTransfer $quoteTransfer,
         ItemTransfer $itemTransfer

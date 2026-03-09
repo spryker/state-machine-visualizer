@@ -19,11 +19,6 @@ class GlueStorefrontApiApplicationGlueJsonApiConventionConnectorDependencyProvid
      */
     public const PLUGINS_RESOURCE_RELATIONSHIP = 'PLUGINS_RESOURCE_RELATIONSHIP';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = $this->addResourceRelationshipPlugins($container);
@@ -31,11 +26,6 @@ class GlueStorefrontApiApplicationGlueJsonApiConventionConnectorDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addResourceRelationshipPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_RESOURCE_RELATIONSHIP, function (Container $container) {

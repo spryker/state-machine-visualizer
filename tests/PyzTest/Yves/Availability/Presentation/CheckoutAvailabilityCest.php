@@ -29,12 +29,6 @@ use PyzTest\Zed\Sales\PageObject\OrderListPage;
  */
 class CheckoutAvailabilityCest
 {
-    /**
-     * @param \PyzTest\Yves\Availability\AvailabilityPresentationTester $i
-     * @param \Codeception\Scenario $scenario
-     *
-     * @return void
-     */
     public function testCheckoutItemWithAvailability(AvailabilityPresentationTester $i, Scenario $scenario): void
     {
         $scenario->skip('Require P&S functionality.');

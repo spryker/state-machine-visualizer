@@ -102,9 +102,6 @@ class ProductSetListQueryPlugin extends AbstractPlugin implements QueryInterface
         $this->searchContextTransfer = $searchContextTransfer;
     }
 
-    /**
-     * @return void
-     */
     protected function setupDefaultSearchContext(): void
     {
         $searchContextTransfer = new SearchContextTransfer();
@@ -216,9 +213,6 @@ class ProductSetListQueryPlugin extends AbstractPlugin implements QueryInterface
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     protected function hasSearchContext(): bool
     {
         return (bool)$this->searchContextTransfer;

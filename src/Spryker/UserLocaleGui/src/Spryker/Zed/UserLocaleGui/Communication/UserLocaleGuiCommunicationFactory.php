@@ -16,25 +16,16 @@ use Symfony\Component\Form\FormTypeInterface;
 
 class UserLocaleGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\UserLocaleGui\Dependency\Facade\UserLocaleGuiToLocaleFacadeBridgeInterface
-     */
     public function getLocaleFacade(): UserLocaleGuiToLocaleFacadeBridgeInterface
     {
         return $this->getProvidedDependency(UserLocaleGuiDependencyProvider::FACADE_LOCALE);
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormTypeInterface
-     */
     public function createUserLocaleFormExpander(): FormTypeInterface
     {
         return new UserLocaleFormExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\UserLocaleGui\Communication\FormExpander\DataProvider\LocaleChoiceFormDataProvider
-     */
     public function createLocaleChoiceFormDataProvider(): LocaleChoiceFormDataProvider
     {
         return new LocaleChoiceFormDataProvider($this->getLocaleFacade());

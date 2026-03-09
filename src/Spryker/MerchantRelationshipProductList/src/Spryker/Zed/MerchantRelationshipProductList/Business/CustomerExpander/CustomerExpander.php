@@ -24,20 +24,12 @@ class CustomerExpander implements CustomerExpanderInterface
      */
     protected $productListReader;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Business\ProductList\ProductListReaderInterface $productListReader
-     */
     public function __construct(
         ProductListReaderInterface $productListReader
     ) {
         $this->productListReader = $productListReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function expandCustomerTransferWithProductListIds(CustomerTransfer $customerTransfer): CustomerTransfer
     {
         $companyUserTransfer = $customerTransfer->getCompanyUserTransfer();
@@ -59,12 +51,6 @@ class CustomerExpander implements CustomerExpanderInterface
         return $customerTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param \Generated\Shared\Transfer\ProductListCollectionTransfer $productListCollectionTransfer
-     *
-     * @return void
-     */
     protected function addProductListsToCustomerTransfer(
         CustomerTransfer $customerTransfer,
         ProductListCollectionTransfer $productListCollectionTransfer

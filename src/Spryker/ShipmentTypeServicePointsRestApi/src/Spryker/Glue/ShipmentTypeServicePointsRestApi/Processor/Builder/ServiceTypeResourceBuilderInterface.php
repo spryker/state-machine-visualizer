@@ -12,10 +12,5 @@ use Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceInterface;
 
 interface ServiceTypeResourceBuilderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $serviceTypeGlueResourceTransfer
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceInterface
-     */
     public function createServiceTypesRestResource(GlueResourceTransfer $serviceTypeGlueResourceTransfer): RestResourceInterface;
 }

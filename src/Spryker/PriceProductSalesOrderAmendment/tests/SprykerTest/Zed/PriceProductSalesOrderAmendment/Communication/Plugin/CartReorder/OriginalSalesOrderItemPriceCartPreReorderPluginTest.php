@@ -29,9 +29,6 @@ use Spryker\Zed\PriceProductSalesOrderAmendment\Communication\Plugin\CartReorder
  */
 class OriginalSalesOrderItemPriceCartPreReorderPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenIsAmendmentFlagIsSetToFalse(): void
     {
         // Arrange
@@ -69,9 +66,6 @@ class OriginalSalesOrderItemPriceCartPreReorderPluginTest extends Unit
             ->preReorder($cartReorderRequestTransfer, $cartReorderTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testAddsOriginalSalesOrderItemUnitPrices(): void
     {
         // Arrange

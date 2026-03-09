@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\ProductDiscontinueRequestTransfer;
 
 interface ProductDiscontinuedWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function create(ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer): ProductDiscontinuedResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function delete(ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer): ProductDiscontinuedResponseTransfer;
 }

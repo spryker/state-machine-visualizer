@@ -29,9 +29,6 @@ class ValidateSubscriptionsTest extends Unit
      */
     protected PickingListPushNotificationBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldReturnNoValidationErrorsWhenUserHasActiveWarehouseUserAssignment(): void
     {
         // Arrange
@@ -50,9 +47,6 @@ class ValidateSubscriptionsTest extends Unit
         $this->assertEmpty($errorCollectionTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnValidationErrorsWhenUserHasNoWarehouseUserAssignment(): void
     {
         // Arrange

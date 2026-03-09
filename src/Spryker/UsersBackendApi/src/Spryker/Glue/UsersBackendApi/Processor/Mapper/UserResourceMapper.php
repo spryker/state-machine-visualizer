@@ -18,12 +18,6 @@ use Spryker\Glue\UsersBackendApi\UsersBackendApiConfig;
 
 class UserResourceMapper implements UserResourceMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\UserCollectionTransfer $userCollectionTransfer
-     * @param \Generated\Shared\Transfer\UserResourceCollectionTransfer $userResourceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserResourceCollectionTransfer
-     */
     public function mapUserCollectionToUsersResourceCollection(
         UserCollectionTransfer $userCollectionTransfer,
         UserResourceCollectionTransfer $userResourceCollectionTransfer
@@ -93,12 +87,6 @@ class UserResourceMapper implements UserResourceMapperInterface
             ->setAttributes($apiUsersAttributesTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $userResourceTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function mapUserTransferToUserResource(
         UserTransfer $userTransfer,
         GlueResourceTransfer $userResourceTransfer

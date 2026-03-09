@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ProductOptionCriteriaTransfer;
 
 interface ShoppingListProductOptionConnectorToProductOptionFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOptionCriteriaTransfer $productOptionCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOptionCollectionTransfer
-     */
     public function getProductOptionCollectionByProductOptionCriteria(
         ProductOptionCriteriaTransfer $productOptionCriteriaTransfer
     ): ProductOptionCollectionTransfer;

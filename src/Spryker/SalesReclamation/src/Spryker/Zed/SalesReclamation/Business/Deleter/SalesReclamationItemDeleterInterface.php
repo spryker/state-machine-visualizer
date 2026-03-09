@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\SalesReclamationItemCollectionResponseTransfer;
 
 interface SalesReclamationItemDeleterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SalesReclamationItemCollectionDeleteCriteriaTransfer $salesReclamationItemCollectionDeleteCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\SalesReclamationItemCollectionResponseTransfer
-     */
     public function deleteSalesReclamationItemCollection(
         SalesReclamationItemCollectionDeleteCriteriaTransfer $salesReclamationItemCollectionDeleteCriteriaTransfer
     ): SalesReclamationItemCollectionResponseTransfer;

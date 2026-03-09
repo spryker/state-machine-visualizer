@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ProductDiscontinuedTransfer;
 
 interface ProductBundleDiscontinuedReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function checkBundledProducts(ProductDiscontinuedTransfer $productDiscontinuedTransfer): ProductDiscontinuedResponseTransfer;
 }

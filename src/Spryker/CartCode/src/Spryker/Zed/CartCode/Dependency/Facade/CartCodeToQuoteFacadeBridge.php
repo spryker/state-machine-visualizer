@@ -24,11 +24,6 @@ class CartCodeToQuoteFacadeBridge implements CartCodeToQuoteFacadeInterface
         $this->quoteFacade = $quoteFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     public function isQuoteLocked(QuoteTransfer $quoteTransfer): bool
     {
         return $this->quoteFacade->isQuoteLocked($quoteTransfer);

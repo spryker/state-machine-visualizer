@@ -14,11 +14,6 @@ use Spryker\Zed\ShipmentTypeServicePointDataImport\Business\DataSet\ShipmentType
 
 class ShipmentTypeServiceTypeWriterStep implements DataImportStepInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $shipmentTypeServiceTypeEntity = $this->getShipmentTypeServiceTypeQuery()
@@ -32,9 +27,6 @@ class ShipmentTypeServiceTypeWriterStep implements DataImportStepInterface
         }
     }
 
-    /**
-     * @return \Orm\Zed\ShipmentTypeServicePoint\Persistence\SpyShipmentTypeServiceTypeQuery
-     */
     protected function getShipmentTypeServiceTypeQuery(): SpyShipmentTypeServiceTypeQuery
     {
         return SpyShipmentTypeServiceTypeQuery::create();

@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\CartCodeResponseTransfer;
 
 interface CartCodeRemoverInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeResponseTransfer
-     */
     public function removeCartCode(CartCodeRequestTransfer $cartCodeRequestTransfer): CartCodeResponseTransfer;
 }

@@ -19,9 +19,6 @@ use Spryker\Zed\SessionFile\SessionFileDependencyProvider;
  */
 class SessionFileCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \SessionHandlerInterface
-     */
     public function createSessionHandlerFile(): SessionHandlerInterface
     {
         return new SessionHandlerFile(
@@ -31,9 +28,6 @@ class SessionFileCommunicationFactory extends AbstractCommunicationFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Dependency\Service\SessionFileToMonitoringServiceInterface
-     */
     public function getMonitoringService(): SessionFileToMonitoringServiceInterface
     {
         return $this->getProvidedDependency(SessionFileDependencyProvider::SERVICE_MONITORING);

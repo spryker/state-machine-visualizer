@@ -28,11 +28,6 @@ class ProductOfferValidityWriterStep implements DataImportStepInterface
         ProductOfferValidityDataSetInterface::FK_PRODUCT_OFFER,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->validateDataSet($dataSet);

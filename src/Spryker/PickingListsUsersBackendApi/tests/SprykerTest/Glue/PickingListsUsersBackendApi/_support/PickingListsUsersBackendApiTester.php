@@ -33,11 +33,6 @@ class PickingListsUsersBackendApiTester extends Actor
 {
     use _generated\PickingListsUsersBackendApiTesterActions;
 
-    /**
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function createPickingList(UserTransfer $userTransfer): PickingListTransfer
     {
         $stockTransfer = $this->haveStock();
@@ -50,9 +45,6 @@ class PickingListsUsersBackendApiTester extends Actor
         return $this->havePickingList($pickingListTransfer);
     }
 
-    /**
-     * @return \Spryker\Zed\PickingList\Business\PickingListFacadeInterface
-     */
     public function getPickingListFacade(): PickingListFacadeInterface
     {
         return $this->getLocator()->pickingList()->facade();

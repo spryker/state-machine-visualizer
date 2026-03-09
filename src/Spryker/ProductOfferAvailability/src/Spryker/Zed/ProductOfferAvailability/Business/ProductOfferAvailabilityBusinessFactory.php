@@ -22,33 +22,21 @@ use Spryker\Zed\ProductOfferAvailability\ProductOfferAvailabilityDependencyProvi
  */
 class ProductOfferAvailabilityBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToOmsFacadeInterface
-     */
     public function getOmsFacade(): ProductOfferAvailabilityToOmsFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferAvailabilityDependencyProvider::FACADE_OMS);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToProductOfferStockFacadeInterface
-     */
     public function getProductOfferStockFacade(): ProductOfferAvailabilityToProductOfferStockFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferAvailabilityDependencyProvider::FACADE_PRODUCT_OFFER_STOCK);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToProductOfferFacadeInterface
-     */
     public function getProductOfferFacade(): ProductOfferAvailabilityToProductOfferFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferAvailabilityDependencyProvider::FACADE_PRODUCT_OFFER);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferAvailability\Business\Availability\ProductOfferAvailabilityProviderInterface
-     */
     public function createProductOfferAvailabilityProvider(): ProductOfferAvailabilityProviderInterface
     {
         return new ProductOfferAvailabilityProvider(
@@ -58,9 +46,6 @@ class ProductOfferAvailabilityBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferAvailability\Business\Expander\ItemExpanderInterface
-     */
     public function createItemExpander(): ItemExpanderInterface
     {
         return new ItemExpander(

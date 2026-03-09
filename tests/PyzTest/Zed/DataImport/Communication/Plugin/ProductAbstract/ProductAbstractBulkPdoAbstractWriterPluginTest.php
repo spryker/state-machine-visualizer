@@ -38,9 +38,6 @@ class ProductAbstractBulkPdoAbstractWriterPluginTest extends AbstractWriterPlugi
      */
     public const DATA_IMPORTER_TYPE = 'product-abstract';
 
-    /**
-     * @return void
-     */
     public function testProductAbstractStorePropelWriterPlugin(): void
     {
         $this->markTestSkippedOnDatabaseConstraintsMismatch();
@@ -51,9 +48,6 @@ class ProductAbstractBulkPdoAbstractWriterPluginTest extends AbstractWriterPlugi
         $this->assertInstanceOf(DataImporterReportTransfer::class, $dataImporterReportTransfer);
     }
 
-    /**
-     * @return array
-     */
     public function getDataImportWriterPlugins(): array
     {
         return [
@@ -61,9 +55,6 @@ class ProductAbstractBulkPdoAbstractWriterPluginTest extends AbstractWriterPlugi
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     public function getDataImportConfigurationActionTransfer(): DataImportConfigurationActionTransfer
     {
         return (new DataImportConfigurationActionTransfer())

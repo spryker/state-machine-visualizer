@@ -59,9 +59,6 @@ class OauthCustomerValidationClientTester extends Actor
      */
     protected const CUSTOMER_REFERENCE = 'TEST--1';
 
-    /**
-     * @return \Spryker\Client\OauthCustomerValidation\OauthCustomerValidationClientInterface
-     */
     public function getOauthCustomerValidationClient(): OauthCustomerValidationClientInterface
     {
         return $this->getLocator()
@@ -69,11 +66,6 @@ class OauthCustomerValidationClientTester extends Actor
             ->client();
     }
 
-    /**
-     * @param bool $isCustomer
-     *
-     * @return \Generated\Shared\Transfer\OauthAccessTokenDataTransfer
-     */
     public function getOauthAccessTokenDataTransfer(bool $isCustomer): OauthAccessTokenDataTransfer
     {
         $customerIdentifierTransfer = (new CustomerIdentifierTransfer())
@@ -91,12 +83,6 @@ class OauthCustomerValidationClientTester extends Actor
             );
     }
 
-    /**
-     * @param \DateTime|null $anonymizedAt
-     * @param \DateTime|null $passwordUpdatedAt
-     *
-     * @return \Generated\Shared\Transfer\InvalidatedCustomerCollectionTransfer
-     */
     public function getInvalidatedCustomerCollectionTransfer(
         ?DateTime $anonymizedAt,
         ?DateTime $passwordUpdatedAt
@@ -120,11 +106,6 @@ class OauthCustomerValidationClientTester extends Actor
             ->addInvalidatedCustomer($invalidatedCustomerTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer
-     *
-     * @return void
-     */
     public function setOauthServiceMock(OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer): void
     {
         $oauthServiceMock = Stub::makeEmpty(
@@ -140,11 +121,6 @@ class OauthCustomerValidationClientTester extends Actor
         $this->setDependency(OauthCustomerValidationDependencyProvider::SERVICE_OAUTH, $oauthServiceMock);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\InvalidatedCustomerCollectionTransfer $invalidatedCustomerCollectionTransfer
-     *
-     * @return void
-     */
     public function setCustomerStorageClientMock(
         InvalidatedCustomerCollectionTransfer $invalidatedCustomerCollectionTransfer
     ): void {

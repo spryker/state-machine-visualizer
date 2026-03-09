@@ -15,12 +15,6 @@ use SprykerTest\Zed\SalesInvoice\SalesInvoiceConfigMock;
 
 class SalesInvoiceHelper extends Module
 {
-    /**
-     * @param int $idSalesOrder
-     * @param array $seeds
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     public function haveOrderInvoice(int $idSalesOrder, array $seeds = []): OrderInvoiceTransfer
     {
         $orderInvoiceTransfer = (new OrderInvoiceBuilder())

@@ -40,12 +40,6 @@ class MerchantOpeningHoursStoragePublisher implements MerchantOpeningHoursStorag
      */
     protected $merchantFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantOpeningHoursStorage\Persistence\MerchantOpeningHoursStorageEntityManagerInterface $merchantOpeningHoursStorageEntityManager
-     * @param \Spryker\Zed\MerchantOpeningHoursStorage\Persistence\MerchantOpeningHoursStorageRepositoryInterface $merchantOpeningHoursStorageRepository
-     * @param \Spryker\Zed\MerchantOpeningHoursStorage\Dependency\Facade\MerchantOpeningHoursStorageToEventBehaviorFacadeInterface $eventBehaviorFacade
-     * @param \Spryker\Zed\MerchantOpeningHoursStorage\Dependency\Facade\MerchantOpeningHoursStorageToMerchantFacadeInterface $merchantFacade
-     */
     public function __construct(
         MerchantOpeningHoursStorageEntityManagerInterface $merchantOpeningHoursStorageEntityManager,
         MerchantOpeningHoursStorageRepositoryInterface $merchantOpeningHoursStorageRepository,
@@ -143,11 +137,6 @@ class MerchantOpeningHoursStoragePublisher implements MerchantOpeningHoursStorag
             ->setDateSchedule($dateScheduleTransfers);
     }
 
-    /**
-     * @param array $merchantIds
-     *
-     * @return \Generated\Shared\Transfer\MerchantCollectionTransfer
-     */
     protected function getMerchants(array $merchantIds): MerchantCollectionTransfer
     {
         return $this->merchantFacade->get(

@@ -30,11 +30,6 @@ class ProductOfferRepository extends AbstractRepository implements ProductOfferR
      */
     protected const ID_PRODUCT_CONCRETE = 'idProductConcrete';
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteria
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function get(ProductOfferCriteriaTransfer $productOfferCriteria): ProductOfferCollectionTransfer
     {
         $productOfferMapper = $this->getFactory()->createProductOfferMapper();
@@ -74,11 +69,6 @@ class ProductOfferRepository extends AbstractRepository implements ProductOfferR
         return $productOfferCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteria
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer|null
-     */
     public function findOne(ProductOfferCriteriaTransfer $productOfferCriteria): ?ProductOfferTransfer
     {
         $productOfferQuery = $this->getFactory()->createProductOfferPropelQuery();
@@ -119,11 +109,6 @@ class ProductOfferRepository extends AbstractRepository implements ProductOfferR
             ->mapProductOfferStoreEntitiesToStoreTransfers($productOfferStoreEntities);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function getProductOfferCollection(ProductOfferCriteriaTransfer $productOfferCriteriaTransfer): ProductOfferCollectionTransfer
     {
         $productOfferCollectionTransfer = new ProductOfferCollectionTransfer();
@@ -145,12 +130,6 @@ class ProductOfferRepository extends AbstractRepository implements ProductOfferR
             );
     }
 
-    /**
-     * @param \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery $productOfferQuery
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     *
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     protected function applyProductOfferPagination(
         SpyProductOfferQuery $productOfferQuery,
         PaginationTransfer $paginationTransfer
@@ -166,12 +145,6 @@ class ProductOfferRepository extends AbstractRepository implements ProductOfferR
         return $productOfferQuery;
     }
 
-    /**
-     * @param \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery $productOfferQuery
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteriaTransfer
-     *
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     protected function applyProductOfferFilters(
         SpyProductOfferQuery $productOfferQuery,
         ProductOfferCriteriaTransfer $productOfferCriteriaTransfer

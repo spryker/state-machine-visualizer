@@ -20,11 +20,6 @@ interface InactiveProductOfferItemsFilterInterface
      */
     public function filterInactiveProductOfferItems(QuoteTransfer $quoteTransfer, array $itemProductOfferReferencesToSkipFiltering = []): QuoteTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\CartChangeTransfer $cartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartChangeTransfer
-     */
     public function filterOutInactiveCartChangeProductOfferItems(
         CartChangeTransfer $cartChangeTransfer
     ): CartChangeTransfer;

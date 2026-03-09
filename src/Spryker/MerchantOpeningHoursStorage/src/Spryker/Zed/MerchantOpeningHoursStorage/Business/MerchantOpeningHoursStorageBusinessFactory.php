@@ -21,9 +21,6 @@ use Spryker\Zed\MerchantOpeningHoursStorage\MerchantOpeningHoursStorageDependenc
  */
 class MerchantOpeningHoursStorageBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantOpeningHoursStorage\Business\Publisher\MerchantOpeningHoursStoragePublisherInterface
-     */
     public function createMerchantOpeningHoursStoragePublisher(): MerchantOpeningHoursStoragePublisherInterface
     {
         return new MerchantOpeningHoursStoragePublisher(
@@ -34,17 +31,11 @@ class MerchantOpeningHoursStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantOpeningHoursStorage\Dependency\Facade\MerchantOpeningHoursStorageToEventBehaviorFacadeInterface
-     */
     public function getEventBehaviorFacade(): MerchantOpeningHoursStorageToEventBehaviorFacadeInterface
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::FACADE_EVENT_BEHAVIOR);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantOpeningHoursStorage\Dependency\Facade\MerchantOpeningHoursStorageToMerchantFacadeInterface
-     */
     public function getMerchantFacade(): MerchantOpeningHoursStorageToMerchantFacadeInterface
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::FACADE_MERCHANT);

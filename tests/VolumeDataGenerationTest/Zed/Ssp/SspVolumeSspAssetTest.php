@@ -53,9 +53,6 @@ class SspVolumeSspAssetTest extends Unit
      */
     protected SspTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGenerateAssets(): void
     {
         $iteration = 0;
@@ -104,11 +101,6 @@ class SspVolumeSspAssetTest extends Unit
         $this->assertTrue(false, sprintf('%s %s', SspTester::GENERATION_RESULT_TEXT, sprintf('ssp assets generated for %d companies. Left to generate ssp assets for %d companies.', count(($businessUnits)), $totalCompanyCount - count($businessUnits) - $companyOffset)));
     }
 
-    /**
-     * @param int $businessUnitId
-     *
-     * @return void
-     */
     protected function generateSingleAsset(int $businessUnitId): void
     {
         $sspAssetEntity = (new SpySspAsset())

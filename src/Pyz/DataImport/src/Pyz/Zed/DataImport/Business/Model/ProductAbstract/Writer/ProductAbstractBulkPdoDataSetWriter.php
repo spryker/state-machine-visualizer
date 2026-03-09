@@ -20,17 +20,11 @@ use Spryker\Zed\Url\Dependency\UrlEvents;
 
 class ProductAbstractBulkPdoDataSetWriter extends AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWriterInterface, ApplicableDatabaseEngineAwareInterface
 {
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_PGSQL;
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductEntities(): void
     {
         if (!static::$productAbstractCollection) {
@@ -74,9 +68,6 @@ class ProductAbstractBulkPdoDataSetWriter extends AbstractProductAbstractBulkPdo
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductLocalizedAttributesEntities(): void
     {
         if (!static::$productAbstractLocalizedAttributesCollection) {
@@ -159,9 +150,6 @@ class ProductAbstractBulkPdoDataSetWriter extends AbstractProductAbstractBulkPdo
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistAbstractProductUrlEntities(): void
     {
         if (!static::$productUrlCollection) {

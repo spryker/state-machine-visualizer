@@ -30,9 +30,6 @@ class MerchantProfileBusinessTester extends Actor
 {
     use _generated\MerchantProfileBusinessTesterActions;
 
-    /**
-     * @return \Generated\Shared\Transfer\MerchantTransfer
-     */
     public function haveMerchantWithProfile(): MerchantTransfer
     {
         $merchantTransfer = $this->haveMerchant();
@@ -41,12 +38,6 @@ class MerchantProfileBusinessTester extends Actor
         return $merchantTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $expectedMerchantProfile
-     * @param \Generated\Shared\Transfer\MerchantTransfer $actualMerchantTransfer
-     *
-     * @return void
-     */
     public function assertMerchantHasExactMerchantProfile(
         MerchantProfileTransfer $expectedMerchantProfile,
         MerchantTransfer $actualMerchantTransfer
@@ -58,11 +49,6 @@ class MerchantProfileBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $actualMerchantTransfer
-     *
-     * @return void
-     */
     public function assertMerchantHasNotMerchantProfile(MerchantTransfer $actualMerchantTransfer): void
     {
         $this->assertNull($actualMerchantTransfer->getMerchantProfile());

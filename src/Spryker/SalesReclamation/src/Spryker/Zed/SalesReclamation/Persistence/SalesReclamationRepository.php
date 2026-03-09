@@ -17,11 +17,6 @@ use Spryker\Zed\SalesReclamation\Persistence\Propel\Mapper\SalesReclamationMappe
  */
 class SalesReclamationRepository extends AbstractRepository implements SalesReclamationRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer|null
-     */
     public function findReclamationById(ReclamationTransfer $reclamationTransfer): ?ReclamationTransfer
     {
         $reclamationTransfer->requireIdSalesReclamation();
@@ -43,11 +38,6 @@ class SalesReclamationRepository extends AbstractRepository implements SalesRecl
         return $this->getMapper()->mapReclamationEntityToTransfer($reclamationEntities[0], new ReclamationTransfer());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationItemTransfer $reclamationItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationItemTransfer|null
-     */
     public function findReclamationItemById(ReclamationItemTransfer $reclamationItemTransfer): ?ReclamationItemTransfer
     {
         $reclamationItemTransfer->requireIdSalesReclamationItem();
@@ -65,9 +55,6 @@ class SalesReclamationRepository extends AbstractRepository implements SalesRecl
         return $this->getMapper()->mapReclamationItemEntityToTransfer($reclamationItemEntities[0], new ReclamationItemTransfer());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Persistence\Propel\Mapper\SalesReclamationMapperInterface
-     */
     protected function getMapper(): SalesReclamationMapperInterface
     {
         return $this->getFactory()->createSalesReclamationMapper();

@@ -19,9 +19,6 @@ use Spryker\Zed\ShipmentTypeServicePointDataImport\Business\DataImportStep\Shipm
  */
 class ShipmentTypeServicePointDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getShipmentTypeServiceTypeDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -38,25 +35,16 @@ class ShipmentTypeServicePointDataImportBusinessFactory extends DataImportBusine
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShipmentTypeKeyToIdShipmentTypeStep(): DataImportStepInterface
     {
         return new ShipmentTypeKeyToIdShipmentTypeStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServiceTypeKeyToIdServiceTypeStep(): DataImportStepInterface
     {
         return new ServiceTypeKeyToIdServiceTypeStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShipmentTypeServiceTypeWriterStep(): DataImportStepInterface
     {
         return new ShipmentTypeServiceTypeWriterStep();

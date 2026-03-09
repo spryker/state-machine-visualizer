@@ -38,12 +38,6 @@ class QuoteRequestAgentCheckoutShipmentController extends QuoteRequestAgentAbstr
      */
     protected const ROUTE_QUOTE_REQUEST_AGENT_CHECKOUT_SHIPMENT = 'agent/quote-request/checkout-shipment';
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function indexAction(Request $request, string $quoteRequestReference): RedirectResponse
     {
         $response = $this->executeIndexAction($request, $quoteRequestReference);
@@ -51,12 +45,6 @@ class QuoteRequestAgentCheckoutShipmentController extends QuoteRequestAgentAbstr
         return $response;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function executeIndexAction(Request $request, string $quoteRequestReference): RedirectResponse
     {
         $quoteTransfer = $this->getFactory()->getQuoteClient()->getQuote();

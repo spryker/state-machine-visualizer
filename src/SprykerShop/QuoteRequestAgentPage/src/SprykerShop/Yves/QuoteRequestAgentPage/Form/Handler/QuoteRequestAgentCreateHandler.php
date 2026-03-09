@@ -25,19 +25,11 @@ class QuoteRequestAgentCreateHandler implements QuoteRequestAgentCreateHandlerIn
      */
     protected $quoteRequestAgentClient;
 
-    /**
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Client\QuoteRequestAgentPageToQuoteRequestAgentClientInterface $quoteRequestAgentClient
-     */
     public function __construct(QuoteRequestAgentPageToQuoteRequestAgentClientInterface $quoteRequestAgentClient)
     {
         $this->quoteRequestAgentClient = $quoteRequestAgentClient;
     }
 
-    /**
-     * @param int|null $idCompanyUser
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     public function createQuoteRequest(?int $idCompanyUser): QuoteRequestResponseTransfer
     {
         if (!$idCompanyUser) {
@@ -50,11 +42,6 @@ class QuoteRequestAgentCreateHandler implements QuoteRequestAgentCreateHandlerIn
         return $this->quoteRequestAgentClient->createQuoteRequest($quoteRequestTransfer);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteRequestResponseTransfer
-     */
     protected function getErrorResponse(string $message): QuoteRequestResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())

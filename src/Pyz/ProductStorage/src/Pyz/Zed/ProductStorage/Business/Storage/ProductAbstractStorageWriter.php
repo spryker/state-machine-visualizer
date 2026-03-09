@@ -308,9 +308,6 @@ class ProductAbstractStorageWriter extends SprykerProductAbstractStorageWriter
         return $queueSendTransfer;
     }
 
-    /**
-     * @return void
-     */
     public function write(): void
     {
         if (!$this->synchronizedDataCollection) {
@@ -322,9 +319,6 @@ class ProductAbstractStorageWriter extends SprykerProductAbstractStorageWriter
         $stmt->execute($this->getParams());
     }
 
-    /**
-     * @return string
-     */
     protected function getSql(): string
     {
         return $this->productAbstractStorageCte->getSql();

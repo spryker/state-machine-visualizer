@@ -54,11 +54,6 @@ class CompanyUserStorageWriter implements CompanyUserStorageWriterInterface
         $this->companyUserStorageExpanderPlugins = $companyUserStorageExpanderPlugins;
     }
 
-    /**
-     * @param array $companyIds
-     *
-     * @return void
-     */
     public function publishByCompanyIds(array $companyIds): void
     {
         $companyUserIds = $this->companyUserFacade->findActiveCompanyUserIdsByCompanyIds($companyIds);
@@ -66,11 +61,6 @@ class CompanyUserStorageWriter implements CompanyUserStorageWriterInterface
         $this->publishByCompanyUserIds($companyUserIds);
     }
 
-    /**
-     * @param array $companyUserIds
-     *
-     * @return void
-     */
     public function publishByCompanyUserIds(array $companyUserIds): void
     {
         $activeCompanyUserTransfers = $this->companyUserFacade->findActiveCompanyUsersByIds($companyUserIds);
@@ -81,11 +71,6 @@ class CompanyUserStorageWriter implements CompanyUserStorageWriterInterface
         $this->deleteInactiveEntities($activeCompanyUserTransfers, $indexedCompanyUserStorageEntities);
     }
 
-    /**
-     * @param array $companyUserIds
-     *
-     * @return void
-     */
     public function unpublishByCompanyUserIds(array $companyUserIds): void
     {
         $companyUserStorageEntities = $this->companyUserStorageRepository->findCompanyUserStorageEntities($companyUserIds);
@@ -120,12 +105,6 @@ class CompanyUserStorageWriter implements CompanyUserStorageWriterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     * @param \Orm\Zed\CompanyUserStorage\Persistence\SpyCompanyUserStorage $companyUserStorageEntity
-     *
-     * @return void
-     */
     protected function storeDataSet(CompanyUserTransfer $companyUserTransfer, SpyCompanyUserStorage $companyUserStorageEntity): void
     {
         $companyUserStorageTransfer = $this->getCompanyUserStorageTransfer($companyUserTransfer);
@@ -136,11 +115,6 @@ class CompanyUserStorageWriter implements CompanyUserStorageWriterInterface
         $companyUserStorageEntity->save();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserStorageTransfer
-     */
     protected function getCompanyUserStorageTransfer(CompanyUserTransfer $companyUserTransfer): CompanyUserStorageTransfer
     {
         $companyUserStorageTransfer = new CompanyUserStorageTransfer();
@@ -151,12 +125,6 @@ class CompanyUserStorageWriter implements CompanyUserStorageWriterInterface
         return $companyUserStorageTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserStorageTransfer $companyUserStorageTransfer
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserStorageTransfer
-     */
     protected function expandCompanyUserStorageTransfers(
         CompanyUserStorageTransfer $companyUserStorageTransfer,
         CompanyUserTransfer $companyUserTransfer

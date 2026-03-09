@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer;
 
 interface CategoryReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryCollectionTransfer
-     */
     public function getCategoryCollectionByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): CategoryCollectionTransfer;

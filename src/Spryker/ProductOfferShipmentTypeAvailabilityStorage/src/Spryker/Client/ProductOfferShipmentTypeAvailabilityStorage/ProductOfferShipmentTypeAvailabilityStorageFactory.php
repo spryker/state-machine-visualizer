@@ -16,9 +16,6 @@ use Spryker\Client\ProductOfferShipmentTypeAvailabilityStorage\Reader\ShipmentTy
 
 class ProductOfferShipmentTypeAvailabilityStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductOfferShipmentTypeAvailabilityStorage\Filter\ProductOfferServicePointAvailabilityFilterInterface
-     */
     public function createProductOfferServicePointAvailabilityFilter(): ProductOfferServicePointAvailabilityFilterInterface
     {
         return new ProductOfferServicePointAvailabilityFilter(
@@ -26,9 +23,6 @@ class ProductOfferShipmentTypeAvailabilityStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferShipmentTypeAvailabilityStorage\Reader\ShipmentTypeStorageReaderInterface
-     */
     public function createShipmentTypeStorageReader(): ShipmentTypeStorageReaderInterface
     {
         return new ShipmentTypeStorageReader(
@@ -36,9 +30,6 @@ class ProductOfferShipmentTypeAvailabilityStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferShipmentTypeAvailabilityStorage\Dependency\Client\ProductOfferShipmentTypeAvailabilityStorageToShipmentTypeStorageClientInterface
-     */
     public function getShipmentTypeStorageClient(): ProductOfferShipmentTypeAvailabilityStorageToShipmentTypeStorageClientInterface
     {
         return $this->getProvidedDependency(ProductOfferShipmentTypeAvailabilityStorageDependencyProvider::CLIENT_SHIPMENT_TYPE_STORAGE);

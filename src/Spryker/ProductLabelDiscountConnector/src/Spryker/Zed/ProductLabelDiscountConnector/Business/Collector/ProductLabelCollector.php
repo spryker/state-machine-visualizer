@@ -20,9 +20,6 @@ class ProductLabelCollector implements ProductLabelCollectorInterface
      */
     protected $productLabelDecisionRule;
 
-    /**
-     * @param \Spryker\Zed\ProductLabelDiscountConnector\Business\DecisionRule\ProductLabelDecisionRuleInterface $productLabelDecisionRule
-     */
     public function __construct(ProductLabelDecisionRuleInterface $productLabelDecisionRule)
     {
         $this->productLabelDecisionRule = $productLabelDecisionRule;

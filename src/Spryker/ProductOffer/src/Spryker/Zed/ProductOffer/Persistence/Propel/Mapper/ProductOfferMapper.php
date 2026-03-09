@@ -16,12 +16,6 @@ use Propel\Runtime\Collection\Collection;
 
 class ProductOfferMapper
 {
-    /**
-     * @param \Orm\Zed\ProductOffer\Persistence\SpyProductOffer $productOfferEntity
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function mapProductOfferEntityToProductOfferTransfer(
         SpyProductOffer $productOfferEntity,
         ProductOfferTransfer $productOfferTransfer
@@ -34,12 +28,6 @@ class ProductOfferMapper
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param \Orm\Zed\ProductOffer\Persistence\SpyProductOffer $productOfferEntity
-     *
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOffer
-     */
     public function mapProductOfferTransferToProductOfferEntity(
         ProductOfferTransfer $productOfferTransfer,
         SpyProductOffer $productOfferEntity
@@ -51,12 +39,6 @@ class ProductOfferMapper
         return $productOfferEntity;
     }
 
-    /**
-     * @param \Orm\Zed\Store\Persistence\SpyStore $storeEntity
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\StoreTransfer
-     */
     public function mapStoreEntityToStoreTransfer(
         SpyStore $storeEntity,
         StoreTransfer $storeTransfer

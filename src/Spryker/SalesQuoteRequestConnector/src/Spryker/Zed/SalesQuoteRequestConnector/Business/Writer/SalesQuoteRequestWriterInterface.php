@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\SaveOrderTransfer;
 
 interface SalesQuoteRequestWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     *
-     * @return void
-     */
     public function saveOrderQuoteRequestVersionReference(
         QuoteTransfer $quoteTransfer,
         SaveOrderTransfer $saveOrderTransfer

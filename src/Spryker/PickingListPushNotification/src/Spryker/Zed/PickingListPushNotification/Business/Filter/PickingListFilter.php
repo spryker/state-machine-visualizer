@@ -18,9 +18,6 @@ class PickingListFilter implements PickingListFilterInterface
      */
     protected PickingListPushNotificationConfig $pickingListPushNotificationConfig;
 
-    /**
-     * @param \Spryker\Zed\PickingListPushNotification\PickingListPushNotificationConfig $pickingListPushNotificationConfig
-     */
     public function __construct(PickingListPushNotificationConfig $pickingListPushNotificationConfig)
     {
         $this->pickingListPushNotificationConfig = $pickingListPushNotificationConfig;
@@ -45,11 +42,6 @@ class PickingListFilter implements PickingListFilterInterface
         return $filteredPickingListTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return bool
-     */
     protected function hasModifiedNotifiableProperty(PickingListTransfer $pickingListTransfer): bool
     {
         $notifiableProperties = $this->pickingListPushNotificationConfig->getPickingListNotifiableAttributes();

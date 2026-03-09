@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductAbstract\Writer\Sql;
 
 class ProductAbstractMariaDbSql implements ProductAbstractSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createAbstractProductSQL(): string
     {
         return '
@@ -92,9 +89,6 @@ class ProductAbstractMariaDbSql implements ProductAbstractSqlInterface
         ';
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractProductLocalizedAttributesSQL(): string
     {
         return '
@@ -186,9 +180,6 @@ class ProductAbstractMariaDbSql implements ProductAbstractSqlInterface
             ';
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractProductCategoriesSQL(): string
     {
         return '
@@ -246,9 +237,6 @@ class ProductAbstractMariaDbSql implements ProductAbstractSqlInterface
             ';
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractProductUrlsSQL(): string
     {
         return '

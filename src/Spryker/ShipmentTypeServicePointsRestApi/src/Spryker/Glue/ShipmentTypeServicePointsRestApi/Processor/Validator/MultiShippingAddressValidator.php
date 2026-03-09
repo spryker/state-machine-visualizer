@@ -31,11 +31,6 @@ class MultiShippingAddressValidator implements ShippingAddressValidatorInterface
      */
     protected RestErrorMessageCreatorInterface $restErrorMessageCreator;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Extractor\RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Creator\RestErrorMessageCreatorInterface $restErrorMessageCreator
-     */
     public function __construct(
         ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader,
         RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor,
@@ -46,11 +41,6 @@ class MultiShippingAddressValidator implements ShippingAddressValidatorInterface
         $this->restErrorMessageCreator = $restErrorMessageCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     public function validate(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): RestErrorCollectionTransfer
     {
         $restErrorCollectionTransfer = new RestErrorCollectionTransfer();
@@ -96,11 +86,6 @@ class MultiShippingAddressValidator implements ShippingAddressValidatorInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestShipmentsTransfer $restShipmentsTransfer
-     *
-     * @return bool
-     */
     protected function isValidShipment(RestShipmentsTransfer $restShipmentsTransfer): bool
     {
         return $restShipmentsTransfer->getShippingAddress() !== null;

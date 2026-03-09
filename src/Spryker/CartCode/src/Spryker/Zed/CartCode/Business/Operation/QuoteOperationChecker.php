@@ -29,19 +29,11 @@ class QuoteOperationChecker implements QuoteOperationCheckerInterface
      */
     protected $quoteFacade;
 
-    /**
-     * @param \Spryker\Zed\CartCode\Dependency\Facade\CartCodeToQuoteFacadeInterface $quoteFacade
-     */
     public function __construct(CartCodeToQuoteFacadeInterface $quoteFacade)
     {
         $this->quoteFacade = $quoteFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeResponseTransfer|null
-     */
     public function checkLockedQuoteResponse(QuoteTransfer $quoteTransfer): ?CartCodeResponseTransfer
     {
         if (!$this->quoteFacade->isQuoteLocked($quoteTransfer)) {

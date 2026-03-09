@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductViewTransfer;
 
 class ProductViewExpander implements ProductViewExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
-     */
     public function expandProductViewAvailability(ProductViewTransfer $productViewTransfer): ProductViewTransfer
     {
         $productConfigurationInstance = $productViewTransfer->getProductConfigurationInstance();

@@ -9,8 +9,5 @@ namespace SprykerShop\Yves\SalesOrderAmendmentWidget\Dependency\Client;
 
 interface SalesOrderAmendmentWidgetToZedRequestClientInterface
 {
-    /**
-     * @return void
-     */
     public function addResponseMessagesToMessenger(): void;
 }

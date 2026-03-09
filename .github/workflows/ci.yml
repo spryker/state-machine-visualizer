@@ -101,6 +101,8 @@ jobs:
                     composer-options: "--ignore-platform-req=ext-* --optimize-autoloader --no-interaction --prefer-install=auto"
 
             -   name: Run static checks
+                id: static_checks
+                continue-on-error: true
                 run: |
                     EXIT_CODE=0
                     FAILED_DIR=$(mktemp -d)
@@ -184,31 +186,79 @@ jobs:
 #                    speccy lint src/Generated/GlueBackend/Specification/spryker_backend_api.schema.yml --rules=default --skip openapi-tags
 
             -   name: Check touched modules
+                id: check_touched_modules
                 run: |
                     tests/spryker-ci.sh Transfer all
                     tests/spryker-ci.sh Architecture all
                     tests/spryker-ci.sh CodeSniffer all
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [1/5])
+                id: phpstan_spryker_1
                 run: tests/spryker-ci.sh PhpStan Spryker 0 275
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [2/5])
+                id: phpstan_spryker_2
                 run: tests/spryker-ci.sh PhpStan Spryker 275 275
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [3/5])
+                id: phpstan_spryker_3
                 run: tests/spryker-ci.sh PhpStan Spryker 550 150
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [4/5])
+                id: phpstan_spryker_4
                 run: tests/spryker-ci.sh PhpStan Spryker 700 300
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker [5/5])
+                id: phpstan_spryker_5
                 run: tests/spryker-ci.sh PhpStan Spryker 1000
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker feature)
+                id: phpstan_spryker_feature
                 run: tests/spryker-ci.sh PhpStan SprykerFeature
+                continue-on-error: true
 
             -   name: Run PHPStan (spryker/spryker-shop)
+                id: phpstan_spryker_shop
                 run: tests/spryker-ci.sh PhpStan SprykerShop
+                continue-on-error: true
+
+            -   name: Output static & phpstan results
+                if: always()
+                run: |
+                    # outcome variables from earlier steps
+                    STATIC_CHECKS="${{ steps.static_checks.outcome }}"
+                    CHECK_TOUCHED_MODULES="${{ steps.check_touched_modules.outcome }}"
+
+                    # Aggregate PHPStan outcomes from steps that have ids (phpstan1..phpstan4)
+                    PHPSTAN="success"
+                    for outcome in "${{ steps.phpstan_spryker_1.outcome }}" "${{ steps.phpstan_spryker_2.outcome }}" "${{ steps.phpstan_spryker_3.outcome }}" "${{ steps.phpstan_spryker_4.outcome }}" "${{ steps.phpstan_spryker_5.outcome }}" "${{ steps.phpstan_spryker_feature.outcome }}" "${{ steps.phpstan_spryker_shop.outcome }}"; do
+                        if [[ "$outcome" == "failure" ]]; then
+                            PHPSTAN="failure"
+                        fi
+                    done
+
+                    if [[ "$STATIC_CHECKS" == "failure" ]]; then
+                        echo "❌ 'Static checks' failed."
+                    fi
+                    if [[ "$PHPSTAN" == "failure" ]]; then
+                        echo "❌ 'PhpStan' failed."
+                    fi
+                    if [[ "$CHECK_TOUCHED_MODULES" == "failure" ]]; then
+                        echo "❌ 'Check touched modules' failed."
+                    fi
+
+                    if [[ "$STATIC_CHECKS" == "failure" || "$PHPSTAN" == "failure" || "$CHECK_TOUCHED_MODULES" == "failure" ]]; then
+                        exit 1
+                    else
+                        echo "All checks passed."
+                        exit 0
+                    fi
 
             -   name: Slack Notification for failed job
                 uses: ./.github/actions/job-slack-notifications
@@ -276,16 +326,16 @@ jobs:
                     check "rest-api:build-request-validation-cache" "vendor/bin/console rest-api:build-request-validation-cache --quiet-meta"
                     check "search:setup:source-map" "vendor/bin/console search:setup:source-map --quiet-meta"
                     check "propel:schema:copy" "vendor/bin/console propel:schema:copy --quiet-meta"
-                    check "propel:model:build" "vendor/bin/console propel:model:build --quiet-meta"
-                    check "transfer:entity:generate" "vendor/bin/console transfer:entity:generate --quiet-meta"
-                    check "transfer:databuilder:generate" "vendor/bin/console transfer:databuilder:generate --quiet-meta"
-                    check "dev:ide-auto-completion:generate" "vendor/bin/console dev:ide-auto-completion:generate --quiet-meta"
+                    check "propel:model:build" "vendor/bin/console propel:model:build --quiet-meta" # 3s
+                    check "transfer:entity:generate" "vendor/bin/console transfer:entity:generate --quiet-meta" # 1s
+                    check "transfer:databuilder:generate" "vendor/bin/console transfer:databuilder:generate --quiet-meta" # 1s
+                    check "dev:ide-auto-completion:generate" "vendor/bin/console dev:ide-auto-completion:generate --quiet-meta" # 2s
                     check "glue api:generate" "vendor/bin/glue api:generate --quiet-meta"
                     check "glue api:generate (GLUE_BACKEND)" "GLUE_APPLICATION=GLUE_BACKEND vendor/bin/glue api:generate --quiet-meta"
                     check "glue api:generate (GLUE_STOREFRONT)" "GLUE_APPLICATION=GLUE_STOREFRONT vendor/bin/glue api:generate --quiet-meta"
-                    check "codecept build" "vendor/bin/codecept build --quiet"
+                    check "codecept build" "vendor/bin/codecept build --quiet" # 4s
                     check "phpmd" "vendor/bin/phpmd src/Pyz text vendor/spryker/architecture-sniffer/src/ruleset.xml --minimumpriority 2"
-                    check "code:sniff:style" "vendor/bin/console code:sniff:style --quiet-meta"
+                    check "code:sniff:style" "vendor/bin/console code:sniff:style --quiet-meta" # 35s
 
                     if [[ ${#FAILED_LABELS[@]} -gt 0 ]]; then
                         echo ""

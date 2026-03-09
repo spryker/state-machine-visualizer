@@ -24,11 +24,6 @@ class ProductConcreteDefaultProductOfferReader implements ProductConcreteDefault
         $this->defaultProductOfferPlugins = $defaultProductOfferPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
-     *
-     * @return string|null
-     */
     public function findProductOfferReference(ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer): ?string
     {
         foreach ($this->defaultProductOfferPlugins as $defaultProductOfferPlugin) {

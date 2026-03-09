@@ -15,9 +15,6 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class StoresBackendApiFactory extends AbstractBackendApiFactory
 {
-    /**
-     * @return \Symfony\Component\HttpFoundation\Request
-     */
     public function createRequest(): Request
     {
         return Request::createFromGlobals();

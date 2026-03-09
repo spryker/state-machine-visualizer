@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ProductDiscontinueRequestTransfer;
 
 interface ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function markProductAsDiscontinued(ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer): ProductDiscontinuedResponseTransfer;
 
     /**

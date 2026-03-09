@@ -20,12 +20,6 @@ class MerchantProfileAddressMapper implements MerchantProfileAddressMapperInterf
      */
     protected const COL_MERCHANT_REFERENCE = 'merchant_reference';
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddress $merchantProfileAddressEntity
-     *
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddress
-     */
     public function mapMerchantProfileAddressTransferToMerchantProfileAddressEntity(
         MerchantProfileAddressTransfer $merchantProfileAddressTransfer,
         SpyMerchantProfileAddress $merchantProfileAddressEntity
@@ -59,12 +53,6 @@ class MerchantProfileAddressMapper implements MerchantProfileAddressMapperInterf
         return $merchantProfileAddressTransfers;
     }
 
-    /**
-     * @param \Propel\Runtime\Collection\Collection $merchantProfileAddressEntities
-     * @param array $merchantProfileAddressTransfers
-     *
-     * @return array
-     */
     public function mapMerchantProfileAddressEntityCollectionToMerchantProfileAddressTransfersIndexedByMerchantReference(
         Collection $merchantProfileAddressEntities,
         array $merchantProfileAddressTransfers
@@ -82,12 +70,6 @@ class MerchantProfileAddressMapper implements MerchantProfileAddressMapperInterf
         return $merchantProfileAddressTransfers;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddress $merchantProfileAddressEntity
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     public function mapMerchantProfileAddressEntityToMerchantProfileAddressTransfer(
         SpyMerchantProfileAddress $merchantProfileAddressEntity,
         MerchantProfileAddressTransfer $merchantProfileAddressTransfer

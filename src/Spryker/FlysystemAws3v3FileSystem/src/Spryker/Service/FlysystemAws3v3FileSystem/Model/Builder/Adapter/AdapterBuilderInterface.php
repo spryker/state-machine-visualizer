@@ -11,8 +11,5 @@ use League\Flysystem\FilesystemAdapter;
 
 interface AdapterBuilderInterface
 {
-    /**
-     * @return \League\Flysystem\FilesystemAdapter
-     */
     public function build(): FilesystemAdapter;
 }

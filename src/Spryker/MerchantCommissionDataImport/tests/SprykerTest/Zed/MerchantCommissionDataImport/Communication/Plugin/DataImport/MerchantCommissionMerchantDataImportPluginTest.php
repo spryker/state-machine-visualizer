@@ -56,9 +56,6 @@ class MerchantCommissionMerchantDataImportPluginTest extends Unit
      */
     protected MerchantCommissionDataImportCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -66,9 +63,6 @@ class MerchantCommissionMerchantDataImportPluginTest extends Unit
         $this->tester->ensureMerchantCommissionTableIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -76,9 +70,6 @@ class MerchantCommissionMerchantDataImportPluginTest extends Unit
         $this->tester->ensureMerchantCommissionTableIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testImportPersistsDataInDatabase(): void
     {
         // Arrange
@@ -105,9 +96,6 @@ class MerchantCommissionMerchantDataImportPluginTest extends Unit
         $this->assertCount(1, $this->tester->getMerchantCommissionMerchantQuery());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsErrorsWhenRequiredDataIsMissing(): void
     {
         // Arrange
@@ -145,9 +133,6 @@ class MerchantCommissionMerchantDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsCorrectImporterType(): void
     {
         // Arrange

@@ -73,12 +73,6 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
      */
     protected $dataImportConfig;
 
-    /**
-     * @param \Pyz\Zed\DataImport\Business\Model\ProductConcrete\Writer\Sql\ProductConcreteSqlInterface $productConcreteSql
-     * @param \Pyz\Zed\DataImport\Business\Model\PropelExecutorInterface $propelExecutor
-     * @param \Pyz\Zed\DataImport\Business\Model\DataFormatter\DataImportDataFormatterInterface $dataFormatter
-     * @param \Spryker\Zed\DataImport\DataImportConfig $dataImportConfig
-     */
     public function __construct(
         ProductConcreteSqlInterface $productConcreteSql,
         PropelExecutorInterface $propelExecutor,
@@ -91,11 +85,6 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
         $this->dataImportConfig = $dataImportConfig;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->collectProductConcrete($dataSet);
@@ -109,9 +98,6 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
         $this->flush();
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->persistConcreteProductEntities();
@@ -123,31 +109,14 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
         $this->flushMemory();
     }
 
-    /**
-     * @return void
-     */
     abstract protected function persistConcreteProductEntities(): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistConcreteProductLocalizedAttributesEntities(): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistConcreteProductSearchEntities(): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistConcreteProductBundleEntities(): void;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectProductConcrete(DataSetInterface $dataSet): void
     {
         if ($this->isSkuAlreadyCollected($dataSet)) {
@@ -159,11 +128,6 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
         static::$productConcreteCollection[] = $productConcreteTransfer;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isSkuAlreadyCollected(DataSetInterface $dataSet): bool
     {
         $collectedSkus = array_column(static::$productConcreteCollection, ProductConcreteHydratorStep::KEY_SKU);
@@ -172,11 +136,6 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
         return in_array($dataSetSku, $collectedSkus);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectProductConcreteLocalizedAttributes(DataSetInterface $dataSet): void
     {
         foreach ($dataSet[ProductConcreteHydratorStep::DATA_PRODUCT_CONCRETE_LOCALIZED_TRANSFER] as $productConcreteLocalizedTransfer) {
@@ -196,11 +155,6 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectProductConcreteBundle(DataSetInterface $dataSet): void
     {
         foreach ($dataSet[ProductConcreteHydratorStep::DATA_PRODUCT_BUNDLE_TRANSFER] as $productConcreteBundleTransfer) {
@@ -212,9 +166,6 @@ abstract class AbstractProductConcreteBulkDataSetWriter implements DataSetWriter
         }
     }
 
-    /**
-     * @return void
-     */
     protected function flushMemory(): void
     {
         static::$productConcreteCollection = [];

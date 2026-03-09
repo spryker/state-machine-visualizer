@@ -29,10 +29,6 @@ class ServiceTypeByServiceResourceRelationshipReader implements ServiceTypeBySer
      */
     protected ServiceTypeMapperInterface $serviceTypeMapper;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServiceTypeMapperInterface $serviceTypeMapper
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServiceTypeMapperInterface $serviceTypeMapper

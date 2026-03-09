@@ -72,11 +72,6 @@ class QuoteRequestAgentForm extends AbstractType
      */
     protected const GLOSSARY_KEY_DATE_VIOLATION = 'quote_request_page.quote_request.violations.invalid_date';
 
-    /**
-     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
-     *
-     * @return void
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
@@ -168,9 +163,6 @@ class QuoteRequestAgentForm extends AbstractType
         return $this;
     }
 
-    /**
-     * @return \Symfony\Component\Form\CallbackTransformer
-     */
     protected function createDateTimeModelTransformer(): CallbackTransformer
     {
         return new CallbackTransformer(

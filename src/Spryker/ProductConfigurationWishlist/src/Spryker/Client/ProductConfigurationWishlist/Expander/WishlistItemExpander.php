@@ -38,10 +38,6 @@ class WishlistItemExpander implements WishlistItemExpanderInterface
      */
     protected ProductConfigurationWishlistToWishlistClientInterface $wishlistClient;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationWishlist\Dependency\Client\ProductConfigurationWishlistToProductConfigurationStorageClientInterface $productConfigurationStorageClient
-     * @param \Spryker\Client\ProductConfigurationWishlist\Dependency\Client\ProductConfigurationWishlistToWishlistClientInterface $wishlistClient
-     */
     public function __construct(
         ProductConfigurationWishlistToProductConfigurationStorageClientInterface $productConfigurationStorageClient,
         ProductConfigurationWishlistToWishlistClientInterface $wishlistClient
@@ -69,11 +65,6 @@ class WishlistItemExpander implements WishlistItemExpanderInterface
         return $wishlistItemTransfer->setProductConfigurationInstance($productConfigurationInstanceTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer|null
-     */
     protected function findProductConfigurationInstance(
         WishlistItemTransfer $wishlistItemTransfer
     ): ?ProductConfigurationInstanceTransfer {
@@ -88,11 +79,6 @@ class WishlistItemExpander implements WishlistItemExpanderInterface
             ->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer
-     */
     protected function getProductConfigurationInstanceCollection(
         WishlistItemTransfer $wishlistItemTransfer
     ): ProductConfigurationInstanceCollectionTransfer {
@@ -106,11 +92,6 @@ class WishlistItemExpander implements WishlistItemExpanderInterface
             ->getProductConfigurationInstanceCollection($productConfigurationInstanceCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistItemTransfer
-     */
     protected function setProductConfigurationByIdWishlistItem(
         WishlistItemTransfer $wishlistItemTransfer
     ): WishlistItemTransfer {

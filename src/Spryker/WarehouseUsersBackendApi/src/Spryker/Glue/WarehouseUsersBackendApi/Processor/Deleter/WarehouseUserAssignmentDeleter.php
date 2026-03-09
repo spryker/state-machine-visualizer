@@ -40,12 +40,6 @@ class WarehouseUserAssignmentDeleter implements WarehouseUserAssignmentDeleterIn
      */
     protected ResponseCreatorInterface $responseCreator;
 
-    /**
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Dependency\Facade\WarehouseUsersBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Validator\WarehouseUserAssignmentValidatorInterface $warehouseUserAssignmentValidator
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Reader\UserReaderInterface $userReader
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Creator\ResponseCreatorInterface $responseCreator
-     */
     public function __construct(
         WarehouseUsersBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade,
         WarehouseUserAssignmentValidatorInterface $warehouseUserAssignmentValidator,
@@ -58,11 +52,6 @@ class WarehouseUserAssignmentDeleter implements WarehouseUserAssignmentDeleterIn
         $this->responseCreator = $responseCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function deleteWarehouseUserAssignment(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $warehouseUserAssignmentTransfer = $this->findWarehouseUserAssignmentTransfer(
@@ -96,11 +85,6 @@ class WarehouseUserAssignmentDeleter implements WarehouseUserAssignmentDeleterIn
         return $this->responseCreator->createNoContentResponse();
     }
 
-    /**
-     * @param string $warehouseUserAssignmentUuid
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer|null
-     */
     protected function findWarehouseUserAssignmentTransfer(string $warehouseUserAssignmentUuid): ?WarehouseUserAssignmentTransfer
     {
         $warehouseUserAssignmentConditionsTransfer = (new WarehouseUserAssignmentConditionsTransfer())->addUuid($warehouseUserAssignmentUuid);
@@ -116,11 +100,6 @@ class WarehouseUserAssignmentDeleter implements WarehouseUserAssignmentDeleterIn
         return null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentCollectionDeleteCriteriaTransfer
-     */
     protected function createWarehouseUserAssignmentCollectionDeleteCriteriaTransfer(
         GlueRequestTransfer $glueRequestTransfer
     ): WarehouseUserAssignmentCollectionDeleteCriteriaTransfer {

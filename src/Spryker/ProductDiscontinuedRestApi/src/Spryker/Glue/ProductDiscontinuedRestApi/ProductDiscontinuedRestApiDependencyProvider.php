@@ -21,11 +21,6 @@ class ProductDiscontinuedRestApiDependencyProvider extends AbstractBundleDepende
      */
     public const CLIENT_PRODUCT_DISCONTINUED_STORAGE = 'CLIENT_PRODUCT_DISCONTINUED_STORAGE';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -35,11 +30,6 @@ class ProductDiscontinuedRestApiDependencyProvider extends AbstractBundleDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function addProductDiscontinuedStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_PRODUCT_DISCONTINUED_STORAGE, function (Container $container) {

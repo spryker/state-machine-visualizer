@@ -13,20 +13,10 @@ use Generated\Shared\Transfer\ShoppingListItemTransfer;
 
 interface ProductConfigurationShoppingListToShoppingListClientInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer
-     */
     public function getShoppingListItemCollectionByUuid(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListItemCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemResponseTransfer
-     */
     public function updateShoppingListItemByUuid(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ShoppingListItemResponseTransfer;

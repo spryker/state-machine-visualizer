@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductConcrete\Writer\Sql;
 
 class ProductConcreteMariaDbSql implements ProductConcreteSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createConcreteProductSQL(): string
     {
         return '
@@ -94,9 +91,6 @@ class ProductConcreteMariaDbSql implements ProductConcreteSqlInterface
         ';
     }
 
-    /**
-     * @return string
-     */
     public function createConcreteProductLocalizedAttributesSQL(): string
     {
         return '
@@ -180,9 +174,6 @@ class ProductConcreteMariaDbSql implements ProductConcreteSqlInterface
         ';
     }
 
-    /**
-     * @return string
-     */
     public function createConcreteProductSearchSQL(): string
     {
         return '
@@ -237,9 +228,6 @@ class ProductConcreteMariaDbSql implements ProductConcreteSqlInterface
         ';
     }
 
-    /**
-     * @return string
-     */
     public function createConcreteProductBundleSQL(): string
     {
         return '

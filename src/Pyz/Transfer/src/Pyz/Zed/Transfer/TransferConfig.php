@@ -61,9 +61,6 @@ class TransferConfig extends SprykerTransferConfig
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public function isTransferSuffixCheckStrict(): bool
     {
         return true;
@@ -89,9 +86,6 @@ class TransferConfig extends SprykerTransferConfig
         return true;
     }
 
-    /**
-     * @return bool
-     */
     public function isTransferXmlValidationEnabled(): bool
     {
         return true;

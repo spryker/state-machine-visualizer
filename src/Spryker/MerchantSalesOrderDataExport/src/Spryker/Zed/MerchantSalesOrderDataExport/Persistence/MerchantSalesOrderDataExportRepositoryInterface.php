@@ -12,27 +12,12 @@ use Generated\Shared\Transfer\DataExportConfigurationTransfer;
 
 interface MerchantSalesOrderDataExportRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function getMerchantOrderData(DataExportConfigurationTransfer $dataExportConfigurationTransfer): DataExportBatchTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function getMerchantOrderItemData(
         DataExportConfigurationTransfer $dataExportConfigurationTransfer
     ): DataExportBatchTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function getMerchantOrderExpenseData(
         DataExportConfigurationTransfer $dataExportConfigurationTransfer
     ): DataExportBatchTransfer;

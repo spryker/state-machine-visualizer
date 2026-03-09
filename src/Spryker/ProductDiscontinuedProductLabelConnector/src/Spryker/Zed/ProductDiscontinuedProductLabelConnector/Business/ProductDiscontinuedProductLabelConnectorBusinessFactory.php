@@ -27,9 +27,6 @@ use Spryker\Zed\ProductDiscontinuedProductLabelConnector\ProductDiscontinuedProd
  */
 class ProductDiscontinuedProductLabelConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Business\Installer\ProductDiscontinuedProductLabelConnectorInstallerInterface
-     */
     public function createProductDiscontinuedProductLabelConnectorInstaller(): ProductDiscontinuedProductLabelConnectorInstallerInterface
     {
         return new ProductDiscontinuedProductLabelConnectorInstaller(
@@ -40,9 +37,6 @@ class ProductDiscontinuedProductLabelConnectorBusinessFactory extends AbstractBu
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Business\ProductDiscontinuedProductLabelWriter\ProductDiscontinuedProductLabelWriterInterface
-     */
     public function createProductDiscontinuedProductLabelWriter(): ProductDiscontinuedProductLabelWriterInterface
     {
         return new ProductDiscontinuedProductLabelWriter(
@@ -53,9 +47,6 @@ class ProductDiscontinuedProductLabelConnectorBusinessFactory extends AbstractBu
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Business\ProductDiscontinuedProductLabelReader\ProductAbstractRelationReaderInterface
-     */
     public function createProductAbstractRelationReader(): ProductAbstractRelationReaderInterface
     {
         return new ProductAbstractRelationReader(
@@ -65,41 +56,26 @@ class ProductDiscontinuedProductLabelConnectorBusinessFactory extends AbstractBu
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface
-     */
     public function getProductLabelFacade(): ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductLabelConnectorDependencyProvider::FACADE_PRODUCT_LABEL);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductInterface
-     */
     public function getProductFacade(): ProductDiscontinuedProductLabelConnectorToProductInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductLabelConnectorDependencyProvider::FACADE_PRODUCT);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductDiscontinuedFacadeInterface
-     */
     public function getProductDiscontinuedFacade(): ProductDiscontinuedProductLabelConnectorToProductDiscontinuedFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductLabelConnectorDependencyProvider::FACADE_PRODUCT_DISCONTINUED);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToLocaleFacadeInterface
-     */
     public function getLocaleFacade(): ProductDiscontinuedProductLabelConnectorToLocaleFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductLabelConnectorDependencyProvider::FACADE_LOCALE);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToStoreFacadeInterface
-     */
     public function getStoreFacade(): ProductDiscontinuedProductLabelConnectorToStoreFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedProductLabelConnectorDependencyProvider::FACADE_STORE);

@@ -31,9 +31,6 @@ class ShoppingListItemProductOptionToItemProductOptionMapperPluginTest extends U
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testMapShoppingListItemProductOptionToItemProductOptionWithItemNotInCart(): void
     {
         // Prepare
@@ -69,9 +66,6 @@ class ShoppingListItemProductOptionToItemProductOptionMapperPluginTest extends U
         }
     }
 
-    /**
-     * @return void
-     */
     public function testMapShoppingListItemProductOptionToItemProductOptionWithItemInCart(): void
     {
         // Prepare
@@ -107,9 +101,6 @@ class ShoppingListItemProductOptionToItemProductOptionMapperPluginTest extends U
         }
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListProductOptionConnector\ShoppingList\ShoppingListItemProductOptionToItemProductOptionMapperPlugin
-     */
     protected function createShoppingListItemProductOptionToItemProductOptionMapperPlugin(): ShoppingListItemProductOptionToItemProductOptionMapperPlugin
     {
         return new ShoppingListItemProductOptionToItemProductOptionMapperPlugin();

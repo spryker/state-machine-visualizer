@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ProductRelationTransfer;
 
 interface RelatedProductUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     public function updateAllRelatedProducts(ProductRelationTransfer $productRelationTransfer): void;
 }

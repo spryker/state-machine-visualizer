@@ -12,12 +12,6 @@ use Orm\Zed\Url\Persistence\SpyUrl;
 
 class ProductSetMapper
 {
-    /**
-     * @param \Orm\Zed\Url\Persistence\SpyUrl $spyUrl
-     * @param \Generated\Shared\Transfer\UrlTransfer $urlTransfer
-     *
-     * @return \Generated\Shared\Transfer\UrlTransfer
-     */
     public function mapUrlEntityToUrlTransfer(SpyUrl $spyUrl, UrlTransfer $urlTransfer): UrlTransfer
     {
         return $urlTransfer->fromArray($spyUrl->toArray());

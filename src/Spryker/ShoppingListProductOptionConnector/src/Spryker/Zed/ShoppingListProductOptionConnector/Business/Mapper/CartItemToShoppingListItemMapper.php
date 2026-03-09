@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ShoppingListItemTransfer;
 
 class CartItemToShoppingListItemMapper implements CartItemToShoppingListItemMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     public function map(ItemTransfer $itemTransfer, ShoppingListItemTransfer $shoppingListItemTransfer): ShoppingListItemTransfer
     {
         $shoppingListItemTransfer->setProductOptions($itemTransfer->getProductOptions());

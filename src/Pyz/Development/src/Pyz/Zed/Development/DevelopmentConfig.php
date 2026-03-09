@@ -72,19 +72,11 @@ class DevelopmentConfig extends SprykerDevelopmentConfig
         return $this->getPathToRoot() . 'src/SprykerShop/';
     }
 
-    /**
-     * @return string
-     */
     public function getCodingStandard(): string
     {
         return APPLICATION_ROOT_DIR . DIRECTORY_SEPARATOR . 'phpcs.xml';
     }
 
-    /**
-     * @param string $namespace
-     *
-     * @return string|null
-     */
     public function getPathToInternalNamespace(string $namespace): ?string
     {
         $pathToSprykerRoot = $this->checkPathToSprykerRoot($namespace);

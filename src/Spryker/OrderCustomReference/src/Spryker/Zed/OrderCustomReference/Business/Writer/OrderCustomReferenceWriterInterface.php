@@ -14,24 +14,11 @@ use Generated\Shared\Transfer\SaveOrderTransfer;
 
 interface OrderCustomReferenceWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     * @param bool|null $forceUpdate
-     *
-     * @return \Generated\Shared\Transfer\OrderCustomReferenceResponseTransfer
-     */
     public function saveOrderCustomReferenceFromQuote(
         QuoteTransfer $quoteTransfer,
         SaveOrderTransfer $saveOrderTransfer,
         ?bool $forceUpdate = false
     ): OrderCustomReferenceResponseTransfer;
 
-    /**
-     * @param string $orderCustomReference
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderCustomReferenceResponseTransfer
-     */
     public function updateOrderCustomReference(string $orderCustomReference, OrderTransfer $orderTransfer): OrderCustomReferenceResponseTransfer;
 }

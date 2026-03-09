@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\OrderInvoiceSendResponseTransfer;
 
 interface OrderInvoiceEmailSenderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceSendRequestTransfer $orderInvoiceSendRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceSendResponseTransfer
-     */
     public function sendOrderInvoices(OrderInvoiceSendRequestTransfer $orderInvoiceSendRequestTransfer): OrderInvoiceSendResponseTransfer;
 }

@@ -31,11 +31,6 @@ class ProductSetReader implements ProductSetReaderInterface
      */
     protected $productSetImageReader;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Persistence\ProductSetQueryContainerInterface $productSetQueryContainer
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\ProductSetDataReaderInterface $productSetDataReader
-     * @param \Spryker\Zed\ProductSet\Business\Model\Image\ProductSetImageReaderInterface $productSetImageReader
-     */
     public function __construct(
         ProductSetQueryContainerInterface $productSetQueryContainer,
         ProductSetDataReaderInterface $productSetDataReader,

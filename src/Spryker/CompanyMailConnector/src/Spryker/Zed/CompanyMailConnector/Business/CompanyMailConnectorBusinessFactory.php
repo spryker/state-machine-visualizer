@@ -16,9 +16,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
 
 class CompanyMailConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CompanyMailConnector\Business\Company\CompanyStatusMailerInterface
-     */
     public function createCompanyStatusMailer(): CompanyStatusMailerInterface
     {
         return new CompanyStatusMailer(
@@ -27,17 +24,11 @@ class CompanyMailConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyMailConnector\Dependency\Facade\CompanyMailConnectorToMailFacadeInterface
-     */
     protected function getMailFacade(): CompanyMailConnectorToMailFacadeInterface
     {
         return $this->getProvidedDependency(CompanyMailConnectorDependencyProvider::FACADE_MAIL);
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyMailConnector\Dependency\Facade\CompanyMailConnectorToCompanyUserFacadeInterface
-     */
     protected function getCompanyUserFacade(): CompanyMailConnectorToCompanyUserFacadeInterface
     {
         return $this->getProvidedDependency(CompanyMailConnectorDependencyProvider::FACADE_COMPANY_USER);

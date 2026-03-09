@@ -34,25 +34,16 @@ class MerchantRelationshipProductListBusinessTester extends Actor
 {
     use _generated\MerchantRelationshipProductListBusinessTesterActions;
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationship\Business\MerchantRelationshipFacadeInterface
-     */
     public function getMerchantRelationshipFacade(): MerchantRelationshipFacadeInterface
     {
         return $this->getLocator()->merchantRelationship()->facade();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductList\Business\ProductListFacadeInterface
-     */
     public function getProductListFacade(): ProductListFacadeInterface
     {
         return $this->getLocator()->productList()->facade();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     public function createMerchantRelationship(): MerchantRelationshipTransfer
     {
         $merchantTransfer = $this->haveMerchant();
@@ -66,11 +57,6 @@ class MerchantRelationshipProductListBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param int $idProductList
-     *
-     * @return \Generated\Shared\Transfer\ProductListTransfer|null
-     */
     public function findProductListById(int $idProductList): ?ProductListTransfer
     {
         return $this->getLocator()
@@ -82,11 +68,6 @@ class MerchantRelationshipProductListBusinessTester extends Actor
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\ProductListTransfer
-     */
     public function createProductListWithMerchantRelationship(MerchantRelationshipTransfer $merchantRelationship): ProductListTransfer
     {
         $productList = $this->haveProductList();
@@ -95,26 +76,17 @@ class MerchantRelationshipProductListBusinessTester extends Actor
         return $this->getProductListFacade()->saveProductList($productList);
     }
 
-    /**
-     * @return void
-     */
     public function clearProductListTable(): void
     {
         $this->getProductListQuery()
             ->deleteAll();
     }
 
-    /**
-     * @return void
-     */
     public function truncateProductListTableRelations(): void
     {
         $this->truncateTableRelations($this->getProductListQuery());
     }
 
-    /**
-     * @return \Orm\Zed\ProductList\Persistence\SpyProductListQuery
-     */
     protected function getProductListQuery(): SpyProductListQuery
     {
         return SpyProductListQuery::create();

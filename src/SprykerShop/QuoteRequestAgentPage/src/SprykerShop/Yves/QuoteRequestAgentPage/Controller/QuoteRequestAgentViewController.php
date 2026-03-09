@@ -41,11 +41,6 @@ class QuoteRequestAgentViewController extends QuoteRequestAgentAbstractControlle
      */
     protected const PARAM_QUOTE_REQUEST_VERSION_REFERENCE = 'quote-request-version-reference';
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Spryker\Yves\Kernel\View\View
-     */
     public function indexAction(Request $request): View
     {
         $viewData = $this->executeIndexAction($request);
@@ -53,12 +48,6 @@ class QuoteRequestAgentViewController extends QuoteRequestAgentAbstractControlle
         return $this->view($viewData, [], '@QuoteRequestAgentPage/views/quote-request-view/quote-request-view.twig');
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param string $quoteRequestReference
-     *
-     * @return \Spryker\Yves\Kernel\View\View
-     */
     public function detailsAction(Request $request, string $quoteRequestReference): View
     {
         $viewData = $this->executeDetailsAction($request, $quoteRequestReference);
@@ -66,11 +55,6 @@ class QuoteRequestAgentViewController extends QuoteRequestAgentAbstractControlle
         return $this->view($viewData, [], '@QuoteRequestAgentPage/views/quote-request-details/quote-request-details.twig');
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return array
-     */
     protected function executeIndexAction(Request $request): array
     {
         $quoteRequestFilterTransfer = (new QuoteRequestFilterTransfer())
@@ -87,12 +71,6 @@ class QuoteRequestAgentViewController extends QuoteRequestAgentAbstractControlle
         ];
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param string $quoteRequestReference
-     *
-     * @return array
-     */
     protected function executeDetailsAction(Request $request, string $quoteRequestReference): array
     {
         $quoteRequestTransfer = $this->getQuoteRequestByReference($quoteRequestReference, true);
@@ -127,11 +105,6 @@ class QuoteRequestAgentViewController extends QuoteRequestAgentAbstractControlle
         ];
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Generated\Shared\Transfer\PaginationTransfer
-     */
     protected function getPaginationTransfer(Request $request): PaginationTransfer
     {
         return (new PaginationTransfer())

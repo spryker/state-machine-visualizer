@@ -17,17 +17,11 @@ use Symfony\Component\Form\FormTypeInterface;
 
 class ProductDiscontinuedGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Symfony\Component\Form\FormTypeInterface
-     */
     public function createDiscontinueProductForm(): FormTypeInterface
     {
         return new DiscontinueProductForm();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedGui\Communication\Form\DataProvider\DiscontinueProductFormDataProvider
-     */
     public function createDiscontinueProductFormDataProvider(): DiscontinueProductFormDataProvider
     {
         return new DiscontinueProductFormDataProvider(
@@ -36,17 +30,11 @@ class ProductDiscontinuedGuiCommunicationFactory extends AbstractCommunicationFa
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedGui\Dependency\Facade\ProductDiscontinuedGuiToProductDiscontinuedFacadeInterface
-     */
     public function getProductDiscontinuedFacade(): ProductDiscontinuedGuiToProductDiscontinuedFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedGuiDependencyProvider::FACADE_PRODUCT_DISCONTINUED);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinuedGui\Dependency\Facade\ProductDiscontinuedGuiToLocaleFacadeInterface
-     */
     public function getLocaleFacade(): ProductDiscontinuedGuiToLocaleFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedGuiDependencyProvider::FACADE_LOCALE);

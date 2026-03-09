@@ -58,9 +58,6 @@ class SspVolumeSspAssetInquiryTest extends Unit
      */
     protected StoreTransfer $storeTransfer;
 
-    /**
-     * @return void
-     */
     protected function _before(): void
     {
         $this->storeTransfer = (new StoreTransfer())->setName('DE')->setIdStore(
@@ -68,9 +65,6 @@ class SspVolumeSspAssetInquiryTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSspAssetInquiries(): void
     {
         $iteration = 0;

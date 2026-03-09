@@ -28,38 +28,22 @@ class MerchantDataImportHelper extends Module
         $this->assertTrue($query->count() > 0, 'Expected at least one entry in the database table but database table is empty.');
     }
 
-    /**
-     * @param int $idMerchant
-     *
-     * @return void
-     */
     public function assertMerchantStoreDatabaseTableContainsData(int $idMerchant): void
     {
         $query = $this->getMerchantStoreQuery()->filterByFkMerchant($idMerchant);
         $this->assertTrue($query->count() > 0, 'Expected at least one entry in the database table but database table is empty.');
     }
 
-    /**
-     * @return \Orm\Zed\Merchant\Persistence\SpyMerchantQuery
-     */
     protected function getMerchantQuery(): SpyMerchantQuery
     {
         return SpyMerchantQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Merchant\Persistence\SpyMerchantStoreQuery
-     */
     protected function getMerchantStoreQuery(): SpyMerchantStoreQuery
     {
         return SpyMerchantStoreQuery::create();
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return \Orm\Zed\Merchant\Persistence\SpyMerchant|null
-     */
     public function findMerchantByReference(string $reference): ?SpyMerchant
     {
         return $this->getMerchantQuery()

@@ -19,21 +19,11 @@ use Spryker\Zed\Kernel\Communication\Controller\AbstractGatewayController;
  */
 class GatewayController extends AbstractGatewayController
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     public function getReturnsAction(ReturnFilterTransfer $returnFilterTransfer): ReturnCollectionTransfer
     {
         return $this->getFacade()->getReturns($returnFilterTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     public function createReturnAction(ReturnCreateRequestTransfer $returnCreateRequestTransfer): ReturnResponseTransfer
     {
         return $this->getFacade()->createReturn($returnCreateRequestTransfer);

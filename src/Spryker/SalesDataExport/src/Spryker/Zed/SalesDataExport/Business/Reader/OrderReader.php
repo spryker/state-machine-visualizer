@@ -18,21 +18,11 @@ class OrderReader implements ReaderInterface
      */
     protected $salesDataExportRepository;
 
-    /**
-     * @param \Spryker\Zed\SalesDataExport\Persistence\SalesDataExportRepositoryInterface $salesDataExportRepository
-     */
     public function __construct(SalesDataExportRepositoryInterface $salesDataExportRepository)
     {
         $this->salesDataExportRepository = $salesDataExportRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function readBatch(DataExportConfigurationTransfer $dataExportConfigurationTransfer, int $offset, int $limit): DataExportBatchTransfer
     {
         return $this->salesDataExportRepository->getOrderData($dataExportConfigurationTransfer, $offset, $limit);

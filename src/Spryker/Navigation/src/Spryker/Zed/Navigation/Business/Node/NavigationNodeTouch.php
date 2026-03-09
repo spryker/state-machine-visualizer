@@ -18,9 +18,6 @@ class NavigationNodeTouch implements NavigationNodeTouchInterface
      */
     protected $navigationTouch;
 
-    /**
-     * @param \Spryker\Zed\Navigation\Business\Navigation\NavigationTouchInterface $navigationTouch
-     */
     public function __construct(NavigationTouchInterface $navigationTouch)
     {
         $this->navigationTouch = $navigationTouch;

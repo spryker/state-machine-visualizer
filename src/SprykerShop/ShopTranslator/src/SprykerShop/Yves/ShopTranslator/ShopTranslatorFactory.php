@@ -26,9 +26,6 @@ class ShopTranslatorFactory extends AbstractFactory
         return new TwigTranslator($this->getGlossaryStorageClient(), $locale);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ShopTranslator\Dependency\Client\ShopTranslatorToGlossaryStorageClientInterface
-     */
     public function getGlossaryStorageClient(): ShopTranslatorToGlossaryStorageClientInterface
     {
         return $this->getProvidedDependency(ShopTranslatorDependencyProvider::CLIENT_GLOSSARY_STORAGE);

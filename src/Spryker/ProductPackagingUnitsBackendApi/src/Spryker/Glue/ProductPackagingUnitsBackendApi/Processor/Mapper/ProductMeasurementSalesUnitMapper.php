@@ -14,12 +14,6 @@ use Generated\Shared\Transfer\ProductMeasurementUnitTransfer;
 
 class ProductMeasurementSalesUnitMapper implements ProductMeasurementSalesUnitMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductMeasurementSalesUnitTransfer $productMeasurementSalesUnitTransfer
-     * @param \Generated\Shared\Transfer\ProductMeasurementSalesUnitsBackendApiAttributesTransfer $productMeasurementSalesUnitsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductMeasurementSalesUnitsBackendApiAttributesTransfer
-     */
     public function mapProductMeasurementSalesUnitTransferToProductMeasurementSalesUnitsBackendApiAttributesTransfer(
         ProductMeasurementSalesUnitTransfer $productMeasurementSalesUnitTransfer,
         ProductMeasurementSalesUnitsBackendApiAttributesTransfer $productMeasurementSalesUnitsBackendApiAttributesTransfer
@@ -33,12 +27,6 @@ class ProductMeasurementSalesUnitMapper implements ProductMeasurementSalesUnitMa
         return $productMeasurementSalesUnitsBackendApiAttributesTransfer->setProductMeasurementUnit($productMeasurementUnitsBackendApiAttributesTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductMeasurementUnitTransfer $productMeasurementUnitTransfer
-     * @param \Generated\Shared\Transfer\ProductMeasurementUnitsBackendApiAttributesTransfer $productMeasurementUnitsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductMeasurementUnitsBackendApiAttributesTransfer
-     */
     protected function mapProductMeasurementUnitTransferToProductMeasurementUnitsBackendApiAttributesTransfer(
         ProductMeasurementUnitTransfer $productMeasurementUnitTransfer,
         ProductMeasurementUnitsBackendApiAttributesTransfer $productMeasurementUnitsBackendApiAttributesTransfer

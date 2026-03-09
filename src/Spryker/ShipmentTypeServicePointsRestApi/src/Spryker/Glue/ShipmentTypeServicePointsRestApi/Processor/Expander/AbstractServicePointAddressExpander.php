@@ -30,12 +30,6 @@ abstract class AbstractServicePointAddressExpander implements ServicePointAddres
         return false;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCustomerTransfer $restCustomerTransfer
-     * @param \Generated\Shared\Transfer\ServicePointAddressStorageTransfer $servicePointAddressStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestAddressTransfer
-     */
     protected function createRestShippingAddressTransfer(
         RestCustomerTransfer $restCustomerTransfer,
         ServicePointAddressStorageTransfer $servicePointAddressStorageTransfer

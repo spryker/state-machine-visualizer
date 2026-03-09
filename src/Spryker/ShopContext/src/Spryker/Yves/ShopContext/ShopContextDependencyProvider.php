@@ -17,11 +17,6 @@ class ShopContextDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_SHOP_CONTEXT_EXPANDER = 'PLUGINS_SHOP_CONTEXT_EXPANDER';
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -31,11 +26,6 @@ class ShopContextDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addShopContextExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_SHOP_CONTEXT_EXPANDER, function () {

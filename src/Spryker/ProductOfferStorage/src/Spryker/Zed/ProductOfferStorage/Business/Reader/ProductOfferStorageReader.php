@@ -37,12 +37,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
      */
     protected ProductOfferStorageToStoreFacadeInterface $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferStorage\Persistence\ProductOfferStorageRepositoryInterface $productOfferStorageRepository
-     * @param \Spryker\Zed\ProductOfferStorage\Business\Writer\ProductOfferCriteriaTransferProviderInterface $productOfferCriteriaTransferProvider
-     * @param \Spryker\Zed\ProductOfferStorage\Dependency\Facade\ProductOfferStorageToProductOfferFacadeInterface $productOfferFacade
-     * @param \Spryker\Zed\ProductOfferStorage\Dependency\Facade\ProductOfferStorageToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         ProductOfferStorageRepositoryInterface $productOfferStorageRepository,
         ProductOfferCriteriaTransferProviderInterface $productOfferCriteriaTransferProvider,

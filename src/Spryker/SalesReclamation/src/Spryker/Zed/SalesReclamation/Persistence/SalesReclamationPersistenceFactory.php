@@ -21,33 +21,21 @@ use Spryker\Zed\SalesReclamation\Persistence\Propel\Mapper\SalesReclamationMappe
  */
 class SalesReclamationPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationQuery
-     */
     public function createSalesReclamationQuery(): SpySalesReclamationQuery
     {
         return SpySalesReclamationQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationItemQuery
-     */
     public function createSalesReclamationItemQuery(): SpySalesReclamationItemQuery
     {
         return SpySalesReclamationItemQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderQuery
-     */
     public function createSalesOrderQuery(): SpySalesOrderQuery
     {
         return SpySalesOrderQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Persistence\Propel\Mapper\SalesReclamationMapperInterface
-     */
     public function createSalesReclamationMapper(): SalesReclamationMapperInterface
     {
         return new SalesReclamationMapper();

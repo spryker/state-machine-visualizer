@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\DynamicEntityPostEditResponseTransfer;
 
 interface CategoryUrlUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DynamicEntityPostEditResponseTransfer
-     */
     public function updateCategoryUrlByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): DynamicEntityPostEditResponseTransfer;

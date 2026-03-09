@@ -13,9 +13,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EntityTagRestResponseBuilder implements EntityTagRestResponseBuilderInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createPreconditionRequiredError(): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())
@@ -24,9 +21,6 @@ class EntityTagRestResponseBuilder implements EntityTagRestResponseBuilderInterf
             ->setStatus(Response::HTTP_PRECONDITION_REQUIRED);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\RestErrorMessageTransfer
-     */
     public function createPreconditionFailedError(): RestErrorMessageTransfer
     {
         return (new RestErrorMessageTransfer())

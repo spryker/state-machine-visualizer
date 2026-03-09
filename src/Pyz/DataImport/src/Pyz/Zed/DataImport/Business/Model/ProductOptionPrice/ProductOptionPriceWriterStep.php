@@ -94,11 +94,6 @@ class ProductOptionPriceWriterStep extends PublishAwareStep implements DataImpor
         $this->publishRelatedProductAbstracts($priceEntity->getFkProductOptionValue());
     }
 
-    /**
-     * @param int $idProductOptionValue
-     *
-     * @return void
-     */
     protected function publishRelatedProductAbstracts(int $idProductOptionValue): void
     {
         $productAbstractCollection = SpyProductAbstractQuery::create()
@@ -119,11 +114,6 @@ class ProductOptionPriceWriterStep extends PublishAwareStep implements DataImpor
         }
     }
 
-    /**
-     * @param string|null $storeName
-     *
-     * @return int|null
-     */
     protected function getIdStore(?string $storeName): ?int
     {
         if ($storeName === '' || $storeName === null) {
@@ -138,11 +128,6 @@ class ProductOptionPriceWriterStep extends PublishAwareStep implements DataImpor
         return static::$idStoreBuffer[$storeName];
     }
 
-    /**
-     * @param string $currencyIsoCode
-     *
-     * @return int
-     */
     protected function getIdCurrency(string $currencyIsoCode): int
     {
         if (!isset(static::$idCurrencyBuffer[$currencyIsoCode])) {

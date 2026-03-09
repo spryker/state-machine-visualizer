@@ -16,32 +16,12 @@ use Generated\Shared\Transfer\ReturnReasonFilterTransfer;
 
 interface SalesReturnRepositoryInterface
 {
-    /**
-     * @param int $idSalesOrderItem
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer|null
-     */
     public function findSalesOrderItemById(int $idSalesOrderItem): ?ItemTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnReasonFilterTransfer $returnReasonFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnReasonCollectionTransfer
-     */
     public function getReturnReasonCollectionByFilter(ReturnReasonFilterTransfer $returnReasonFilterTransfer): ReturnReasonCollectionTransfer;
 
-    /**
-     * @param string|null $customerReference
-     *
-     * @return int
-     */
     public function countCustomerReturns(?string $customerReference = null): int;
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     public function getReturnCollectionByFilter(
         ReturnFilterTransfer $returnFilterTransfer
     ): ReturnCollectionTransfer;

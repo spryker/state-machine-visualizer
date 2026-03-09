@@ -32,9 +32,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class CompanySalesConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Business\Writer\OrderWriterInterface
-     */
     public function createOrderWriter(): OrderWriterInterface
     {
         return new OrderWriter(
@@ -42,33 +39,21 @@ class CompanySalesConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Business\Checker\FilterFieldCheckerInterface
-     */
     public function createFilterFieldChecker(): FilterFieldCheckerInterface
     {
         return new FilterFieldChecker();
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Business\Expander\OrderSearchQueryExpanderInterface
-     */
     public function createOrderSearchQueryExpander(): OrderSearchQueryExpanderInterface
     {
         return new OrderSearchQueryExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Business\Checker\PermissionCheckerInterface
-     */
     public function createPermissionChecker(): PermissionCheckerInterface
     {
         return new PermissionChecker();
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Business\OrderProvider\EditCompanyOrderCartReorderOrderProviderInterface
-     */
     public function createEditCompanyOrderCartReorderOrderProvider(): EditCompanyOrderCartReorderOrderProviderInterface
     {
         return new EditCompanyOrderCartReorderOrderProvider(
@@ -77,17 +62,11 @@ class CompanySalesConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Business\Checker\EditCompanyOrdersPermissionCheckerInterface
-     */
     public function createEditCompanyOrdersPermissionChecker(): EditCompanyOrdersPermissionCheckerInterface
     {
         return new EditCompanyOrdersPermissionChecker($this->getCompanyFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Business\Expander\EditCompanyOrderQuoteExpanderInterface
-     */
     public function createEditCompanyOrderQuoteExpander(): EditCompanyOrderQuoteExpanderInterface
     {
         return new EditCompanyOrderQuoteExpander(
@@ -96,17 +75,11 @@ class CompanySalesConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Dependency\Facade\CompanySalesConnectorToCompanyFacadeInterface
-     */
     public function getCompanyFacade(): CompanySalesConnectorToCompanyFacadeInterface
     {
         return $this->getProvidedDependency(CompanySalesConnectorDependencyProvider::FACADE_COMPANY);
     }
 
-    /**
-     * @return \Spryker\Zed\CompanySalesConnector\Dependency\Facade\CompanySalesConnectorToSalesFacadeInterface
-     */
     public function getSalesFacade(): CompanySalesConnectorToSalesFacadeInterface
     {
         return $this->getProvidedDependency(CompanySalesConnectorDependencyProvider::FACADE_SALES);

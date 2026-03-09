@@ -19,17 +19,11 @@ use Spryker\Zed\ShoppingListStorage\ShoppingListStorageDependencyProvider;
  */
 class ShoppingListStoragePersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ShoppingList\Persistence\SpyShoppingListQuery
-     */
     public function getShoppingListPropelQuery(): SpyShoppingListQuery
     {
         return $this->getProvidedDependency(ShoppingListStorageDependencyProvider::PROPEL_QUERY_SHOPPING_LIST);
     }
 
-    /**
-     * @return \Orm\Zed\ShoppingListStorage\Persistence\SpyShoppingListCustomerStorageQuery
-     */
     public function createShoppingListCustomerStoragePropelQuery(): SpyShoppingListCustomerStorageQuery
     {
         return SpyShoppingListCustomerStorageQuery::create();

@@ -31,9 +31,6 @@ class ProductConfigurationShoppingListPageButtonWidget extends AbstractWidget
      */
     protected const PARAMETER_PRODUCT_CONFIGURATOR_ROUTE_NAME = 'productConfiguratorRouteName';
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     */
     public function __construct(ShoppingListItemTransfer $shoppingListItemTransfer)
     {
         $this->addIsVisibleParameter($shoppingListItemTransfer);
@@ -46,37 +43,21 @@ class ProductConfigurationShoppingListPageButtonWidget extends AbstractWidget
         $this->addProductConfigurationRouteNameParameter();
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'ProductConfigurationShoppingListPageButtonWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@ProductConfigurationShoppingListWidget/views/shopping-list-item-configuration-button/shopping-list-item-configuration-button.twig';
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return void
-     */
     protected function addIsVisibleParameter(ShoppingListItemTransfer $shoppingListItemTransfer): void
     {
         $this->addParameter(static::PARAMETER_IS_VISIBLE, $shoppingListItemTransfer->getProductConfigurationInstance() !== null);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return void
-     */
     protected function addFormParameter(ShoppingListItemTransfer $shoppingListItemTransfer): void
     {
         $productConfiguratorButtonFormCartPageDataProvider = $this->getFactory()
@@ -90,9 +71,6 @@ class ProductConfigurationShoppingListPageButtonWidget extends AbstractWidget
         $this->addParameter(static::PARAMETER_FORM, $productConfigurationButtonForm);
     }
 
-    /**
-     * @return void
-     */
     protected function addProductConfigurationRouteNameParameter(): void
     {
         $this->addParameter(

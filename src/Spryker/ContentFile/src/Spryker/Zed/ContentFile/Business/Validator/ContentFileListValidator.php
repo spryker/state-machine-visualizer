@@ -30,19 +30,11 @@ class ContentFileListValidator implements ContentFileListValidatorInterface
      */
     protected $contentFileConfig;
 
-    /**
-     * @param \Spryker\Zed\ContentFile\ContentFileConfig $contentFileConfig
-     */
     public function __construct(ContentFileConfig $contentFileConfig)
     {
         $this->contentFileConfig = $contentFileConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentFileListTermTransfer $contentFileListTermTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentValidationResponseTransfer
-     */
     public function validate(
         ContentFileListTermTransfer $contentFileListTermTransfer
     ): ContentValidationResponseTransfer {
@@ -59,11 +51,6 @@ class ContentFileListValidator implements ContentFileListValidatorInterface
         return $contentValidationResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentFileListTermTransfer $contentFileListTermTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentParameterMessageTransfer
-     */
     protected function validateNumberOfFiles(
         ContentFileListTermTransfer $contentFileListTermTransfer
     ): ContentParameterMessageTransfer {

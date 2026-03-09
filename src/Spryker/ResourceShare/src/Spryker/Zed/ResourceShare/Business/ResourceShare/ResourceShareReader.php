@@ -29,10 +29,6 @@ class ResourceShareReader implements ResourceShareReaderInterface
      */
     protected $resourceShareValidator;
 
-    /**
-     * @param \Spryker\Zed\ResourceShare\Persistence\ResourceShareRepositoryInterface $resourceShareRepository
-     * @param \Spryker\Zed\ResourceShare\Business\ResourceShare\ResourceShareValidatorInterface $resourceShareValidator
-     */
     public function __construct(
         ResourceShareRepositoryInterface $resourceShareRepository,
         ResourceShareValidatorInterface $resourceShareValidator
@@ -41,11 +37,6 @@ class ResourceShareReader implements ResourceShareReaderInterface
         $this->resourceShareValidator = $resourceShareValidator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareRequestTransfer $resourceShareRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     public function getResourceShareByUuid(ResourceShareRequestTransfer $resourceShareRequestTransfer): ResourceShareResponseTransfer
     {
         $resourceShareRequestTransfer->requireResourceShare();

@@ -28,10 +28,6 @@ class ShoppingListItemExpander implements ShoppingListItemExpanderInterface
      */
     protected $productOptionFacade;
 
-    /**
-     * @param \Spryker\Zed\ShoppingListProductOptionConnector\Business\ShoppingListProductOption\ShoppingListProductOptionReaderInterface $shoppingListProductOptionReader
-     * @param \Spryker\Zed\ShoppingListProductOptionConnector\Dependency\Facade\ShoppingListProductOptionConnectorToProductOptionFacadeInterface $productOptionFacade
-     */
     public function __construct(
         ShoppingListProductOptionReaderInterface $shoppingListProductOptionReader,
         ShoppingListProductOptionConnectorToProductOptionFacadeInterface $productOptionFacade
@@ -57,11 +53,6 @@ class ShoppingListItemExpander implements ShoppingListItemExpanderInterface
         return $shoppingListItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer
-     */
     public function expandShoppingListItemCollectionWithProductOptions(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListItemCollectionTransfer {
@@ -169,12 +160,6 @@ class ShoppingListItemExpander implements ShoppingListItemExpanderInterface
         return $this->indexProductOptionTransfersByIds($productOptionCollection);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOptionCriteriaTransfer $productOptionCriteriaTransfer
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOptionCriteriaTransfer
-     */
     protected function expandProductOptionCriteriaTransferWithCurrencyParameters(
         ProductOptionCriteriaTransfer $productOptionCriteriaTransfer,
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer

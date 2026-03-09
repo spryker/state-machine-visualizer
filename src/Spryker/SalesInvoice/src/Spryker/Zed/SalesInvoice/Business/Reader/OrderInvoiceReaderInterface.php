@@ -14,19 +14,8 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 interface OrderInvoiceReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer
-     */
     public function getOrderInvoices(OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer): OrderInvoiceCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     public function expandOrderInvoiceWithRenderedInvoice(
         OrderInvoiceTransfer $orderInvoiceTransfer,
         OrderTransfer $orderTransfer

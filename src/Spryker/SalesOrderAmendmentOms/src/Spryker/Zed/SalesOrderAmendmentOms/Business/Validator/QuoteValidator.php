@@ -18,19 +18,10 @@ class QuoteValidator implements QuoteValidatorInterface
      */
     protected const GLOSSARY_KEY_VALIDATION_ORDER_NOT_BEING_AMENDED = 'sales_order_amendment_oms.validation.order_not_being_amended';
 
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\OrderValidatorInterface $orderValidator
-     */
     public function __construct(protected OrderValidatorInterface $orderValidator)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\CheckoutResponseTransfer $checkoutResponseTransfer
-     *
-     * @return bool
-     */
     public function validateQuotePreCheckout(QuoteTransfer $quoteTransfer, CheckoutResponseTransfer $checkoutResponseTransfer): bool
     {
         if ($quoteTransfer->getAmendmentOrderReference() === null) {
@@ -46,11 +37,6 @@ class QuoteValidator implements QuoteValidatorInterface
         return true;
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\CheckoutErrorTransfer
-     */
     protected function createCheckoutErrorTransfer(string $message): CheckoutErrorTransfer
     {
         return (new CheckoutErrorTransfer())->setMessage($message);

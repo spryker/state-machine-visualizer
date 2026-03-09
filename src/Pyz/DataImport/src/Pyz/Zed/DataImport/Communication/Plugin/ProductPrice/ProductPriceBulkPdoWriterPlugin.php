@@ -21,27 +21,16 @@ use Spryker\Zed\Kernel\Communication\AbstractPlugin;
  */
 class ProductPriceBulkPdoWriterPlugin extends AbstractPlugin implements DataSetWriterPluginInterface, DataSetWriterPluginApplicableAwareInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->getFacade()->writeProductPricePdoDataSet($dataSet);
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->getFacade()->flushProductPricePdoDataImporter();
     }
 
-    /**
-     * @inheritDoc
-     */
     public function isApplicable(): bool
     {
         return $this->getConfig()->isBulkEnabled();

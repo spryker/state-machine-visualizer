@@ -37,9 +37,6 @@ class PriceProductConcreteStoragePostgresCte implements PriceProductStorageCteIn
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

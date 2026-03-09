@@ -89,9 +89,6 @@ class MerchantSalesOrderMapper
      */
     protected $merchantSalesOrderCommentMapper;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrderDataExport\Persistence\Propel\Mapper\MerchantSalesOrderCommentMapper $merchantSalesOrderCommentMapper
-     */
     public function __construct(MerchantSalesOrderCommentMapper $merchantSalesOrderCommentMapper)
     {
         $this->merchantSalesOrderCommentMapper = $merchantSalesOrderCommentMapper;

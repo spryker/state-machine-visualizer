@@ -57,15 +57,6 @@ class PriceProductConcreteStorageWriter extends SprykerPriceProductConcreteStora
      */
     protected $priceProductConcreteStorageCte;
 
-    /**
-     * @param \Spryker\Zed\PriceProductStorage\Dependency\Facade\PriceProductStorageToPriceProductFacadeInterface $priceProductFacade
-     * @param \Spryker\Zed\PriceProductStorage\Dependency\Facade\PriceProductStorageToStoreFacadeInterface $storeFacade
-     * @param \Spryker\Zed\PriceProductStorage\Persistence\PriceProductStorageQueryContainerInterface $queryContainer
-     * @param bool $isSendingToQueue
-     * @param \Spryker\Service\Synchronization\SynchronizationServiceInterface $synchronizationService
-     * @param \Spryker\Client\Queue\QueueClientInterface $queueClient
-     * @param \Pyz\Zed\PriceProductStorage\Business\Storage\Cte\PriceProductStorageCteInterface $priceProductConcreteStorageCte
-     */
     public function __construct(
         PriceProductStorageToPriceProductFacadeInterface $priceProductFacade,
         PriceProductStorageToStoreFacadeInterface $storeFacade,
@@ -243,9 +234,6 @@ class PriceProductConcreteStorageWriter extends SprykerPriceProductConcreteStora
         return $queueSendTransfer;
     }
 
-    /**
-     * @return void
-     */
     public function write(): void
     {
         if (!$this->synchronizedDataCollection) {
@@ -257,9 +245,6 @@ class PriceProductConcreteStorageWriter extends SprykerPriceProductConcreteStora
         $stmt->execute($this->getParams());
     }
 
-    /**
-     * @return string
-     */
     protected function getSql(): string
     {
         return $this->priceProductConcreteStorageCte->getSql();

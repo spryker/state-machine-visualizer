@@ -47,10 +47,6 @@ class ReclamationTable extends AbstractTable
      */
     protected $dateTimeService;
 
-    /**
-     * @param \Orm\Zed\SalesReclamation\Persistence\SpySalesReclamationQuery $salesReclamationQuery
-     * @param \Spryker\Zed\SalesReclamationGui\Dependency\Service\SalesReclamationGuiToUtilDateTimeServiceInterface $dateTimeService
-     */
     public function __construct(
         SpySalesReclamationQuery $salesReclamationQuery,
         SalesReclamationGuiToUtilDateTimeServiceInterface $dateTimeService
@@ -59,11 +55,6 @@ class ReclamationTable extends AbstractTable
         $this->dateTimeService = $dateTimeService;
     }
 
-    /**
-     * @param \Spryker\Zed\Gui\Communication\Table\TableConfiguration $config
-     *
-     * @return \Spryker\Zed\Gui\Communication\Table\TableConfiguration
-     */
     protected function configure(TableConfiguration $config): TableConfiguration
     {
         $config->setHeader($this->getHeaderFields());
@@ -103,11 +94,6 @@ class ReclamationTable extends AbstractTable
         ];
     }
 
-    /**
-     * @param \Spryker\Zed\Gui\Communication\Table\TableConfiguration $config
-     *
-     * @return array
-     */
     protected function prepareData(TableConfiguration $config): array
     {
         /** @var array $queryResults */
@@ -145,11 +131,6 @@ class ReclamationTable extends AbstractTable
         return $results;
     }
 
-    /**
-     * @param bool $isOpen
-     *
-     * @return string
-     */
     protected function createStateLabel(bool $isOpen): string
     {
         if ($isOpen) {
@@ -178,11 +159,6 @@ class ReclamationTable extends AbstractTable
         return implode(' ', $buttons);
     }
 
-    /**
-     * @param int $idReclamation
-     *
-     * @return string
-     */
     protected function createViewAction(int $idReclamation): string
     {
         return $this->generateViewButton(
@@ -193,11 +169,6 @@ class ReclamationTable extends AbstractTable
         );
     }
 
-    /**
-     * @param int $idReclamation
-     *
-     * @return string
-     */
     protected function createCloseAction(int $idReclamation): string
     {
         return $this->generateFormButton(

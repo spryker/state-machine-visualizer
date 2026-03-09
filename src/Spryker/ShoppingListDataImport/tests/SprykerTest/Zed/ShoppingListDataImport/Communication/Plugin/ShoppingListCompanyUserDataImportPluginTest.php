@@ -60,9 +60,6 @@ class ShoppingListCompanyUserDataImportPluginTest extends Unit
      */
     protected $shoppingListTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -98,9 +95,6 @@ class ShoppingListCompanyUserDataImportPluginTest extends Unit
         ]);
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::setUp();
@@ -109,9 +103,6 @@ class ShoppingListCompanyUserDataImportPluginTest extends Unit
         $this->tester->deleteShoppingList($this->shoppingListTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         $this->tester->ensureShoppingListCompanyUserDatabaseTableIsEmpty();
@@ -134,9 +125,6 @@ class ShoppingListCompanyUserDataImportPluginTest extends Unit
         $this->tester->assertShoppingListCompanyUserDatabaseTablesContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenShoppingListNotFoundByKey(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -159,9 +147,6 @@ class ShoppingListCompanyUserDataImportPluginTest extends Unit
         $shoppingListCompanyUserDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenCompanyUserNotFoundByKey(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -184,9 +169,6 @@ class ShoppingListCompanyUserDataImportPluginTest extends Unit
         $shoppingListCompanyUserDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenPermissionGroupNotFoundByName(): void
     {
         $this->tester->ensureShoppingListItemDatabaseTableIsEmpty();
@@ -209,9 +191,6 @@ class ShoppingListCompanyUserDataImportPluginTest extends Unit
         $shoppingListCompanyUserDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Act

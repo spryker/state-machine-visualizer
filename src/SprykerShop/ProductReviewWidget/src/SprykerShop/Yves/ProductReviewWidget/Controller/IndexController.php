@@ -32,11 +32,6 @@ class IndexController extends AbstractController
         return $this->view($viewData, [], '@ProductReviewWidget/views/review-overview/review-overview.twig');
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return array
-     */
     protected function executeIndexAction(Request $request): array
     {
         $parentRequest = $this->getParentRequest();

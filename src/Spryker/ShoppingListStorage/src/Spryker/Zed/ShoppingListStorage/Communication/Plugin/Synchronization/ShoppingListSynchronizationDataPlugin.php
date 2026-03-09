@@ -104,11 +104,6 @@ class ShoppingListSynchronizationDataPlugin extends AbstractPlugin implements Sy
         return $this->getFactory()->getConfig()->getShoppingListSynchronizationPoolName();
     }
 
-    /**
-     * @param \Orm\Zed\ShoppingListStorage\Persistence\SpyShoppingListCustomerStorage $shoppingListCustomerStorageEntity
-     *
-     * @return \Generated\Shared\Transfer\SynchronizationDataTransfer
-     */
     protected function createSynchronizationDataTransfer(
         SpyShoppingListCustomerStorage $shoppingListCustomerStorageEntity
     ): SynchronizationDataTransfer {

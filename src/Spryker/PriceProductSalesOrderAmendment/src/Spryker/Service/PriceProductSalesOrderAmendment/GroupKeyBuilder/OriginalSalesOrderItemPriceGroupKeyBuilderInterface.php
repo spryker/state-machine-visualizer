@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ItemTransfer;
 
 interface OriginalSalesOrderItemPriceGroupKeyBuilderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return string
-     */
     public function buildOriginalSalesOrderItemPriceGroupKey(ItemTransfer $itemTransfer): string;
 }

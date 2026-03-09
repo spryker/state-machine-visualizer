@@ -21,11 +21,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class QuoteRequestAgentVersionQuoteSubForm extends AbstractType
 {
-    /**
-     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
-     *
-     * @return void
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
@@ -76,9 +71,6 @@ class QuoteRequestAgentVersionQuoteSubForm extends AbstractType
         return $this;
     }
 
-    /**
-     * @return \Symfony\Component\Form\CallbackTransformer
-     */
     protected function createArrayObjectModelTransformer(): CallbackTransformer
     {
         return new CallbackTransformer(

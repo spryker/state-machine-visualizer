@@ -30,9 +30,6 @@ class SingleShipmentTypeServicePointShippingAddressValidationStrategyPluginTest 
      */
     protected ShipmentTypeServicePointsRestApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testIsApplicableReturnsTrueWhenApplicableShipmentMethodGivenInSingleShipmentRequest(): void
     {
         // Arrange
@@ -53,9 +50,6 @@ class SingleShipmentTypeServicePointShippingAddressValidationStrategyPluginTest 
         $this->assertTrue($isApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testIsApplicableReturnsFalseWhenNonApplicableShipmentMethodGivenInSingleShipmentRequest(): void
     {
         // Arrange
@@ -76,9 +70,6 @@ class SingleShipmentTypeServicePointShippingAddressValidationStrategyPluginTest 
         $this->assertFalse($isApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testValidateReturnsBadRequestWhenNoServicePointGivenInSingleShipmentRequest(): void
     {
         // Arrange
@@ -103,9 +94,6 @@ class SingleShipmentTypeServicePointShippingAddressValidationStrategyPluginTest 
         );
     }
 
-    /**
-     * @return void
-     */
     public function testValidateReturnsNoErrorsWhenServicePointGivenInSingleShipmentRequest(): void
     {
         // Arrange

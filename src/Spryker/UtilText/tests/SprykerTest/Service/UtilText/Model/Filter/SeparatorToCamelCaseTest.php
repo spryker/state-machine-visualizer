@@ -23,9 +23,6 @@ use Spryker\Service\UtilText\Model\Filter\SeparatorToCamelCase;
  */
 class SeparatorToCamelCaseTest extends Unit
 {
-    /**
-     * @return array
-     */
     public function dataProvider(): array
     {
         return [

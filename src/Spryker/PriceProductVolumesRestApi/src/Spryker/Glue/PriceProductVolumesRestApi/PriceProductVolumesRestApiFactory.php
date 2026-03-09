@@ -14,17 +14,11 @@ use Spryker\Glue\PriceProductVolumesRestApi\Processor\Mapper\PriceProductVolumeM
 
 class PriceProductVolumesRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\PriceProductVolumesRestApi\Processor\Mapper\PriceProductVolumeMapperInterface
-     */
     public function createPriceProductVolumeMapper(): PriceProductVolumeMapperInterface
     {
         return new PriceProductVolumeMapper($this->getPriceProductVolumeClient());
     }
 
-    /**
-     * @return \Spryker\Glue\PriceProductVolumesRestApi\Dependency\Client\PriceProductVolumesRestApiToPriceProductVolumeClientInterface
-     */
     public function getPriceProductVolumeClient(): PriceProductVolumesRestApiToPriceProductVolumeClientInterface
     {
         return $this->getProvidedDependency(PriceProductVolumesRestApiDependencyProvider::CLIENT_PRICE_PRODUCT_VOLUME);

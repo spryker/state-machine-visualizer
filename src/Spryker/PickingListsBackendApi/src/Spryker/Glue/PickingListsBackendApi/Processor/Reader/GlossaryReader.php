@@ -19,21 +19,12 @@ class GlossaryReader implements GlossaryReaderInterface
      */
     protected PickingListsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Dependency\Client\PickingListsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient
-     */
     public function __construct(
         PickingListsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient
     ) {
         $this->glossaryStorageClient = $glossaryStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResponseTransfer $glueResponseTransfer
-     * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function translateGlueResponseTransfer(
         GlueResponseTransfer $glueResponseTransfer,
         string $localeName

@@ -28,9 +28,6 @@ class ContentFileClientTester extends Actor
 {
     use _generated\ContentFileClientTesterActions;
 
-    /**
-     * @return \Spryker\Client\ContentFile\ContentFileClientInterface
-     */
     public function getClient(): ContentFileClientInterface
     {
         return $this->getLocator()->contentFile()->client();

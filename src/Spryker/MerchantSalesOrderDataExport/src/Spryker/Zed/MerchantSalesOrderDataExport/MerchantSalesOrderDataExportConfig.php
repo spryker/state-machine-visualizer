@@ -29,9 +29,6 @@ class MerchantSalesOrderDataExportConfig extends AbstractBundleConfig
         return $this->getModuleDataExportConfigurationPath() . 'merchant_sales_export_config.yml';
     }
 
-    /**
-     * @return string
-     */
     protected function getModuleDataExportConfigurationPath(): string
     {
         $moduleRoot = realpath(

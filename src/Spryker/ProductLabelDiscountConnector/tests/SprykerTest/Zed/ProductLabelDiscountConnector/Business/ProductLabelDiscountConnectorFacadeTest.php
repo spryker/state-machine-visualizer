@@ -77,9 +77,6 @@ class ProductLabelDiscountConnectorFacadeTest extends Unit
      */
     protected ProductLabelDiscountConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testFindAllLabelsShoulsReturnListOfExistingLabels(): void
     {
         // Arrange
@@ -101,9 +98,6 @@ class ProductLabelDiscountConnectorFacadeTest extends Unit
         $this->assertArraySubset($expectedLabels, $actualLabels, 'Missing expected list of labels.');
     }
 
-    /**
-     * @return void
-     */
     public function testIsProductLabelSatisfiedByShouldReturnTrueWhenLabelIsPresent(): void
     {
         // Arrange
@@ -137,9 +131,6 @@ class ProductLabelDiscountConnectorFacadeTest extends Unit
         $this->assertTrue($isSatisfied, 'Quote should have been satisfied by product label.');
     }
 
-    /**
-     * @return void
-     */
     public function testIsProductLabelSatisfiedByShouldReturnFalseWhenLabelIsNotPresent(): void
     {
         // Arrange
@@ -168,9 +159,6 @@ class ProductLabelDiscountConnectorFacadeTest extends Unit
         $this->assertFalse($isSatisfied, 'Quote should not have been satisfied by product label.');
     }
 
-    /**
-     * @return void
-     */
     public function testCollectByProductLabelShouldCollectAllItemsMatchingLabel(): void
     {
         // Arrange
@@ -212,9 +200,6 @@ class ProductLabelDiscountConnectorFacadeTest extends Unit
         $this->assertCount(2, $collected, 'Number of collected items should match expected number.');
     }
 
-    /**
-     * @return void
-     */
     public function testCollectByExclusiveProductLabelShouldCollectItemsMatchingOnlyExclusiveLabel(): void
     {
         // Arrange

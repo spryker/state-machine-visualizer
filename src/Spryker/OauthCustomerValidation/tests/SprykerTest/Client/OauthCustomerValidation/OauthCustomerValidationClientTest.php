@@ -35,9 +35,6 @@ class OauthCustomerValidationClientTest extends Unit
      */
     protected OauthCustomerValidationClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testValidateCustomerWithoutInvalidatedCustomerData(): void
     {
         // Arrange
@@ -57,9 +54,6 @@ class OauthCustomerValidationClientTest extends Unit
         $this->assertNull($oauthAccessTokenValidationResponseTransfer->getError());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateCustomerWithoutError(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class OauthCustomerValidationClientTest extends Unit
         $this->assertNull($oauthAccessTokenValidationResponseTransfer->getError());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateCustomerWithAnonymizedAt(): void
     {
         // Arrange
@@ -105,9 +96,6 @@ class OauthCustomerValidationClientTest extends Unit
         $this->assertInstanceOf(OauthErrorTransfer::class, $oauthAccessTokenValidationResponseTransfer->getError());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateUserWithAnonymizedAt(): void
     {
         // Arrange
@@ -129,9 +117,6 @@ class OauthCustomerValidationClientTest extends Unit
         $this->assertNull($oauthAccessTokenValidationResponseTransfer->getError());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateCustomerWithPasswordUpdatedAtBeforeLogin(): void
     {
         // Arrange
@@ -153,9 +138,6 @@ class OauthCustomerValidationClientTest extends Unit
         $this->assertNull($oauthAccessTokenValidationResponseTransfer->getError());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateCustomerWithPasswordUpdatedAtAfterLogin(): void
     {
         // Arrange

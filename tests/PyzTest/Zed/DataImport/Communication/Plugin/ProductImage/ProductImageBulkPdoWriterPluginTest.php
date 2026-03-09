@@ -38,9 +38,6 @@ class ProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTest
      */
     public const DATA_IMPORTER_TYPE = 'product-image';
 
-    /**
-     * @return void
-     */
     public function testProductImagePropelWriterPlugin(): void
     {
         $this->markTestSkippedOnDatabaseConstraintsMismatch();
@@ -51,9 +48,6 @@ class ProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTest
         $this->assertInstanceOf(DataImporterReportTransfer::class, $dataImporterReportTransfer);
     }
 
-    /**
-     * @return array
-     */
     public function getDataImportWriterPlugins(): array
     {
         return [
@@ -61,9 +55,6 @@ class ProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTest
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     public function getDataImportConfigurationActionTransfer(): DataImportConfigurationActionTransfer
     {
         return (new DataImportConfigurationActionTransfer())

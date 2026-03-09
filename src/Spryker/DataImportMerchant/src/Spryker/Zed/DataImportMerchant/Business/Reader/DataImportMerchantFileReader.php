@@ -23,11 +23,6 @@ class DataImportMerchantFileReader implements DataImportMerchantFileReaderInterf
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionTransfer
-     */
     public function getDataImportMerchantFileCollection(
         DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
     ): DataImportMerchantFileCollectionTransfer {
@@ -37,11 +32,6 @@ class DataImportMerchantFileReader implements DataImportMerchantFileReaderInterf
         return $this->executeDataImportMerchantFileExpanderPlugins($dataImportMerchantFileCollectionTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionTransfer $dataImportMerchantFileCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionTransfer
-     */
     protected function executeDataImportMerchantFileExpanderPlugins(
         DataImportMerchantFileCollectionTransfer $dataImportMerchantFileCollectionTransfer
     ): DataImportMerchantFileCollectionTransfer {

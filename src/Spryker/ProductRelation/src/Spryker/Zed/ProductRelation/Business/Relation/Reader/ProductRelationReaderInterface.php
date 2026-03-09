@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ProductRelationResponseTransfer;
 
 interface ProductRelationReaderInterface
 {
-    /**
-     * @param int $idProductRelation
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     public function findProductRelationById(int $idProductRelation): ProductRelationResponseTransfer;
 }

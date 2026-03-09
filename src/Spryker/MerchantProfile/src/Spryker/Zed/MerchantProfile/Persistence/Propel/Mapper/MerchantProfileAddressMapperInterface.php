@@ -15,12 +15,6 @@ use Propel\Runtime\Collection\ObjectCollection;
 
 interface MerchantProfileAddressMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddress $merchantProfileAddressEntity
-     *
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddress
-     */
     public function mapMerchantProfileAddressTransferToMerchantProfileAddressEntity(
         MerchantProfileAddressTransfer $merchantProfileAddressTransfer,
         SpyMerchantProfileAddress $merchantProfileAddressEntity
@@ -37,23 +31,11 @@ interface MerchantProfileAddressMapperInterface
         ArrayObject $merchantProfileAddressTransfers
     ): ArrayObject;
 
-    /**
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddress $merchantProfileAddressEntity
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     public function mapMerchantProfileAddressEntityToMerchantProfileAddressTransfer(
         SpyMerchantProfileAddress $merchantProfileAddressEntity,
         MerchantProfileAddressTransfer $merchantProfileAddressTransfer
     ): MerchantProfileAddressTransfer;
 
-    /**
-     * @param \Propel\Runtime\Collection\Collection $merchantProfileAddressEntities
-     * @param array $merchantProfileAddressTransfers
-     *
-     * @return array
-     */
     public function mapMerchantProfileAddressEntityCollectionToMerchantProfileAddressTransfersIndexedByMerchantReference(
         Collection $merchantProfileAddressEntities,
         array $merchantProfileAddressTransfers

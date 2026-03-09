@@ -20,9 +20,6 @@ use Spryker\Zed\OauthWarehouseUser\OauthWarehouseUserDependencyProvider;
  */
 class OauthWarehouseUserBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\OauthWarehouseUser\Business\Provider\WarehouseUserTypeOauthScopeProviderInterface
-     */
     public function createWarehouseUserTypeOauthScopeProvider(): WarehouseUserTypeOauthScopeProviderInterface
     {
         return new WarehouseUserTypeOauthScopeProvider(
@@ -31,9 +28,6 @@ class OauthWarehouseUserBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthWarehouseUser\Business\Checker\WarehouseUserTypeOauthScopeAuthorizationCheckerInterface
-     */
     public function createWarehouseUserTypeOauthScopeAuthorizationChecker(): WarehouseUserTypeOauthScopeAuthorizationCheckerInterface
     {
         return new WarehouseUserTypeOauthScopeAuthorizationChecker(
@@ -41,9 +35,6 @@ class OauthWarehouseUserBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthWarehouseUser\Dependency\Facade\OauthWarehouseUserToUserFacadeInterface
-     */
     public function getUserFacade(): OauthWarehouseUserToUserFacadeInterface
     {
         return $this->getProvidedDependency(OauthWarehouseUserDependencyProvider::FACADE_USER);

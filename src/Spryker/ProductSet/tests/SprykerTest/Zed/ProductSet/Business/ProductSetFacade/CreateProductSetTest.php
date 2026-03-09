@@ -26,9 +26,6 @@ use Spryker\Shared\ProductSet\ProductSetConfig;
  */
 class CreateProductSetTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testCreateProductSetPersistNewEntitiesToDatabase(): void
     {
         // Arrange

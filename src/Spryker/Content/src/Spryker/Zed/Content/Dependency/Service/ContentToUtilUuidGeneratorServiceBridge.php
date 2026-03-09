@@ -22,11 +22,6 @@ class ContentToUtilUuidGeneratorServiceBridge implements ContentToUtilUuidGenera
         $this->utilUuidGeneratorService = $utilUuidGeneratorService;
     }
 
-    /**
-     * @param string $name
-     *
-     * @return string
-     */
     public function generateUuid5FromObjectId(string $name): string
     {
         return $this->utilUuidGeneratorService->generateUuid5FromObjectId($name);

@@ -27,21 +27,11 @@ class PriceReplacer implements PriceReplacerInterface
      */
     protected const PRICE_MODE_GROSS = 'GROSS_MODE';
 
-    /**
-     * @param \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService
-     */
     public function __construct(
         protected PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param int $originalSalesOrderItemUnitPrice
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function replaceOriginalSalesOrderItemUnitPrice(
         ItemTransfer $itemTransfer,
         QuoteTransfer $quoteTransfer,
@@ -82,13 +72,6 @@ class PriceReplacer implements PriceReplacerInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param string $priceMode
-     * @param int $originalSalesOrderItemUnitPrice
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     protected function setFallbackPriceForNullablePriceProduct(
         ItemTransfer $itemTransfer,
         string $priceMode,

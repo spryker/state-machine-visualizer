@@ -70,9 +70,6 @@ class TaxProductAbstractFormExpanderPlugin extends AbstractPlugin implements Pro
         return $builder;
     }
 
-    /**
-     * @return \Symfony\Component\Validator\Constraints\NotBlank
-     */
     protected function createNotBlankConstraint(): NotBlank
     {
         return new NotBlank([

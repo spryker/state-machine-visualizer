@@ -76,9 +76,6 @@ use Spryker\Glue\ServicePointsBackendApi\Processor\Updater\ServiceUpdaterInterfa
  */
 class ServicePointsBackendApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Reader\ServicePointReaderInterface
-     */
     public function createServicePointReader(): ServicePointReaderInterface
     {
         return new ServicePointReader(
@@ -88,9 +85,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Creator\ServicePointCreatorInterface
-     */
     public function createServicePointCreator(): ServicePointCreatorInterface
     {
         return new ServicePointCreator(
@@ -101,9 +95,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Updater\ServicePointUpdaterInterface
-     */
     public function createServicePointUpdater(): ServicePointUpdaterInterface
     {
         return new ServicePointUpdater(
@@ -114,9 +105,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Creator\ServicePointAddressCreatorInterface
-     */
     public function createServicePointAddressCreator(): ServicePointAddressCreatorInterface
     {
         return new ServicePointAddressCreator(
@@ -127,9 +115,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Updater\ServicePointAddressUpdaterInterface
-     */
     public function createServicePointAddressUpdater(): ServicePointAddressUpdaterInterface
     {
         return new ServicePointAddressUpdater(
@@ -140,9 +125,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServicePointResponseBuilderInterface
-     */
     public function createServicePointResponseBuilder(): ServicePointResponseBuilderInterface
     {
         return new ServicePointResponseBuilder(
@@ -151,9 +133,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Reader\ServicePointAddressReaderInterface
-     */
     public function createServicePointAddressReader(): ServicePointAddressReaderInterface
     {
         return new ServicePointAddressReader(
@@ -163,9 +142,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Expander\ServicePoint\ServicePointAddressByServicePointRelationshipExpanderInterface
-     */
     public function createServicePointAddressByServicePointRelationshipExpander(): ServicePointAddressByServicePointRelationshipExpanderInterface
     {
         return new ServicePointAddressByServicePointRelationshipExpander(
@@ -176,9 +152,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Expander\ServicePoint\ServiceByServicePointRelationshipExpanderInterface
-     */
     public function createServiceByServicePointRelationshipExpander(): ServiceByServicePointRelationshipExpanderInterface
     {
         return new ServiceByServicePointRelationshipExpander(
@@ -189,9 +162,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServicePointAddressResponseBuilderInterface
-     */
     public function createServicePointAddressResponseBuilder(): ServicePointAddressResponseBuilderInterface
     {
         return new ServicePointAddressResponseBuilder(
@@ -199,9 +169,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface
-     */
     public function createErrorResponseBuilder(): ErrorResponseBuilderInterface
     {
         return new ErrorResponseBuilder(
@@ -210,25 +177,16 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointAddressMapperInterface
-     */
     public function createServicePointAddressMapper(): ServicePointAddressMapperInterface
     {
         return new ServicePointAddressMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointMapperInterface
-     */
     public function createServicePointMapper(): ServicePointMapperInterface
     {
         return new ServicePointMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Translator\ServicePointTranslatorInterface
-     */
     public function createServicePointTranslator(): ServicePointTranslatorInterface
     {
         return new ServicePointTranslator(
@@ -236,9 +194,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Reader\ServiceTypeReaderInterface
-     */
     public function createServiceTypeReader(): ServiceTypeReaderInterface
     {
         return new ServiceTypeReader(
@@ -248,9 +203,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Creator\ServiceTypeCreatorInterface
-     */
     public function createServiceTypeCreator(): ServiceTypeCreatorInterface
     {
         return new ServiceTypeCreator(
@@ -261,9 +213,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Updater\ServiceTypeUpdaterInterface
-     */
     public function createServiceTypeUpdater(): ServiceTypeUpdaterInterface
     {
         return new ServiceTypeUpdater(
@@ -274,9 +223,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServiceTypeResponseBuilderInterface
-     */
     public function createServiceTypeResponseBuilder(): ServiceTypeResponseBuilderInterface
     {
         return new ServiceTypeResponseBuilder(
@@ -285,17 +231,11 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServiceMapperInterface
-     */
     public function createServiceMapper(): ServiceMapperInterface
     {
         return new ServiceMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Reader\ServiceReaderInterface
-     */
     public function createServiceReader(): ServiceReaderInterface
     {
         return new ServiceReader(
@@ -305,9 +245,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Creator\ServiceCreatorInterface
-     */
     public function createServiceCreator(): ServiceCreatorInterface
     {
         return new ServiceCreator(
@@ -318,9 +255,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Updater\ServiceUpdaterInterface
-     */
     public function createServiceUpdater(): ServiceUpdaterInterface
     {
         return new ServiceUpdater(
@@ -331,9 +265,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServiceResponseBuilderInterface
-     */
     public function createServiceResponseBuilder(): ServiceResponseBuilderInterface
     {
         return new ServiceResponseBuilder(
@@ -341,17 +272,11 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServiceTypeMapperInterface
-     */
     public function createServiceTypeMapper(): ServiceTypeMapperInterface
     {
         return new ServiceTypeMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Expander\Service\ServicePointByServiceRelationshipExpanderInterface
-     */
     public function createServicePointByServiceRelationshipExpander(): ServicePointByServiceRelationshipExpanderInterface
     {
         return new ServicePointByServiceRelationshipExpander(
@@ -361,9 +286,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Expander\Service\ServiceTypeByServiceRelationshipExpanderInterface
-     */
     public function createServiceTypeByServiceRelationshipExpander(): ServiceTypeByServiceRelationshipExpanderInterface
     {
         return new ServiceTypeByServiceRelationshipExpander(
@@ -373,9 +295,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Reader\ServicePointByServiceResourceRelationshipReaderInterface
-     */
     public function createServicePointByServiceResourceRelationshipReader(): ServicePointByServiceResourceRelationshipReaderInterface
     {
         return new ServicePointByServiceResourceRelationshipReader(
@@ -384,9 +303,6 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Reader\ServiceTypeByServiceResourceRelationshipReaderInterface
-     */
     public function createServiceTypeByServiceResourceRelationshipReader(): ServiceTypeByServiceResourceRelationshipReaderInterface
     {
         return new ServiceTypeByServiceResourceRelationshipReader(
@@ -395,33 +311,21 @@ class ServicePointsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Filter\GlueResourceFilterInterface
-     */
     public function createGlueResourceFilter(): GlueResourceFilterInterface
     {
         return new GlueResourceFilter();
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Processor\Extractor\GlueResourceExtractorInterface
-     */
     public function createGlueResourceExtractor(): GlueResourceExtractorInterface
     {
         return new GlueResourceExtractor();
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface
-     */
     public function getServicePointFacade(): ServicePointsBackendApiToServicePointFacadeInterface
     {
         return $this->getProvidedDependency(ServicePointsBackendApiDependencyProvider::FACADE_SERVICE_POINT);
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Dependency\Client\ServicePointsBackendApiToGlossaryStorageClientInterface
-     */
     public function getGlossaryStorageClient(): ServicePointsBackendApiToGlossaryStorageClientInterface
     {
         return $this->getProvidedDependency(ServicePointsBackendApiDependencyProvider::CLIENT_GLOSSARY_STORAGE);

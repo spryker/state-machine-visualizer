@@ -16,9 +16,6 @@ class CancelOrderAmendmentForm extends AbstractType
      */
     public const FORM_NAME = 'cancelOrderAmendmentForm';
 
-    /**
-     * @return string
-     */
     public function getBlockPrefix(): string
     {
         return static::FORM_NAME;

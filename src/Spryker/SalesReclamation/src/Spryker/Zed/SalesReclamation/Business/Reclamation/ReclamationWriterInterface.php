@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\ReclamationTransfer;
 
 interface ReclamationWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function createReclamation(ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer): ReclamationTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function closeReclamation(ReclamationTransfer $reclamationTransfer): ReclamationTransfer;
 }

@@ -29,11 +29,6 @@ class UrlStorageDependencyProvider extends SprykerUrlStorageDependencyProvider
      */
     public const FACADE_PROPEL = 'FACADE_PROPEL';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -44,11 +39,6 @@ class UrlStorageDependencyProvider extends SprykerUrlStorageDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function addSynchronizationService(Container $container): Container
     {
         $container->set(static::SERVICE_SYNCHRONIZATION, function (Container $container) {
@@ -58,11 +48,6 @@ class UrlStorageDependencyProvider extends SprykerUrlStorageDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function addQueueClient(Container $container): Container
     {
         $container->set(static::CLIENT_QUEUE, function (Container $container) {
@@ -72,11 +57,6 @@ class UrlStorageDependencyProvider extends SprykerUrlStorageDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function addPropelFacade(Container $container): Container
     {
         $container->set(static::FACADE_PROPEL, function (Container $container) {

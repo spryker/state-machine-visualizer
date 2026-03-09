@@ -19,19 +19,11 @@ class ResourceShareMapper
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\ResourceShare\Dependency\Service\ResourceShareToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(ResourceShareToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Orm\Zed\ResourceShare\Persistence\SpyResourceShare $resourceShareEntity
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareTransfer
-     */
     public function mapResourceShareEntityToResourceShareTransfer(SpyResourceShare $resourceShareEntity): ResourceShareTransfer
     {
         $resourceShareTransfer = (new ResourceShareTransfer())
@@ -46,11 +38,6 @@ class ResourceShareMapper
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return \Orm\Zed\ResourceShare\Persistence\SpyResourceShare
-     */
     public function mapResourceShareTransferToResourceShareEntity(ResourceShareTransfer $resourceShareTransfer): SpyResourceShare
     {
         $resourceShareEntity = new SpyResourceShare();
@@ -66,11 +53,6 @@ class ResourceShareMapper
         return $resourceShareEntity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareDataTransfer $resourceShareDataTransfer
-     *
-     * @return string|null
-     */
     protected function mapResourceShareDataTransferToResourceData(ResourceShareDataTransfer $resourceShareDataTransfer): ?string
     {
         return $this->utilEncodingService->encodeJson(
@@ -78,11 +60,6 @@ class ResourceShareMapper
         );
     }
 
-    /**
-     * @param string $resourceData
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareDataTransfer
-     */
     protected function mapResourceDataToResourceShareDataTransfer(string $resourceData): ResourceShareDataTransfer
     {
         $decodedResourceData = $this->utilEncodingService->decodeJson($resourceData, true) ?: [];

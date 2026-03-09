@@ -41,12 +41,6 @@ class DiscountCalculationConnectorBusinessTester extends Actor
      */
     public const TYPE_CART_RULE = 'cart_rule';
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param \Generated\Shared\Transfer\CurrencyTransfer $currencyTransfer
-     *
-     * @return \Generated\Shared\Transfer\DiscountGeneralTransfer
-     */
     public function createCartRuleDiscount(StoreTransfer $storeTransfer, CurrencyTransfer $currencyTransfer): DiscountGeneralTransfer
     {
         return $this->haveDiscount([

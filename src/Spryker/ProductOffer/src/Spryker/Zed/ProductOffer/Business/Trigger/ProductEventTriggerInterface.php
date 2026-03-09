@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ProductOfferTransfer;
 
 interface ProductEventTriggerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return void
-     */
     public function triggerProductUpdateEvent(ProductOfferTransfer $productOfferTransfer): void;
 }

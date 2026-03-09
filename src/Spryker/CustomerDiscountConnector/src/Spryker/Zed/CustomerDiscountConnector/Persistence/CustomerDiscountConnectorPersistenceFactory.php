@@ -17,9 +17,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
  */
 class CustomerDiscountConnectorPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\CustomerDiscountConnector\Persistence\SpyCustomerDiscountQuery
-     */
     public function createCustomerDiscountQuery(): SpyCustomerDiscountQuery
     {
         return SpyCustomerDiscountQuery::create();

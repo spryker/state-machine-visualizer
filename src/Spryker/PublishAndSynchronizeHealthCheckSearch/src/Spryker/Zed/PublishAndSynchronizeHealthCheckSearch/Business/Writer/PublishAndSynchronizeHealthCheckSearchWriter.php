@@ -24,10 +24,6 @@ class PublishAndSynchronizeHealthCheckSearchWriter implements PublishAndSynchron
      */
     protected $publishAndSynchronizeHealthCheckSearchRepository;
 
-    /**
-     * @param \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Dependency\Facade\PublishAndSynchronizeHealthCheckSearchToEventBehaviorFacadeInterface $eventBehaviorFacade
-     * @param \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Persistence\PublishAndSynchronizeHealthCheckSearchRepositoryInterface $publishAndSynchronizeHealthCheckSearchRepository
-     */
     public function __construct(
         PublishAndSynchronizeHealthCheckSearchToEventBehaviorFacadeInterface $eventBehaviorFacade,
         PublishAndSynchronizeHealthCheckSearchRepositoryInterface $publishAndSynchronizeHealthCheckSearchRepository

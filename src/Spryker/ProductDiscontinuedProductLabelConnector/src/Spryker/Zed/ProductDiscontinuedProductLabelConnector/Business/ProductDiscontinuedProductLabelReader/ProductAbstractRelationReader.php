@@ -30,11 +30,6 @@ class ProductAbstractRelationReader implements ProductAbstractRelationReaderInte
      */
     protected $productDiscontinuedProductLabelConnectorRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface $productLabelFacade
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\ProductDiscontinuedProductLabelConnectorConfig $config
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Persistence\ProductDiscontinuedProductLabelConnectorRepositoryInterface $productDiscontinuedProductLabelConnectorRepository
-     */
     public function __construct(
         ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface $productLabelFacade,
         ProductDiscontinuedProductLabelConnectorConfig $config,
@@ -79,9 +74,6 @@ class ProductAbstractRelationReader implements ProductAbstractRelationReaderInte
         )];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductLabelTransfer|null
-     */
     protected function findProductDiscontinuedProductLabel(): ?ProductLabelTransfer
     {
         return $this->productLabelFacade->findLabelByLabelName(

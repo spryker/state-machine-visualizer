@@ -11,8 +11,5 @@ namespace Pyz\Zed\Propel\Business\Cte;
 
 interface CteSupportCheckerInterface
 {
-    /**
-     * @return bool
-     */
     public function checkCteSupport(): bool;
 }

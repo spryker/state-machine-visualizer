@@ -28,10 +28,6 @@ class PickingListWarehouseResourceRelationshipReader implements PickingListWareh
      */
     protected PickingListsWarehousesBackendApiToPickingListFacadeInterface $pickingListFacade;
 
-    /**
-     * @param \Spryker\Glue\PickingListsWarehousesBackendApi\Dependency\Resource\PickingListsWarehousesBackendApiToWarehousesBackendApiResourceInterface $warehousesBackendApiResource
-     * @param \Spryker\Glue\PickingListsWarehousesBackendApi\Dependency\Facade\PickingListsWarehousesBackendApiToPickingListFacadeInterface $pickingListFacade
-     */
     public function __construct(
         PickingListsWarehousesBackendApiToWarehousesBackendApiResourceInterface $warehousesBackendApiResource,
         PickingListsWarehousesBackendApiToPickingListFacadeInterface $pickingListFacade

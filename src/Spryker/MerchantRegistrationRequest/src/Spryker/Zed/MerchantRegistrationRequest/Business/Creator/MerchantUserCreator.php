@@ -20,9 +20,6 @@ class MerchantUserCreator implements MerchantUserCreatorInterface
     ) {
     }
 
-    /**
-     * @return void
-     */
     public function createMerchantUser(
         MerchantRegistrationRequestTransfer $merchantRegistrationRequestTransfer,
         MerchantTransfer $merchantTransfer

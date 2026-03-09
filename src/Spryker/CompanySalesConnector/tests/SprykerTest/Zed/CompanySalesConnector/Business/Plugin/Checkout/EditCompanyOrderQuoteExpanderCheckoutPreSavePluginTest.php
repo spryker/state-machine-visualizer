@@ -60,9 +60,6 @@ class EditCompanyOrderQuoteExpanderCheckoutPreSavePluginTest extends Unit
      */
     protected CompanySalesConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -74,9 +71,6 @@ class EditCompanyOrderQuoteExpanderCheckoutPreSavePluginTest extends Unit
         $this->tester->preparePermissionStorageDependency(new PermissionStoragePlugin());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveExpandsQuoteWithOriginalOrderWhenUserHasPermissionAndOrderBelongsToCompany(): void
     {
         // Arrange
@@ -97,9 +91,6 @@ class EditCompanyOrderQuoteExpanderCheckoutPreSavePluginTest extends Unit
         $this->assertSame($companyUserTransfer->getCompanyOrFail()->getUuid(), $resultQuoteTransfer->getOriginalOrder()->getCompanyUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveDoesNothingWhenOriginalOrderIsAlreadySet(): void
     {
         // Arrange
@@ -125,9 +116,6 @@ class EditCompanyOrderQuoteExpanderCheckoutPreSavePluginTest extends Unit
         $this->assertSame('ORIGINAL-ORDER', $resultQuoteTransfer->getOriginalOrder()->getOrderReference());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveDoesNothingWhenUserDoesNotHavePermission(): void
     {
         // Arrange
@@ -148,9 +136,6 @@ class EditCompanyOrderQuoteExpanderCheckoutPreSavePluginTest extends Unit
         $this->assertNull($resultQuoteTransfer->getOriginalOrder());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveDoesNothingWhenOrderDoesNotBelongToCompany(): void
     {
         // Arrange
@@ -174,9 +159,6 @@ class EditCompanyOrderQuoteExpanderCheckoutPreSavePluginTest extends Unit
         $this->assertNull($resultQuoteTransfer->getOriginalOrder());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveDoesNothingWhenCompanyUserTransferIsNotProvided(): void
     {
         // Arrange
@@ -193,9 +175,6 @@ class EditCompanyOrderQuoteExpanderCheckoutPreSavePluginTest extends Unit
         $this->assertNull($resultQuoteTransfer->getOriginalOrder());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveDoesNothingWhenOrderReferenceIsInvalid(): void
     {
         // Arrange

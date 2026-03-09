@@ -13,12 +13,6 @@ use Orm\Zed\OauthClient\Persistence\SpyOauthClientAccessTokenCache;
 
 class OauthClientMapper
 {
-    /**
-     * @param \Orm\Zed\OauthClient\Persistence\SpyOauthClientAccessTokenCache $oauthClientAccessTokenCacheEntity
-     * @param \Generated\Shared\Transfer\AccessTokenCacheTransfer $accessTokenCacheTransfer
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenCacheTransfer
-     */
     public function mapOauthClientAccessTokenCacheEntityToAccessTokenCacheTransfer(
         SpyOauthClientAccessTokenCache $oauthClientAccessTokenCacheEntity,
         AccessTokenCacheTransfer $accessTokenCacheTransfer
@@ -34,12 +28,6 @@ class OauthClientMapper
         return $accessTokenCacheTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenCacheTransfer $accessTokenCacheTransfer
-     * @param \Orm\Zed\OauthClient\Persistence\SpyOauthClientAccessTokenCache $oauthClientAccessTokenCacheEntity
-     *
-     * @return \Orm\Zed\OauthClient\Persistence\SpyOauthClientAccessTokenCache
-     */
     public function mapAccessTokenCacheTransferToOauthClientAccessTokenCacheEntity(
         AccessTokenCacheTransfer $accessTokenCacheTransfer,
         SpyOauthClientAccessTokenCache $oauthClientAccessTokenCacheEntity

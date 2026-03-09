@@ -50,35 +50,21 @@ class PickingListItemsBackendJsonApiFixtures implements FixturesBuilderInterface
      */
     protected PickingListTransfer $twoItemsPickingListTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\UserTransfer
-     */
     public function getWarehouseUserTransfer(): UserTransfer
     {
         return $this->warehouseUserTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function getOneItemPickingListTransfer(): PickingListTransfer
     {
         return $this->oneItemPickingListTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function getTwoItemsPickingListTransfer(): PickingListTransfer
     {
         return $this->twoItemsPickingListTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\PickingListsBackend\PickingListsBackendApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(PickingListsBackendApiTester $I): FixturesContainerInterface
     {
         $this->createWarehouse($I);
@@ -88,21 +74,11 @@ class PickingListItemsBackendJsonApiFixtures implements FixturesBuilderInterface
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\PickingListsBackend\PickingListsBackendApiTester $I
-     *
-     * @return void
-     */
     protected function createWarehouse(PickingListsBackendApiTester $I): void
     {
         $this->warehouseTransfer = $I->haveStock();
     }
 
-    /**
-     * @param \PyzTest\Glue\PickingListsBackend\PickingListsBackendApiTester $I
-     *
-     * @return void
-     */
     protected function createUser(PickingListsBackendApiTester $I): void
     {
         $this->warehouseUserTransfer = $I->haveUser([
@@ -114,11 +90,6 @@ class PickingListItemsBackendJsonApiFixtures implements FixturesBuilderInterface
         $this->warehouseUserTransfer->setPassword(static::TEST_USER_PASSWORD);
     }
 
-    /**
-     * @param \PyzTest\Glue\PickingListsBackend\PickingListsBackendApiTester $I
-     *
-     * @return void
-     */
     protected function createPickingLists(PickingListsBackendApiTester $I): void
     {
         $productConcreteTransfer1 = $I->haveProduct();

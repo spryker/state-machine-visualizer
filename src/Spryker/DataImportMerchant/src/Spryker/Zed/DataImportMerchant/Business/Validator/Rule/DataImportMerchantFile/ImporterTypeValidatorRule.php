@@ -19,18 +19,10 @@ class ImporterTypeValidatorRule implements DataImportMerchantFileValidatorRuleIn
      */
     protected const GLOSSARY_KEY_VALIDATION_IMPORTER_TYPE_NOT_SUPPORTED = 'data_import_merchant.validation.importer_type_not_supported';
 
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\DataImportMerchantConfig $dataImportMerchantConfig
-     */
     public function __construct(protected DataImportMerchantConfig $dataImportMerchantConfig)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function validate(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {

@@ -15,12 +15,6 @@ class PermissionChecker implements PermissionCheckerInterface
 {
     use PermissionAwareTrait;
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return bool
-     */
     public function checkOrderAccessByCustomerCompany(OrderTransfer $orderTransfer, CustomerTransfer $customerTransfer): bool
     {
         if (!$this->hasCompany($orderTransfer, $customerTransfer)) {
@@ -34,12 +28,6 @@ class PermissionChecker implements PermissionCheckerInterface
         return $this->can('SeeCompanyOrdersPermissionPlugin', $customerTransfer->getCompanyUserTransfer()->getIdCompanyUser());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return bool
-     */
     protected function hasCompany(OrderTransfer $orderTransfer, CustomerTransfer $customerTransfer): bool
     {
         if (!$orderTransfer->getCompanyUuid()) {

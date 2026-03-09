@@ -50,9 +50,6 @@ class IsAmendableOrderCartReorderRequestValidatorPluginTest extends Unit
      */
     protected SalesOrderAmendmentOmsCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -60,9 +57,6 @@ class IsAmendableOrderCartReorderRequestValidatorPluginTest extends Unit
         $this->tester->configureOrderAmendmentTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenIsAmendmentIsNotSet(): void
     {
         // Act
@@ -73,9 +67,6 @@ class IsAmendableOrderCartReorderRequestValidatorPluginTest extends Unit
         $this->assertEmpty($cartReorderResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenIsAmendmentIsSetToFalse(): void
     {
         $cartReorderRequestTransfer = (new CartReorderRequestTransfer())->setIsAmendment(false);
@@ -88,9 +79,6 @@ class IsAmendableOrderCartReorderRequestValidatorPluginTest extends Unit
         $this->assertEmpty($cartReorderResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowNullValueExceptionWhenOrderReferenceIsNotSet(): void
     {
         // Arrange
@@ -105,9 +93,6 @@ class IsAmendableOrderCartReorderRequestValidatorPluginTest extends Unit
             ->validate($cartReorderRequestTransfer, new CartReorderResponseTransfer());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnEmptyErrorCollectionWhenProvidedOrderIsAmendable(): void
     {
         // Arrange
@@ -128,9 +113,6 @@ class IsAmendableOrderCartReorderRequestValidatorPluginTest extends Unit
         $this->assertEmpty($cartReorderResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnErrorWhenProvidedOrderIsNotAmendable(): void
     {
         // Arrange

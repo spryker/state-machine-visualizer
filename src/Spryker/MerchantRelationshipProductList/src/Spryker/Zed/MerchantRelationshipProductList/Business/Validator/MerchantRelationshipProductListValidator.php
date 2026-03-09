@@ -20,20 +20,11 @@ class MerchantRelationshipProductListValidator implements MerchantRelationshipPr
      */
     protected $merchantRelationshipProductListRepository;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Persistence\MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository
-     */
     public function __construct(MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository)
     {
         $this->merchantRelationshipProductListRepository = $merchantRelationshipProductListRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipValidationErrorCollectionTransfer $merchantRelationshipValidationErrorCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipValidationErrorCollectionTransfer
-     */
     public function validate(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         MerchantRelationshipValidationErrorCollectionTransfer $merchantRelationshipValidationErrorCollectionTransfer
@@ -90,12 +81,6 @@ class MerchantRelationshipProductListValidator implements MerchantRelationshipPr
         return $productListIds;
     }
 
-    /**
-     * @param string $field
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipErrorTransfer
-     */
     protected function createMerchantRelationshipErrorTransfer(string $field, string $message): MerchantRelationshipErrorTransfer
     {
         return (new MerchantRelationshipErrorTransfer())

@@ -101,9 +101,6 @@ class SalesDataExportFacadeTest extends Unit
      */
     protected $timestamp;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -115,9 +112,6 @@ class SalesDataExportFacadeTest extends Unit
         $this->timestamp = time();
     }
 
-    /**
-     * @return void
-     */
     public function testOrderExportWillReturnReportTransferWithCorrectData(): void
     {
         //Arrange
@@ -130,9 +124,6 @@ class SalesDataExportFacadeTest extends Unit
         $this->assertDataExport($dataExportReportTransfer, static::DATA_EXPORT_RESULT_FILE_NAME_TEMPLATE_ORDER);
     }
 
-    /**
-     * @return void
-     */
     public function testOrderItemExportWillReturnReportTransferWithCorrectData(): void
     {
         //Arrange
@@ -145,9 +136,6 @@ class SalesDataExportFacadeTest extends Unit
         $this->assertDataExport($dataExportReportTransfer, static::DATA_EXPORT_RESULT_FILE_NAME_TEMPLATE_ORDER_ITEM);
     }
 
-    /**
-     * @return void
-     */
     public function testOrderExpenseExportWillReturnReportTransferWithCorrectData(): void
     {
         //Arrange
@@ -160,11 +148,6 @@ class SalesDataExportFacadeTest extends Unit
         $this->assertDataExport($dataExportReportTransfer, static::DATA_EXPORT_RESULT_FILE_NAME_TEMPLATE_ORDER_EXPENSE);
     }
 
-    /**
-     * @param string $dataEntity
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationTransfer
-     */
     protected function createDataExportConfigurationTransfer(string $dataEntity): DataExportConfigurationTransfer
     {
         $dataExportFormatConfigurationTransfer = (new DataExportFormatConfigurationTransfer())
@@ -195,12 +178,6 @@ class SalesDataExportFacadeTest extends Unit
             ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportReportTransfer $dataExportReportTransfer
-     * @param string $dataExportResultFileTemplate
-     *
-     * @return void
-     */
     protected function assertDataExport(DataExportReportTransfer $dataExportReportTransfer, string $dataExportResultFileTemplate): void
     {
         $this->assertTrue($dataExportReportTransfer->getIsSuccessful());

@@ -32,9 +32,6 @@ class ProductOfferCheckoutValidator implements ProductOfferCheckoutValidatorInte
      */
     protected $productOfferRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductOffer\Persistence\ProductOfferRepositoryInterface $productOfferRepository
-     */
     public function __construct(ProductOfferRepositoryInterface $productOfferRepository)
     {
         $this->productOfferRepository = $productOfferRepository;
@@ -92,11 +89,6 @@ class ProductOfferCheckoutValidator implements ProductOfferCheckoutValidatorInte
         return $productOfferTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     protected function getProductOfferCollectionTransfer(
         QuoteTransfer $quoteTransfer
     ): ProductOfferCollectionTransfer {

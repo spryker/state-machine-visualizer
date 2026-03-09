@@ -31,18 +31,9 @@ interface ResponseCreatorInterface
      */
     public function createWarehouseUserAssignmentErrorResponse(ArrayObject $errorTransfers): GlueResponseTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createWarehouseUserAssignmentNotFoundErrorResponse(): GlueResponseTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createWarehouseUserAssignmentForbiddenErrorResponse(): GlueResponseTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createNoContentResponse(): GlueResponseTransfer;
 }

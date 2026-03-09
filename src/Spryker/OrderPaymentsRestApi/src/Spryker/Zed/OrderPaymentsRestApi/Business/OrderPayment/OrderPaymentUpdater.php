@@ -25,11 +25,6 @@ class OrderPaymentUpdater implements OrderPaymentUpdaterInterface
         $this->orderPaymentUpdaterPlugins = $orderPaymentUpdaterPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UpdateOrderPaymentRequestTransfer $updateOrderPaymentRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\UpdateOrderPaymentResponseTransfer
-     */
     public function updateOrderPayment(
         UpdateOrderPaymentRequestTransfer $updateOrderPaymentRequestTransfer
     ): UpdateOrderPaymentResponseTransfer {

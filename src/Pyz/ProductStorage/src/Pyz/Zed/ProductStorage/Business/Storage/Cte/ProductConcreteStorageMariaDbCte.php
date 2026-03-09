@@ -39,9 +39,6 @@ class ProductConcreteStorageMariaDbCte implements ProductStorageCteStrategyInter
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

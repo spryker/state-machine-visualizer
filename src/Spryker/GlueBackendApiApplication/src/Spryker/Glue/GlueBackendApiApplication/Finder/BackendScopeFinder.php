@@ -36,10 +36,6 @@ class BackendScopeFinder implements BackendScopeFinderInterface
      */
     protected $yamlAdapter;
 
-    /**
-     * @param \Spryker\Glue\GlueBackendApiApplication\GlueBackendApiApplicationConfig $config
-     * @param \Spryker\Glue\GlueBackendApiApplication\Dependency\External\GlueBackendApiApplicationToYamlAdapterInterface $yamlAdapter
-     */
     public function __construct(
         GlueBackendApiApplicationConfig $config,
         GlueBackendApiApplicationToYamlAdapterInterface $yamlAdapter

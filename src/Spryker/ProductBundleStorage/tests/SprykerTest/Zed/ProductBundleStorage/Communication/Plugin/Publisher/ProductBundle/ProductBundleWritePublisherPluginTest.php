@@ -53,9 +53,6 @@ class ProductBundleWritePublisherPluginTest extends Unit
         });
     }
 
-    /**
-     * @return void
-     */
     public function testBundledProductWritePublisherPlugin(): void
     {
         // Arrange
@@ -126,9 +123,6 @@ class ProductBundleWritePublisherPluginTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testBundledProductWritePublisherPluginWithSeveralIds(): void
     {
         // Arrange
@@ -167,9 +161,6 @@ class ProductBundleWritePublisherPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testBundledProductWritePublisherPluginWithFakeProductConcreteId(): void
     {
         // Act

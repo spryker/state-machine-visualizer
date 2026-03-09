@@ -23,10 +23,6 @@ class MerchantCommissionImportValidator implements MerchantCommissionImportValid
      */
     protected MerchantCommissionValidatorInterface $merchantCommissionUpdateValidator;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionValidatorInterface $merchantCommissionCreateValidator
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionValidatorInterface $merchantCommissionUpdateValidator
-     */
     public function __construct(
         MerchantCommissionValidatorInterface $merchantCommissionCreateValidator,
         MerchantCommissionValidatorInterface $merchantCommissionUpdateValidator
@@ -61,12 +57,6 @@ class MerchantCommissionImportValidator implements MerchantCommissionImportValid
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer $merchantCommissionCollectionCreateResponseTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer $merchantCommissionCollectionUpdateResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer
-     */
     protected function mergeMerchantCommissionCollectionResponseTransfers(
         MerchantCommissionCollectionResponseTransfer $merchantCommissionCollectionCreateResponseTransfer,
         MerchantCommissionCollectionResponseTransfer $merchantCommissionCollectionUpdateResponseTransfer

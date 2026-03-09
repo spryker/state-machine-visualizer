@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\OrderInvoiceCriteriaTransfer;
 
 interface SalesInvoiceRepositoryInterface
 {
-    /**
-     * @param int $orderId
-     *
-     * @return bool
-     */
     public function checkOrderInvoiceExistenceByOrderId(int $orderId): bool;
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceCollectionTransfer
-     */
     public function getOrderInvoices(OrderInvoiceCriteriaTransfer $orderInvoiceCriteriaTransfer): OrderInvoiceCollectionTransfer;
 }

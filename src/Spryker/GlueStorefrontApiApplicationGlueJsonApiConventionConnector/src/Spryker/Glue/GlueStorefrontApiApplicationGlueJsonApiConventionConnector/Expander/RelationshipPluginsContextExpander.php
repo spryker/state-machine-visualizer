@@ -19,19 +19,11 @@ class RelationshipPluginsContextExpander implements ContextExpanderInterface
      */
     protected $resourceRelationshipCollection;
 
-    /**
-     * @param \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipCollectionInterface $resourceRelationshipCollection
-     */
     public function __construct(ResourceRelationshipCollectionInterface $resourceRelationshipCollection)
     {
         $this->resourceRelationshipCollection = $resourceRelationshipCollection;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer $apiApplicationSchemaContextTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer
-     */
     public function expand(ApiApplicationSchemaContextTransfer $apiApplicationSchemaContextTransfer): ApiApplicationSchemaContextTransfer
     {
         $resourceTypes = [];
@@ -57,12 +49,6 @@ class RelationshipPluginsContextExpander implements ContextExpanderInterface
         return $apiApplicationSchemaContextTransfer;
     }
 
-    /**
-     * @param \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipPluginInterface $resourceRelationship
-     * @param string $resourceType
-     *
-     * @return \Generated\Shared\Transfer\RelationshipPluginsContextTransfer
-     */
     protected function mapRelationshipPluginsContextTransfer(
         ResourceRelationshipPluginInterface $resourceRelationship,
         string $resourceType

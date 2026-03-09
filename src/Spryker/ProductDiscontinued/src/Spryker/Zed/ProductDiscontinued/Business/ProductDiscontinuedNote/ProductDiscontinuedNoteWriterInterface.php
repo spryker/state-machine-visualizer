@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ProductDiscontinuedNoteTransfer;
 
 interface ProductDiscontinuedNoteWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedNoteTransfer $discontinuedNoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedNoteResponseTransfer
-     */
     public function saveNote(
         ProductDiscontinuedNoteTransfer $discontinuedNoteTransfer
     ): ProductDiscontinuedNoteResponseTransfer;

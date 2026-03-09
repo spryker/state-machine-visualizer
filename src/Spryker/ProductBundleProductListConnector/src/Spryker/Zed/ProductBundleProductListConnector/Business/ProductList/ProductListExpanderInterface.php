@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ProductListTransfer;
 
 interface ProductListExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function expandProductListWithProductBundle(ProductListTransfer $productListTransfer): ProductListResponseTransfer;
 }

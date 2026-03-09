@@ -35,9 +35,6 @@ class ProductDetailPageProductConfiguratorRequestDataFormExpander implements Pro
      */
     protected const GLOSSARY_KEY_VALIDATION_SOURCE_TYPE_NOT_BLANK_MESSAGE = 'product_configurator_gateway_page.source_type_not_blank';
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\ProductConfiguratorGatewayPageConfig $productConfiguratorGatewayPageConfig
-     */
     public function __construct(ProductConfiguratorGatewayPageConfig $productConfiguratorGatewayPageConfig)
     {
         $this->productConfiguratorGatewayPageConfig = $productConfiguratorGatewayPageConfig;

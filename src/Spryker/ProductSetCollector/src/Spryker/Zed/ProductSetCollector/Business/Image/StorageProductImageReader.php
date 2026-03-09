@@ -18,9 +18,6 @@ class StorageProductImageReader implements StorageProductImageReaderInterface
      */
     protected $productSetFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductSetCollector\Dependency\Facade\ProductSetCollectorToProductSetInterface $productSetFacade
-     */
     public function __construct(ProductSetCollectorToProductSetInterface $productSetFacade)
     {
         $this->productSetFacade = $productSetFacade;

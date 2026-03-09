@@ -30,9 +30,6 @@ class PublisherFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGetPublisherPluginsMethodReturnsFlattedArrayWithDefinedQueueName(): void
     {
         // Arrange
@@ -53,9 +50,6 @@ class PublisherFacadeTest extends Unit
         $this->assertCount(1, $publisherEvents[SharedPublisherConfig::PUBLISH_QUEUE]['TestEvent-3']);
     }
 
-    /**
-     * @return void
-     */
     public function testGetPublisherPluginsMethodReturnsFlattedArrayWithDefaultQueueName(): void
     {
         // Arrange
@@ -76,11 +70,6 @@ class PublisherFacadeTest extends Unit
         $this->assertCount(1, $publisherEvents['event']['TestEvent-3']);
     }
 
-    /**
-     * @param string|null $publishQueueName
-     *
-     * @return void
-     */
     protected function setPublisherRegistryPlugins(?string $publishQueueName = null): void
     {
         $this->tester->mockConfigMethod('getPublishQueueName', function () use ($publishQueueName) {
@@ -93,9 +82,6 @@ class PublisherFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return array
-     */
     protected function getPublisherRegistryPlugins(): array
     {
         $publisherRegistryPluginMockOne = $this->createMock(

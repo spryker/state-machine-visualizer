@@ -36,10 +36,6 @@ class ProductDetailPageBackUrlResolver implements ProductDetailPageBackUrlResolv
      */
     protected $router;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductStorageClientInterface $productStorageClient
-     * @param \Symfony\Cmf\Component\Routing\ChainRouterInterface $router
-     */
     public function __construct(
         ProductConfiguratorGatewayPageToProductStorageClientInterface $productStorageClient,
         ChainRouterInterface $router
@@ -48,11 +44,6 @@ class ProductDetailPageBackUrlResolver implements ProductDetailPageBackUrlResolv
         $this->router = $router;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer
-     *
-     * @return string
-     */
     public function resolveBackUrl(ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer): string
     {
         $productConfiguratorResponseTransfer->requireSku();
@@ -74,12 +65,6 @@ class ProductDetailPageBackUrlResolver implements ProductDetailPageBackUrlResolv
         return $this->productStorageClient->buildProductConcreteUrl($productConcreteStorageTransfer);
     }
 
-    /**
-     * @param array $productConcreteStorageData
-     * @param \Generated\Shared\Transfer\ProductConcreteStorageTransfer $productConcreteStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteStorageTransfer
-     */
     protected function mapProductConcreteStorageDataToProductConcreteStorageTransfer(
         array $productConcreteStorageData,
         ProductConcreteStorageTransfer $productConcreteStorageTransfer

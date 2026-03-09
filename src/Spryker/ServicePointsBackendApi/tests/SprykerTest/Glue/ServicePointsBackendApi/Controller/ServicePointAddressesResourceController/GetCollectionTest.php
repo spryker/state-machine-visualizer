@@ -65,9 +65,6 @@ class GetCollectionTest extends Unit
      */
     protected ServicePointAddressesResourceController $servicePointAddressesResourceController;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -75,9 +72,6 @@ class GetCollectionTest extends Unit
         $this->servicePointAddressesResourceController = new ServicePointAddressesResourceController();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnGlueResponseTransferWithServicePointAddressCollectionTransfer(): void
     {
         // Arrange
@@ -112,9 +106,6 @@ class GetCollectionTest extends Unit
         $this->assertSame($servicePointAddressTransfer->getUuidOrFail(), $servicePointAddressesBackendApiAttributesTransfer->getUuidOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsGlueResponseTransferWithNotFound(): void
     {
         // Arrange
@@ -142,9 +133,6 @@ class GetCollectionTest extends Unit
         $this->assertSame(static::RESPONSE_CODE_ENTITY_NOT_FOUND, $glueErrorTransfer->getCodeOrFail());
     }
 
-    /**
-     * @return \Spryker\Glue\ServicePointsBackendApi\Dependency\Client\ServicePointsBackendApiToGlossaryStorageClientInterface
-     */
     protected function createGlossaryStorageClientMock(): ServicePointsBackendApiToGlossaryStorageClientInterface
     {
         $glossaryStorageClientMock = $this->getMockBuilder(ServicePointsBackendApiToGlossaryStorageClientInterface::class)->getMock();

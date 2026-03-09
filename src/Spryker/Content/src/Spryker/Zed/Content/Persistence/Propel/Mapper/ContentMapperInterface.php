@@ -13,11 +13,6 @@ use Propel\Runtime\Collection\Collection;
 
 interface ContentMapperInterface
 {
-    /**
-     * @param \Orm\Zed\Content\Persistence\SpyContent $contentEntity
-     *
-     * @return \Generated\Shared\Transfer\ContentTransfer
-     */
     public function mapContentEntityToTransfer(SpyContent $contentEntity): ContentTransfer;
 
     /**

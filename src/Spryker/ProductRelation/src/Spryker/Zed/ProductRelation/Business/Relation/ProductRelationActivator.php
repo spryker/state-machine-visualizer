@@ -28,10 +28,6 @@ class ProductRelationActivator implements ProductRelationActivatorInterface
      */
     protected $touchFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationQueryContainerInterface $productRelationQueryContainer
-     * @param \Spryker\Zed\ProductRelation\Dependency\Facade\ProductRelationToTouchInterface $touchFacade
-     */
     public function __construct(
         ProductRelationQueryContainerInterface $productRelationQueryContainer,
         ProductRelationToTouchInterface $touchFacade

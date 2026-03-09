@@ -32,10 +32,6 @@ class ItemExpander implements ItemExpanderInterface
      */
     protected ProductOfferAvailabilityToProductOfferStockFacadeInterface $productOfferStockFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToOmsFacadeInterface $omsFacade
-     * @param \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToProductOfferStockFacadeInterface $productOfferStockFacade
-     */
     public function __construct(
         ProductOfferAvailabilityToOmsFacadeInterface $omsFacade,
         ProductOfferAvailabilityToProductOfferStockFacadeInterface $productOfferStockFacade
@@ -44,11 +40,6 @@ class ItemExpander implements ItemExpanderInterface
         $this->productOfferStockFacade = $productOfferStockFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function expandOrderItemsWithMerchantStockAddressSplitByStockAvailability(OrderTransfer $orderTransfer): OrderTransfer
     {
         if (!$orderTransfer->getStore()) {
@@ -75,11 +66,6 @@ class ItemExpander implements ItemExpanderInterface
         return $orderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     public function expandCalculableObjectItemsWithMerchantStockAddressSplitByStockAvailability(
         CalculableObjectTransfer $quoteTransfer
     ): CalculableObjectTransfer {
@@ -163,14 +149,6 @@ class ItemExpander implements ItemExpanderInterface
         return $merchantStockAddresses;
     }
 
-    /**
-     * @param \Spryker\DecimalObject\Decimal $pendingQuantityToShip
-     * @param \Generated\Shared\Transfer\ProductOfferStockTransfer $productOfferStockTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param string|null $storeName
-     *
-     * @return \Spryker\DecimalObject\Decimal
-     */
     protected function getQuantityToShipFromMerchantStock(
         Decimal $pendingQuantityToShip,
         ProductOfferStockTransfer $productOfferStockTransfer,
@@ -222,13 +200,6 @@ class ItemExpander implements ItemExpanderInterface
         return $this->productOfferStockFacade->findProductOfferStocks($productOfferStockRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStockTransfer $productOfferStockTransfer
-     * @param string|null $sku
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Spryker\DecimalObject\Decimal
-     */
     protected function calculateProductOfferStockAvailability(
         ProductOfferStockTransfer $productOfferStockTransfer,
         ?string $sku,

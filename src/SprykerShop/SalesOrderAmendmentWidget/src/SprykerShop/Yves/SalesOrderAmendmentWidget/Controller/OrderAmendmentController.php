@@ -17,12 +17,6 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class OrderAmendmentController extends AbstractOrderAmendmentController
 {
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param string $orderReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function amendOrderAction(Request $request, string $orderReference): RedirectResponse
     {
         $orderAmendmentForm = $this->getFactory()
@@ -48,11 +42,6 @@ class OrderAmendmentController extends AbstractOrderAmendmentController
         return $this->redirectToSuccessfulUrl();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderResponseTransfer $cartReorderResponseTransfer
-     *
-     * @return void
-     */
     protected function handleCartReorderResponseErrors(CartReorderResponseTransfer $cartReorderResponseTransfer): void
     {
         foreach ($cartReorderResponseTransfer->getErrors() as $errorTransfer) {

@@ -16,9 +16,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class ContentFileBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ContentFile\Business\Validator\ContentFileListValidatorInterface
-     */
     public function createContentFileListValidator(): ContentFileListValidatorInterface
     {
         return new ContentFileListValidator($this->getConfig());

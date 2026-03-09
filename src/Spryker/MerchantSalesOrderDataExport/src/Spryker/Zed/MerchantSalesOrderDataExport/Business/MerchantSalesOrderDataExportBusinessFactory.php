@@ -23,9 +23,6 @@ use Spryker\Zed\MerchantSalesOrderDataExport\MerchantSalesOrderDataExportDepende
  */
 class MerchantSalesOrderDataExportBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Business\Exporter\MerchantSalesOrderDataExporterInterface
-     */
     public function createMerchantOrderExporter(): MerchantSalesOrderDataExporterInterface
     {
         return new MerchantSalesOrderDataExporter(
@@ -35,9 +32,6 @@ class MerchantSalesOrderDataExportBusinessFactory extends AbstractBusinessFactor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Business\Exporter\MerchantSalesOrderDataExporterInterface
-     */
     public function createMerchantOrderItemExporter(): MerchantSalesOrderDataExporterInterface
     {
         return new MerchantSalesOrderDataExporter(
@@ -47,9 +41,6 @@ class MerchantSalesOrderDataExportBusinessFactory extends AbstractBusinessFactor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Business\Exporter\MerchantSalesOrderDataExporterInterface
-     */
     public function createMerchantOrderExpenseExporter(): MerchantSalesOrderDataExporterInterface
     {
         return new MerchantSalesOrderDataExporter(
@@ -59,33 +50,21 @@ class MerchantSalesOrderDataExportBusinessFactory extends AbstractBusinessFactor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Business\Reader\DataReaderInterface
-     */
     public function createMerchantOrderDataReader(): DataReaderInterface
     {
         return new MerchantOrderDataReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Business\Reader\DataReaderInterface
-     */
     public function createMerchantOrderItemDataReader(): DataReaderInterface
     {
         return new MerchantOrderItemDataReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Business\Reader\DataReaderInterface
-     */
     public function createMerchantOrderExpenseDataReader(): DataReaderInterface
     {
         return new MerchantOrderExpenseDataReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Dependency\Service\MerchantSalesOrderDataExportToDataExportServiceInterface
-     */
     public function getDataExportService(): MerchantSalesOrderDataExportToDataExportServiceInterface
     {
         return $this->getProvidedDependency(MerchantSalesOrderDataExportDependencyProvider::SERVICE_DATA_EXPORT);

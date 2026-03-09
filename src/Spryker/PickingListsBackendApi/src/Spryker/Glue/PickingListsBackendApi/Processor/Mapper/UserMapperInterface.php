@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\UserTransfer;
 
 interface UserMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserTransfer
-     */
     public function mapGlueRequestTransferToUserTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         UserTransfer $userTransfer

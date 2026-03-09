@@ -39,11 +39,6 @@ class MerchantOpeningHoursStorageDependencyProvider extends AbstractBundleDepend
      */
     public const PROPEL_QUERY_MERCHANT_OPENING_HOURS_DATE_SCHEDULE = 'PROPEL_QUERY_MERCHANT_OPENING_HOURS_DATE_SCHEDULE';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -54,11 +49,6 @@ class MerchantOpeningHoursStorageDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         $container = parent::provideCommunicationLayerDependencies($container);
@@ -67,11 +57,6 @@ class MerchantOpeningHoursStorageDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = parent::providePersistenceLayerDependencies($container);
@@ -81,11 +66,6 @@ class MerchantOpeningHoursStorageDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addEventBehaviorFacade(Container $container): Container
     {
         $container->set(static::FACADE_EVENT_BEHAVIOR, function (Container $container) {
@@ -97,11 +77,6 @@ class MerchantOpeningHoursStorageDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantFacade(Container $container): Container
     {
         $container->set(static::FACADE_MERCHANT, function (Container $container) {
@@ -113,11 +88,6 @@ class MerchantOpeningHoursStorageDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantOpeningHoursWeekdaySchedulePropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_MERCHANT_OPENING_HOURS_WEEKDAY_SCHEDULE, $container->factory(function () {
@@ -127,11 +97,6 @@ class MerchantOpeningHoursStorageDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantOpeningHoursDateSchedulePropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_MERCHANT_OPENING_HOURS_DATE_SCHEDULE, $container->factory(function () {

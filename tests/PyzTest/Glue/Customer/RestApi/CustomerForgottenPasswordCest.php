@@ -42,11 +42,6 @@ class CustomerForgottenPasswordCest
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $I): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -64,11 +59,6 @@ class CustomerForgottenPasswordCest
         $I->confirmCustomer($this->customerTransfer);
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPostCustomerForgottenPasswordRunsOk(CustomerApiTester $I): void
     {
         $I->markTestSkipped('The positive test is skipped till a Glue test bootstrap is introduced.');
@@ -122,9 +112,6 @@ class CustomerForgottenPasswordCest
         }
     }
 
-    /**
-     * @return array
-     */
     protected function requestPostCustomerForgottenPasswordFailsValidationDataProvider(): array
     {
         return [

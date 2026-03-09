@@ -21,11 +21,6 @@ class IndexGeneratorDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const FACADE_PROPEL = 'FACADE_PROPEL';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -34,11 +29,6 @@ class IndexGeneratorDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addPropelFacade(Container $container): Container
     {
         $container->set(static::FACADE_PROPEL, function (Container $container) {

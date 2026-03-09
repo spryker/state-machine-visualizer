@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ShipmentTypeStorageTransfer;
 
 interface ShipmentTypeStorageReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityConditionsTransfer $productOfferServicePointAvailabilityConditionsTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShipmentTypeStorageTransfer|null
-     */
     public function findShipmentTypeStorageByProductOfferServicePointAvailabilityConditionsTransfer(
         ProductOfferServicePointAvailabilityConditionsTransfer $productOfferServicePointAvailabilityConditionsTransfer
     ): ?ShipmentTypeStorageTransfer;

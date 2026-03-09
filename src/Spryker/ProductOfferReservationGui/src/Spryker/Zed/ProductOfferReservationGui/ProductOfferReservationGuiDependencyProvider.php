@@ -21,11 +21,6 @@ class ProductOfferReservationGuiDependencyProvider extends AbstractBundleDepende
      */
     public const FACADE_OMS_PRODUCT_OFFER_RESERVATION = 'FACADE_OMS_PRODUCT_OFFER_RESERVATION';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         $container = parent::provideCommunicationLayerDependencies($container);
@@ -35,11 +30,6 @@ class ProductOfferReservationGuiDependencyProvider extends AbstractBundleDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addOmsProductOfferReservationFacade(Container $container): Container
     {
         $container->set(static::FACADE_OMS_PRODUCT_OFFER_RESERVATION, function (Container $container) {

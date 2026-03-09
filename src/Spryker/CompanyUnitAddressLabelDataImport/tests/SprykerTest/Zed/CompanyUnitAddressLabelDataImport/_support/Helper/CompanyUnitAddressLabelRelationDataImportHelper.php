@@ -12,18 +12,12 @@ use Orm\Zed\CompanyUnitAddressLabel\Persistence\SpyCompanyUnitAddressLabelToComp
 
 class CompanyUnitAddressLabelRelationDataImportHelper extends Module
 {
-    /**
-     * @return void
-     */
     public function ensureRelationTableIsEmpty(): void
     {
         $companyUnitAddressLabelToCompanyUnitAddressQuery = new SpyCompanyUnitAddressLabelToCompanyUnitAddressQuery();
         $companyUnitAddressLabelToCompanyUnitAddressQuery->deleteAll();
     }
 
-    /**
-     * @return void
-     */
     public function assertRelationTableContainsData(): void
     {
         $companyUnitAddressLabelToCompanyUnitAddressQuery = new SpyCompanyUnitAddressLabelToCompanyUnitAddressQuery();

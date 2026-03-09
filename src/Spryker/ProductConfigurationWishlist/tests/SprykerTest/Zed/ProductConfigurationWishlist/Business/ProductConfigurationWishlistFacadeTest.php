@@ -58,9 +58,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
      */
     protected $wishlistItemTransfer;
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemWithProductConfigurationDataWithProductConfiguration(): void
     {
         // Arrange
@@ -74,9 +71,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertNotNull($wishlistItemTransfer->getProductConfigurationInstanceData());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemWithProductConfigurationDataWithoutProductConfiguration(): void
     {
         // Arrange
@@ -89,9 +83,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertNull($wishlistItemTransfer->getProductConfigurationInstanceData());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemWithProductConfiguration(): void
     {
         // Arrange
@@ -107,9 +98,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertInstanceOf(ProductConfigurationInstanceTransfer::class, $wishlistItemTransfer->getProductConfigurationInstance());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemWithoutProductConfiguration(): void
     {
         // Arrange
@@ -122,9 +110,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertNull($wishlistItemTransfer->getProductConfigurationInstance());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckWishlistItemProductConfigurationExists(): void
     {
         // Arrange
@@ -142,9 +127,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertTrue($wishlistPreAddItemCheckResponseTransfer->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckWishlistItemProductConfigurationNotExists(): void
     {
         // Arrange
@@ -161,9 +143,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertFalse($wishlistPreAddItemCheckResponseTransfer->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckUpdateWishlistItemProductConfigurationExists(): void
     {
         // Arrange
@@ -181,9 +160,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertTrue($wishlistPreUpdateItemCheckResponseTransfer->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckUpdateWishlistItemProductConfigurationNotExists(): void
     {
         // Arrange
@@ -200,9 +176,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertFalse($wishlistPreUpdateItemCheckResponseTransfer->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemCollectionWithProductConfigurationWillNotExpandEmptyCollection(): void
     {
         // Arrange
@@ -215,9 +188,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertSame(0, $wishlistTransfer->getWishlistItems()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemCollectionWithProductConfigurationWillNotExpandItemsWithoutProductConfiguration(): void
     {
         // Arrange
@@ -234,9 +204,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertNull($wishlistTransfer->getWishlistItems()[0]->getProductConfigurationInstance());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemCollectionWithProductConfigurationWillExpandItemsWithProductConfiguration(): void
     {
         // Arrange
@@ -256,9 +223,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertInstanceOf(ProductConfigurationInstanceTransfer::class, $wishlistProductConfigurationInstance);
     }
 
-    /**
-     * @return void
-     */
     public function testHasConfigurableProductItemsWillReturnFalseWhenWishlistDoesNotHaveItems(): void
     {
         // Arrange
@@ -274,9 +238,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertFalse($hasConfigurableProductItems);
     }
 
-    /**
-     * @return void
-     */
     public function testHasConfigurableProductItemsWillReturnFalseWhenItemsDoNotHaveProductConfigurationInstanceData(): void
     {
         // Arrange
@@ -292,9 +253,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertFalse($hasConfigurableProductItems);
     }
 
-    /**
-     * @return void
-     */
     public function testHasConfigurableProductItemsWillReturnTrueWhenItemsHaveProductConfigurationInstanceData(): void
     {
         // Arrange
@@ -313,11 +271,6 @@ class ProductConfigurationWishlistFacadeTest extends Unit
         $this->assertTrue($hasConfigurableProductItems);
     }
 
-    /**
-     * @param array $wishlistItemData
-     *
-     * @return void
-     */
     protected function setUpData(array $wishlistItemData = []): void
     {
         $this->productConcreteTransfer = $this->tester->haveProduct();

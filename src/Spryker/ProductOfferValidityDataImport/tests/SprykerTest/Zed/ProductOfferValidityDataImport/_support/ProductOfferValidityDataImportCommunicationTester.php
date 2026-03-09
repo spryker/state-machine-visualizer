@@ -29,9 +29,6 @@ class ProductOfferValidityDataImportCommunicationTester extends Actor
 {
     use _generated\ProductOfferValidityDataImportCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureProductOfferValidityTableIsEmpty(): void
     {
         $query = $this->getProductOfferValidityQuery();
@@ -39,9 +36,6 @@ class ProductOfferValidityDataImportCommunicationTester extends Actor
         $query->deleteAll();
     }
 
-    /**
-     * @return void
-     */
     public function ensureProductOfferTableIsEmpty(): void
     {
         $query = $this->getProductOfferQuery();
@@ -49,9 +43,6 @@ class ProductOfferValidityDataImportCommunicationTester extends Actor
         $query->deleteAll();
     }
 
-    /**
-     * @return void
-     */
     public function assertProductOfferValidityDatabaseTablesContainsData(): void
     {
         $configurableBundleTemplateQuery = $this->getProductOfferValidityQuery();
@@ -62,17 +53,11 @@ class ProductOfferValidityDataImportCommunicationTester extends Actor
         );
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferValidity\Persistence\SpyProductOfferValidityQuery
-     */
     protected function getProductOfferValidityQuery(): SpyProductOfferValidityQuery
     {
         return SpyProductOfferValidityQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     protected function getProductOfferQuery(): SpyProductOfferQuery
     {
         return SpyProductOfferQuery::create();

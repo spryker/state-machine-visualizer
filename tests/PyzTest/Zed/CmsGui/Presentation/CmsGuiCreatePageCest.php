@@ -26,11 +26,6 @@ use PyzTest\Zed\CmsGui\PageObject\CmsEditPage;
  */
 class CmsGuiCreatePageCest
 {
-    /**
-     * @param \PyzTest\Zed\CmsGui\CmsGuiPresentationTester $i
-     *
-     * @return void
-     */
     public function _before(CmsGuiPresentationTester $i): void
     {
         $i->amZed();

@@ -11,9 +11,6 @@ use Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\OrderValidatorInterfac
 
 class OrderExpander implements OrderExpanderInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\OrderValidatorInterface $orderValidator
-     */
     public function __construct(protected OrderValidatorInterface $orderValidator)
     {
     }

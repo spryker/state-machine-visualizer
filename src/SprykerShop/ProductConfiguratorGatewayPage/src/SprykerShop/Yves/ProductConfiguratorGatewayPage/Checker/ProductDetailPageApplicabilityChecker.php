@@ -18,19 +18,11 @@ class ProductDetailPageApplicabilityChecker implements ProductDetailPageApplicab
      */
     protected $productConfiguratorGatewayPageConfig;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\ProductConfiguratorGatewayPageConfig $productConfiguratorGatewayPageConfig
-     */
     public function __construct(ProductConfiguratorGatewayPageConfig $productConfiguratorGatewayPageConfig)
     {
         $this->productConfiguratorGatewayPageConfig = $productConfiguratorGatewayPageConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return bool
-     */
     public function isRequestApplicable(ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer): bool
     {
         $isConfiguratorKeySupported = in_array(
@@ -43,11 +35,6 @@ class ProductDetailPageApplicabilityChecker implements ProductDetailPageApplicab
             === $this->productConfiguratorGatewayPageConfig->getPdpSourceType();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer
-     *
-     * @return bool
-     */
     public function isResponseApplicable(ProductConfiguratorResponseTransfer $productConfiguratorResponseTransfer): bool
     {
         $isConfiguratorKeySupported = in_array(

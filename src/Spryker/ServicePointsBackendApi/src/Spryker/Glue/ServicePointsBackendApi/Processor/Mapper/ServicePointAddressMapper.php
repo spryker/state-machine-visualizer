@@ -17,12 +17,6 @@ use Spryker\Glue\ServicePointsBackendApi\ServicePointsBackendApiConfig;
 
 class ServicePointAddressMapper implements ServicePointAddressMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressTransfer $servicePointAddressTransfer
-     * @param \Generated\Shared\Transfer\ServicePointAddressesBackendApiAttributesTransfer $servicePointAddressesBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressesBackendApiAttributesTransfer
-     */
     public function mapServicePointAddressTransferToServicePointAddressesBackendApiAttributesTransfer(
         ServicePointAddressTransfer $servicePointAddressTransfer,
         ServicePointAddressesBackendApiAttributesTransfer $servicePointAddressesBackendApiAttributesTransfer
@@ -37,12 +31,6 @@ class ServicePointAddressMapper implements ServicePointAddressMapperInterface
         return $servicePointAddressesBackendApiAttributesTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressesBackendApiAttributesTransfer $servicePointAddressesBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\ServicePointAddressTransfer $servicePointAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressTransfer
-     */
     public function mapServicePointAddressesBackendApiAttributesTransferToServicePointAddressTransfer(
         ServicePointAddressesBackendApiAttributesTransfer $servicePointAddressesBackendApiAttributesTransfer,
         ServicePointAddressTransfer $servicePointAddressTransfer
@@ -71,12 +59,6 @@ class ServicePointAddressMapper implements ServicePointAddressMapperInterface
         return $servicePointAddressTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressTransfer $servicePointAddressTransfer
-     * @param \Generated\Shared\Transfer\GlueRelationshipTransfer $glueRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueRelationshipTransfer
-     */
     public function mapServicePointAddressTransferToGlueRelationshipTransfer(
         ServicePointAddressTransfer $servicePointAddressTransfer,
         GlueRelationshipTransfer $glueRelationshipTransfer

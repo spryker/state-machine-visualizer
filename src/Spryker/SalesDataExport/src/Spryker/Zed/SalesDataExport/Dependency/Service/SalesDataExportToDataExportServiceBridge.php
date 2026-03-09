@@ -27,22 +27,11 @@ class SalesDataExportToDataExportServiceBridge implements SalesDataExportToDataE
         $this->dataExportService = $dataExportService;
     }
 
-    /**
-     * @param string $filePath
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationsTransfer
-     */
     public function parseConfiguration(string $filePath): DataExportConfigurationsTransfer
     {
         return $this->dataExportService->parseConfiguration($filePath);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportActionConfigurationTransfer
-     * @param \Generated\Shared\Transfer\DataExportConfigurationsTransfer $additionalDataExportConfigurationsTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationTransfer
-     */
     public function resolveDataExportActionConfiguration(
         DataExportConfigurationTransfer $dataExportActionConfigurationTransfer,
         DataExportConfigurationsTransfer $additionalDataExportConfigurationsTransfer
@@ -53,12 +42,6 @@ class SalesDataExportToDataExportServiceBridge implements SalesDataExportToDataE
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportBatchTransfer $dataExportBatchTransfer
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportWriteResponseTransfer
-     */
     public function write(
         DataExportBatchTransfer $dataExportBatchTransfer,
         DataExportConfigurationTransfer $dataExportConfigurationTransfer

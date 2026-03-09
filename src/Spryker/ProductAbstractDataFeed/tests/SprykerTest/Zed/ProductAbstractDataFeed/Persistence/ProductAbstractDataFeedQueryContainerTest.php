@@ -40,9 +40,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
      */
     protected $idLocale;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -52,9 +49,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->idLocale = $this->getIdLocale();
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeed(): void
     {
         $query = $this->productDataFeedQueryContainer
@@ -67,9 +61,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithJoinedCategories(): void
     {
         $this->productDataFeedTransfer->setJoinCategory(true);
@@ -87,9 +78,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithJoinedPrices(): void
     {
         $this->productDataFeedTransfer->setJoinPrice(true);
@@ -107,9 +95,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithJoinedOptions(): void
     {
         $this->productDataFeedTransfer->setJoinOption(true);
@@ -127,9 +112,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithJoinedImages(): void
     {
         $this->productDataFeedTransfer->setJoinImage(true);
@@ -147,9 +129,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithJoinedVariants(): void
     {
         $this->productDataFeedTransfer->setJoinProduct(true);
@@ -168,9 +147,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithJoinedAll(): void
     {
         $this->productDataFeedTransfer->setJoinProduct(true);
@@ -196,9 +172,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithLocaleId(): void
     {
         $this->productDataFeedTransfer->setIdLocale($this->idLocale);
@@ -209,9 +182,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($this->getParamsForLocaleFilter(), $query->getParams());
     }
 
-    /**
-     * @return void
-     */
     public function testQueryAbstractProductDataFeedWithDatesFilter(): void
     {
         $this->productDataFeedTransfer->setUpdatedFrom('2017-01-01');
@@ -223,9 +193,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         $this->assertEquals($this->getParamsForDateFilter(), $query->getParams());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductAbstractDataFeed\Persistence\ProductAbstractDataFeedQueryContainer
-     */
     protected function createProductDataFeedQueryContainer(): ProductAbstractDataFeedQueryContainer
     {
         $productDataFeedQueryContainer = new ProductAbstractDataFeedQueryContainer();
@@ -233,9 +200,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         return $productDataFeedQueryContainer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductAbstractDataFeedTransfer
-     */
     protected function createProductDataFeedTransfer(): ProductAbstractDataFeedTransfer
     {
         $productDataFeedTransfer = new ProductAbstractDataFeedTransfer();
@@ -243,9 +207,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         return $productDataFeedTransfer;
     }
 
-    /**
-     * @return int
-     */
     protected function getIdLocale(): int
     {
         $locale = SpyLocaleQuery::create()
@@ -255,11 +216,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         return $locale->getIdLocale();
     }
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProductAbstractQuery $query
-     *
-     * @return array
-     */
     protected function getJoinedTablesNames(SpyProductAbstractQuery $query): array
     {
         $tablesNames = [];
@@ -274,11 +230,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         return $tablesNames;
     }
 
-    /**
-     * @param array $tablesArray
-     *
-     * @return array
-     */
     protected function getSortedExpectedJoinedTables(array $tablesArray): array
     {
         asort($tablesArray);
@@ -287,9 +238,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         return $tablesArray;
     }
 
-    /**
-     * @return array
-     */
     protected function getDefaultJoinedTables(): array
     {
         return [
@@ -297,9 +245,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getCategoryJoinedTables(): array
     {
         return [
@@ -310,9 +255,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getPriceJoinedTables(): array
     {
         return [
@@ -321,9 +263,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getOptionJoinedTables(): array
     {
         return [
@@ -333,9 +272,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getImageJoinedTables(): array
     {
         return [
@@ -345,9 +281,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getVariantJoinedTables(): array
     {
         return [
@@ -358,9 +291,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getParamsForLocaleFilter(): array
     {
         return [
@@ -372,9 +302,6 @@ class ProductAbstractDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getParamsForDateFilter(): array
     {
         return [

@@ -64,11 +64,6 @@ class SalesInvoiceDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const SERVICE_TWIG = 'twig';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -83,11 +78,6 @@ class SalesInvoiceDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addSequenceNumberFacade(Container $container): Container
     {
         $container->set(static::FACADE_SEQUENCE_NUMBER, function (Container $container) {
@@ -99,11 +89,6 @@ class SalesInvoiceDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addTwigEnvironment(Container $container): Container
     {
         $container->set(static::TWIG_ENVIRONMENT, function (ContainerInterface $container) {
@@ -131,11 +116,6 @@ class SalesInvoiceDependencyProvider extends AbstractBundleDependencyProvider
         return $pimplePlugin->getApplication()['twig'];
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMailFacade(Container $container): Container
     {
         $container->set(static::FACADE_MAIL, function (Container $container) {
@@ -147,11 +127,6 @@ class SalesInvoiceDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addSalesFacade(Container $container): Container
     {
         $container->set(static::FACADE_SALES, function (Container $container) {
@@ -163,11 +138,6 @@ class SalesInvoiceDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addOrderInvoiceBeforeSavePlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_ORDER_INVOICE_BEFORE_SAVE, function () {
@@ -177,11 +147,6 @@ class SalesInvoiceDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addOrderInvoicesExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_ORDER_INVOICES_EXPANDER, function () {

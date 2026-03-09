@@ -25,33 +25,21 @@ class ExampleProductSalePageFactory extends AbstractFactory
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::PLUGIN_PRODUCT_SALE_PAGE_WIDGETS);
     }
 
-    /**
-     * @return \Spryker\Client\UrlStorage\UrlStorageClientInterface
-     */
     public function getUrlStorageClient(): UrlStorageClientInterface
     {
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::CLIENT_URL_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\Locale\LocaleClientInterface
-     */
     public function getLocaleClient(): LocaleClientInterface
     {
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::CLIENT_LOCALE);
     }
 
-    /**
-     * @return \Spryker\Client\Catalog\CatalogClientInterface
-     */
     public function getCatalogClient(): CatalogClientInterface
     {
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::CLIENT_CATALOG);
     }
 
-    /**
-     * @return \Spryker\Service\UtilNumber\UtilNumberServiceInterface
-     */
     public function getUtilNumberService(): UtilNumberServiceInterface
     {
         return $this->getProvidedDependency(ExampleProductSalePageDependencyProvider::SERVICE_UTIL_NUMBER);

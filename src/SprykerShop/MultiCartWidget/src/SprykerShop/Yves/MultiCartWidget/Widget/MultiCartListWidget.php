@@ -15,9 +15,6 @@ use Spryker\Yves\Kernel\Widget\AbstractWidget;
  */
 class MultiCartListWidget extends AbstractWidget
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     */
     public function __construct(QuoteTransfer $quoteTransfer)
     {
         $this->addParameter('cartCollection', $this->getInactiveQuoteList())
@@ -29,17 +26,11 @@ class MultiCartListWidget extends AbstractWidget
         $this->addWidgets($this->getFactory()->getViewExtendWidgetPlugins());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'MultiCartListWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MultiCartWidget/views/customer-cart-list/customer-cart-list.twig';
@@ -64,9 +55,6 @@ class MultiCartListWidget extends AbstractWidget
         return $inActiveQuoteTransferList;
     }
 
-    /**
-     * @return bool
-     */
     protected function isMultiCartAllowed(): bool
     {
         return $this->getFactory()

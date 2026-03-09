@@ -16,9 +16,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class DummyMarketplacePaymentBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DummyMarketplacePayment\Business\Filter\PaymentMethodFilterInterface
-     */
     public function createPaymentMethodFilter(): PaymentMethodFilterInterface
     {
         return new PaymentMethodFilter();

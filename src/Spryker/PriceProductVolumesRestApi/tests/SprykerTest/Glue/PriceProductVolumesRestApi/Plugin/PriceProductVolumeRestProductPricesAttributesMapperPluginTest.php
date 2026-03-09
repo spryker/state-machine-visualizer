@@ -38,9 +38,6 @@ class PriceProductVolumeRestProductPricesAttributesMapperPluginTest extends Unit
      */
     protected const PRICE_TYPE_ORIGINAL = 'ORIGINAL';
 
-    /**
-     * @return void
-     */
     public function testMapWillMapVolumePricesToRestProductPriceAttributesTransfer(): void
     {
         // Arrange
@@ -73,9 +70,6 @@ class PriceProductVolumeRestProductPricesAttributesMapperPluginTest extends Unit
         $this->assertEquals(777, $restProductPriceVolumesAttributesTransfer->getGrossAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testMapWillNotMapAnythingWhenVolumePricesAreAbsent(): void
     {
         // Arrange
@@ -95,9 +89,6 @@ class PriceProductVolumeRestProductPricesAttributesMapperPluginTest extends Unit
         $this->assertEquals($restProductPriceAttributesTransfer, $returnedRestProductPriceAttributesTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testMapShouldMapDataToAssociatedPriceTypeIfPriceDataByPriceTypeNotEmpty(): void
     {
         // Arrange

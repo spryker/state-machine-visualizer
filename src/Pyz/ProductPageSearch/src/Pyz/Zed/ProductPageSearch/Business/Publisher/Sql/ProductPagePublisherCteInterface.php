@@ -11,9 +11,6 @@ namespace Pyz\Zed\ProductPageSearch\Business\Publisher\Sql;
 
 interface ProductPagePublisherCteInterface
 {
-    /**
-     * @return string
-     */
     public function getSql(): string;
 
     /**

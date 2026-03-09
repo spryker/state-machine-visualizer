@@ -26,10 +26,5 @@ interface CompanyUserStorageToCompanyUserFacadeInterface
      */
     public function findActiveCompanyUserIdsByCompanyIds(array $companyIds): array;
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
-     */
     public function getRawCompanyUsersByCriteria(CompanyUserCriteriaFilterTransfer $companyUserCriteriaFilterTransfer): CompanyUserCollectionTransfer;
 }

@@ -29,19 +29,11 @@ class ShoppingListAddItemPreCheck implements ShoppingListAddItemPreCheckInterfac
      */
     protected $productDiscontinuedRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinued\Persistence\ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository
-     */
     public function __construct(ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository)
     {
         $this->productDiscontinuedRepository = $productDiscontinuedRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListPreAddItemCheckResponseTransfer
-     */
     public function checkShoppingListItemProductIsNotDiscontinued(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ShoppingListPreAddItemCheckResponseTransfer {
@@ -56,11 +48,6 @@ class ShoppingListAddItemPreCheck implements ShoppingListAddItemPreCheckInterfac
         return $cartPreCheckResponseTransfer;
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return bool
-     */
     protected function isProductDiscontinued(string $sku): bool
     {
         return in_array(
@@ -70,11 +57,6 @@ class ShoppingListAddItemPreCheck implements ShoppingListAddItemPreCheckInterfac
         );
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function createItemIsDiscontinuedMessageTransfer(string $sku): MessageTransfer
     {
         $messageTransfer = new MessageTransfer();

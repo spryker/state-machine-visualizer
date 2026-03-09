@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\OauthAccessTokenDataTransfer;
 
 interface OauthCustomerValidationMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer
-     * @param \Generated\Shared\Transfer\CustomerIdentifierTransfer $customerIdentifierTransfer
-     *
-     * @return \Generated\Shared\Transfer\CustomerIdentifierTransfer
-     */
     public function mapOauthAccessTokenDataTransferToCustomerIdentifierTransfer(
         OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer,
         CustomerIdentifierTransfer $customerIdentifierTransfer

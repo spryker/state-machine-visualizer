@@ -23,9 +23,6 @@ use Spryker\Service\UtilText\Model\Token\Token;
  */
 class TokenTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testGenerateTokenMustReturnString(): void
     {
         $tokenService = new Token();
@@ -34,9 +31,6 @@ class TokenTest extends Unit
         $this->assertIsString($token);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckTokenMustReturnTrueIfTokenIsValid(): void
     {
         $tokenService = new Token();
@@ -47,9 +41,6 @@ class TokenTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckTokenMustReturnFalseIfTokenIsInValid(): void
     {
         $tokenService = new Token();

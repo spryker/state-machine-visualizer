@@ -27,11 +27,6 @@ class UserLocaleFormExpander extends AbstractType
      */
     public const OPTIONS_LOCALE = 'OPTIONS_LOCALE';
 
-    /**
-     * @param \Symfony\Component\OptionsResolver\OptionsResolver $resolver
-     *
-     * @return void
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

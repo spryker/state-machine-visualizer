@@ -33,11 +33,6 @@ class MerchantCommissionFilter implements MerchantCommissionFilterInterface
      */
     protected MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\MerchantCommissionConfig $merchantCommissionConfig
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantDataExtractorInterface $merchantDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade
-     */
     public function __construct(
         MerchantCommissionConfig $merchantCommissionConfig,
         MerchantDataExtractorInterface $merchantDataExtractor,
@@ -121,12 +116,6 @@ class MerchantCommissionFilter implements MerchantCommissionFilterInterface
         return array_intersect_key($merchantCommissionCalculationRequestItemsIndexedByMerchantReference, array_flip($merchantReferences)) !== [];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     *
-     * @return bool
-     */
     protected function isOrderConditionSatisfied(
         MerchantCommissionTransfer $merchantCommissionTransfer,
         MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer

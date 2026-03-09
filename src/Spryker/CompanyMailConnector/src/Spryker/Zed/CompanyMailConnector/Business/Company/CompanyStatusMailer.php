@@ -26,10 +26,6 @@ class CompanyStatusMailer implements CompanyStatusMailerInterface
      */
     protected $companyUserFacade;
 
-    /**
-     * @param \Spryker\Zed\CompanyMailConnector\Dependency\Facade\CompanyMailConnectorToMailFacadeInterface $mailFacade
-     * @param \Spryker\Zed\CompanyMailConnector\Dependency\Facade\CompanyMailConnectorToCompanyUserFacadeInterface $companyUserFacade
-     */
     public function __construct(
         CompanyMailConnectorToMailFacadeInterface $mailFacade,
         CompanyMailConnectorToCompanyUserFacadeInterface $companyUserFacade
@@ -38,11 +34,6 @@ class CompanyStatusMailer implements CompanyStatusMailerInterface
         $this->companyUserFacade = $companyUserFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyTransfer $companyTransfer
-     *
-     * @return void
-     */
     public function sendCompanyStatusEmail(CompanyTransfer $companyTransfer): void
     {
         $companyUserTransfer = $this->companyUserFacade->findInitialCompanyUserByCompanyId($companyTransfer->getIdCompany());
@@ -55,12 +46,6 @@ class CompanyStatusMailer implements CompanyStatusMailerInterface
         $this->mailFacade->handleMail($mailTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyTransfer $companyTransfer
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\MailTransfer
-     */
     protected function prepareMailTransfer(
         CompanyTransfer $companyTransfer,
         CompanyUserTransfer $companyUserTransfer

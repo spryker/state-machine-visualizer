@@ -13,9 +13,6 @@ use Spryker\Zed\ProductOptionMerchantPortalGui\Communication\Expander\MerchantOr
 
 class ProductOptionMerchantPortalGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOptionMerchantPortalGui\Communication\Expander\MerchantOrderItemTableExpanderInterface
-     */
     public function createMerchantOrderItemTableExpander(): MerchantOrderItemTableExpanderInterface
     {
         return new MerchantOrderItemTableExpander();

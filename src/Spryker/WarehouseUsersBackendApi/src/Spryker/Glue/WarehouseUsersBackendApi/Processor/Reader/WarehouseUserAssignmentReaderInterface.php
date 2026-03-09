@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\GlueResponseTransfer;
 
 interface WarehouseUserAssignmentReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getWarehouseUserAssignment(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getWarehouseUserAssignmentCollection(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer;
 }

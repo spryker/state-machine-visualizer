@@ -31,11 +31,6 @@ class AccessTokensRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Auth\AuthRestApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(AuthRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\Auth\RestApi\AccessTokensRestApiFixtures $fixtures */

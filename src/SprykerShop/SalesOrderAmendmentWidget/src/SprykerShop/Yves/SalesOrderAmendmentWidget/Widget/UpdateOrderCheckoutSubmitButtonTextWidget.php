@@ -26,37 +26,21 @@ class UpdateOrderCheckoutSubmitButtonTextWidget extends AbstractWidget
      */
     protected const UPDATE_ORDER_CHECKOUT_SUBMIT_BUTTON_TEXT = 'sales_order_amendment_widget.summary_step.update.order';
 
-    /**
-     * @param string $defaultSubmitButtonText
-     * @param \Generated\Shared\Transfer\QuoteTransfer|null $quoteTransfer
-     */
     public function __construct(string $defaultSubmitButtonText, ?QuoteTransfer $quoteTransfer = null)
     {
         $this->addSubmitButtonTextParameter($defaultSubmitButtonText, $quoteTransfer);
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'UpdateOrderCheckoutSubmitButtonTextWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@SalesOrderAmendmentWidget/views/update-order-checkout-submit-button-text/update-order-checkout-submit-button-text.twig';
     }
 
-    /**
-     * @param string $defaultSubmitButtonText
-     * @param \Generated\Shared\Transfer\QuoteTransfer|null $quoteTransfer
-     *
-     * @return void
-     */
     protected function addSubmitButtonTextParameter(string $defaultSubmitButtonText, ?QuoteTransfer $quoteTransfer = null): void
     {
         $this->addParameter(

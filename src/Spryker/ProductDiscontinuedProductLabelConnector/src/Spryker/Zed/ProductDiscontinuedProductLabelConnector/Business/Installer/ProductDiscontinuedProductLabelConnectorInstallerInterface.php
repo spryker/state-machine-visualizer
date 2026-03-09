@@ -9,8 +9,5 @@ namespace Spryker\Zed\ProductDiscontinuedProductLabelConnector\Business\Installe
 
 interface ProductDiscontinuedProductLabelConnectorInstallerInterface
 {
-    /**
-     * @return void
-     */
     public function install(): void;
 }

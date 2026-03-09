@@ -30,9 +30,6 @@ class ProductDiscontinuedProductBundleConnectorFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testDiscontinueProductBundleRelatedToProductBundled(): void
     {
         // Arrange

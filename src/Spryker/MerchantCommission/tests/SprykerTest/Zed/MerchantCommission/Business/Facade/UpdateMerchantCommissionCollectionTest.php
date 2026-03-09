@@ -179,9 +179,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
      */
     protected MerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -189,9 +186,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->tester->addTestCalculatorPluginToDependencies();
     }
 
-    /**
-     * @return void
-     */
     public function testUpdatesMerchantCommission(): void
     {
         // Arrange
@@ -221,9 +215,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertSame($merchantCommissionName, $merchantCommissionEntity->getName());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdatesMerchantCommissionStoreRelation(): void
     {
         $storeDeTransfer = $this->tester->haveStore([StoreTransfer::NAME => static::STORE_NAME_DE]);
@@ -256,9 +247,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testUpdatesMerchantCommissionMerchantRelation(): void
     {
         $merchant1Transfer = $this->tester->haveMerchant();
@@ -291,9 +279,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testUpdatesMerchantCommissionAmounts(): void
     {
         $currencyEurTransfer = $this->tester->haveCurrencyTransfer([CurrencyTransfer::CODE => static::CURRENCY_CODE_EUR]);
@@ -343,9 +328,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertSame(300, $merchantCommissionAmount2Entity->getGrossAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsValidationErrorWhenMerchantCommissionWithProvidedKeyIsNotFound(): void
     {
         $merchantCommissionTransfer = $this->tester->createMerchantCommission();
@@ -367,9 +349,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenProvidedCurrencyDoesNotExist(): void
     {
         // Arrange
@@ -406,9 +385,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenDescriptionExceedsLengthLimit(): void
     {
         // Arrange
@@ -431,9 +407,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenProvidedMerchantCommissionGroupDoesNotExist(): void
     {
         // Arrange
@@ -460,9 +433,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenProvidedMerchantDoesNotExist(): void
     {
         // Arrange
@@ -487,9 +457,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenNameExceedsLengthLimit(): void
     {
         // Arrange
@@ -512,9 +479,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenPriorityExceedsRangeLimit(): void
     {
         // Arrange
@@ -537,9 +501,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenProvidedStoreDoesNotExist(): void
     {
         // Arrange
@@ -564,9 +525,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenValidFromIsNotValidDateTime(): void
     {
         // Arrange
@@ -589,9 +547,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenValidToIsNotValidDateTime(): void
     {
         // Arrange
@@ -614,9 +569,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenValidToDateIsEarlierThanValidFromDate(): void
     {
         // Arrange
@@ -640,9 +592,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenProvidedCalculatorTypePluginIsMissing(): void
     {
         // Arrange
@@ -665,9 +614,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenOrderConditionContainsIncorrectCompareOperator(): void
     {
         // Arrange
@@ -691,9 +637,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenOrderConditionContainsIncorrectQueryString(): void
     {
         // Arrange
@@ -717,9 +660,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenItemConditionContainsIncorrectCompareOperator(): void
     {
         // Arrange
@@ -743,9 +683,6 @@ class UpdateMerchantCommissionCollectionTest extends Unit
         $this->assertCount(1, $merchantCommissionCollectionResponseTransfer->getMerchantCommissions());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnValidationErrorWhenItemConditionContainsIncorrectQueryString(): void
     {
         // Arrange

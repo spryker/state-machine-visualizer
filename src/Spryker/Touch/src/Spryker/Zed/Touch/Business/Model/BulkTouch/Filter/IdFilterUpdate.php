@@ -14,12 +14,6 @@ class IdFilterUpdate extends AbstractIdFilter
      */
     public const CHUNK_SIZE = 250;
 
-    /**
-     * @param array $ids
-     * @param string $itemType
-     *
-     * @return array
-     */
     public function filter(array $ids, string $itemType): array
     {
         $filteredIds = [];

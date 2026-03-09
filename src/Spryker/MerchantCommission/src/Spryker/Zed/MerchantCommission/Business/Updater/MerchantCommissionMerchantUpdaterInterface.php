@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\MerchantCommissionTransfer;
 
 interface MerchantCommissionMerchantUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function updateMerchantCommissionMerchantRelations(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer;

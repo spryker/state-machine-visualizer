@@ -29,9 +29,6 @@ class SetOrderItemIsReturnableByGlobalReturnableNumberOfDaysTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemIsReturnableByGlobalReturnableNumberOfDays(): void
     {
         // Arrange
@@ -54,9 +51,6 @@ class SetOrderItemIsReturnableByGlobalReturnableNumberOfDaysTest extends Unit
         $this->assertTrue($sanitizedItemTransfers[3]->getIsReturnable());
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemIsReturnableByGlobalReturnableNumberOfDaysWithoutCreateAtField(): void
     {
         // Arrange
@@ -77,9 +71,6 @@ class SetOrderItemIsReturnableByGlobalReturnableNumberOfDaysTest extends Unit
         $this->assertFalse($sanitizedItemTransfers[2]->getIsReturnable());
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemIsReturnableByGlobalReturnableNumberOfDaysReturnPolicyMessage(): void
     {
         // Arrange
@@ -100,11 +91,6 @@ class SetOrderItemIsReturnableByGlobalReturnableNumberOfDaysTest extends Unit
         $this->assertNotEmpty($sanitizedItemTransfers[2]->getReturnPolicyMessages());
     }
 
-    /**
-     * @param string $time
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     protected function buildItemTransferByCreatedAtTime(string $time = 'now'): ItemTransfer
     {
         return (new ItemTransfer())

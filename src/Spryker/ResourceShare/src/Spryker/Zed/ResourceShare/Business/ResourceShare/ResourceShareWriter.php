@@ -30,11 +30,6 @@ class ResourceShareWriter implements ResourceShareWriterInterface
      */
     protected $resourceShareValidator;
 
-    /**
-     * @param \Spryker\Zed\ResourceShare\Persistence\ResourceShareEntityManagerInterface $resourceShareEntityManager
-     * @param \Spryker\Zed\ResourceShare\Persistence\ResourceShareRepositoryInterface $resourceShareRepository
-     * @param \Spryker\Zed\ResourceShare\Business\ResourceShare\ResourceShareValidatorInterface $resourceShareValidator
-     */
     public function __construct(
         ResourceShareEntityManagerInterface $resourceShareEntityManager,
         ResourceShareRepositoryInterface $resourceShareRepository,
@@ -45,11 +40,6 @@ class ResourceShareWriter implements ResourceShareWriterInterface
         $this->resourceShareValidator = $resourceShareValidator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareRequestTransfer $resourceShareRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     public function generateResourceShare(ResourceShareRequestTransfer $resourceShareRequestTransfer): ResourceShareResponseTransfer
     {
         $resourceShareRequestTransfer->requireResourceShare();
@@ -63,11 +53,6 @@ class ResourceShareWriter implements ResourceShareWriterInterface
         return $this->findOrCreateResourceShare($resourceShareTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     protected function findOrCreateResourceShare(ResourceShareTransfer $resourceShareTransfer): ResourceShareResponseTransfer
     {
         $resourceShare = $this->findExistingResourceShare($resourceShareTransfer);
@@ -80,11 +65,6 @@ class ResourceShareWriter implements ResourceShareWriterInterface
             ->setResourceShare($resourceShare);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareTransfer|null
-     */
     protected function findExistingResourceShare(ResourceShareTransfer $resourceShareTransfer): ?ResourceShareTransfer
     {
         return $this->resourceShareRepository->findResourceShareByUuid(

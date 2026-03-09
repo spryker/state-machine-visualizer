@@ -12,20 +12,10 @@ use Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendm
 
 class OriginalSalesOrderItemPriceResolver implements OriginalSalesOrderItemPriceResolverInterface
 {
-    /**
-     * @param \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentConfig $priceProductSalesOrderAmendmentConfig
-     */
     public function __construct(protected PriceProductSalesOrderAmendmentConfig $priceProductSalesOrderAmendmentConfig)
     {
     }
 
-    /**
-     * @param int $salesOrderItemUnitPrice
-     * @param int $originalSalesOrderItemUnitPrice
-     * @param \Generated\Shared\Transfer\QuoteTransfer|null $quoteTransfer
-     *
-     * @return int
-     */
     public function resolveOriginalSalesOrderItemPrice(
         int $salesOrderItemUnitPrice,
         int $originalSalesOrderItemUnitPrice,

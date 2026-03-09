@@ -22,20 +22,12 @@ class ProductOfferReservationQuantityTransformer implements ProductOfferReservat
   */
     protected $productOfferReservationFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferReservationGui\Dependency\Facade\ProductOfferReservationGuiToOmsProductOfferReservationFacadeInterface $productOfferReservationFacade
-     */
     public function __construct(
         ProductOfferReservationGuiToOmsProductOfferReservationFacadeInterface $productOfferReservationFacade
     ) {
         $this->productOfferReservationFacade = $productOfferReservationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OmsProductOfferReservationCriteriaTransfer $omsProductOfferReservationCriteriaTransfer
-     *
-     * @return string
-     */
     public function getReservationQuantity(
         OmsProductOfferReservationCriteriaTransfer $omsProductOfferReservationCriteriaTransfer
     ): string {
@@ -46,11 +38,6 @@ class ProductOfferReservationQuantityTransformer implements ProductOfferReservat
         return $this->getTransformedStringRepresenation($reservationQuantity);
     }
 
-    /**
-     * @param \Spryker\DecimalObject\Decimal $reservationQuantity
-     *
-     * @return string
-     */
     protected function getTransformedStringRepresenation(Decimal $reservationQuantity): string
     {
         $intAsStringReservationQuantity = $reservationQuantity->trim()->toString();

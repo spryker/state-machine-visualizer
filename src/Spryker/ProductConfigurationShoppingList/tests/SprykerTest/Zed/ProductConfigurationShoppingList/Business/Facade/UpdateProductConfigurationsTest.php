@@ -37,9 +37,6 @@ class UpdateProductConfigurationsTest extends Unit
      */
     protected ProductConfigurationShoppingListBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testUpdateProductConfigurationsPersistsProductConfigurationData(): void
     {
         // Arrange
@@ -66,9 +63,6 @@ class UpdateProductConfigurationsTest extends Unit
         $this->assertTrue($decodedProductConfigurationData['is_complete']);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductConfigurationsEnsuresEncodedDataToBeSet(): void
     {
         // Arrange
@@ -96,9 +90,6 @@ class UpdateProductConfigurationsTest extends Unit
         $this->assertNotNull($expandedShoppingListItemTransfer->getProductConfigurationInstanceData());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductConfigurationsRemovesDataFromItemsWithoutProductConfigurationInstace(): void
     {
         // Arrange
@@ -121,9 +112,6 @@ class UpdateProductConfigurationsTest extends Unit
         $this->assertNull($this->tester->findProductConfigurationData($shoppingListItemTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductConfigurationsIgnoresUndefindedShoppingListItems(): void
     {
         // Arrange
@@ -148,9 +136,6 @@ class UpdateProductConfigurationsTest extends Unit
         $this->assertNotNull($this->tester->findProductConfigurationData($shoppingListItemTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductConfigurationsThrowsExceptionForItemsWithoutUUID(): void
     {
         // Arrange

@@ -11,8 +11,5 @@ use Generated\Shared\Transfer\ProductOfferCriteriaTransfer;
 
 interface ProductOfferCriteriaTransferProviderInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\ProductOfferCriteriaTransfer
-     */
     public function createSellableProductOfferCriteriaTransfer(): ProductOfferCriteriaTransfer;
 }

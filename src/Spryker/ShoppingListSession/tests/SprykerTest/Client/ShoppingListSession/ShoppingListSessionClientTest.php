@@ -42,9 +42,6 @@ class ShoppingListSessionClientTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -58,9 +55,6 @@ class ShoppingListSessionClientTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetCustomerShoppingListCollectionFirstTimeReturnsCollectionFromShoppingListClient(): void
     {
         //Assign
@@ -77,9 +71,6 @@ class ShoppingListSessionClientTest extends Unit
         $this->assertEquals($shoppingListCollectionTransfer, $customerShoppingListCollection);
     }
 
-    /**
-     * @return void
-     */
     public function testGetCustomerShoppingListCollectionShouldGetCollectionFromSessionClientWhenNoOfCollectionOutdatedPluginsReturnsTrue(): void
     {
         //Assign
@@ -110,9 +101,6 @@ class ShoppingListSessionClientTest extends Unit
         $this->assertNotEquals($shoppingListCollectionTransferFirst, $shoppingListCollectionTransferSecond);
     }
 
-    /**
-     * @return void
-     */
     public function testGetCustomerShoppingListCollectionShouldGetCollectionFromShoppingListClientWhenOneOfCollectionOutdatedPluginsReturnsTrue(): void
     {
         //Assign
@@ -167,9 +155,6 @@ class ShoppingListSessionClientTest extends Unit
         return $shoppingListClientMock;
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListSession\Dependency\Client\ShoppingListSessionToSessionClientInterface
-     */
     protected function getShoppingListSessionToSessionClientBridge(): ShoppingListSessionToSessionClientInterface
     {
         $this->sessionClient = new SessionClient();
@@ -178,9 +163,6 @@ class ShoppingListSessionClientTest extends Unit
         return new ShoppingListSessionToSessionClientBridge($this->sessionClient);
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListSession\ShoppingListSessionClientInterface
-     */
     protected function getShoppingListSessionClient(): ShoppingListSessionClientInterface
     {
         return $this->tester->getLocator()->shoppingListSession()->client();

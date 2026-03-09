@@ -39,11 +39,6 @@ class SalesExpenseMapper
         return $this->fieldMapping;
     }
 
-    /**
-     * @param array $salesExpenseRows
-     *
-     * @return array
-     */
     public function mapSalesExpenseDataByField(array $salesExpenseRows): array
     {
         $fields = $this->getFields();

@@ -9,11 +9,5 @@ namespace Spryker\Zed\CompanySalesConnector\Persistence;
 
 interface CompanySalesConnectorEntityManagerInterface
 {
-    /**
-     * @param int $idSalesOrder
-     * @param string $companyUuid
-     *
-     * @return void
-     */
     public function updateOrderCompanyUuid(int $idSalesOrder, string $companyUuid): void;
 }

@@ -19,9 +19,6 @@ use Spryker\Client\ShoppingListSession\Storage\ShoppingListSessionStorageInterfa
 
 class ShoppingListSessionFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ShoppingListSession\Storage\ShoppingListSessionStorageInterface
-     */
     public function createShoppingListSessionStorage(): ShoppingListSessionStorageInterface
     {
         return new ShoppingListSessionSessionStorage(
@@ -29,9 +26,6 @@ class ShoppingListSessionFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListSession\ShoppingList\ShoppingListSessionReaderInterface
-     */
     public function createShoppingListSessionReader(): ShoppingListSessionReaderInterface
     {
         return new ShoppingListSessionReader(
@@ -41,9 +35,6 @@ class ShoppingListSessionFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListSession\ShoppingListSessionPluginsExecutor\ShoppingListSessionPluginsExecutorInterface
-     */
     public function createShoppingListCollectionOutdatedPluginsExecutor(): ShoppingListSessionPluginsExecutorInterface
     {
         return new ShoppingListSessionPluginsExecutor(
@@ -51,17 +42,11 @@ class ShoppingListSessionFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListSession\Dependency\Client\ShoppingListSessionToSessionClientInterface
-     */
     public function getSessionClient(): ShoppingListSessionToSessionClientInterface
     {
         return $this->getProvidedDependency(ShoppingListSessionDependencyProvider::SHOPPING_LIST_SESSION_SESSION_CLIENT);
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListSession\Dependency\Client\ShoppingListSessionToShoppingListClientBridgeInterface
-     */
     public function getShoppingListClient(): ShoppingListSessionToShoppingListClientBridgeInterface
     {
         return $this->getProvidedDependency(ShoppingListSessionDependencyProvider::SHOPPING_LIST_SESSION_SHOPPING_LIST_CLIENT);

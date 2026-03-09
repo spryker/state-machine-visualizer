@@ -56,9 +56,6 @@ class ProductBundleStorageClientTester extends Actor
      */
     protected const ID_PRODUCT_CONCRETE = 1;
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
-     */
     public function createProductViewTransfer(): ProductViewTransfer
     {
         return (new ProductViewTransfer())
@@ -68,9 +65,6 @@ class ProductBundleStorageClientTester extends Actor
             ->setUrl(static::PRODUCT_URL);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductBundleStorageTransfer
-     */
     public function createProductBundleStorageTransfer(): ProductBundleStorageTransfer
     {
         return (new ProductBundleStorageTransfer())
@@ -96,18 +90,12 @@ class ProductBundleStorageClientTester extends Actor
         return $productBundleStorageClient;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductForProductBundleStorageTransfer
-     */
     protected function createProductForProductBundleStorageTransfer(): ProductForProductBundleStorageTransfer
     {
         return (new ProductForProductBundleStorageTransfer())
             ->setIdProductConcrete(static::ID_PRODUCT_CONCRETE);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductImageStorageTransfer
-     */
     protected function createProductImageStorageTransferWithExternalUrlSmall(): ProductImageStorageTransfer
     {
         return (new ProductImageStorageTransfer())

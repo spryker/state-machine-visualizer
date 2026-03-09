@@ -19,17 +19,11 @@ use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
  */
 class CompanyUserStoragePersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\CompanyUserStorage\Persistence\SpyCompanyUserStorageQuery
-     */
     public function createCompanyUserStorageQuery(): SpyCompanyUserStorageQuery
     {
         return SpyCompanyUserStorageQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyUserStorage\Persistence\Propel\Mapper\CompanyUserStorageMapperInterface
-     */
     public function createCompanyUserStorageMapper(): CompanyUserStorageMapperInterface
     {
         return new CompanyUserStorageMapper();

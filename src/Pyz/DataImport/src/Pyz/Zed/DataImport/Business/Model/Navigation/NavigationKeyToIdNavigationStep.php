@@ -42,10 +42,6 @@ class NavigationKeyToIdNavigationStep implements DataImportStepInterface
      */
     protected $resolved = [];
 
-    /**
-     * @param string $source
-     * @param string $target
-     */
     public function __construct(string $source = self::KEY_SOURCE, string $target = self::KEY_TARGET)
     {
         $this->source = $source;

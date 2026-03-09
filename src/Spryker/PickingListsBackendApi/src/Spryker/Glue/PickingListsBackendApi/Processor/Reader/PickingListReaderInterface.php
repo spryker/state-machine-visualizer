@@ -14,28 +14,12 @@ use Generated\Shared\Transfer\PickingListTransfer;
 
 interface PickingListReaderInterface
 {
-    /**
-     * @param string $pickingListUuid
-     *
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function getPickingListByPickingListUuid(string $pickingListUuid): PickingListTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getPickingListCollection(
         GlueRequestTransfer $glueRequestTransfer
     ): GlueResponseTransfer;
 
-    /**
-     * @param string $uuid
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getPickingList(
         string $uuid,
         GlueRequestTransfer $glueRequestTransfer

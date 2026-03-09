@@ -37,12 +37,6 @@ class QuoteRequestAgentFormDataProvider
      */
     protected $shipmentGrouper;
 
-    /**
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Client\QuoteRequestAgentPageToCartClientInterface $cartClient
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Client\QuoteRequestAgentPageToPriceClientInterface $priceClient
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Client\QuoteRequestAgentPageToLocaleClientInterface $localeClient
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Grouper\ShipmentGrouperInterface $shipmentGrouper
-     */
     public function __construct(
         QuoteRequestAgentPageToCartClientInterface $cartClient,
         QuoteRequestAgentPageToPriceClientInterface $priceClient,
@@ -76,21 +70,11 @@ class QuoteRequestAgentFormDataProvider
         ];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return string
-     */
     protected function getPriceMode(QuoteTransfer $quoteTransfer): string
     {
         return $quoteTransfer->getPriceMode() ?? $this->priceClient->getCurrentPriceMode();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteValid(QuoteTransfer $quoteTransfer): bool
     {
         if (!$quoteTransfer->getItems()->count()) {

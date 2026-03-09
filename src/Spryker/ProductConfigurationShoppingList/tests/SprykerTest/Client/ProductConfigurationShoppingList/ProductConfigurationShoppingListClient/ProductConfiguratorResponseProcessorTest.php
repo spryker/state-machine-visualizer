@@ -64,9 +64,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
      */
     protected const GLOSSARY_KEY_SHOPPING_LIST_ITEM_NOT_FOUND = 'product_configuration_shopping_list.error.item_not_found';
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithInvalidProductConfiguratorCheckSum(): void
     {
         // Arrange
@@ -84,9 +81,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         $this->assertEmpty($productConfiguratorResponseProcessorResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithoutMandatoryShoppingListItemUuid(): void
     {
         // Arrange
@@ -109,9 +103,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithFakeShoppingListItemUuid(): void
     {
         // Arrange
@@ -138,9 +129,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         $this->assertEmpty($productConfiguratorResponseProcessorResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithFakeShoppingListItemUuidWihtoutPersistedItem(): void
     {
         // Arrange
@@ -165,9 +153,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithShoppingListItemUuid(): void
     {
         // Arrange

@@ -20,19 +20,11 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
      */
     protected PickingListsBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Dependency\Facade\PickingListsBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade
-     */
     public function __construct(PickingListsBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade)
     {
         $this->warehouseUserFacade = $warehouseUserFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentCollectionTransfer
-     */
     public function getWarehouseUserAssignmentCollection(UserTransfer $userTransfer): WarehouseUserAssignmentCollectionTransfer
     {
         $warehouseUserAssignmentCriteriaTransfer = $this->createWarehouseUserAssignmentCriteriaTransfer($userTransfer);
@@ -42,11 +34,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
             ->getWarehouseUserAssignmentCollection($warehouseUserAssignmentCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentCriteriaTransfer
-     */
     protected function createWarehouseUserAssignmentCriteriaTransfer(UserTransfer $userTransfer): WarehouseUserAssignmentCriteriaTransfer
     {
         $warehouseUserAssignmentConditions = (new WarehouseUserAssignmentConditionsTransfer())

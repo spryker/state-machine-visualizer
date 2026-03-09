@@ -47,9 +47,6 @@ class SalesReturnClient extends AbstractClient implements SalesReturnClientInter
         return $this->getZedStub()->createReturn($returnCreateRequestTransfer);
     }
 
-    /**
-     * @return \Spryker\Client\SalesReturn\Zed\SalesReturnStubInterface
-     */
     protected function getZedStub(): SalesReturnStubInterface
     {
         return $this->getFactory()->createSalesReturnStub();

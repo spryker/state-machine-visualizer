@@ -34,11 +34,6 @@ class ServicePointReader implements ServicePointReaderInterface
      */
     protected ErrorResponseBuilderInterface $errorResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServicePointResponseBuilderInterface $servicePointResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServicePointResponseBuilderInterface $servicePointResponseBuilder,
@@ -49,11 +44,6 @@ class ServicePointReader implements ServicePointReaderInterface
         $this->errorResponseBuilder = $errorResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getServicePointCollection(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $servicePointCriteriaTransfer = (new ServicePointCriteriaTransfer())
@@ -68,11 +58,6 @@ class ServicePointReader implements ServicePointReaderInterface
         return $this->servicePointResponseBuilder->createServicePointResponse($servicePointTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getServicePoint(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $servicePointConditionsTransfer = (new ServicePointConditionsTransfer())

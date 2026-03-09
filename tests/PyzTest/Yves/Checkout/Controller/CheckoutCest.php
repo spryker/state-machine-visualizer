@@ -23,11 +23,6 @@ use PyzTest\Yves\Checkout\CheckoutControllerTester;
  */
 class CheckoutCest
 {
-    /**
-     * @param \PyzTest\Yves\Checkout\CheckoutControllerTester $i
-     *
-     * @return void
-     */
     public function checkoutWithGuest(CheckoutControllerTester $i): void
     {
         $i->wantTo('Add a product to my cart');

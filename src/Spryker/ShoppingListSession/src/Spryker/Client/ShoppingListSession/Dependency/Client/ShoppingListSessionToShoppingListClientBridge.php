@@ -24,17 +24,11 @@ class ShoppingListSessionToShoppingListClientBridge implements ShoppingListSessi
         $this->shoppingListClient = $shoppingListClient;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShoppingListCollectionTransfer
-     */
     public function getCustomerShoppingListCollection(): ShoppingListCollectionTransfer
     {
         return $this->shoppingListClient->getCustomerShoppingListCollection();
     }
 
-    /**
-     * @return void
-     */
     public function updateCustomerPermission(): void
     {
         $this->shoppingListClient->updateCustomerPermission();

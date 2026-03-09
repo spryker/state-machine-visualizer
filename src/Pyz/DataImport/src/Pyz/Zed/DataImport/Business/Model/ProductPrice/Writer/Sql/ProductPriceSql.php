@@ -11,13 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductPrice\Writer\Sql;
 
 class ProductPriceSql implements ProductPriceSqlInterface
 {
-    /**
-     * @param string $idProduct
-     * @param string $productTable
-     * @param string $productFkKey
-     *
-     * @return string
-     */
     public function createPriceProductSQL(string $idProduct, string $productTable, string $productFkKey): string
     {
         return sprintf(
@@ -62,12 +55,6 @@ class ProductPriceSql implements ProductPriceSqlInterface
         );
     }
 
-    /**
-     * @param string $idProduct
-     * @param string $productFkKey
-     *
-     * @return string
-     */
     public function selectProductPriceSQL(string $idProduct, string $productFkKey): string
     {
         return sprintf("WITH records AS (
@@ -86,9 +73,6 @@ class ProductPriceSql implements ProductPriceSqlInterface
 ) SELECT records.%1\$s, records.id_price_product FROM records ORDER BY records.sort_key;", $idProduct, $productFkKey);
     }
 
-    /**
-     * @return string
-     */
     public function createPriceTypeSQL(): string
     {
         return "WITH records AS (
@@ -129,13 +113,6 @@ class ProductPriceSql implements ProductPriceSqlInterface
 ) SELECT 1";
     }
 
-    /**
-     * @param string $tableName
-     * @param string $foreignKey
-     * @param string $idProduct
-     *
-     * @return string
-     */
     public function createPriceProductStoreSql(string $tableName, string $foreignKey, string $idProduct): string
     {
         return sprintf("WITH records AS (
@@ -206,9 +183,6 @@ class ProductPriceSql implements ProductPriceSqlInterface
 SELECT updated.id_price_product_store FROM updated UNION ALL SELECT inserted.id_price_product_store FROM inserted;", $tableName, $foreignKey, $idProduct);
     }
 
-    /**
-     * @return string
-     */
     public function createPriceProductDefaultSql(): string
     {
         return "WITH records AS (
@@ -243,9 +217,6 @@ SELECT updated.id_price_product_store FROM updated UNION ALL SELECT inserted.id_
 SELECT 1;";
     }
 
-    /**
-     * @return string
-     */
     public function convertStoreNameToId(): string
     {
         return "WITH records AS (
@@ -262,9 +233,6 @@ SELECT 1;";
 ) SELECT records.id_store FROM records ORDER BY records.sortKey;";
     }
 
-    /**
-     * @return string
-     */
     public function convertCurrencyNameToId(): string
     {
         return "WITH records AS (
@@ -281,12 +249,6 @@ SELECT 1;";
 ) SELECT records.id_currency FROM records ORDER BY records.sortKey;";
     }
 
-    /**
-     * @param string $tableName
-     * @param string $fieldName
-     *
-     * @return string
-     */
     public function convertProductSkuToId(string $tableName, string $fieldName): string
     {
         return sprintf("WITH records AS (
@@ -303,9 +265,6 @@ SELECT 1;";
 ) SELECT records.%2\$s FROM records ORDER BY records.sortKey;", $tableName, $fieldName);
     }
 
-    /**
-     * @return string
-     */
     public function collectPriceTypes(): string
     {
         return "WITH records AS (

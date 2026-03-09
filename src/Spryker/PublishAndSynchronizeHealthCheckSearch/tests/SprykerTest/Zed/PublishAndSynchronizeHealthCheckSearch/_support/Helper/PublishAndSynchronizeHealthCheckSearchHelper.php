@@ -13,11 +13,6 @@ use SprykerTest\Shared\Testify\Helper\AbstractHelper;
 
 class PublishAndSynchronizeHealthCheckSearchHelper extends AbstractHelper
 {
-    /**
-     * @param \Codeception\TestInterface $test
-     *
-     * @return void
-     */
     public function _after(TestInterface $test): void
     {
         SpyPublishAndSynchronizeHealthCheckSearchQuery::create()->find()->delete();

@@ -28,11 +28,6 @@ class ResourceShareDependencyProvider extends AbstractDependencyProvider
      */
     public const PLUGINS_BEFORE_ZED_RESOURCE_SHARE_ACTIVATOR_STRATEGY = 'PLUGINS_BEFORE_ZED_RESOURCE_SHARE_ACTIVATOR_STRATEGY';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -43,11 +38,6 @@ class ResourceShareDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addBeforeZedResourceShareActivatorStrategyPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_BEFORE_ZED_RESOURCE_SHARE_ACTIVATOR_STRATEGY, function () {
@@ -57,11 +47,6 @@ class ResourceShareDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addAfterZedResourceShareActivatorStrategyPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_AFTER_ZED_RESOURCE_SHARE_ACTIVATOR_STRATEGY, function () {
@@ -71,11 +56,6 @@ class ResourceShareDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addZedRequestClient(Container $container): Container
     {
         $container->set(static::CLIENT_ZED_REQUEST, function (Container $container) {

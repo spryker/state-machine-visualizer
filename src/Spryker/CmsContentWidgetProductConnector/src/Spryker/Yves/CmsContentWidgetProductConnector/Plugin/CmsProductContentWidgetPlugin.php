@@ -25,9 +25,6 @@ class CmsProductContentWidgetPlugin extends AbstractPlugin implements CmsContent
      */
     protected $widgetConfiguration;
 
-    /**
-     * @param \Spryker\Shared\CmsContentWidget\Dependency\CmsContentWidgetConfigurationProviderInterface $widgetConfiguration
-     */
     public function __construct(CmsContentWidgetConfigurationProviderInterface $widgetConfiguration)
     {
         $this->widgetConfiguration = $widgetConfiguration;

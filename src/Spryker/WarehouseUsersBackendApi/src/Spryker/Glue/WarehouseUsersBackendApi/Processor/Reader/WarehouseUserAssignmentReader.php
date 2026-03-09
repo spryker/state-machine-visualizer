@@ -40,11 +40,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
      */
     protected ResponseCreatorInterface $responseCreator;
 
-    /**
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Dependency\Facade\WarehouseUsersBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Reader\UserReaderInterface $userReader
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Creator\ResponseCreatorInterface $responseCreator
-     */
     public function __construct(
         WarehouseUsersBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade,
         UserReaderInterface $userReader,
@@ -55,11 +50,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
         $this->responseCreator = $responseCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getWarehouseUserAssignment(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         if (!$this->isRequestUserProvided($glueRequestTransfer)) {
@@ -90,11 +80,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getWarehouseUserAssignmentCollection(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         if (!$this->isRequestUserProvided($glueRequestTransfer)) {
@@ -123,12 +108,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\UserTransfer $userTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentCriteriaTransfer
-     */
     protected function createWarehouseUserAssignmentCriteriaTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         UserTransfer $userTransfer
@@ -156,12 +135,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
             ->setWarehouseUserAssignmentConditions($warehouseUserAssignmentConditionsTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueFilterTransfer $glueFilterTransfer
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentConditionsTransfer $warehouseUserAssignmentConditionsTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentConditionsTransfer
-     */
     protected function applyWarehouseUserAssignmentFilters(
         GlueFilterTransfer $glueFilterTransfer,
         WarehouseUserAssignmentConditionsTransfer $warehouseUserAssignmentConditionsTransfer
@@ -189,11 +162,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
         return $warehouseUserAssignmentConditionsTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return bool
-     */
     protected function isRequestUserProvided(GlueRequestTransfer $glueRequestTransfer): bool
     {
         return $glueRequestTransfer->getRequestUser() && $glueRequestTransfer->getRequestUserOrFail()->getSurrogateIdentifier();

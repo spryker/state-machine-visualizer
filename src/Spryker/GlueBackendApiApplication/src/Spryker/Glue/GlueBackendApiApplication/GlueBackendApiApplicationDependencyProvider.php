@@ -68,11 +68,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
      */
     public const SERVICE_LOCALE = 'SERVICE_LOCALE';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     public function provideBackendDependencies(Container $container): Container
     {
         $container = parent::provideBackendDependencies($container);
@@ -90,11 +85,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addApplicationPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_APPLICATION, function () {
@@ -104,11 +94,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addStoreFacade(Container $container): Container
     {
         $container->set(static::FACADE_STORE, function (Container $container) {
@@ -126,11 +111,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return [];
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addResourcePlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_RESOURCE, function () {
@@ -148,11 +128,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return [];
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addRequestBuilderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_REQUEST_BUILDER, function () {
@@ -170,11 +145,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return [];
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addRequestValidatorPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_REQUEST_VALIDATOR, function () {
@@ -192,11 +162,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return [];
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addRequestAfterRoutingValidatorPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_REQUEST_AFTER_ROUTING_VALIDATOR, function () {
@@ -214,11 +179,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return [];
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addResponseFormatterPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_RESPONSE_FORMATTER, function () {
@@ -236,11 +196,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return [];
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addRouteProviderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_ROUTE_PROVIDER, function () {
@@ -250,11 +205,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addYamlAdapter(Container $container): Container
     {
         $container->set(static::ADAPTER_YAML, function () {
@@ -272,11 +222,6 @@ class GlueBackendApiApplicationDependencyProvider extends AbstractBundleDependen
         return [];
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addLocaleService(Container $container): Container
     {
         $container->set(static::SERVICE_LOCALE, function (Container $container) {

@@ -22,9 +22,6 @@ class YvesBootstrap extends Framework
      */
     private $yvesBootstrap;
 
-    /**
-     * @return void
-     */
     public function _initialize(): void
     {
         $this->loadApplication();

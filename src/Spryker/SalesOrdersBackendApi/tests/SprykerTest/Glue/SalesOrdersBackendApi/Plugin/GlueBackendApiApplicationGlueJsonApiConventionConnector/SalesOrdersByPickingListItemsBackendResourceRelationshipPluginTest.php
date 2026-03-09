@@ -47,9 +47,6 @@ class SalesOrdersByPickingListItemsBackendResourceRelationshipPluginTest extends
      */
     protected SalesOrdersBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -57,9 +54,6 @@ class SalesOrdersByPickingListItemsBackendResourceRelationshipPluginTest extends
         $this->tester->configureTestStateMachine([SalesOrdersBackendApiTester::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddSalesOrdersRelationshipToGlueResourceTransfer(): void
     {
         // Arrange
@@ -90,12 +84,6 @@ class SalesOrdersByPickingListItemsBackendResourceRelationshipPluginTest extends
         $this->assertGlueResource($glueResourceTransfers[1], $saveOrderTransfer->getOrderReferenceOrFail());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     * @param string $expectedResourceId
-     *
-     * @return void
-     */
     protected function assertGlueResource(GlueResourceTransfer $glueResourceTransfer, string $expectedResourceId): void
     {
         $this->assertCount(1, $glueResourceTransfer->getRelationships());

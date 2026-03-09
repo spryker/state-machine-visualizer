@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\OmsProductOfferReservationCriteriaTransfer;
 
 interface ProductOfferReservationQuantityTransformerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OmsProductOfferReservationCriteriaTransfer $omsProductOfferReservationCriteriaTransfer
-     *
-     * @return string
-     */
     public function getReservationQuantity(
         OmsProductOfferReservationCriteriaTransfer $omsProductOfferReservationCriteriaTransfer
     ): string;

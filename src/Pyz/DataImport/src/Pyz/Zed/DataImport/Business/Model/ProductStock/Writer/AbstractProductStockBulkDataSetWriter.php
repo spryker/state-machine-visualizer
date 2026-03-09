@@ -121,16 +121,6 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
      */
     protected $productStockReader;
 
-    /**
-     * @param \Spryker\Zed\Stock\Business\StockFacadeInterface $stockFacade
-     * @param \Spryker\Zed\ProductBundle\Business\ProductBundleFacadeInterface $productBundleFacade
-     * @param \Pyz\Zed\DataImport\Business\Model\ProductStock\Writer\Sql\ProductStockSqlInterface $productStockSql
-     * @param \Pyz\Zed\DataImport\Business\Model\PropelExecutorInterface $propelExecutor
-     * @param \Spryker\Zed\Store\Business\StoreFacadeInterface $storeFacade
-     * @param \Pyz\Zed\DataImport\Business\Model\DataFormatter\DataImportDataFormatterInterface $dataFormatter
-     * @param \Spryker\Zed\DataImport\DataImportConfig $dataImportConfig
-     * @param \Pyz\Zed\DataImport\Business\Model\ProductStock\Reader\ProductStockReaderInterface $productStockReader
-     */
     public function __construct(
         StockFacadeInterface $stockFacade,
         ProductBundleFacadeInterface $productBundleFacade,
@@ -151,19 +141,10 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
         $this->productStockReader = $productStockReader;
     }
 
-    /**
-     * @return void
-     */
     abstract protected function persistStockEntities(): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistStockProductEntities(): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistAvailability(): void;
 
     /**
@@ -181,11 +162,6 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
         array $reservations,
     ): void;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->collectStock($dataSet);
@@ -198,18 +174,12 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
         $this->writeEntities();
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->writeEntities();
         $this->triggerAvailabilityPublishEvents();
     }
 
-    /**
-     * @return void
-     */
     protected function writeEntities(): void
     {
         $this->persistStockEntities();
@@ -219,9 +189,6 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
         $this->flushMemory();
     }
 
-    /**
-     * @return void
-     */
     protected function flushMemory(): void
     {
         static::$stockCollection = [];
@@ -369,9 +336,6 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
         return $abstractAvailabilityData;
     }
 
-    /**
-     * @return void
-     */
     protected function updateBundleAvailability(): void
     {
         foreach (static::$stockProductCollection as $stockProduct) {
@@ -383,21 +347,11 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectStock(DataSetInterface $dataSet): void
     {
         static::$stockCollection[] = $dataSet[ProductStockHydratorStep::STOCK_ENTITY_TRANSFER]->modifiedToArray();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectStockProduct(DataSetInterface $dataSet): void
     {
         $productStockArray = $dataSet[ProductStockHydratorStep::STOCK_PRODUCT_ENTITY_TRANSFER]->modifiedToArray();
@@ -422,9 +376,6 @@ abstract class AbstractProductStockBulkDataSetWriter implements DataSetWriterInt
         $this->availabilityAbstractIds = array_unique($availabilityAbstractIds);
     }
 
-    /**
-     * @return void
-     */
     protected function triggerAvailabilityPublishEvents(): void
     {
         $productAbstractIds = $this->productStockReader->getProductAbstractIdsByAvailabilityAbstractIds($this->availabilityAbstractIds);

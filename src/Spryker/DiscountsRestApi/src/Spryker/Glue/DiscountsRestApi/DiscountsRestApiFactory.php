@@ -16,9 +16,6 @@ use Spryker\Glue\Kernel\AbstractFactory;
  */
 class DiscountsRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\DiscountsRestApi\Processor\Mapper\DiscountMapperInterface
-     */
     public function createDiscountMapper(): DiscountMapperInterface
     {
         return new DiscountMapper();

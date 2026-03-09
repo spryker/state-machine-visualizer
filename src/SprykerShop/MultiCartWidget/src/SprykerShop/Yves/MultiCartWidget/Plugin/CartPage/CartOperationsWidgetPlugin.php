@@ -19,11 +19,6 @@ use SprykerShop\Yves\MultiCartWidget\Widget\CartOperationsWidget;
  */
 class CartOperationsWidgetPlugin extends AbstractWidgetPlugin implements CartOperationsWidgetPluginInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function initialize(QuoteTransfer $quoteTransfer): void
     {
         $widget = new CartOperationsWidget($quoteTransfer);

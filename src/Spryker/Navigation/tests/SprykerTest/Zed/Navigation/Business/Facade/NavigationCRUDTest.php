@@ -69,9 +69,6 @@ class NavigationCRUDTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -80,9 +77,6 @@ class NavigationCRUDTest extends Unit
         $this->navigationQueryContainer = new NavigationQueryContainer();
     }
 
-    /**
-     * @return void
-     */
     public function testCreateNewNavigationPersistsToDatabase(): void
     {
         $navigationTransfer = $this->tester->createNavigationTransfer(static::TEST_NAVIGATION_NAME, static::TEST_NAVIGATION_KEY, true);
@@ -92,9 +86,6 @@ class NavigationCRUDTest extends Unit
         $this->assertGreaterThan(0, $resultNavigationTransfer->getIdNavigation());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateExistingNavigationPersistsToDatabase(): void
     {
         $navigationTransfer = $this->tester->createNavigation(static::TEST_NAVIGATION_NAME, static::TEST_NAVIGATION_KEY, true);
@@ -109,9 +100,6 @@ class NavigationCRUDTest extends Unit
         $this->assertSame(static::TEST_NAVIGATION_KEY, $updatedNavigationTransfer->getKey(), 'Returned navigation transfer should contain non-updated data as well.');
     }
 
-    /**
-     * @return void
-     */
     public function testReadExistingNavigationReadsFromDatabase(): void
     {
         $navigationTransfer = $this->tester->createNavigation(static::TEST_NAVIGATION_KEY, static::TEST_NAVIGATION_NAME, true);
@@ -125,9 +113,6 @@ class NavigationCRUDTest extends Unit
         $this->assertSame($resultNavigationTransfer->getIsActive(), $resultNavigationTransfer->getIsActive(), 'Active status read from database should match expected value.');
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteExistingNavigationDeletesFromDatabase(): void
     {
         $navigationEntity = $this->tester->createNavigation(static::TEST_NAVIGATION_KEY, static::TEST_NAVIGATION_NAME, true);
@@ -141,9 +126,6 @@ class NavigationCRUDTest extends Unit
         $this->assertSame(0, $actualCount, 'Navigation entity should not be in database.');
     }
 
-    /**
-     * @return void
-     */
     public function testFindNavigationByCriteriaWillFindNavigationByExistingKey(): void
     {
         //Arrange
@@ -160,9 +142,6 @@ class NavigationCRUDTest extends Unit
         $this->assertSame(static::TEST_NAVIGATION_NAME, $navigationTransfer->getName(), 'Navigation name does not match expected value.');
     }
 
-    /**
-     * @return void
-     */
     public function testFindNavigationByCriteriaWillFindNavigationByExistingNavigationId(): void
     {
         //Arrange
@@ -179,9 +158,6 @@ class NavigationCRUDTest extends Unit
         $this->assertSame(static::TEST_NAVIGATION_NAME, $resultNavigationTransfer->getName(), 'Navigation name does not match expected value.');
     }
 
-    /**
-     * @return void
-     */
     public function testFindAllNavigationsWillReturnACollectionOfNavigationTransfers(): void
     {
         //Arrange
@@ -199,9 +175,6 @@ class NavigationCRUDTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDuplicateNavigationWillPersistTheSameNavigationAsExistingOne(): void
     {
         // Arrange
@@ -260,9 +233,6 @@ class NavigationCRUDTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDuplicateNonExistentNavigationWillReturnResponseWithError(): void
     {
         // Arrange
@@ -283,9 +253,6 @@ class NavigationCRUDTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDuplicateNavigationWithExistentKeyWillReturnResponseWithError(): void
     {
         // Arrange
@@ -307,9 +274,6 @@ class NavigationCRUDTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDuplicateNavigationWillThrowExceptionWithoutKey(): void
     {
         // Assert
@@ -323,9 +287,6 @@ class NavigationCRUDTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDuplicateNavigationWillThrowExceptionWithoutName(): void
     {
         // Assert
@@ -339,9 +300,6 @@ class NavigationCRUDTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDuplicateNavigationWillThrowExceptionWithoutIdBaseNavigation(): void
     {
         // Assert

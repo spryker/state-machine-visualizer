@@ -13,11 +13,6 @@ use Propel\Runtime\Collection\ObjectCollection;
 
 class ReturnReasonMapper
 {
-    /**
-     * @param \Propel\Runtime\Collection\ObjectCollection $salesReturnReasonEntities
-     *
-     * @return \Generated\Shared\Transfer\ReturnReasonCollectionTransfer
-     */
     public function mapReturnReasonEntityCollectionToReturnReasonCollection(ObjectCollection $salesReturnReasonEntities): ReturnReasonCollectionTransfer
     {
         $returnReasonCollectionTransfer = new ReturnReasonCollectionTransfer();

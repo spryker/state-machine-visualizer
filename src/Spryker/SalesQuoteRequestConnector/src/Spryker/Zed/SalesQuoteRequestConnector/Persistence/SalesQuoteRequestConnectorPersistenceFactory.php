@@ -17,9 +17,6 @@ use Spryker\Zed\SalesQuoteRequestConnector\SalesQuoteRequestConnectorDependencyP
  */
 class SalesQuoteRequestConnectorPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderQuery
-     */
     public function getSalesOrderPropelQuery(): SpySalesOrderQuery
     {
         return $this->getProvidedDependency(SalesQuoteRequestConnectorDependencyProvider::PROPEL_QUERY_SALES_ORDER);

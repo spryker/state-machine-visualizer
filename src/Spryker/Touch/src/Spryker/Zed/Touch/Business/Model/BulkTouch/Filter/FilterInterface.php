@@ -9,11 +9,5 @@ namespace Spryker\Zed\Touch\Business\Model\BulkTouch\Filter;
 
 interface FilterInterface
 {
-    /**
-     * @param array $ids
-     * @param string $itemType
-     *
-     * @return array
-     */
     public function filter(array $ids, string $itemType): array;
 }

@@ -40,9 +40,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
      */
     protected $idLocale;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -52,9 +49,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         $this->idLocale = $this->getIdLocale();
     }
 
-    /**
-     * @return void
-     */
     public function testGetAvailabilityDataFeedQuery(): void
     {
         $this->availabilityDataFeedTransfer->setIdLocale($this->idLocale);
@@ -68,9 +62,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testGetAvailabilityDataFeedQueryWithJoinedProducts(): void
     {
         $this->availabilityDataFeedTransfer->setIdLocale($this->idLocale);
@@ -85,9 +76,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedJoinedTables, $joinedTables);
     }
 
-    /**
-     * @return void
-     */
     public function testGetAvailabilityDataFeedQueryWithJoinedProductsAndLocaleFilter(): void
     {
         $this->availabilityDataFeedTransfer->setIdLocale($this->idLocale);
@@ -98,9 +86,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         $this->assertEquals($this->getParamsForLocaleFilter(), $query->getParams());
     }
 
-    /**
-     * @return void
-     */
     public function testGetAvailabilityDataFeedQueryWithFilterByDate(): void
     {
         $this->availabilityDataFeedTransfer->setUpdatedFrom('2017-01-01');
@@ -118,9 +103,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         $this->assertEquals($expectedParams, $query->getParams());
     }
 
-    /**
-     * @return \Spryker\Zed\AvailabilityDataFeed\Persistence\AvailabilityDataFeedQueryContainer
-     */
     protected function createAvailabilityDataFeedQueryContainer(): AvailabilityDataFeedQueryContainer
     {
         $availabilityDataFeedQueryContainer = new AvailabilityDataFeedQueryContainer();
@@ -128,9 +110,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         return $availabilityDataFeedQueryContainer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\AvailabilityDataFeedTransfer
-     */
     protected function createAvailabilityDataFeedTransfer(): AvailabilityDataFeedTransfer
     {
         $availabilityDataFeedTransfer = new AvailabilityDataFeedTransfer();
@@ -138,9 +117,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         return $availabilityDataFeedTransfer;
     }
 
-    /**
-     * @return int
-     */
     protected function getIdLocale(): int
     {
         $locale = SpyLocaleQuery::create()
@@ -150,11 +126,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         return $locale->getIdLocale();
     }
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProductAbstractQuery $query
-     *
-     * @return array
-     */
     protected function getJoinedTablesNames(SpyProductAbstractQuery $query): array
     {
         $tablesNames = [];
@@ -169,11 +140,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         return $tablesNames;
     }
 
-    /**
-     * @param array $tablesArray
-     *
-     * @return array
-     */
     protected function getSortedExpectedJoinedTables(array $tablesArray): array
     {
         asort($tablesArray);
@@ -182,9 +148,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         return $tablesArray;
     }
 
-    /**
-     * @return array
-     */
     protected function getDefaultJoinedTables(): array
     {
         return [
@@ -196,9 +159,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getParamsForLocaleFilter(): array
     {
         return [
@@ -215,9 +175,6 @@ class AvailabilityDataFeedQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     protected function getParamsForDateFilter(): array
     {
         return [

@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CompanyUserTransfer;
 
 interface CompanyMailConnectorToCompanyUserFacadeInterface
 {
-    /**
-     * @param int $idCompany
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer|null
-     */
     public function findInitialCompanyUserByCompanyId(int $idCompany): ?CompanyUserTransfer;
 }

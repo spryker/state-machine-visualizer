@@ -60,9 +60,6 @@ class CustomerOrderAmountDecisionRulePluginTest extends Unit
      */
     protected CustomerDiscountConnectorCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testReturnsFalseIfMetadataInClauseTransferIsEmpty(): void
     {
         // Arrange
@@ -91,9 +88,6 @@ class CustomerOrderAmountDecisionRulePluginTest extends Unit
         $this->assertFalse($isCustomerOrderCountSatisfiedBy);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsFalseIfCustomerFieldInQuoteIsEmpty(): void
     {
         // Arrange
@@ -117,9 +111,6 @@ class CustomerOrderAmountDecisionRulePluginTest extends Unit
         $this->assertFalse($isCustomerOrderCountSatisfiedBy);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsFalseIfClauseTransferValueIsLessOrEqualThenAmountOfOrdersFromDiscount(): void
     {
         // Arrange
@@ -154,9 +145,6 @@ class CustomerOrderAmountDecisionRulePluginTest extends Unit
         $this->assertFalse($isCustomerOrderCountSatisfiedBy);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsTrueIfClauseTransferValueIsGreaterThenAmountOfOrdersFromDiscount(): void
     {
         // Arrange

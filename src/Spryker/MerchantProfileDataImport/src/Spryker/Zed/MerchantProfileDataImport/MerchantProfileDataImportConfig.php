@@ -46,9 +46,6 @@ class MerchantProfileDataImportConfig extends DataImportConfig
         return $this->buildImporterConfiguration($moduleDataImportDirectory . 'merchant_profile_address.csv', static::IMPORT_TYPE_MERCHANT_PROFILE_ADDRESS);
     }
 
-    /**
-     * @return string
-     */
     protected function getModuleRoot(): string
     {
         $moduleRoot = realpath(

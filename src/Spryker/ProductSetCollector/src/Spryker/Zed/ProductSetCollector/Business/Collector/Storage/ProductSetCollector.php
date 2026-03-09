@@ -21,10 +21,6 @@ class ProductSetCollector extends AbstractStoragePropelCollector
      */
     protected $storageProductImageReader;
 
-    /**
-     * @param \Spryker\Service\UtilDataReader\UtilDataReaderServiceInterface $utilDataReaderService
-     * @param \Spryker\Zed\ProductSetCollector\Business\Image\StorageProductImageReaderInterface $storageProductImageReader
-     */
     public function __construct(UtilDataReaderServiceInterface $utilDataReaderService, StorageProductImageReaderInterface $storageProductImageReader)
     {
         parent::__construct($utilDataReaderService);

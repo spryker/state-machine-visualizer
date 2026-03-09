@@ -18,19 +18,11 @@ class MerchantReader implements MerchantReaderInterface
      */
     protected $merchantStorageClient;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantWidget\Dependency\Client\MerchantWidgetToMerchantStorageClientInterface $merchantStorageClient
-     */
     public function __construct(MerchantWidgetToMerchantStorageClientInterface $merchantStorageClient)
     {
         $this->merchantStorageClient = $merchantStorageClient;
     }
 
-    /**
-     * @param string $merchantReference
-     *
-     * @return \Generated\Shared\Transfer\MerchantStorageTransfer|null
-     */
     public function findOneByMerchantReference(string $merchantReference): ?MerchantStorageTransfer
     {
         return $this->merchantStorageClient

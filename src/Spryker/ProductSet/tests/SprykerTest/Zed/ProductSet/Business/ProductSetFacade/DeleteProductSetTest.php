@@ -26,9 +26,6 @@ use Spryker\Shared\ProductSet\ProductSetConfig;
  */
 class DeleteProductSetTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testDeleteProductSetRemovesEntitiesFromDatabase(): void
     {
         // Arrange

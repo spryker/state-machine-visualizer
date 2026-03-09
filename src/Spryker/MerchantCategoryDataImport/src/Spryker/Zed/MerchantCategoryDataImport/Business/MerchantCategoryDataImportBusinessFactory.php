@@ -22,11 +22,6 @@ use Spryker\Zed\MerchantCategoryDataImport\Business\Step\MerchantReferenceToIdMe
  */
 class MerchantCategoryDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantCategoryDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -45,25 +40,16 @@ class MerchantCategoryDataImportBusinessFactory extends DataImportBusinessFactor
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantReferenceToIdMerchantStep(): DataImportStepInterface
     {
         return new MerchantReferenceToIdMerchantStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCategoryWriterStep(): DataImportStepInterface
     {
         return new MerchantCategoryWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCategoryKeyToIdCategoryStep(): DataImportStepInterface
     {
         return new CategoryKeyToIdCategoryStep();

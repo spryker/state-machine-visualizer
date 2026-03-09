@@ -50,9 +50,6 @@ use Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\SingleShip
  */
 class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Expander\ShipmentTypeServiceTypeResourceRelationshipExpanderInterface
-     */
     public function createShipmentTypeServiceTypeResourceRelationshipExpander(): ShipmentTypeServiceTypeResourceRelationshipExpanderInterface
     {
         return new ShipmentTypeServiceTypeResourceRelationshipExpander(
@@ -60,9 +57,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Expander\ServicePointAddressExpanderInterface
-     */
     public function createMultiShipmentServicePointAddressExpander(): ServicePointAddressExpanderInterface
     {
         return new MultiShipmentServicePointAddressExpander(
@@ -85,9 +79,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ServiceTypeReaderInterface
-     */
     public function createServiceTypeReader(): ServiceTypeReaderInterface
     {
         return new ServiceTypeReader(
@@ -96,9 +87,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ServicePointReaderInterface
-     */
     public function createServicePointReader(): ServicePointReaderInterface
     {
         return new ServicePointReader(
@@ -107,9 +95,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Builder\ServiceTypeResourceBuilderInterface
-     */
     public function createServiceTypeResourceBuilder(): ServiceTypeResourceBuilderInterface
     {
         return new ServiceTypeResourceBuilder($this->getResourceBuilder());
@@ -140,9 +125,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\ShipmentTypeServicePointValidatorInterface
-     */
     public function createMultiShipmentShipmentTypeServicePointValidator(): ShipmentTypeServicePointValidatorInterface
     {
         $shipmentTypeServicePointValidatorRules = [
@@ -193,9 +175,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface
-     */
     public function createMultiShipmentServicePointShipmentTypeServicePointValidatorRule(): ShipmentTypeServicePointValidatorRuleInterface
     {
         return new MultiShipmentServicePointShipmentTypeServicePointValidatorRule(
@@ -205,9 +184,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface
-     */
     public function createServicePointHasAddressShipmentTypeServicePointValidatorRule(): ShipmentTypeServicePointValidatorRuleInterface
     {
         return new ServicePointHasAddressShipmentTypeServicePointValidatorRule(
@@ -217,9 +193,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\Rule\ShipmentTypeServicePoint\ShipmentTypeServicePointValidatorRuleInterface
-     */
     public function createCustomerDataShipmentTypeServicePointValidatorRule(): ShipmentTypeServicePointValidatorRuleInterface
     {
         return new CustomerDataShipmentTypeServicePointValidatorRule(
@@ -227,9 +200,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface
-     */
     public function createShipmentTypeStorageReader(): ShipmentTypeStorageReaderInterface
     {
         return new ShipmentTypeStorageReader(
@@ -239,9 +209,6 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Checker\RestCheckoutRequestAttributesCheckerInterface
-     */
     public function createRestCheckoutRequestAttributesChecker(): RestCheckoutRequestAttributesCheckerInterface
     {
         return new RestCheckoutRequestAttributesChecker(
@@ -250,49 +217,31 @@ class ShipmentTypeServicePointsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Extractor\RestCheckoutRequestAttributesExtractorInterface
-     */
     public function createRestCheckoutRequestAttributesExtractor(): RestCheckoutRequestAttributesExtractorInterface
     {
         return new RestCheckoutRequestAttributesExtractor();
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Creator\RestErrorMessageCreatorInterface
-     */
     public function createRestErrorMessageCreator(): RestErrorMessageCreatorInterface
     {
         return new RestErrorMessageCreator();
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToStoreClientInterface
-     */
     public function getStoreClient(): ShipmentTypeServicePointsRestApiToStoreClientInterface
     {
         return $this->getProvidedDependency(ShipmentTypeServicePointsRestApiDependencyProvider::CLIENT_STORE);
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToShipmentTypeStorageClientInterface
-     */
     public function getShipmentTypeStorageClient(): ShipmentTypeServicePointsRestApiToShipmentTypeStorageClientInterface
     {
         return $this->getProvidedDependency(ShipmentTypeServicePointsRestApiDependencyProvider::CLIENT_SHIPMENT_TYPE_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToServicePointStorageClientInterface
-     */
     public function getServicePointStorageClient(): ShipmentTypeServicePointsRestApiToServicePointStorageClientInterface
     {
         return $this->getProvidedDependency(ShipmentTypeServicePointsRestApiDependencyProvider::CLIENT_SERVICE_POINT_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Resource\ShipmentTypeServicePointsRestApiToServicePointsRestApiResourceInterface
-     */
     public function getServicePointsRestApiResource(): ShipmentTypeServicePointsRestApiToServicePointsRestApiResourceInterface
     {
         return $this->getProvidedDependency(ShipmentTypeServicePointsRestApiDependencyProvider::RESOURCE_SERVICE_POINTS_REST_API);

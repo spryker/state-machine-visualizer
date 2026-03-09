@@ -17,9 +17,6 @@ use Spryker\Zed\Publisher\PublisherDependencyProvider;
  */
 class PublisherBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\Publisher\Business\Collator\PublisherEventCollatorInterface
-     */
     public function createPublisherEventCollator(): PublisherEventCollatorInterface
     {
         return new PublisherEventCollator(
@@ -28,9 +25,6 @@ class PublisherBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return array
-     */
     public function getPublisherPlugins(): array
     {
         return $this->getProvidedDependency(PublisherDependencyProvider::PLUGINS_PUBLISHER);

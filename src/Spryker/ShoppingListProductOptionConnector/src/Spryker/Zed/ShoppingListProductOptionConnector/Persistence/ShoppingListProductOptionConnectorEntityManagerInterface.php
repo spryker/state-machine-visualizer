@@ -11,12 +11,6 @@ use ArrayObject;
 
 interface ShoppingListProductOptionConnectorEntityManagerInterface
 {
-    /**
-     * @param int $idShoppingListItem
-     * @param int $idProductOption
-     *
-     * @return void
-     */
     public function saveShoppingListItemProductOption(int $idShoppingListItem, int $idProductOption): void;
 
     /**
@@ -26,11 +20,6 @@ interface ShoppingListProductOptionConnectorEntityManagerInterface
      */
     public function saveShoppingListItemProductOptionInBulk(ArrayObject $shoppingListItemTransfers): void;
 
-    /**
-     * @param int $idShoppingListItem
-     *
-     * @return void
-     */
     public function removeShoppingListItemProductOptions(int $idShoppingListItem): void;
 
     /**

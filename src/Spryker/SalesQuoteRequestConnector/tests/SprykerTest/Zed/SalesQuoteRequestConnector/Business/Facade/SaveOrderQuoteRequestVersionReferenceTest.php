@@ -37,9 +37,6 @@ class SaveOrderQuoteRequestVersionReferenceTest extends Unit
      */
     protected SalesQuoteRequestConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -47,9 +44,6 @@ class SaveOrderQuoteRequestVersionReferenceTest extends Unit
         $this->tester->configureTestStateMachine([BusinessHelper::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldPersistQuoteRequestVersionReferenceWhenQuoteRequestVersionExists(): void
     {
         // Arrange
@@ -67,9 +61,6 @@ class SaveOrderQuoteRequestVersionReferenceTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotPersistQuoteRequestVersionReferenceWhenQuoteRequestVersionNotExists(): void
     {
         // Arrange
@@ -84,9 +75,6 @@ class SaveOrderQuoteRequestVersionReferenceTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testThrowsNullValueExceptionWhenRequiredIdOrderPropertiesIsNotSet(): void
     {
         // Assert

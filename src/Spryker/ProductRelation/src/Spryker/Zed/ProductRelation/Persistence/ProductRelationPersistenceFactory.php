@@ -47,9 +47,6 @@ class ProductRelationPersistenceFactory extends AbstractPersistenceFactory
         return SpyProductRelationTypeQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductRelation\Persistence\SpyProductRelationStoreQuery
-     */
     public function createProductRelationStoreQuery(): SpyProductRelationStoreQuery
     {
         return SpyProductRelationStoreQuery::create();
@@ -74,17 +71,11 @@ class ProductRelationPersistenceFactory extends AbstractPersistenceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\ProductRelationTypeMapper
-     */
     public function createProductRelationTypeMapper(): ProductRelationTypeMapper
     {
         return new ProductRelationTypeMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\ProductRelationMapper
-     */
     public function createProductRelationMapper(): ProductRelationMapper
     {
         return new ProductRelationMapper(
@@ -96,25 +87,16 @@ class ProductRelationPersistenceFactory extends AbstractPersistenceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\ProductMapper
-     */
     public function createProductMapper(): ProductMapper
     {
         return new ProductMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\StoreRelationMapper
-     */
     public function createStoreRelationMapper(): StoreRelationMapper
     {
         return new StoreRelationMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\RuleSetMapper
-     */
     public function createRuleSetMapper(): RuleSetMapper
     {
         return new RuleSetMapper(
@@ -134,17 +116,11 @@ class ProductRelationPersistenceFactory extends AbstractPersistenceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Persistence\ProductRelationQueryContainerInterface
-     */
     public function getProductRelationQueryContainer(): ProductRelationQueryContainerInterface
     {
         return $this->getQueryContainer();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Dependency\Facade\ProductRelationToLocaleInterface
-     */
     protected function getLocaleFacade(): ProductRelationToLocaleInterface
     {
         return $this->getProvidedDependency(ProductRelationDependencyProvider::FACADE_LOCALE);
@@ -166,9 +142,6 @@ class ProductRelationPersistenceFactory extends AbstractPersistenceFactory
         return $this->getProvidedDependency(ProductRelationDependencyProvider::QUERY_CONTAINER_PRODUCT);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Dependency\Service\ProductRelationToUtilEncodingInterface
-     */
     public function getUtilEncodingService(): ProductRelationToUtilEncodingInterface
     {
         return $this->getProvidedDependency(ProductRelationDependencyProvider::SERVICE_UTIL_ENCODING);

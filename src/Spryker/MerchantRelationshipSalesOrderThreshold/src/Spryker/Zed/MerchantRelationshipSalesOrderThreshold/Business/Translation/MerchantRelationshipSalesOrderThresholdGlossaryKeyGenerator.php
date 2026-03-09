@@ -27,11 +27,6 @@ class MerchantRelationshipSalesOrderThresholdGlossaryKeyGenerator implements Mer
      */
     protected const MERCHANT_RELATIONSHIP_IDENTIFIER_PREFIX = 'mr-';
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer
-     */
     public function assignMessageGlossaryKey(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
     ): MerchantRelationshipSalesOrderThresholdTransfer {
@@ -44,11 +39,6 @@ class MerchantRelationshipSalesOrderThresholdGlossaryKeyGenerator implements Mer
         return $merchantRelationshipSalesOrderThresholdTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return string
-     */
     protected function generateMessageGlossaryKey(MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer): string
     {
         $merchantRelationshipSalesOrderThresholdTransfer->getMerchantRelationship()
@@ -67,21 +57,11 @@ class MerchantRelationshipSalesOrderThresholdGlossaryKeyGenerator implements Mer
         ));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return string
-     */
     protected function getMerchantRelationshipIdentifier(MerchantRelationshipTransfer $merchantRelationshipTransfer): string
     {
         return sprintf('%s%d', static::MERCHANT_RELATIONSHIP_IDENTIFIER_PREFIX, $merchantRelationshipTransfer->getIdMerchantRelationship());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredTransferAttributes(MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer): void
     {
         $merchantRelationshipSalesOrderThresholdTransfer->getSalesOrderThresholdValue()

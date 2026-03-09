@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\RuleEngineClauseTransfer;
 
 interface DecisionRuleInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     * @param \Generated\Shared\Transfer\RuleEngineClauseTransfer $ruleEngineClauseTransfer
-     *
-     * @return bool
-     */
     public function isSatisfiedBy(
         MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer,
         RuleEngineClauseTransfer $ruleEngineClauseTransfer

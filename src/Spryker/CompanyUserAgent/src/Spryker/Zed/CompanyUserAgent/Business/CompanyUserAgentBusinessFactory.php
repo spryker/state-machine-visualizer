@@ -18,9 +18,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class CompanyUserAgentBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CompanyUserAgent\Business\Reader\CompanyUserReaderInterface
-     */
     public function createCompanyUserReader(): CompanyUserReaderInterface
     {
         return new CompanyUserReader(
@@ -28,9 +25,6 @@ class CompanyUserAgentBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyUserAgent\Dependency\Facade\CompanyUserAgentToCompanyUserFacadeInterface
-     */
     public function getCompanyUserFacade(): CompanyUserAgentToCompanyUserFacadeInterface
     {
         return $this->getProvidedDependency(CompanyUserAgentDependencyProvider::FACADE_COMPANY_USER);

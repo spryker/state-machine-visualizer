@@ -30,11 +30,6 @@ class PushNotificationsBackendApiToPushNotificationFacadeBridge implements PushN
         $this->pushNotificationFacade = $pushNotificationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionCollectionRequestTransfer $pushNotificationSubscriptionCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationSubscriptionCollectionResponseTransfer
-     */
     public function createPushNotificationSubscriptionCollection(
         PushNotificationSubscriptionCollectionRequestTransfer $pushNotificationSubscriptionCollectionRequestTransfer
     ): PushNotificationSubscriptionCollectionResponseTransfer {
@@ -43,11 +38,6 @@ class PushNotificationsBackendApiToPushNotificationFacadeBridge implements PushN
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderCriteriaTransfer $pushNotificationProviderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderCollectionTransfer
-     */
     public function getPushNotificationProviderCollection(
         PushNotificationProviderCriteriaTransfer $pushNotificationProviderCriteriaTransfer
     ): PushNotificationProviderCollectionTransfer {
@@ -56,11 +46,6 @@ class PushNotificationsBackendApiToPushNotificationFacadeBridge implements PushN
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderCollectionRequestTransfer $pushNotificationProviderCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderCollectionResponseTransfer
-     */
     public function createPushNotificationProviderCollection(
         PushNotificationProviderCollectionRequestTransfer $pushNotificationProviderCollectionRequestTransfer
     ): PushNotificationProviderCollectionResponseTransfer {
@@ -69,11 +54,6 @@ class PushNotificationsBackendApiToPushNotificationFacadeBridge implements PushN
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderCollectionRequestTransfer $pushNotificationProviderCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderCollectionResponseTransfer
-     */
     public function updatePushNotificationProviderCollection(
         PushNotificationProviderCollectionRequestTransfer $pushNotificationProviderCollectionRequestTransfer
     ): PushNotificationProviderCollectionResponseTransfer {
@@ -82,11 +62,6 @@ class PushNotificationsBackendApiToPushNotificationFacadeBridge implements PushN
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderCollectionDeleteCriteriaTransfer $pushNotificationProviderCollectionDeleteCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderCollectionResponseTransfer
-     */
     public function deletePushNotificationProviderCollection(
         PushNotificationProviderCollectionDeleteCriteriaTransfer $pushNotificationProviderCollectionDeleteCriteriaTransfer
     ): PushNotificationProviderCollectionResponseTransfer {

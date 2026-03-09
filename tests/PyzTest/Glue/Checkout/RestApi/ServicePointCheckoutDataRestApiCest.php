@@ -33,11 +33,6 @@ class ServicePointCheckoutDataRestApiCest
      */
     protected ServicePointCheckoutDataRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Checkout\CheckoutApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(CheckoutApiTester $I): void
     {
         $fixtures = $I->loadFixtures(ServicePointCheckoutDataRestApiFixtures::class);

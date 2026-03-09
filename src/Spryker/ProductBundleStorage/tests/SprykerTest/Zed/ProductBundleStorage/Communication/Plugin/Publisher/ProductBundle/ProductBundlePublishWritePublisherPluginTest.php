@@ -52,9 +52,6 @@ class ProductBundlePublishWritePublisherPluginTest extends Unit
         });
     }
 
-    /**
-     * @return void
-     */
     public function testProductBundleWritePublisherPlugin(): void
     {
         // Arrange
@@ -84,9 +81,6 @@ class ProductBundlePublishWritePublisherPluginTest extends Unit
         $this->assertAllProductBundlesExistInStorage($productForBundleTransfers, $productForProductBundleStorageTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testProductBundleWritePublisherPluginWithSeveralIds(): void
     {
         // Arrange
@@ -121,9 +115,6 @@ class ProductBundlePublishWritePublisherPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testProductBundleWritePublisherPluginWithFakeProductConcreteId(): void
     {
         // Act

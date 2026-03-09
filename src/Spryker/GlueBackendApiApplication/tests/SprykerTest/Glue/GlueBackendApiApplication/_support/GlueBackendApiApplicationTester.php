@@ -40,17 +40,11 @@ class GlueBackendApiApplicationTester extends Actor
      */
     public const GET_METHOD_SCOPE = 'backend:test:read';
 
-    /**
-     * @return \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer
-     */
     public function createApiApplicationSchemaContextTransfer(): ApiApplicationSchemaContextTransfer
     {
         return new ApiApplicationSchemaContextTransfer();
     }
 
-    /**
-     * @return \SprykerTest\Glue\GlueBackendApiApplication\TestAbstractRouteProviderPlugin
-     */
     public function createTestAbstractRouteProviderPlugin(): TestAbstractRouteProviderPlugin
     {
         return new TestAbstractRouteProviderPlugin();

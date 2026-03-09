@@ -136,11 +136,6 @@ class ReturnValidator implements ReturnValidatorInterface
         return true;
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     protected function createErrorReturnResponse(string $message): ReturnResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())
@@ -151,11 +146,6 @@ class ReturnValidator implements ReturnValidatorInterface
             ->addMessage($messageTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     protected function executeReturnRequestValidatorPlugins(
         ReturnCreateRequestTransfer $returnCreateRequestTransfer
     ): ReturnResponseTransfer {

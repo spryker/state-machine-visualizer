@@ -24,9 +24,6 @@ class ProductReviewGuiToProductReviewBridge implements ProductReviewGuiToProduct
         $this->productReviewQueryContainer = $productReviewQueryContainer;
     }
 
-    /**
-     * @return \Orm\Zed\ProductReview\Persistence\SpyProductReviewQuery
-     */
     public function queryProductReview(): SpyProductReviewQuery
     {
         return $this->productReviewQueryContainer->queryProductReview();

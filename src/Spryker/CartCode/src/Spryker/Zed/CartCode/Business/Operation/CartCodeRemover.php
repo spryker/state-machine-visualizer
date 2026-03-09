@@ -52,11 +52,6 @@ class CartCodeRemover implements CartCodeRemoverInterface
         $this->cartCodePlugins = $cartCodePlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeResponseTransfer
-     */
     public function removeCartCode(CartCodeRequestTransfer $cartCodeRequestTransfer): CartCodeResponseTransfer
     {
         $quoteTransfer = $cartCodeRequestTransfer->getQuote();
@@ -72,11 +67,6 @@ class CartCodeRemover implements CartCodeRemoverInterface
             ->processRecalculationResults($cartCodeRequestTransfer->setQuote($quoteTransfer));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function executeCartCodePlugins(CartCodeRequestTransfer $cartCodeRequestTransfer): QuoteTransfer
     {
         $quoteTransfer = $cartCodeRequestTransfer->getQuote();

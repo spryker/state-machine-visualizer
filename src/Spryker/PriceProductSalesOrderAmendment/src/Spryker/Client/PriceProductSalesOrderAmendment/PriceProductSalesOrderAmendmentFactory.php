@@ -17,9 +17,6 @@ use Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendm
  */
 class PriceProductSalesOrderAmendmentFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\PriceProductSalesOrderAmendment\PriceResolver\OrderAmendmentPriceResolverInterface
-     */
     public function createOrderAmendmentPriceResolver(): OrderAmendmentPriceResolverInterface
     {
         return new OrderAmendmentPriceResolver(
@@ -27,9 +24,6 @@ class PriceProductSalesOrderAmendmentFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentServiceInterface
-     */
     public function getPriceProductSalesOrderAmendmentService(): PriceProductSalesOrderAmendmentServiceInterface
     {
         return $this->getProvidedDependency(PriceProductSalesOrderAmendmentDependencyProvider::SERVICE_PRICE_PRODUCT_SALES_ORDER_AMENDMENT);

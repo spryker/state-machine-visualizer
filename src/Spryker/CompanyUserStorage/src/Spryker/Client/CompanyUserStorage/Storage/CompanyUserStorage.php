@@ -30,10 +30,6 @@ class CompanyUserStorage implements CompanyUserStorageInterface
      */
     protected $synchronizationService;
 
-    /**
-     * @param \Spryker\Client\CompanyUserStorage\Dependency\Client\CompanyUserStorageToStorageClientInterface $storageClient
-     * @param \Spryker\Client\CompanyUserStorage\Dependency\Service\CompanyUserStorageToSynchronizationServiceInterface $synchronizationService
-     */
     public function __construct(
         CompanyUserStorageToStorageClientInterface $storageClient,
         CompanyUserStorageToSynchronizationServiceInterface $synchronizationService
@@ -42,12 +38,6 @@ class CompanyUserStorage implements CompanyUserStorageInterface
         $this->synchronizationService = $synchronizationService;
     }
 
-    /**
-     * @param string $mappingType
-     * @param string $identifier
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserStorageTransfer|null
-     */
     public function findCompanyUserByMapping(string $mappingType, string $identifier): ?CompanyUserStorageTransfer
     {
         $reference = $mappingType . ':' . $identifier;
@@ -64,11 +54,6 @@ class CompanyUserStorage implements CompanyUserStorageInterface
         return (new CompanyUserStorageTransfer())->fromArray($companyUserStorageData, true);
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return string
-     */
     protected function getStorageKey(string $reference): string
     {
         $synchronizationDataTransfer = new SynchronizationDataTransfer();

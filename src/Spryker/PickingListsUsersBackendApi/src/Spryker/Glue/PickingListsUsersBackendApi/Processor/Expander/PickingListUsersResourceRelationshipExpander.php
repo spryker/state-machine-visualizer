@@ -23,10 +23,6 @@ class PickingListUsersResourceRelationshipExpander implements PickingListUsersRe
      */
     protected PickingListUsersResourceRelationshipReaderInterface $pickingListUsersResourceRelationshipReader;
 
-    /**
-     * @param \Spryker\Glue\PickingListsUsersBackendApi\Processor\Filter\PickingListResourceFilterInterface $pickingListResourceFilter
-     * @param \Spryker\Glue\PickingListsUsersBackendApi\Processor\Reader\PickingListUsersResourceRelationshipReaderInterface $pickingListUsersResourceRelationshipReader
-     */
     public function __construct(
         PickingListResourceFilterInterface $pickingListResourceFilter,
         PickingListUsersResourceRelationshipReaderInterface $pickingListUsersResourceRelationshipReader

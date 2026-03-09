@@ -17,11 +17,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class NavigationRepository extends AbstractRepository implements NavigationRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\NavigationCriteriaTransfer $navigationCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\NavigationTransfer|null
-     */
     public function findNavigationByCriteria(NavigationCriteriaTransfer $navigationCriteriaTransfer): ?NavigationTransfer
     {
         $navigationQuery = $this->getFactory()->createNavigationQuery();
@@ -56,11 +51,6 @@ class NavigationRepository extends AbstractRepository implements NavigationRepos
             ->mapNavigationEntitiesToNavigationTransfers($navigationEntities, []);
     }
 
-    /**
-     * @param string $key
-     *
-     * @return bool
-     */
     public function checkNavigationWithKeyExists(string $key): bool
     {
         return $this->getFactory()
@@ -69,12 +59,6 @@ class NavigationRepository extends AbstractRepository implements NavigationRepos
             ->exists();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\NavigationCriteriaTransfer $navigationCriteriaTransfer
-     * @param \Orm\Zed\Navigation\Persistence\SpyNavigationQuery $navigationQuery
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigationQuery
-     */
     protected function addFilteringByCriteria(NavigationCriteriaTransfer $navigationCriteriaTransfer, SpyNavigationQuery $navigationQuery): SpyNavigationQuery
     {
         $idNavigation = $navigationCriteriaTransfer->getIdNavigation();

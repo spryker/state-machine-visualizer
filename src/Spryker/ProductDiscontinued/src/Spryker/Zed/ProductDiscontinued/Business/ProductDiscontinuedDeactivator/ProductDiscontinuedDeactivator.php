@@ -49,13 +49,6 @@ class ProductDiscontinuedDeactivator implements ProductDiscontinuedDeactivatorIn
      */
     protected $productDiscontinuedPluginExecutor;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinued\Persistence\ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository
-     * @param \Spryker\Zed\ProductDiscontinued\Persistence\ProductDiscontinuedEntityManagerInterface $productDiscontinuedEntityManager
-     * @param \Spryker\Zed\ProductDiscontinued\Dependency\Facade\ProductDiscontinuedToProductFacadeInterface $productFacade
-     * @param \Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinued\ProductDiscontinuedPluginExecutorInterface $productDiscontinuedPluginExecutor
-     * @param \Psr\Log\LoggerInterface|null $logger
-     */
     public function __construct(
         ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository,
         ProductDiscontinuedEntityManagerInterface $productDiscontinuedEntityManager,
@@ -70,9 +63,6 @@ class ProductDiscontinuedDeactivator implements ProductDiscontinuedDeactivatorIn
         $this->productDiscontinuedPluginExecutor = $productDiscontinuedPluginExecutor;
     }
 
-    /**
-     * @return void
-     */
     public function deactivate(): void
     {
         do {
@@ -87,11 +77,6 @@ class ProductDiscontinuedDeactivator implements ProductDiscontinuedDeactivatorIn
         } while ($productDiscontinuedCollectionTransfer->getDiscontinuedProducts()->count() > 0);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer
-     *
-     * @return void
-     */
     protected function executeDeactivateTransaction(ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer): void
     {
         $productConcreteSkus = $this->getProductConcreteSkusFromProductDiscontinuedCollection($productDiscontinuedCollectionTransfer);
@@ -138,11 +123,6 @@ class ProductDiscontinuedDeactivator implements ProductDiscontinuedDeactivatorIn
         return array_unique($productDiscontinuedIds);
     }
 
-    /**
-     * @param int $productNumber
-     *
-     * @return void
-     */
     protected function addStartMessage(int $productNumber): void
     {
         if (!$this->logger) {
@@ -157,11 +137,6 @@ class ProductDiscontinuedDeactivator implements ProductDiscontinuedDeactivatorIn
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer
-     *
-     * @return void
-     */
     protected function addProductDeactivatedMessages(ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer): void
     {
         if (!$this->logger) {

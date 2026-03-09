@@ -60,9 +60,6 @@ class DefaultLocaleStoreDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportWillImportDefaultLocaleStoreRelationshipsDataSuccessful(): void
     {
         // Arrange
@@ -96,9 +93,6 @@ class DefaultLocaleStoreDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportWillImportDefaultLocaleStoreRelationshipsDataWithUnknownLocaleName(): void
     {
         $this->expectException(DataImportException::class);
@@ -120,9 +114,6 @@ class DefaultLocaleStoreDataImportPluginTest extends Unit
         $defaultLocaleStoreDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsExpectedTypeOfImporter(): void
     {
         //Assign

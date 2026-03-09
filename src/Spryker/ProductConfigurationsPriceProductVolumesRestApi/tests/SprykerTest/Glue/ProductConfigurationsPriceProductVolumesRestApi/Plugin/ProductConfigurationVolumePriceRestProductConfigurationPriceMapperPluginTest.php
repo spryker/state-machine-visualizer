@@ -55,9 +55,6 @@ class ProductConfigurationVolumePriceRestProductConfigurationPriceMapperPluginTe
      */
     protected const PRICE_DATA_VOLUME = '{"volume_prices":[{"quantity":5,"net_price":350,"gross_price":385},{"quantity":10,"net_price":340,"gross_price":375}]}';
 
-    /**
-     * @return void
-     */
     public function testMapWillMapProductConfigurationInstanceVolumePricesToRestCartItemProductConfigurationInstanceAttributesTransfer(): void
     {
         // Arrange

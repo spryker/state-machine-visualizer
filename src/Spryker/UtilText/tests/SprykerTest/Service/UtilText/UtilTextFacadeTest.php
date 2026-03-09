@@ -27,9 +27,6 @@ class UtilTextFacadeTest extends Unit
      */
     protected UtilTextService $utilTextFacade;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -37,9 +34,6 @@ class UtilTextFacadeTest extends Unit
         $this->utilTextFacade = new UtilTextService();
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSlug(): void
     {
         // Arrange
@@ -52,9 +46,6 @@ class UtilTextFacadeTest extends Unit
         $this->assertSame($expectedSlug, $slug);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateSlugWithNonUTF8Char(): void
     {
         // Arrange
@@ -67,9 +58,6 @@ class UtilTextFacadeTest extends Unit
         $this->assertSame($expectedSlug, $slug);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateRandomByteStringWillGenerateByteStringOfExpectedLength(): void
     {
         //Arrange

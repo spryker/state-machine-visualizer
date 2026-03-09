@@ -25,22 +25,12 @@ class MerchantRelationshipSalesOrderThresholdToSalesOrderThresholdFacadeBridge i
         $this->salesOrderThresholdFacade = $salesOrderThresholdFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderThresholdValueTransfer $salesOrderThresholdValueTransfer
-     *
-     * @return bool
-     */
     public function isThresholdValid(
         SalesOrderThresholdValueTransfer $salesOrderThresholdValueTransfer
     ): bool {
         return $this->salesOrderThresholdFacade->isThresholdValid($salesOrderThresholdValueTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderThresholdTypeTransfer $salesOrderThresholdTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderThresholdTypeTransfer
-     */
     public function getSalesOrderThresholdTypeByKey(
         SalesOrderThresholdTypeTransfer $salesOrderThresholdTypeTransfer
     ): SalesOrderThresholdTypeTransfer {

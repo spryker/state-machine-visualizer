@@ -43,11 +43,6 @@ class DataImportMerchantHelper extends Module
         return $dataImportMerchantFileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     protected function createDataImportMerchantFile(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): DataImportMerchantFileTransfer
     {
         $data = $dataImportMerchantFileTransfer->modifiedToArray();
@@ -90,11 +85,6 @@ class DataImportMerchantHelper extends Module
         return $resultTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return void
-     */
     protected function deleteDataImportMerchantFile(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): void
     {
         $this->getDataImportMerchantFileQuery()
@@ -102,9 +92,6 @@ class DataImportMerchantHelper extends Module
             ->delete();
     }
 
-    /**
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery
-     */
     protected function getDataImportMerchantFileQuery(): SpyDataImportMerchantFileQuery
     {
         return SpyDataImportMerchantFileQuery::create();

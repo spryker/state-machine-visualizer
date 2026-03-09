@@ -18,20 +18,12 @@ class ResourceShareActivator implements ResourceShareActivatorInterface
      */
     protected $resourceShareClient;
 
-    /**
-     * @param \SprykerShop\Yves\ResourceSharePage\Dependency\Client\ResourceSharePageToResourceShareClientInterface $resourceShareClient
-     */
     public function __construct(
         ResourceSharePageToResourceShareClientInterface $resourceShareClient
     ) {
         $this->resourceShareClient = $resourceShareClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareRequestTransfer $resourceShareRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     public function activateResourceShare(ResourceShareRequestTransfer $resourceShareRequestTransfer): ResourceShareResponseTransfer
     {
         return $this->resourceShareClient->activateResourceShare($resourceShareRequestTransfer);

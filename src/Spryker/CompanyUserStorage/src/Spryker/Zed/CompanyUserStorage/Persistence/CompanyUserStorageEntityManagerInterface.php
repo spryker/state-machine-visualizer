@@ -11,17 +11,7 @@ use Generated\Shared\Transfer\CompanyUserStorageTransfer;
 
 interface CompanyUserStorageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserStorageTransfer $companyUserStorageTransfer
-     *
-     * @return void
-     */
     public function saveCompanyUserStorage(CompanyUserStorageTransfer $companyUserStorageTransfer): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserStorageTransfer $companyUserStorageTransfer
-     *
-     * @return void
-     */
     public function deleteCompanyUserStorage(CompanyUserStorageTransfer $companyUserStorageTransfer): void;
 }

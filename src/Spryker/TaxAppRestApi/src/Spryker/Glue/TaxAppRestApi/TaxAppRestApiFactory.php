@@ -15,9 +15,6 @@ use Spryker\Glue\TaxAppRestApi\Processor\Validator\TaxIdValidatorInterface;
 
 class TaxAppRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\TaxAppRestApi\Processor\Validator\TaxIdValidatorInterface
-     */
     public function createTaxIdValidator(): TaxIdValidatorInterface
     {
         return new TaxIdValidator(
@@ -27,17 +24,11 @@ class TaxAppRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\TaxAppRestApi\Dependency\TaxAppRestApiToTaxAppClientInterface
-     */
     public function getTaxAppClient(): TaxAppRestApiToTaxAppClientInterface
     {
         return $this->getProvidedDependency(TaxAppRestApiDependencyProvider::CLIENT_TAX_APP);
     }
 
-    /**
-     * @return \Spryker\Glue\TaxAppRestApi\Dependency\TaxAppRestApiToGlossaryStorageClientInterface
-     */
     public function getGlossaryStorageClient(): TaxAppRestApiToGlossaryStorageClientInterface
     {
         return $this->getProvidedDependency(TaxAppRestApiDependencyProvider::CLIENT_GLOSSARY_STORAGE);

@@ -112,9 +112,6 @@ class ProductSetCollectorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(ProductSetCollectorDependencyProvider::FACADE_SEARCH);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductSetCollector\Dependency\Facade\ProductSetCollectorToStoreFacadeInterface
-     */
     public function getStoreFacade(): ProductSetCollectorToStoreFacadeInterface
     {
         return $this->getProvidedDependency(ProductSetCollectorDependencyProvider::FACADE_STORE);
@@ -128,9 +125,6 @@ class ProductSetCollectorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(ProductSetCollectorDependencyProvider::FACADE_PRODUCT_SET);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductSetCollector\Business\Collector\ProductSetCollectorRunnerInterface
-     */
     public function createSearchProductSetCollectorRunner(): ProductSetCollectorRunnerInterface
     {
         return new ProductSetCollectorRunner(
@@ -139,9 +133,6 @@ class ProductSetCollectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductSetCollector\Business\Collector\ProductSetCollectorRunnerInterface
-     */
     public function createStorageProductSetCollectorRunner(): ProductSetCollectorRunnerInterface
     {
         return new ProductSetCollectorRunner(

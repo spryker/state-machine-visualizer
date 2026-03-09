@@ -20,11 +20,6 @@ class CustomerOrderCountDecisionRuleChecker implements CustomerOrderCountDecisio
      */
     protected const METADATA_KEY_ID_DISCOUNT = 'id_discount';
 
-    /**
-     * @param \Spryker\Zed\CustomerDiscountConnector\Dependency\Facade\CustomerDiscountConnectorToDiscountFacadeInterface $discountFacade
-     * @param \Spryker\Zed\CustomerDiscountConnector\CustomerDiscountConnectorConfig $customerDiscountConnectorConfig
-     * @param \Spryker\Zed\CustomerDiscountConnector\Persistence\CustomerDiscountConnectorRepositoryInterface $customerDiscountConnectorRepository
-     */
     public function __construct(
         protected CustomerDiscountConnectorToDiscountFacadeInterface $discountFacade,
         protected CustomerDiscountConnectorConfig $customerDiscountConnectorConfig,
@@ -32,12 +27,6 @@ class CustomerOrderCountDecisionRuleChecker implements CustomerOrderCountDecisio
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\ClauseTransfer $clauseTransfer
-     *
-     * @return bool
-     */
     public function isCustomerOrderCountSatisfiedBy(QuoteTransfer $quoteTransfer, ClauseTransfer $clauseTransfer): bool
     {
         $customer = $quoteTransfer->getCustomer();

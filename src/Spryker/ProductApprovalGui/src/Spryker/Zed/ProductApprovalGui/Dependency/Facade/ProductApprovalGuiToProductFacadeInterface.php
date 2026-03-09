@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductAbstractTransfer;
 
 interface ProductApprovalGuiToProductFacadeInterface
 {
-    /**
-     * @param int $idProductAbstract
-     *
-     * @return \Generated\Shared\Transfer\ProductAbstractTransfer|null
-     */
     public function findProductAbstractById(int $idProductAbstract): ?ProductAbstractTransfer;
 
     /**

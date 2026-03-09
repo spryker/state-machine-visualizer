@@ -28,17 +28,11 @@ class MerchantMetaSchemaWidget extends AbstractWidget
         $this->addMerchantParameter($transfer);
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'MerchantMetaSchema';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MerchantWidget/views/merchant-meta-schema/merchant-meta-schema.twig';

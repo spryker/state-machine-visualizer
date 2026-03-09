@@ -14,9 +14,6 @@ use SprykerShop\Yves\UrlPage\Sanitizer\ItemSanitizerInterface;
 
 class UrlPageFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\UrlPage\Sanitizer\ItemSanitizerInterface
-     */
     public function createItemSanitizer(): ItemSanitizerInterface
     {
         return new ItemSanitizer(
@@ -24,9 +21,6 @@ class UrlPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\UrlPage\Dependency\Client\UrlPageToUrlStorageClientInterface
-     */
     public function getUrlStorageClient(): UrlPageToUrlStorageClientInterface
     {
         return $this->getProvidedDependency(UrlPageDependencyProvider::CLIENT_URL_STORAGE);

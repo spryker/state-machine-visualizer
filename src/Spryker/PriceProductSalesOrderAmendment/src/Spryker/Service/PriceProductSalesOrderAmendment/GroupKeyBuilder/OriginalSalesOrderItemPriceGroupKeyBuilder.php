@@ -18,11 +18,6 @@ class OriginalSalesOrderItemPriceGroupKeyBuilder implements OriginalSalesOrderIt
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return string
-     */
     public function buildOriginalSalesOrderItemPriceGroupKey(ItemTransfer $itemTransfer): string
     {
         $groupKey = $itemTransfer->getSkuOrFail();
@@ -31,12 +26,6 @@ class OriginalSalesOrderItemPriceGroupKeyBuilder implements OriginalSalesOrderIt
         return $groupKey;
     }
 
-    /**
-     * @param string $groupKey
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return string
-     */
     protected function executeOriginalSalesOrderItemPriceGroupKeyExpanderPlugins(
         string $groupKey,
         ItemTransfer $itemTransfer

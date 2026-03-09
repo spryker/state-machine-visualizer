@@ -80,12 +80,6 @@ class MerchantOpeningHoursEventResourceBulkRepositoryPlugin extends AbstractPlug
         return SpyMerchantTableMap::COL_ID_MERCHANT;
     }
 
-    /**
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\FilterTransfer
-     */
     protected function createFilterTransfer(int $offset, int $limit): FilterTransfer
     {
         return (new FilterTransfer())
@@ -94,11 +88,6 @@ class MerchantOpeningHoursEventResourceBulkRepositoryPlugin extends AbstractPlug
             ->setLimit($limit);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\FilterTransfer $filterTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCriteriaTransfer
-     */
     protected function createMerchantCriteriaTransfer(FilterTransfer $filterTransfer): MerchantCriteriaTransfer
     {
         return (new MerchantCriteriaTransfer())

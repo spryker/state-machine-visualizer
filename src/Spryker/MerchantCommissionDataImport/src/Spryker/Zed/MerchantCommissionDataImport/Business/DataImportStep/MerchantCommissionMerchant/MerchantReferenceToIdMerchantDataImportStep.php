@@ -27,11 +27,6 @@ class MerchantReferenceToIdMerchantDataImportStep implements DataImportStepInter
      */
     protected array $merchantIdsIndexedByMerchantReference = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         /** @var string $merchantReference */
@@ -66,9 +61,6 @@ class MerchantReferenceToIdMerchantDataImportStep implements DataImportStepInter
         return $idMerchant;
     }
 
-    /**
-     * @return \Orm\Zed\Merchant\Persistence\SpyMerchantQuery
-     */
     protected function getMerchantQuery(): SpyMerchantQuery
     {
         return SpyMerchantQuery::create();

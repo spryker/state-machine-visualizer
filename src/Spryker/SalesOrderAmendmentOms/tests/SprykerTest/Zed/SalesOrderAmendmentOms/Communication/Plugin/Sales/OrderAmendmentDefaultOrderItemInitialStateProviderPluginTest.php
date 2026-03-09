@@ -37,9 +37,6 @@ class OrderAmendmentDefaultOrderItemInitialStateProviderPluginTest extends Unit
      */
     protected SalesOrderAmendmentOmsCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldReturnInitialOrderItemState(): void
     {
         // Arrange

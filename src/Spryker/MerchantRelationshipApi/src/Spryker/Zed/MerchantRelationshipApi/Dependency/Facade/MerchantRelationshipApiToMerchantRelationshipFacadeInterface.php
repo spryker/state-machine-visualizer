@@ -36,11 +36,6 @@ interface MerchantRelationshipApiToMerchantRelationshipFacadeInterface
         ?MerchantRelationshipRequestTransfer $merchantRelationshipRequestTransfer = null
     );
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer|null
-     */
     public function findMerchantRelationshipById(MerchantRelationshipTransfer $merchantRelationshipTransfer): ?MerchantRelationshipTransfer;
 
     /**
@@ -54,12 +49,6 @@ interface MerchantRelationshipApiToMerchantRelationshipFacadeInterface
         ?MerchantRelationshipCriteriaTransfer $merchantRelationshipCriteriaTransfer = null
     );
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipRequestTransfer|null $merchantRelationshipRequestTransfer
-     *
-     * @return void
-     */
     public function deleteMerchantRelationship(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         ?MerchantRelationshipRequestTransfer $merchantRelationshipRequestTransfer = null

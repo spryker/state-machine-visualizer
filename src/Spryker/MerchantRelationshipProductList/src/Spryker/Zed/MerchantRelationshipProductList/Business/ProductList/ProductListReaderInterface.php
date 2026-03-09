@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ProductListCollectionTransfer;
 
 interface ProductListReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CompanyBusinessUnitTransfer $companyBusinessUnitTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListCollectionTransfer
-     */
     public function getProductListCollectionByIdCompanyBusinessUnit(CompanyBusinessUnitTransfer $companyBusinessUnitTransfer): ProductListCollectionTransfer;
 }

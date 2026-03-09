@@ -12,20 +12,10 @@ use Orm\Zed\PublishAndSynchronizeHealthCheckSearch\Persistence\SpyPublishAndSync
 
 interface PublishAndSynchronizeHealthCheckSearchRepositoryInterface
 {
-    /**
-     * @param int $idPublishAndSynchronizeHealthCheck
-     *
-     * @return \Orm\Zed\PublishAndSynchronizeHealthCheckSearch\Persistence\SpyPublishAndSynchronizeHealthCheckSearch
-     */
     public function findOrCreatePublishAndSynchronizeHealthCheckSearchByIdPublishAndSynchronizeHealthCheck(
         int $idPublishAndSynchronizeHealthCheck
     ): SpyPublishAndSynchronizeHealthCheckSearch;
 
-    /**
-     * @param int $idPublishAndSynchronizeHealthCheck
-     *
-     * @return \Generated\Shared\Transfer\PublishAndSynchronizeHealthCheckTransfer
-     */
     public function getPublishAndSynchronizeHealthCheckTransferByIdPublishAndSynchronizeHealthCheck(
         int $idPublishAndSynchronizeHealthCheck
     ): PublishAndSynchronizeHealthCheckTransfer;

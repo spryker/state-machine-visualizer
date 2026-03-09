@@ -24,11 +24,6 @@ class SalesOrderAmendmentOmsToSalesOrderAmendmentServiceBridge implements SalesO
         $this->salesOrderAmendmentService = $salesOrderAmendmentService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return string
-     */
     public function buildOriginalSalesOrderItemGroupKey(ItemTransfer $itemTransfer): string
     {
         return $this->salesOrderAmendmentService->buildOriginalSalesOrderItemGroupKey($itemTransfer);

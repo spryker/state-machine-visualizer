@@ -28,21 +28,12 @@ class DataImportMerchantFileWriter implements DataImportMerchantFileWriterInterf
      */
     protected const CONFIG_KEY_CONTENT_TYPE = 'ContentType';
 
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToFileSystemServiceInterface $fileSystemService
-     * @param \Spryker\Zed\DataImportMerchant\DataImportMerchantConfig $dataImportMerchantConfig
-     */
     public function __construct(
         protected DataImportMerchantToFileSystemServiceInterface $fileSystemService,
         protected DataImportMerchantConfig $dataImportMerchantConfig
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     public function writeFileToFileSystem(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): DataImportMerchantFileTransfer
     {
         $fileSystemContentTransfer = $this->createFileSystemContentTransfer($dataImportMerchantFileTransfer);
@@ -54,11 +45,6 @@ class DataImportMerchantFileWriter implements DataImportMerchantFileWriterInterf
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\FileSystemContentTransfer
-     */
     protected function createFileSystemContentTransfer(
         DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
     ): FileSystemContentTransfer {
@@ -71,12 +57,6 @@ class DataImportMerchantFileWriter implements DataImportMerchantFileWriterInterf
             ->setConfig($this->getFileSystemContentConfig($dataImportMerchantFileInfoTransfer));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\FileSystemContentTransfer $fileSystemContentTransfer
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     protected function mapFileSystemContentTransferToDataImportMerchantFileTransfer(
         FileSystemContentTransfer $fileSystemContentTransfer,
         DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
@@ -101,11 +81,6 @@ class DataImportMerchantFileWriter implements DataImportMerchantFileWriterInterf
         ];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return string
-     */
     protected function buildUploadPath(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): string
     {
         return strtr(
@@ -117,11 +92,6 @@ class DataImportMerchantFileWriter implements DataImportMerchantFileWriterInterf
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return string
-     */
     protected function formatUploadFilename(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): string
     {
         $originalFilename = $dataImportMerchantFileTransfer->getFileInfoOrFail()->getOriginalFileNameOrFail();

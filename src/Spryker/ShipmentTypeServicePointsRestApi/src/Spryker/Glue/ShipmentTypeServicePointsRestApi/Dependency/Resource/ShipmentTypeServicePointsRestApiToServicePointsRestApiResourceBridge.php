@@ -25,11 +25,6 @@ class ShipmentTypeServicePointsRestApiToServicePointsRestApiResourceBridge imple
         $this->servicePointsRestApiResource = $servicePointsRestApiResource;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeResourceCriteriaTransfer $serviceTypeResourceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeResourceCollectionTransfer
-     */
     public function getServiceTypeResourceCollection(
         ServiceTypeResourceCriteriaTransfer $serviceTypeResourceCriteriaTransfer
     ): ServiceTypeResourceCollectionTransfer {

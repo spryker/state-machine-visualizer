@@ -30,11 +30,6 @@ class ServicePointHasAddressShipmentTypeServicePointValidatorRule implements Shi
      */
     protected RestErrorMessageCreatorInterface $restErrorMessageCreator;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ServicePointReaderInterface $servicePointReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToStoreClientInterface $storeClient
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Creator\RestErrorMessageCreatorInterface $restErrorMessageCreator
-     */
     public function __construct(
         ServicePointReaderInterface $servicePointReader,
         ShipmentTypeServicePointsRestApiToStoreClientInterface $storeClient,
@@ -45,11 +40,6 @@ class ServicePointHasAddressShipmentTypeServicePointValidatorRule implements Shi
         $this->restErrorMessageCreator = $restErrorMessageCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     public function validate(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): RestErrorCollectionTransfer {

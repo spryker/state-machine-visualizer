@@ -17,20 +17,11 @@ class ConcreteProductsResourceExpander implements ConcreteProductsResourceExpand
      */
     protected $productDiscontinuedStorageClient;
 
-    /**
-     * @param \Spryker\Glue\ProductDiscontinuedRestApi\Dependency\Client\ProductDiscontinuedRestApiToProductDiscontinuedStorageClientInterface $productDiscontinuedStorageClient
-     */
     public function __construct(ProductDiscontinuedRestApiToProductDiscontinuedStorageClientInterface $productDiscontinuedStorageClient)
     {
         $this->productDiscontinuedStorageClient = $productDiscontinuedStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ConcreteProductsRestAttributesTransfer $concreteProductsRestAttributesTransfer
-     * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\ConcreteProductsRestAttributesTransfer
-     */
     public function expand(
         ConcreteProductsRestAttributesTransfer $concreteProductsRestAttributesTransfer,
         string $localeName

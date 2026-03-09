@@ -16,9 +16,6 @@ class TaxProductAbstractFormDataProvider implements TaxProductAbstractFormDataPr
      */
     protected $taxFacade;
 
-    /**
-     * @param \Spryker\Zed\TaxMerchantPortalGui\Dependency\Facade\TaxMerchantPortalGuiToTaxFacadeInterface $taxFacade
-     */
     public function __construct(TaxMerchantPortalGuiToTaxFacadeInterface $taxFacade)
     {
         $this->taxFacade = $taxFacade;

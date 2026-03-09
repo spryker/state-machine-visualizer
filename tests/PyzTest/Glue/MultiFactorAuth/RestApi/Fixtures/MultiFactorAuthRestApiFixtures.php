@@ -36,11 +36,6 @@ class MultiFactorAuthRestApiFixtures implements FixturesBuilderInterface, Fixtur
      */
     protected CustomerTransfer $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\MultiFactorAuth\MultiFactorAuthRestApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(MultiFactorAuthRestApiTester $I): FixturesContainerInterface
     {
         $this->customerTransfer = $I->createCustomer(static::TEST_USERNAME);
@@ -48,9 +43,6 @@ class MultiFactorAuthRestApiFixtures implements FixturesBuilderInterface, Fixtur
         return $this;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerTransfer(): CustomerTransfer
     {
         return $this->customerTransfer;
@@ -91,19 +83,11 @@ class MultiFactorAuthRestApiFixtures implements FixturesBuilderInterface, Fixtur
         ];
     }
 
-    /**
-     * @param string $resourceName
-     *
-     * @return string
-     */
     public function generateUrl(string $resourceName): string
     {
         return sprintf('/%s', $resourceName);
     }
 
-    /**
-     * @return string
-     */
     public function generateCartUrl(): string
     {
         return sprintf('/%s', static::RESOURCE_CARTS);

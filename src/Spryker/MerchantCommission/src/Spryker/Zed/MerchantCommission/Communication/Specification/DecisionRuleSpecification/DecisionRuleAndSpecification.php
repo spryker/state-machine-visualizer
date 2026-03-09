@@ -22,10 +22,6 @@ class DecisionRuleAndSpecification implements DecisionRuleSpecificationInterface
      */
     protected DecisionRuleSpecificationInterface $rightNode;
 
-    /**
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\DecisionRuleSpecificationInterface $leftNode
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\DecisionRuleSpecificationInterface $rightNode
-     */
     public function __construct(
         DecisionRuleSpecificationInterface $leftNode,
         DecisionRuleSpecificationInterface $rightNode
@@ -34,11 +30,6 @@ class DecisionRuleAndSpecification implements DecisionRuleSpecificationInterface
         $this->rightNode = $rightNode;
     }
 
-    /**
-     * @param \Spryker\Shared\Kernel\Transfer\TransferInterface $satisfyingTransfer
-     *
-     * @return bool
-     */
     public function isSatisfiedBy(TransferInterface $satisfyingTransfer): bool
     {
         return $this->leftNode->isSatisfiedBy($satisfyingTransfer) && $this->rightNode->isSatisfiedBy($satisfyingTransfer);

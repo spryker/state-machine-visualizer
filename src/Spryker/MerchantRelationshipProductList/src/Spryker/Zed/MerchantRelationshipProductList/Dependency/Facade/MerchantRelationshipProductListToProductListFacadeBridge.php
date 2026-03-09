@@ -25,21 +25,11 @@ class MerchantRelationshipProductListToProductListFacadeBridge implements Mercha
         $this->productListFacade = $productListFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function updateProductList(ProductListTransfer $productListTransfer): ProductListResponseTransfer
     {
         return $this->productListFacade->updateProductList($productListTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function removeProductList(ProductListTransfer $productListTransfer): ProductListResponseTransfer
     {
         return $this->productListFacade->removeProductList($productListTransfer);

@@ -44,9 +44,6 @@ class DeleteCollectionByProductOfferStoreEventsTest extends Unit
      */
     protected ProductOfferStorageBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -61,9 +58,6 @@ class DeleteCollectionByProductOfferStoreEventsTest extends Unit
         $this->tester->clearProductOfferData();
     }
 
-    /**
-     * @return void
-     */
     public function testDeletesProductOfferStorageEntityWhenProductOfferStoreExists(): void
     {
         // Arrange
@@ -101,9 +95,6 @@ class DeleteCollectionByProductOfferStoreEventsTest extends Unit
         $this->tester->assertProductOfferStorageEntities($this->tester->getProductOfferStorageEntities(), $productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testDeletesProductOfferStorageEntityWhenProductOfferStoreDoesNotExist(): void
     {
         // Arrange

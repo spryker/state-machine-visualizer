@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace Spryker\Zed\ProductBundleProductListConnector\Business\ProductBundleProductListConnectorFacade;
+namespace SprykerTest\Zed\ProductBundleProductListConnector\Business\ProductBundleProductListConnectorFacade;
 
 use ArrayObject;
 use Codeception\Test\Unit;
@@ -16,7 +16,7 @@ use Spryker\Zed\ProductBundleProductListConnector\Dependency\Facade\ProductBundl
 /**
  * Auto-generated group annotations
  *
- * @group Spryker
+ * @group SprykerTest
  * @group Zed
  * @group ProductBundleProductListConnector
  * @group Business
@@ -48,9 +48,6 @@ class WhitelistExpandProductBundleTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleWhitelistShouldAddBundle(): void
     {
         //Assign
@@ -70,9 +67,6 @@ class WhitelistExpandProductBundleTest extends Unit
         $this->assertSame($expectedProductIds, $resultProductListResponseTransfer->getProductList()->getProductListProductConcreteRelation()->getProductIds());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleWhitelistShouldAddOneMessage(): void
     {
         //Assign
@@ -88,9 +82,6 @@ class WhitelistExpandProductBundleTest extends Unit
         $this->assertCount(1, $resultProductListResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleWhitelistShouldNotAddBundle(): void
     {
         //Assign
@@ -108,9 +99,6 @@ class WhitelistExpandProductBundleTest extends Unit
         $this->assertSame($expectedProductIds, $resultProductListResponseTransfer->getProductList()->getProductListProductConcreteRelation()->getProductIds());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductListWithProductBundleWhitelistShouldNotAddMessages(): void
     {
         //Assign

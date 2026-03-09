@@ -18,19 +18,11 @@ class ProductConfigurationButtonFormDataProvider
      */
     protected $config;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfigurationCartWidget\ProductConfigurationCartWidgetConfig $config
-     */
     public function __construct(ProductConfigurationCartWidgetConfig $config)
     {
         $this->config = $config;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRequestDataTransfer
-     */
     public function getData(ItemTransfer $itemTransfer): ProductConfiguratorRequestDataTransfer
     {
         return (new ProductConfiguratorRequestDataTransfer())

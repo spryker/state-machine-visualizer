@@ -42,13 +42,6 @@ class ProductRelationMapper
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\ProductRelationTypeMapper $productRelationTypeMapper
-     * @param \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\StoreRelationMapper $storeRelationMapper
-     * @param \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\RuleSetMapper $ruleSetMapper
-     * @param \Spryker\Zed\ProductRelation\Persistence\Propel\Mapper\ProductMapper $productMapper
-     * @param \Spryker\Zed\ProductRelation\Dependency\Service\ProductRelationToUtilEncodingInterface $utilEncodingService
-     */
     public function __construct(
         ProductRelationTypeMapper $productRelationTypeMapper,
         StoreRelationMapper $storeRelationMapper,
@@ -83,12 +76,6 @@ class ProductRelationMapper
         return $productRelationTransfers;
     }
 
-    /**
-     * @param \Orm\Zed\ProductRelation\Persistence\SpyProductRelation $productRelationEntity
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer
-     */
     public function mapProductRelationEntityToProductRelationTransfer(
         SpyProductRelation $productRelationEntity,
         ProductRelationTransfer $productRelationTransfer
@@ -124,23 +111,12 @@ class ProductRelationMapper
         return $productRelationTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\StoreRelationTransfer
-     */
     protected function createStoreRelationTransfer(ProductRelationTransfer $productRelationTransfer): StoreRelationTransfer
     {
         return (new StoreRelationTransfer())
             ->setIdEntity($productRelationTransfer->getIdProductRelation());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     * @param \Orm\Zed\ProductRelation\Persistence\SpyProductRelation $productRelationEntity
-     *
-     * @return \Orm\Zed\ProductRelation\Persistence\SpyProductRelation
-     */
     public function mapProductRelationTransferToProductRelationEntity(
         ProductRelationTransfer $productRelationTransfer,
         SpyProductRelation $productRelationEntity
@@ -152,11 +128,6 @@ class ProductRelationMapper
         return $productRelationEntity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return string
-     */
     protected function encodeQuerySet(ProductRelationTransfer $productRelationTransfer): string
     {
         $querySetTransfer = $productRelationTransfer->getQuerySet();

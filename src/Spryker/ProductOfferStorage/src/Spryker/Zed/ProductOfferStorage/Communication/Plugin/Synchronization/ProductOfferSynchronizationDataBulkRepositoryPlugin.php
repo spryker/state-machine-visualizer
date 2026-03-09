@@ -107,24 +107,12 @@ class ProductOfferSynchronizationDataBulkRepositoryPlugin extends AbstractPlugin
             ->getProductOfferSynchronizationPoolName();
     }
 
-    /**
-     * @param \Orm\Zed\ProductOfferStorage\Persistence\SpyProductOfferStorage $productOfferStorage
-     *
-     * @return \Generated\Shared\Transfer\SynchronizationDataTransfer
-     */
     protected function createSynchronizationDataTransfer(SpyProductOfferStorage $productOfferStorage): SynchronizationDataTransfer
     {
         return (new SynchronizationDataTransfer())
             ->fromArray($productOfferStorage->toArray(), true);
     }
 
-    /**
-     * @param int $offset
-     * @param int $limit
-     * @param array $ids
-     *
-     * @return \Propel\Runtime\Collection\Collection
-     */
     protected function getProductOfferStorageEntities(int $offset, int $limit, array $ids): Collection
     {
         $productOfferStorageQuery = SpyProductOfferStorageQuery::create();

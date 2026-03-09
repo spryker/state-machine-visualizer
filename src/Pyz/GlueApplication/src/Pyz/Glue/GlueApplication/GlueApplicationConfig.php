@@ -34,33 +34,21 @@ class GlueApplicationConfig extends SprykerGlueApplicationConfig
         );
     }
 
-    /**
-     * @return bool
-     */
     public function isEagerRelationshipsLoadingEnabled(): bool
     {
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public function getPathVersionResolving(): bool
     {
         return true;
     }
 
-    /**
-     * @return string
-     */
     public function getPathVersionPrefix(): string
     {
         return 'v';
     }
 
-    /**
-     * @return bool
-     */
     public function isConfigurableResponseEnabled(): bool
     {
         return true;
@@ -76,9 +64,6 @@ class GlueApplicationConfig extends SprykerGlueApplicationConfig
         ];
     }
 
-    /**
-     * @return bool
-     */
     public function isTerminationEnabled(): bool
     {
         return true;

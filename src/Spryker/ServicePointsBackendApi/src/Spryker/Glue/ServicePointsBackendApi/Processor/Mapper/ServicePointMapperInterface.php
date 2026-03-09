@@ -14,23 +14,11 @@ use Generated\Shared\Transfer\ServicePointTransfer;
 
 interface ServicePointMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointTransfer $servicePointTransfer
-     * @param \Generated\Shared\Transfer\ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointsBackendApiAttributesTransfer
-     */
     public function mapServicePointTransferToServicePointsBackendApiAttributesTransfer(
         ServicePointTransfer $servicePointTransfer,
         ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer
     ): ServicePointsBackendApiAttributesTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\ServicePointTransfer $servicePointTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointTransfer
-     */
     public function mapServicePointsBackendApiAttributesTransferToServicePointTransfer(
         ServicePointsBackendApiAttributesTransfer $servicePointsBackendApiAttributesTransfer,
         ServicePointTransfer $servicePointTransfer

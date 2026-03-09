@@ -64,9 +64,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
      */
     protected DataImportMerchantBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -79,9 +76,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateDataImportMerchantFileCollectionReturnsSuccessfulResult(): void
     {
         // Arrange
@@ -104,9 +98,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame('pending', $createdDataImportMerchantFileTransfer->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateDataImportMerchantFileCollectionReturnsErrorWhenUnsupportedImporterType(): void
     {
         // Arrange
@@ -133,9 +124,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame(static::GLOSSARY_KEY_VALIDATION_IMPORTER_TYPE_NOT_SUPPORTED, $errorTransfer->getMessageOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateDataImportMerchantFileCollectionReturnsErrorWhenUserNotFound(): void
     {
         // Arrange
@@ -161,9 +149,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame(static::GLOSSARY_KEY_VALIDATION_USER_NOT_FOUND, $errorTransfer->getMessageOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateDataImportMerchantFileCollectionReturnsErrorWhenMerchantNotFound(): void
     {
         // Arrange
@@ -189,9 +174,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame(static::GLOSSARY_KEY_VALIDATION_MERCHANT_NOT_FOUND, $errorTransfer->getMessageOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateDataImportMerchantFileCollectionReturnsErrorWhenInvalidFileContentType(): void
     {
         // Arrange
@@ -218,9 +200,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame(static::GLOSSARY_KEY_VALIDATION_INVALID_FILE_CONTENT_TYPE, $errorTransfer->getMessageOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExecuteDataImportMerchantFileValidatorPluginStack(): void
     {
         // Assert
@@ -242,9 +221,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
             ->createDataImportMerchantFileCollection($dataImportMerchantFileCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExecuteDataImportMerchantFileRequestExpanderPluginStack(): void
     {
         // Assert
@@ -315,9 +291,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testCreateDataImportMerchantFileCollectionWithTransactionalTrue(): void
     {
         // Arrange
@@ -343,9 +316,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame(0, $dataImportMerchantFilesCount, 'No files should be saved when transaction is enabled and an error occurs');
     }
 
-    /**
-     * @return void
-     */
     public function testCreateDataImportMerchantFileCollectionWithTransactionalFalse(): void
     {
         // Arrange
@@ -371,9 +341,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         $this->assertSame(1, $dataImportMerchantFilesCount, 'Valid files should be saved when transaction is disabled, even if another file has errors');
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchantExtension\Dependency\Plugin\DataImportMerchantFileValidatorPluginInterface
-     */
     protected function getDataImportMerchantFileValidatorPluginMock(): DataImportMerchantFileValidatorPluginInterface
     {
         $dataImportMerchantFileValidatorPluginMock = $this
@@ -390,9 +357,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         return $dataImportMerchantFileValidatorPluginMock;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchantExtension\Dependency\Plugin\DataImportMerchantFileRequestExpanderPluginInterface
-     */
     protected function getDataImportMerchantFileRequestExpanderPluginMock(): DataImportMerchantFileRequestExpanderPluginInterface
     {
         $dataImportMerchantFileRequestExpanderPluginMock = $this
@@ -409,9 +373,6 @@ class CreateDataImportMerchantFileCollectionTest extends Unit
         return $dataImportMerchantFileRequestExpanderPluginMock;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToFileSystemServiceInterface
-     */
     protected function createFileSystemServiceMock(): DataImportMerchantToFileSystemServiceInterface
     {
         $fileSystemServiceMock = $this->createMock(DataImportMerchantToFileSystemServiceInterface::class);

@@ -15,9 +15,6 @@ use Spryker\Yves\Kernel\Widget\AbstractWidget;
  */
 class DisplayProductAbstractReviewWidget extends AbstractWidget
 {
-    /**
-     * @param int $idProductAbstract
-     */
     public function __construct(int $idProductAbstract)
     {
         $this
@@ -25,17 +22,11 @@ class DisplayProductAbstractReviewWidget extends AbstractWidget
             ->addParameter('maximumRating', $this->getMaximumRating());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'DisplayProductAbstractReviewWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@ProductReviewWidget/views/product-abstract-review-display/product-abstract-review-display.twig';
@@ -53,9 +44,6 @@ class DisplayProductAbstractReviewWidget extends AbstractWidget
             ->findProductAbstractReview($idProductAbstract);
     }
 
-    /**
-     * @return int
-     */
     protected function getMaximumRating(): int
     {
         return $this->getFactory()

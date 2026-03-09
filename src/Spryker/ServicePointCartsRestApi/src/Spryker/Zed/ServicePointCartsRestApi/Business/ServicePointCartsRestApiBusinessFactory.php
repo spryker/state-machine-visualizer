@@ -18,9 +18,6 @@ use Spryker\Zed\ServicePointCartsRestApi\ServicePointCartsRestApiDependencyProvi
  */
 class ServicePointCartsRestApiBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ServicePointCartsRestApi\Business\Replacer\ServicePointQuoteItemReplacerInterface
-     */
     public function createServicePointQuoteItemReplacer(): ServicePointQuoteItemReplacerInterface
     {
         return new ServicePointQuoteItemReplacer(
@@ -28,9 +25,6 @@ class ServicePointCartsRestApiBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ServicePointCartsRestApi\Dependency\Facade\ServicePointCartsRestApiToServicePointCartFacadeInterface
-     */
     public function getServicePointCartFacade(): ServicePointCartsRestApiToServicePointCartFacadeInterface
     {
         return $this->getProvidedDependency(ServicePointCartsRestApiDependencyProvider::FACADE_SERVICE_POINT_CART);

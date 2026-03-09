@@ -24,9 +24,6 @@ class ValidityPeriodMerchantCommissionValidatorRule implements MerchantCommissio
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(ErrorAdderInterface $errorAdder)
     {
         $this->errorAdder = $errorAdder;
@@ -59,12 +56,6 @@ class ValidityPeriodMerchantCommissionValidatorRule implements MerchantCommissio
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param string $validFrom
-     * @param string $validTo
-     *
-     * @return bool
-     */
     protected function isValidPeriod(string $validFrom, string $validTo): bool
     {
         $validFromDateTime = new DateTime($validFrom);

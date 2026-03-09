@@ -17,19 +17,11 @@ class CategoryExpander implements CategoryExpanderInterface
      */
     protected $imageSetReader;
 
-    /**
-     * @param \Spryker\Zed\CategoryImage\Business\ImageSet\ImageSetReaderInterface $imageSetReader
-     */
     public function __construct(ImageSetReaderInterface $imageSetReader)
     {
         $this->imageSetReader = $imageSetReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryTransfer $categoryTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryTransfer
-     */
     public function expandCategoryWithImageSets(CategoryTransfer $categoryTransfer): CategoryTransfer
     {
         $categoryImageSets = $this->imageSetReader->getCategoryImageSetsByIdCategory(

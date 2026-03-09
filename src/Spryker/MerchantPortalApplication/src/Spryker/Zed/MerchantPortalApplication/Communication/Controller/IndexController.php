@@ -15,9 +15,6 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
  */
 class IndexController extends AbstractController
 {
-    /**
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function indexAction(): RedirectResponse
     {
         $homePageUrl = $this->getFactory()

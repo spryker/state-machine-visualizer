@@ -37,11 +37,6 @@ class CustomerReadCest
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $I): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -61,11 +56,6 @@ class CustomerReadCest
         $I->amBearerAuthenticated($oauthResponseTransfer->getAccessToken());
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestGetCustomerReturnsCollectionWithOneResource(CustomerApiTester $I): void
     {
         $I->sendGet(CustomersRestApiConfig::RESOURCE_CUSTOMERS);
@@ -102,11 +92,6 @@ class CustomerReadCest
             );
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestGetCustomerByIdReturnsOneResource(CustomerApiTester $I): void
     {
         $I->sendGet(

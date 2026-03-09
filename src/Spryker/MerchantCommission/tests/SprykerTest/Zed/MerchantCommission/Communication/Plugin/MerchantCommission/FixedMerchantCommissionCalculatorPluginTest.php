@@ -55,9 +55,6 @@ class FixedMerchantCommissionCalculatorPluginTest extends Unit
      */
     protected MerchantCommissionCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetCalculatorTypeReturnsCorrectCalculatorType(): void
     {
         // Act
@@ -170,9 +167,6 @@ class FixedMerchantCommissionCalculatorPluginTest extends Unit
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommissionExtension\Communication\Dependency\Plugin\MerchantCommissionCalculatorPluginInterface
-     */
     protected function createFixedMerchantCommissionCalculatorPlugin(): MerchantCommissionCalculatorPluginInterface
     {
         return new FixedMerchantCommissionCalculatorPlugin();

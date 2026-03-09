@@ -32,9 +32,6 @@ use Spryker\Zed\PriceProductStorage\Business\Storage\PriceProductConcreteStorage
  */
 class PriceProductStorageBusinessFactory extends SprykerPriceProductStorageBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\PriceProductStorage\Business\Storage\PriceProductAbstractStorageWriterInterface
-     */
     public function createPriceProductAbstractStorageWriter(): PriceProductAbstractStorageWriterInterface
     {
         if (!$this->getConfig()->isCteEnabled()) {
@@ -52,9 +49,6 @@ class PriceProductStorageBusinessFactory extends SprykerPriceProductStorageBusin
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductStorage\Business\Storage\PriceProductConcreteStorageWriterInterface
-     */
     public function createPriceProductConcreteStorageWriter(): PriceProductConcreteStorageWriterInterface
     {
         if (!$this->getConfig()->isCteEnabled()) {
@@ -72,9 +66,6 @@ class PriceProductStorageBusinessFactory extends SprykerPriceProductStorageBusin
         );
     }
 
-    /**
-     * @return \Pyz\Zed\PriceProductStorage\Business\Storage\Cte\PriceProductStorageCteStrategyResolverInterface
-     */
     public function createPriceProductAbstractStorageCteStrategyResolver(): PriceProductStorageCteStrategyResolverInterface
     {
         return new PriceProductStorageCteStrategyResolver(
@@ -83,9 +74,6 @@ class PriceProductStorageBusinessFactory extends SprykerPriceProductStorageBusin
         );
     }
 
-    /**
-     * @return \Pyz\Zed\PriceProductStorage\Business\Storage\Cte\PriceProductStorageCteStrategyResolverInterface
-     */
     public function createPriceProductConcreteStorageCteStrategyResolver(): PriceProductStorageCteStrategyResolverInterface
     {
         return new PriceProductStorageCteStrategyResolver(
@@ -105,17 +93,11 @@ class PriceProductStorageBusinessFactory extends SprykerPriceProductStorageBusin
         ];
     }
 
-    /**
-     * @return \Pyz\Zed\PriceProductStorage\Business\Storage\Cte\PriceProductStorageCteInterface
-     */
     public function createPriceProductAbstractStoragePostgresCte(): PriceProductStorageCteInterface
     {
         return new PriceProductAbstractStoragePostgresCte();
     }
 
-    /**
-     * @return \Pyz\Zed\PriceProductStorage\Business\Storage\Cte\PriceProductStorageCteInterface
-     */
     public function createPriceProductAbstractStorageMariaDbCte(): PriceProductStorageCteInterface
     {
         return new PriceProductAbstractStorageMariaDbCte();
@@ -132,41 +114,26 @@ class PriceProductStorageBusinessFactory extends SprykerPriceProductStorageBusin
         ];
     }
 
-    /**
-     * @return \Pyz\Zed\PriceProductStorage\Business\Storage\Cte\PriceProductStorageCteInterface
-     */
     public function createPriceProductConcreteStoragePostgresCte(): PriceProductStorageCteInterface
     {
         return new PriceProductConcreteStoragePostgresCte();
     }
 
-    /**
-     * @return \Pyz\Zed\PriceProductStorage\Business\Storage\Cte\PriceProductStorageCteInterface
-     */
     public function createPriceProductConcreteStorageMariaDbCte(): PriceProductStorageCteInterface
     {
         return new PriceProductConcreteStorageMariaDbCte();
     }
 
-    /**
-     * @return \Pyz\Zed\Propel\Business\PropelFacadeInterface
-     */
     public function getPropelFacade(): PropelFacadeInterface
     {
         return $this->getProvidedDependency(PriceProductStorageDependencyProvider::FACADE_PROPEL);
     }
 
-    /**
-     * @return \Spryker\Service\Synchronization\SynchronizationServiceInterface
-     */
     public function getSynchronizationService(): SynchronizationServiceInterface
     {
         return $this->getProvidedDependency(PriceProductStorageDependencyProvider::SERVICE_SYNCHRONIZATION);
     }
 
-    /**
-     * @return \Spryker\Client\Queue\QueueClientInterface
-     */
     public function getQueueClient(): QueueClientInterface
     {
         return $this->getProvidedDependency(PriceProductStorageDependencyProvider::CLIENT_QUEUE);

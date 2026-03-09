@@ -35,9 +35,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
      */
     protected ProductOfferStorageClientTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -45,9 +42,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->tester->setDependency(StoreDependencyProvider::PLUGINS_STORE_EXPANDER, []);
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusReturnsEmptyCollectionWhenNoSkusProvided(): void
     {
         // Arrange
@@ -62,9 +56,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertCount(0, $productOfferStorageCollectionTransfer->getProductOffers());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusReturnsEmptyCollectionWhenNoProductOfferReferencesFoundInStorage(): void
     {
         // Arrange
@@ -81,9 +72,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertCount(0, $productOfferStorageCollectionTransfer->getProductOffers());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusReturnsProductOffersFromStorage(): void
     {
         // Arrange
@@ -105,9 +93,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertSame(ProductOfferStorageClientTester::PRODUCT_OFFER_REFERENCE_2, $productOffers[1]->getProductOfferReference());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusExecutesExpanderPlugins(): void
     {
         // Arrange
@@ -136,9 +121,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertSame(ProductOfferStorageClientTester::MERCHANT_REFERENCE_1, $productOffers[1]->getMerchantReference());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusExecutesFilterPlugins(): void
     {
         // Arrange
@@ -174,9 +156,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertSame(ProductOfferStorageClientTester::PRODUCT_OFFER_REFERENCE_1, $productOffers[0]->getProductOfferReference());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusExecutesSorterPlugin(): void
     {
         // Arrange
@@ -208,9 +187,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertSame(ProductOfferStorageClientTester::PRODUCT_OFFER_REFERENCE_1, $productOffers[1]->getProductOfferReference());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusMarksFirstOfferAsDefault(): void
     {
         // Arrange
@@ -229,9 +205,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertFalse($productOffers[1]->getIsDefault());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusHandlesMultipleSkus(): void
     {
         // Arrange
@@ -260,9 +233,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         $this->assertContains(ProductOfferStorageClientTester::PRODUCT_OFFER_REFERENCE_3, $productOfferReferences);
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductOfferStoragesBySkusFiltersOutNullAndInvalidStorageData(): void
     {
         // Arrange
@@ -376,9 +346,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
         ];
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageExpanderPluginInterface|\PHPUnit\Framework\MockObject\MockObject
-     */
     protected function createExpanderPluginMock(): ProductOfferStorageExpanderPluginInterface|MockObject
     {
         return $this->getMockBuilder(ProductOfferStorageExpanderPluginInterface::class)
@@ -386,9 +353,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
             ->getMock();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageFilterPluginInterface|\PHPUnit\Framework\MockObject\MockObject
-     */
     protected function createFilterPluginMock(): ProductOfferStorageFilterPluginInterface|MockObject
     {
         return $this->getMockBuilder(ProductOfferStorageFilterPluginInterface::class)
@@ -396,9 +360,6 @@ class GetProductOfferStoragesBySkusTest extends Unit
             ->getMock();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageCollectionSorterPluginInterface|\PHPUnit\Framework\MockObject\MockObject
-     */
     protected function createSorterPluginMock(): ProductOfferStorageCollectionSorterPluginInterface|MockObject
     {
         return $this->getMockBuilder(ProductOfferStorageCollectionSorterPluginInterface::class)

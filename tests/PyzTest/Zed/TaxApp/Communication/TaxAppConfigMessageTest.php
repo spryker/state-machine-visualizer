@@ -41,9 +41,6 @@ class TaxAppConfigMessageTest extends Unit
      */
     protected TaxAppTester $tester;
 
-    /**
-     * @return void
-     */
     public function testConfigureTaxAppMessageIsSuccessfullyHandled(): void
     {
         // Arrange
@@ -63,9 +60,6 @@ class TaxAppConfigMessageTest extends Unit
         $this->tester->assertTaxAppConfigExistsForStore($storeTransfer);
     }
 
-    /**
-     * @return void
-     */
     protected function testDeleteTaxAppMessageIsSuccessfullyHandled(): void
     {
         // Arrange
@@ -88,12 +82,6 @@ class TaxAppConfigMessageTest extends Unit
         $this->tester->assertTaxAppConfigIsRemovedForStore($storeTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param string $emitter
-     *
-     * @return void
-     */
     protected function createDummyTaxAppConfig(StoreTransfer $storeTransfer, string $emitter): void
     {
         $this->tester->removeTaxAppConfigForStore($storeTransfer);

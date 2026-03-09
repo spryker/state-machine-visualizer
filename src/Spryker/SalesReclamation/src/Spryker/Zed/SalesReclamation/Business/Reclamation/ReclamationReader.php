@@ -27,10 +27,6 @@ class ReclamationReader implements ReclamationReaderInterface
      */
     protected $salesFacade;
 
-    /**
-     * @param \Spryker\Zed\SalesReclamation\Persistence\SalesReclamationRepositoryInterface $salesReclamationRepository
-     * @param \Spryker\Zed\SalesReclamation\Dependency\Facade\SalesReclamationToSalesFacadeInterface $salesFacade
-     */
     public function __construct(
         SalesReclamationRepositoryInterface $salesReclamationRepository,
         SalesReclamationToSalesFacadeInterface $salesFacade
@@ -86,12 +82,6 @@ class ReclamationReader implements ReclamationReaderInterface
         return $reclamationItems;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param int $idSalesOrderItem
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer|null
-     */
     protected function findOrderItemById(OrderTransfer $orderTransfer, int $idSalesOrderItem): ?ItemTransfer
     {
         foreach ($orderTransfer->getItems() as $item) {

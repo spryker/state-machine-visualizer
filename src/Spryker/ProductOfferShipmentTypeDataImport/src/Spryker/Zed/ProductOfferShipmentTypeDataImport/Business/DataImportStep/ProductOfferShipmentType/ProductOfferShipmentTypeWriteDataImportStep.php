@@ -22,11 +22,6 @@ class ProductOfferShipmentTypeWriteDataImportStep extends PublishAwareStep imple
      */
     protected const PRODUCT_OFFER_SHIPMENT_TYPE_PUBLISH = 'ProductOfferShipmentType.product_offer_shipment_type.publish';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $idShipmentType = $dataSet[ProductOfferShipmentTypeDataSetInterface::ID_SHIPMENT_TYPE];
@@ -49,9 +44,6 @@ class ProductOfferShipmentTypeWriteDataImportStep extends PublishAwareStep imple
         );
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferShipmentType\Persistence\SpyProductOfferShipmentTypeQuery
-     */
     protected function getProductOfferShipmentTypeQuery(): SpyProductOfferShipmentTypeQuery
     {
         return SpyProductOfferShipmentTypeQuery::create();

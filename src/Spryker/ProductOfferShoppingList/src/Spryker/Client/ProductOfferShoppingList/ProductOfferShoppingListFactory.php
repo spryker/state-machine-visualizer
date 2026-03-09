@@ -14,17 +14,11 @@ use Spryker\Client\ProductOfferShoppingList\Mapper\ProductOfferShoppingListItemT
 
 class ProductOfferShoppingListFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductOfferShoppingList\Mapper\ProductOfferShoppingListItemToItemMapper
-     */
     public function createProductOfferShoppingListItemToItemMapper(): ProductOfferShoppingListItemToItemMapper
     {
         return new ProductOfferShoppingListItemToItemMapper();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferShoppingList\Mapper\ProductOfferRequestToShoppingListItemMapperInterface
-     */
     public function createProductOfferRequestToShoppingListItemMapper(): ProductOfferRequestToShoppingListItemMapperInterface
     {
         return new ProductOfferRequestToShoppingListItemMapper();

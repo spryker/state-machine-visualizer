@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ApiItemTransfer;
 
 interface MerchantRelationshipDeleterInterface
 {
-    /**
-     * @param int $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     public function delete(int $idMerchantRelationship): ApiItemTransfer;
 }

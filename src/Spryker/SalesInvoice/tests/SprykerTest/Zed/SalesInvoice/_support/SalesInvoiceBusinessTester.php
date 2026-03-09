@@ -35,17 +35,11 @@ class SalesInvoiceBusinessTester extends Actor
      */
     protected const DEFAULT_OMS_PROCESS_NAME = 'Test01';
 
-    /**
-     * @return void
-     */
     public function prepareTestStateMachine(): void
     {
         $this->configureTestStateMachine([static::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesInvoice\Business\SalesInvoiceFacade
-     */
     public function getMockedFacade(): SalesInvoiceFacade
     {
         $factory = $this->getFactory();
@@ -57,9 +51,6 @@ class SalesInvoiceBusinessTester extends Actor
         return $facade;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     public function createInvoice(): OrderInvoiceTransfer
     {
         return $this->haveOrderInvoice($this->createOrder()->getIdSalesOrder());
@@ -80,9 +71,6 @@ class SalesInvoiceBusinessTester extends Actor
         return $invoiceCollection;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function createOrder(): OrderTransfer
     {
         $saveOrderTransfer = $this->haveOrder([], static::DEFAULT_OMS_PROCESS_NAME);

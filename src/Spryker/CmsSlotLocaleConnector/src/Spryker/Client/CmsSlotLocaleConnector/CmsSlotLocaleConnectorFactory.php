@@ -12,9 +12,6 @@ use Spryker\Client\Kernel\AbstractFactory;
 
 class CmsSlotLocaleConnectorFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\CmsSlotLocaleConnector\Dependency\Client\CmsSlotLocaleConnectorToLocaleClientInterface
-     */
     public function getLocaleClient(): CmsSlotLocaleConnectorToLocaleClientInterface
     {
         return $this->getProvidedDependency(CmsSlotLocaleConnectorDependencyProvider::CLIENT_LOCALE);

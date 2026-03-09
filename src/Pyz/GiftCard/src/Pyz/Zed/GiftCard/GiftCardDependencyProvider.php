@@ -17,9 +17,6 @@ use Spryker\Zed\GiftCardBalance\Communication\Plugin\GiftCardBalanceValueProvide
 
 class GiftCardDependencyProvider extends SprykerGiftCardDependencyProvider
 {
-    /**
-     * @return \Spryker\Zed\GiftCard\Dependency\Plugin\GiftCardValueProviderPluginInterface
-     */
     protected function getValueProviderPlugin(): GiftCardValueProviderPluginInterface
     {
         return new GiftCardBalanceValueProviderPlugin();

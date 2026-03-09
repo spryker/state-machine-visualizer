@@ -65,9 +65,6 @@ class MerchantCommissionHelper extends Module
         return $merchantCommissionGroupTransfer->fromArray($merchantCommissionGroupEntity->toArray(), true);
     }
 
-    /**
-     * @return void
-     */
     public function sanitizeAllMerchantCommissions(): void
     {
         $this->getMerchantCommissionAmountQuery()->deleteAll();
@@ -224,12 +221,6 @@ class MerchantCommissionHelper extends Module
         return $merchantCommissionAmountTransfer->fromArray($merchantCommissionAmountEntity->toArray(), true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     * @param int $idMerchantCommission
-     *
-     * @return void
-     */
     protected function haveMerchantCommissionStoreRelations(
         StoreRelationTransfer $storeRelationTransfer,
         int $idMerchantCommission
@@ -262,41 +253,26 @@ class MerchantCommissionHelper extends Module
         }
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionGroupQuery
-     */
     protected function getMerchantCommissionGroupQuery(): SpyMerchantCommissionGroupQuery
     {
         return SpyMerchantCommissionGroupQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery
-     */
     protected function getMerchantCommissionQuery(): SpyMerchantCommissionQuery
     {
         return SpyMerchantCommissionQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmountQuery
-     */
     protected function getMerchantCommissionAmountQuery(): SpyMerchantCommissionAmountQuery
     {
         return SpyMerchantCommissionAmountQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionStoreQuery
-     */
     protected function getMerchantCommissionStoreQuery(): SpyMerchantCommissionStoreQuery
     {
         return SpyMerchantCommissionStoreQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionMerchantQuery
-     */
     protected function getMerchantCommissionMerchantQuery(): SpyMerchantCommissionMerchantQuery
     {
         return SpyMerchantCommissionMerchantQuery::create();

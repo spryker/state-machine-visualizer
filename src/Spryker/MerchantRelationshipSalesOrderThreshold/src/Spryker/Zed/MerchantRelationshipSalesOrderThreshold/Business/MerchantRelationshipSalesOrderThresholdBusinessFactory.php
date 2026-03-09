@@ -34,33 +34,21 @@ use Spryker\Zed\MerchantRelationshipSalesOrderThreshold\MerchantRelationshipSale
  */
 class MerchantRelationshipSalesOrderThresholdBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Dependency\Facade\MerchantRelationshipSalesOrderThresholdToSalesOrderThresholdFacadeInterface
-     */
     public function getSalesOrderThresholdFacade(): MerchantRelationshipSalesOrderThresholdToSalesOrderThresholdFacadeInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipSalesOrderThresholdDependencyProvider::FACADE_SALES_ORDER_THRESHOLD);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Dependency\Facade\MerchantRelationshipSalesOrderThresholdToGlossaryFacadeInterface
-     */
     public function getGlossaryFacade(): MerchantRelationshipSalesOrderThresholdToGlossaryFacadeInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipSalesOrderThresholdDependencyProvider::FACADE_GLOSSARY);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Dependency\Facade\MerchantRelationshipSalesOrderThresholdToStoreFacadeInterface
-     */
     public function getStoreFacade(): MerchantRelationshipSalesOrderThresholdToStoreFacadeInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipSalesOrderThresholdDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\MerchantRelationshipThreshold\MerchantRelationshipThresholdReaderInterface
-     */
     public function createMerchantRelationshipThresholdReader(): MerchantRelationshipThresholdReaderInterface
     {
         return new MerchantRelationshipThresholdReader(
@@ -69,9 +57,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessFactory extends AbstractBus
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\MerchantRelationshipThreshold\MerchantRelationshipThresholdWriterInterface
-     */
     public function createMerchantRelationshipThresholdWriter(): MerchantRelationshipThresholdWriterInterface
     {
         return new MerchantRelationshipThresholdWriter(
@@ -83,9 +68,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessFactory extends AbstractBus
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\MerchantRelationshipThreshold\MerchantRelationshipSalesOrderThresholdDeleterInterface
-     */
     public function createMerchantRelationshipSalesOrderThresholdDeleter(): MerchantRelationshipSalesOrderThresholdDeleterInterface
     {
         return new MerchantRelationshipSalesOrderThresholdDeleter(
@@ -96,17 +78,11 @@ class MerchantRelationshipSalesOrderThresholdBusinessFactory extends AbstractBus
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\Translation\MerchantRelationshipSalesOrderThresholdGlossaryKeyGeneratorInterface
-     */
     public function createMerchantRelationshipSalesOrderThresholdGlossaryKeyGenerator(): MerchantRelationshipSalesOrderThresholdGlossaryKeyGeneratorInterface
     {
         return new MerchantRelationshipSalesOrderThresholdGlossaryKeyGenerator();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\Translation\MerchantRelationshipSalesOrderThresholdTranslationReaderInterface
-     */
     public function createMerchantRelationshipSalesOrderThresholdTranslationReader(): MerchantRelationshipSalesOrderThresholdTranslationReaderInterface
     {
         return new MerchantRelationshipSalesOrderThresholdTranslationReader(
@@ -115,9 +91,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessFactory extends AbstractBus
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\Translation\MerchantRelationshipSalesOrderThresholdTranslationWriterInterface
-     */
     public function createMerchantRelationshipSalesOrderThresholdTranslationWriter(): MerchantRelationshipSalesOrderThresholdTranslationWriterInterface
     {
         return new MerchantRelationshipSalesOrderThresholdTranslationWriter(
@@ -125,9 +98,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessFactory extends AbstractBus
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\MerchantRelationshipThreshold\MerchantRelationshipSalesOrderThresholdMapperInterface
-     */
     public function createMerchantRelationshipSalesOrderThresholdMapper(): MerchantRelationshipSalesOrderThresholdMapperInterface
     {
         return new MerchantRelationshipSalesOrderThresholdMapper();

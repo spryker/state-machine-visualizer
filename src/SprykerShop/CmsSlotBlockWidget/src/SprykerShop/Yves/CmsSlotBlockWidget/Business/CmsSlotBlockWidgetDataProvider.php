@@ -45,12 +45,6 @@ class CmsSlotBlockWidgetDataProvider implements CmsSlotBlockWidgetDataProviderIn
      */
     protected $cmsSlotBlockWidgetConfig;
 
-    /**
-     * @param \Twig\Environment $twigEnvironment
-     * @param \SprykerShop\Yves\CmsSlotBlockWidget\Dependency\Client\CmsSlotBlockWidgetToCmsSlotBlockStorageClientInterface $cmsSlotBlockStorageClient
-     * @param \SprykerShop\Yves\CmsSlotBlockWidget\Dependency\Client\CmsSlotBlockWidgetToCmsSlotBlockClientInterface $cmsSlotBlockClient
-     * @param \SprykerShop\Yves\CmsSlotBlockWidget\CmsSlotBlockWidgetConfig $cmsSlotBlockWidgetConfig
-     */
     public function __construct(
         TwigEnvironment $twigEnvironment,
         CmsSlotBlockWidgetToCmsSlotBlockStorageClientInterface $cmsSlotBlockStorageClient,
@@ -63,11 +57,6 @@ class CmsSlotBlockWidgetDataProvider implements CmsSlotBlockWidgetDataProviderIn
         $this->cmsSlotBlockWidgetConfig = $cmsSlotBlockWidgetConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsSlotContentResponseTransfer
-     */
     public function getSlotContent(
         CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
     ): CmsSlotContentResponseTransfer {
@@ -103,12 +92,6 @@ class CmsSlotBlockWidgetDataProvider implements CmsSlotBlockWidgetDataProviderIn
         return $callable;
     }
 
-    /**
-     * @param callable $cmsBlockFunction
-     * @param \Generated\Shared\Transfer\CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
-     *
-     * @return string
-     */
     protected function getContent(
         callable $cmsBlockFunction,
         CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
@@ -134,12 +117,6 @@ class CmsSlotBlockWidgetDataProvider implements CmsSlotBlockWidgetDataProviderIn
         return $cmsBlockFunction($this->twigEnvironment, [], $blockOptions);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsSlotBlockCollectionTransfer $cmsSlotBlockCollectionTransfer
-     * @param \Generated\Shared\Transfer\CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
-     *
-     * @return array
-     */
     protected function getVisibleBlockKeys(
         CmsSlotBlockCollectionTransfer $cmsSlotBlockCollectionTransfer,
         CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer

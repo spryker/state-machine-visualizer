@@ -14,19 +14,11 @@ use Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToS
 
 class SalesOrderAmendmentQuoteReader implements SalesOrderAmendmentQuoteReaderInterface
 {
-    /**
-     * @param \Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacade
-     */
     public function __construct(
         protected OrderAmendmentExampleToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacade
     ) {
     }
 
-    /**
-     * @param string $orderReference
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer|null
-     */
     public function findSalesOrderAmendmentQuoteByOrderReference(string $orderReference): ?SalesOrderAmendmentQuoteTransfer
     {
         $salesOrderAmendmentQuoteCollectionTransfer = $this->salesOrderAmendmentFacade->getSalesOrderAmendmentQuoteCollection(

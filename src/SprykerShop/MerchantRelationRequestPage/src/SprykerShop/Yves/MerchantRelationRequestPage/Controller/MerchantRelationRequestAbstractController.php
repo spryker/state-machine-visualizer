@@ -20,20 +20,12 @@ class MerchantRelationRequestAbstractController extends AbstractController
      */
     protected const PARAM_MERCHANT_RELATION_REQUEST_UUID = 'uuid';
 
-    /**
-     * @return void
-     */
     public function initialize(): void
     {
         parent::initialize();
         $this->getFactory()->createCompanyUserReader()->getCurrentCompanyUser();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationRequestCollectionResponseTransfer $merchantRelationRequestCollectionResponseTransfer
-     *
-     * @return void
-     */
     protected function handleResponseErrors(
         MerchantRelationRequestCollectionResponseTransfer $merchantRelationRequestCollectionResponseTransfer
     ): void {

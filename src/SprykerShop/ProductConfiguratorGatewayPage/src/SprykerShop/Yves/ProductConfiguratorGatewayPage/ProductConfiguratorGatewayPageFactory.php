@@ -44,17 +44,11 @@ use Symfony\Component\Form\FormInterface;
  */
 class ProductConfiguratorGatewayPageFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Mapper\ProductConfiguratorResponseDataMapperInterface
-     */
     public function createProductConfiguratorResponseDataMapper(): ProductConfiguratorResponseDataMapperInterface
     {
         return new ProductConfiguratorResponseDataMapper();
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Resolver\ProductConfiguratorRedirectResolverInterface
-     */
     public function createProductConfiguratorRedirectResolver(): ProductConfiguratorRedirectResolverInterface
     {
         return new ProductConfiguratorRedirectResolver(
@@ -77,9 +71,6 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Form\DataProvider\ProductConfiguratorRequestDataFormDataProvider
-     */
     public function createProductConfiguratorRequestDataFormDataProvider(): ProductConfiguratorRequestDataFormDataProvider
     {
         return new ProductConfiguratorRequestDataFormDataProvider(
@@ -87,17 +78,11 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormFactoryInterface
-     */
     public function getFormFactory(): FormFactoryInterface
     {
         return $this->getProvidedDependency(ApplicationConstants::FORM_FACTORY);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Resolver\ProductDetailPageProductConfiguratorRedirectResolverInterface
-     */
     public function createProductDetailPageProductConfiguratorRedirectResolver(): ProductDetailPageProductConfiguratorRedirectResolverInterface
     {
         return new ProductDetailPageProductConfiguratorRedirectResolver(
@@ -107,9 +92,6 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Checker\ProductDetailPageApplicabilityCheckerInterface
-     */
     public function createProductDetailPageApplicabilityChecker(): ProductDetailPageApplicabilityCheckerInterface
     {
         return new ProductDetailPageApplicabilityChecker(
@@ -117,17 +99,11 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Mapper\ProductConfiguratorRequestMapperInterface
-     */
     public function createProductConfiguratorRequestMapper(): ProductConfiguratorRequestMapperInterface
     {
         return new ProductConfiguratorRequestMapper();
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Processor\ProductConfiguratorResponseProcessorInterface
-     */
     public function createProductConfiguratorResponseProcessor(): ProductConfiguratorResponseProcessorInterface
     {
         return new ProductConfiguratorResponseProcessor(
@@ -135,9 +111,6 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Processor\ProductDetailPageProductConfiguratorResponseProcessorInerface
-     */
     public function createProductDetailPageProductConfiguratorResponseProcessor(): ProductDetailPageProductConfiguratorResponseProcessorInerface
     {
         return new ProductDetailPageProductConfiguratorResponseProcessor(
@@ -148,9 +121,6 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Validator\ProductConfiguratorResponseValidatorInterface
-     */
     public function createProductConfiguratorResponseValidator(): ProductConfiguratorResponseValidatorInterface
     {
         return new ProductConfiguratorResponseValidator(
@@ -158,9 +128,6 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Resolver\ProductDetailPageBackUrlResolverInterface
-     */
     public function createProductDetailPageBackUrlResolver(): ProductDetailPageBackUrlResolverInterface
     {
         return new ProductDetailPageBackUrlResolver(
@@ -169,41 +136,26 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductConfigurationStorageClientInterface
-     */
     public function getProductConfigurationStorageClient(): ProductConfiguratorGatewayPageToProductConfigurationStorageClientInterface
     {
         return $this->getProvidedDependency(ProductConfiguratorGatewayPageDependencyProvider::CLIENT_PRODUCT_CONFIGURATION_STORAGE);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductConfigurationClientInterface
-     */
     public function getProductConfigurationClient(): ProductConfiguratorGatewayPageToProductConfigurationClientInterface
     {
         return $this->getProvidedDependency(ProductConfiguratorGatewayPageDependencyProvider::CLIENT_PRODUCT_CONFIGURATION);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductStorageClientInterface
-     */
     public function getProductStorageClient(): ProductConfiguratorGatewayPageToProductStorageClientInterface
     {
         return $this->getProvidedDependency(ProductConfiguratorGatewayPageDependencyProvider::CLIENT_PRODUCT_STORAGE);
     }
 
-    /**
-     * @return \Symfony\Cmf\Component\Routing\ChainRouterInterface
-     */
     public function getRouter(): ChainRouterInterface
     {
         return $this->getProvidedDependency(ProductConfiguratorGatewayPageDependencyProvider::SERVICE_ROUTER);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToGlossaryStorageClientBridge
-     */
     public function getGlossaryStorageClient(): ProductConfiguratorGatewayPageToGlossaryStorageClientBridge
     {
         return $this->getProvidedDependency(ProductConfiguratorGatewayPageDependencyProvider::CLIENT_GLOSSARY_STORAGE);
@@ -233,9 +185,6 @@ class ProductConfiguratorGatewayPageFactory extends AbstractFactory
         return $this->getProvidedDependency(ProductConfiguratorGatewayPageDependencyProvider::PLUGINS_PRODUCT_CONFIGURATOR_REQUEST_DATA_FORM_EXPANDER_STRATEGY);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductConfiguratorGatewayPage\Expander\ProductDetailPageProductConfiguratorRequestDataFormExpanderInterface
-     */
     public function createProductDetailPageProductConfiguratorRequestDataFormExpander(): ProductDetailPageProductConfiguratorRequestDataFormExpanderInterface
     {
         return new ProductDetailPageProductConfiguratorRequestDataFormExpander($this->getConfig());

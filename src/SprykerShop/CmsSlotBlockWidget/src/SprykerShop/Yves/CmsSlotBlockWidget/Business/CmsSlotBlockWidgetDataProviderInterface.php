@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\CmsSlotContentResponseTransfer;
 
 interface CmsSlotBlockWidgetDataProviderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsSlotContentResponseTransfer
-     */
     public function getSlotContent(
         CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
     ): CmsSlotContentResponseTransfer;

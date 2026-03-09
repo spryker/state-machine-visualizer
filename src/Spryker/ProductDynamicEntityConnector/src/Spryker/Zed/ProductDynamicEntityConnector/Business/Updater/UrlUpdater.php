@@ -38,19 +38,11 @@ class UrlUpdater implements UrlUpdaterInterface
      */
     protected ProductDynamicEntityConnectorToProductFacadeInterface $productFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductDynamicEntityConnector\Dependency\Facade\ProductDynamicEntityConnectorToProductFacadeInterface $productFacade
-     */
     public function __construct(ProductDynamicEntityConnectorToProductFacadeInterface $productFacade)
     {
         $this->productFacade = $productFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DynamicEntityPostEditResponseTransfer
-     */
     public function updateProductAbstractUrlByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): DynamicEntityPostEditResponseTransfer {
@@ -98,11 +90,6 @@ class UrlUpdater implements UrlUpdaterInterface
         return $productAbstracts;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductAbstractCriteriaTransfer
-     */
     protected function getProductAbstractCriteriaTransfer(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): ProductAbstractCriteriaTransfer {

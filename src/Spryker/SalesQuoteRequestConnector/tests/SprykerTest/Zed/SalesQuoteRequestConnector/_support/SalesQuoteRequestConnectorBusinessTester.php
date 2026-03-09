@@ -18,11 +18,6 @@ class SalesQuoteRequestConnectorBusinessTester extends Actor
 {
     use _generated\SalesQuoteRequestConnectorBusinessTesterActions;
 
-    /**
-     * @param int $idSalesOrder
-     *
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrder
-     */
     public function findOrderByIdSalesOrder(int $idSalesOrder): SpySalesOrder
     {
         return $this->getSalesOrderQuery()
@@ -30,9 +25,6 @@ class SalesQuoteRequestConnectorBusinessTester extends Actor
             ->findOne();
     }
 
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderQuery
-     */
     protected function getSalesOrderQuery(): SpySalesOrderQuery
     {
         return SpySalesOrderQuery::create();

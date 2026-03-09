@@ -19,10 +19,5 @@ interface MerchantRelationshipProductListEntityManagerInterface
      */
     public function assignProductListsToMerchantRelationship(array $productListIds, int $idMerchantRelationship): ArrayObject;
 
-    /**
-     * @param int $idProductList
-     *
-     * @return void
-     */
     public function clearProductListMerchantRelationship(int $idProductList): void;
 }

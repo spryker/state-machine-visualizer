@@ -59,12 +59,6 @@ class DiscountMapper implements DiscountMapperInterface
         return $restQuoteRequestsAttributesTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DiscountTransfer $discountTransfer
-     * @param \Generated\Shared\Transfer\RestQuoteRequestsCartTransfer $restQuoteRequestsCartTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestQuoteRequestsCartTransfer
-     */
     protected function addDiscountToRestCartTransfer(
         DiscountTransfer $discountTransfer,
         RestQuoteRequestsCartTransfer $restQuoteRequestsCartTransfer

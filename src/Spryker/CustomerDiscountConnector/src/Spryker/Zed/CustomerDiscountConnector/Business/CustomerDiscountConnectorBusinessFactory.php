@@ -24,17 +24,11 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class CustomerDiscountConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CustomerDiscountConnector\Business\Checker\CustomerDecisionRuleCheckerInterface
-     */
     public function createCustomerDecisionRuleChecker(): CustomerDecisionRuleCheckerInterface
     {
         return new CustomerDecisionRuleChecker($this->getDiscountFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\CustomerDiscountConnector\Business\Checker\CustomerOrderCountDecisionRuleCheckerInterface
-     */
     public function createCustomerOrderCountDecisionRuleChecker(): CustomerOrderCountDecisionRuleCheckerInterface
     {
         return new CustomerOrderCountDecisionRuleChecker(
@@ -44,9 +38,6 @@ class CustomerDiscountConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CustomerDiscountConnector\Business\Saver\CustomerDiscountSaverInterface
-     */
     public function createCustomerDiscountSaver(): CustomerDiscountSaverInterface
     {
         return new CustomerDiscountSaver(
@@ -54,9 +45,6 @@ class CustomerDiscountConnectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CustomerDiscountConnector\Dependency\Facade\CustomerDiscountConnectorToDiscountFacadeInterface
-     */
     public function getDiscountFacade(): CustomerDiscountConnectorToDiscountFacadeInterface
     {
         return $this->getProvidedDependency(CustomerDiscountConnectorDependencyProvider::FACADE_DISCOUNT);

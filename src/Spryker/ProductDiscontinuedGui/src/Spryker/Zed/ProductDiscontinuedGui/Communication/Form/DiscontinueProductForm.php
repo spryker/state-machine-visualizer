@@ -57,9 +57,6 @@ class DiscontinueProductForm extends AbstractType
         return $this;
     }
 
-    /**
-     * @return \Symfony\Component\Form\CallbackTransformer
-     */
     protected function createArrayObjectModelTransformer(): CallbackTransformer
     {
         return new CallbackTransformer(

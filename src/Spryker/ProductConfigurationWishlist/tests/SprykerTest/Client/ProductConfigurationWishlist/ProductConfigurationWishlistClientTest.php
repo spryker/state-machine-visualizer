@@ -45,9 +45,6 @@ class ProductConfigurationWishlistClientTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistMoveToCartRequestCollectionWillReturnEmptyDiffForQuoteItemsWithoutProductConfigurationInstances(): void
     {
         // Arrange
@@ -76,9 +73,6 @@ class ProductConfigurationWishlistClientTest extends Unit
         $this->assertSame(0, $resultWishlistMoveToCartRequestCollectionDiffTransferList->getRequests()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistMoveToCartRequestCollectionWillReturnEmptyDiffForWishlistItemsWithoutProductConfigurationInstances(): void
     {
         // Arrange
@@ -110,9 +104,6 @@ class ProductConfigurationWishlistClientTest extends Unit
         $this->assertSame(0, $resultWishlistMoveToCartRequestCollectionDiffTransferList->getRequests()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistMoveToCartRequestCollectionWillReturnEmptyDiffForItemsWithTheSameConfigurationInstances(): void
     {
         // Arrange
@@ -148,9 +139,6 @@ class ProductConfigurationWishlistClientTest extends Unit
         $this->assertSame(0, $resultWishlistMoveToCartRequestCollectionDiffTransferList->getRequests()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistMoveToCartRequestCollectionWillReturnDiffForItemsWithDifferentConfigurationInstances(): void
     {
         // Arrange
@@ -195,9 +183,6 @@ class ProductConfigurationWishlistClientTest extends Unit
         $this->assertSame(static::FAKE_DISPLAY_DATA_2, $resultWishlistItemProductConfigurationInstanceConfigurationKey);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemCollectionWillExpandCollectionWhenFailedCollectionDoesNotContainIsProductConfigurationInstance(): void
     {
         // Arrange
@@ -222,9 +207,6 @@ class ProductConfigurationWishlistClientTest extends Unit
         $this->assertSame(1, $wishlistItemCollectionTransfer->getItems()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemCollectionWillExpandCollectionWhenWishlistCollectionDoesNotContainProductConfigurationInstance(): void
     {
         // Arrange
@@ -249,9 +231,6 @@ class ProductConfigurationWishlistClientTest extends Unit
         $this->assertSame(1, $wishlistItemCollectionTransfer->getItems()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemCollectionWillExpandCollectionWhenItemsHaveDifferentProductConfigurationInstances(): void
     {
         // Arrange
@@ -288,9 +267,6 @@ class ProductConfigurationWishlistClientTest extends Unit
         $this->assertSame(static::FAKE_DISPLAY_DATA_1, $resultWishlistItemProductConfigurationInstanceConfigurationKey);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWishlistItemCollectionWillNotExpandCollectionWhenItemsHaveSameProductConfigurationInstances(): void
     {
         // Arrange

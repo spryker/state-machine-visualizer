@@ -26,11 +26,6 @@ class MultiCartMenuItemWidgetPlugin extends AbstractWidgetPlugin implements Mult
      */
     protected $activePage;
 
-    /**
-     * @param string $activePage
-     *
-     * @return void
-     */
     public function initialize(string $activePage): void
     {
         $widget = new MultiCartMenuItemWidget($activePage);

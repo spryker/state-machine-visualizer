@@ -27,11 +27,6 @@ class CurrencyCodeToIdCurrencyDataImportStep implements DataImportStepInterface
      */
     protected array $currencyIdsIndexedByCode = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         /** @var string $currencyCode */
@@ -66,9 +61,6 @@ class CurrencyCodeToIdCurrencyDataImportStep implements DataImportStepInterface
         return $idCurrency;
     }
 
-    /**
-     * @return \Orm\Zed\Currency\Persistence\SpyCurrencyQuery
-     */
     protected function getCurrencyQuery(): SpyCurrencyQuery
     {
         return SpyCurrencyQuery::create();

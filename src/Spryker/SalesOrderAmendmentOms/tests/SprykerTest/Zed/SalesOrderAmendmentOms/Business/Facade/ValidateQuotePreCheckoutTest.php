@@ -56,9 +56,6 @@ class ValidateQuotePreCheckoutTest extends Unit
      */
     public const PLUGINS_ORDER_ITEM_EXPANDER = 'PLUGINS_ORDER_ITEM_EXPANDER';
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -69,9 +66,6 @@ class ValidateQuotePreCheckoutTest extends Unit
         ]);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnTrueWhenOrderIsInCorrectState(): void
     {
         // Arrange
@@ -92,9 +86,6 @@ class ValidateQuotePreCheckoutTest extends Unit
         $this->assertCount(0, $checkoutResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnTrueWhenOrderReferenceIsMissing(): void
     {
         // Arrange
@@ -111,9 +102,6 @@ class ValidateQuotePreCheckoutTest extends Unit
         $this->assertCount(0, $checkoutResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnFalseWhenOrderIsNotInOrderAmendmentState(): void
     {
         // Arrange

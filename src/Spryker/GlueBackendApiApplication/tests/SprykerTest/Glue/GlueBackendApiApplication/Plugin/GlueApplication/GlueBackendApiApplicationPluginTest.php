@@ -26,9 +26,6 @@ use Spryker\Shared\Application\ApplicationInterface;
  */
 class GlueBackendApiApplicationPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testIsNotServingEmptyPathRegex(): void
     {
         $glueBackendApiApplication = new BackendApiGlueApplicationBootstrapPlugin();
@@ -36,9 +33,6 @@ class GlueBackendApiApplicationPluginTest extends Unit
         $this->assertFalse($glueBackendApiApplication->isServing(new GlueApiContextTransfer()));
     }
 
-    /**
-     * @return void
-     */
     public function testRunWillCreateApplication(): void
     {
         $applicationMock = $this->createMock(ApplicationInterface::class);

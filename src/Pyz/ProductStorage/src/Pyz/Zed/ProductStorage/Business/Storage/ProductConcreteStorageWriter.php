@@ -172,9 +172,6 @@ class ProductConcreteStorageWriter extends SprykerProductConcreteStorageWriter
 
     // phpcs:enable
 
-    /**
-     * @return void
-     */
     protected function loadSuperAttributes(): void
     {
         $superAttributes = $this->queryContainer
@@ -286,9 +283,6 @@ class ProductConcreteStorageWriter extends SprykerProductConcreteStorageWriter
         return $queueSendTransfer;
     }
 
-    /**
-     * @return void
-     */
     public function write(): void
     {
         if (!$this->synchronizedDataCollection) {
@@ -300,9 +294,6 @@ class ProductConcreteStorageWriter extends SprykerProductConcreteStorageWriter
         $stmt->execute($this->getParams());
     }
 
-    /**
-     * @return string
-     */
     protected function getSql(): string
     {
         return $this->productConcreteStorageCte->getSql();

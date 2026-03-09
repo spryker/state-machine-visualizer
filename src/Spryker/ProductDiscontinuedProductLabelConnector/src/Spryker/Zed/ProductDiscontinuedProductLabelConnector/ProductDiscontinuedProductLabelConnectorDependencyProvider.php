@@ -51,11 +51,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
      */
     public const FACADE_STORE = 'FACADE_STORE';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -68,11 +63,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = parent::providePersistenceLayerDependencies($container);
@@ -81,11 +71,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductPropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_PRODUCT, $container->factory(function () {
@@ -95,11 +80,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductLabelFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT_LABEL, function (Container $container) {
@@ -111,11 +91,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT, function (Container $container) {
@@ -127,11 +102,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductDiscontinuedFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT_DISCONTINUED, function (Container $container) {
@@ -143,11 +113,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addLocaleFacade(Container $container): Container
     {
         $container->set(static::FACADE_LOCALE, function (Container $container) {
@@ -159,11 +124,6 @@ class ProductDiscontinuedProductLabelConnectorDependencyProvider extends Abstrac
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addStoreFacade(Container $container): Container
     {
         $container->set(static::FACADE_STORE, function (Container $container) {

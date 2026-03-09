@@ -25,10 +25,6 @@ class NavigationTouch implements NavigationTouchInterface
      */
     protected $navigationQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\Navigation\Dependency\Facade\NavigationToTouchInterface $touchFacade
-     * @param \Spryker\Zed\Navigation\Persistence\NavigationQueryContainerInterface $navigationQueryContainer
-     */
     public function __construct(NavigationToTouchInterface $touchFacade, NavigationQueryContainerInterface $navigationQueryContainer)
     {
         $this->touchFacade = $touchFacade;

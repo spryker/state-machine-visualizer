@@ -21,9 +21,6 @@ use Spryker\Zed\ProductBundleStorage\ProductBundleStorageDependencyProvider;
  */
 class ProductBundleStorageBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductBundleStorage\Business\Writer\ProductBundleStorageWriterInterface
-     */
     public function createProductBundleStorageWriter(): ProductBundleStorageWriterInterface
     {
         return new ProductBundleStorageWriter(
@@ -33,17 +30,11 @@ class ProductBundleStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundleStorage\Dependency\Facade\ProductBundleStorageToEventBehaviorFacadeInterface
-     */
     public function getEventBehaviorFacade(): ProductBundleStorageToEventBehaviorFacadeInterface
     {
         return $this->getProvidedDependency(ProductBundleStorageDependencyProvider::FACADE_EVENT_BEHAVIOR);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundleStorage\Dependency\Facade\ProductBundleStorageToProductBundleFacadeInterface
-     */
     public function getProductBundleFacade(): ProductBundleStorageToProductBundleFacadeInterface
     {
         return $this->getProvidedDependency(ProductBundleStorageDependencyProvider::FACADE_PRODUCT_BUNDLE);

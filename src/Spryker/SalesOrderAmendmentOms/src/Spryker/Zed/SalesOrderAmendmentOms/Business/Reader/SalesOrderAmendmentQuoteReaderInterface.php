@@ -11,12 +11,6 @@ use Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer;
 
 interface SalesOrderAmendmentQuoteReaderInterface
 {
-    /**
-     * @param string $orderReference
-     * @param bool $withExpanderPlugins
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer|null
-     */
     public function findSalesOrderAmendmentQuoteByOrderReference(
         string $orderReference,
         bool $withExpanderPlugins = false

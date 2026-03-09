@@ -11,13 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductPrice\Writer\Sql;
 
 class ProductPriceMariaDbSql implements ProductPriceSqlInterface
 {
-    /**
-     * @param string $idProduct
-     * @param string $productTable
-     * @param string $productFkKey
-     *
-     * @return string
-     */
     public function createPriceProductSQL(string $idProduct, string $productTable, string $productFkKey): string
     {
         $sql = "
@@ -62,12 +55,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
         return sprintf($sql, $idProduct, $productTable, $productFkKey);
     }
 
-    /**
-     * @param string $idProduct
-     * @param string $productFkKey
-     *
-     * @return string
-     */
     public function selectProductPriceSQL(string $idProduct, string $productFkKey): string
     {
         $sql = "
@@ -102,9 +89,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
         return sprintf($sql, $idProduct, $productFkKey);
     }
 
-    /**
-     * @return string
-     */
     public function createPriceTypeSQL(): string
     {
         return '
@@ -151,13 +135,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
                 price_mode_configuration = records.price_mode_configuration';
     }
 
-    /**
-     * @param string $tableName
-     * @param string $foreignKey
-     * @param string $idProduct
-     *
-     * @return string
-     */
     public function createPriceProductStoreSql(string $tableName, string $foreignKey, string $idProduct): string
     {
         $sql = "
@@ -244,9 +221,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
         return sprintf($sql, $tableName, $foreignKey, $idProduct);
     }
 
-    /**
-     * @return string
-     */
     public function createPriceProductDefaultSql(): string
     {
         return '
@@ -282,9 +256,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
             ON DUPLICATE KEY UPDATE fk_price_product_store = records.id_price_product_store';
     }
 
-    /**
-     * @return string
-     */
     public function convertStoreNameToId(): string
     {
         return '
@@ -314,9 +285,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
             ) SELECT records.id_store FROM records ORDER BY records.sortKey';
     }
 
-    /**
-     * @return string
-     */
     public function convertCurrencyNameToId(): string
     {
         return '
@@ -346,12 +314,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
             ) SELECT records.id_currency FROM records ORDER BY records.sortKey;';
     }
 
-    /**
-     * @param string $tableName
-     * @param string $fieldName
-     *
-     * @return string
-     */
     public function convertProductSkuToId(string $tableName, string $fieldName): string
     {
         $sql = "
@@ -382,9 +344,6 @@ class ProductPriceMariaDbSql implements ProductPriceSqlInterface
         return sprintf($sql, $tableName, $fieldName);
     }
 
-    /**
-     * @return string
-     */
     public function collectPriceTypes(): string
     {
         return '

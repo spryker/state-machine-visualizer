@@ -44,12 +44,6 @@ class ServicePointAddressUpdater implements ServicePointAddressUpdaterInterface
      */
     protected ServicePointAddressResponseBuilderInterface $servicePointAddressResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointAddressMapperInterface $servicePointAddressMapper
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServicePointAddressResponseBuilderInterface $servicePointAddressResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ErrorResponseBuilderInterface $errorResponseBuilder,
@@ -62,11 +56,6 @@ class ServicePointAddressUpdater implements ServicePointAddressUpdaterInterface
         $this->servicePointAddressResponseBuilder = $servicePointAddressResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updateServicePointAddress(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $servicePointAddressesBackendApiAttributesTransfer = (new ServicePointAddressesBackendApiAttributesTransfer())->fromArray($glueRequestTransfer->getAttributes(), true);
@@ -112,12 +101,6 @@ class ServicePointAddressUpdater implements ServicePointAddressUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\ServicePointAddressesBackendApiAttributesTransfer $servicePointAddressesBackendApiAttributesTransfer
-     *
-     * @return bool
-     */
     protected function isRequestBodyValid(
         GlueRequestTransfer $glueRequestTransfer,
         ServicePointAddressesBackendApiAttributesTransfer $servicePointAddressesBackendApiAttributesTransfer
@@ -129,11 +112,6 @@ class ServicePointAddressUpdater implements ServicePointAddressUpdaterInterface
             && $servicePointAddressesBackendApiAttributesTransfer->modifiedToArray();
     }
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressTransfer|null
-     */
     protected function findServicePointAddress(string $uuid): ?ServicePointAddressTransfer
     {
         $servicePointAddressConditionsTransfer = (new ServicePointAddressConditionsTransfer())
@@ -148,11 +126,6 @@ class ServicePointAddressUpdater implements ServicePointAddressUpdaterInterface
         return $servicePointAddressTransfers->getIterator()->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function getParentGlueResourceTransfer(GlueRequestTransfer $glueRequestTransfer): GlueResourceTransfer
     {
         /** @var \ArrayObject<int, \Generated\Shared\Transfer\GlueResourceTransfer> $parentGlueResourceTransfers */
@@ -163,11 +136,6 @@ class ServicePointAddressUpdater implements ServicePointAddressUpdaterInterface
         return $parentGlueResourceTransfer ?: new GlueResourceTransfer();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressTransfer $servicePointAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressCollectionRequestTransfer
-     */
     protected function createServicePointAddressCollectionRequestTransfer(
         ServicePointAddressTransfer $servicePointAddressTransfer
     ): ServicePointAddressCollectionRequestTransfer {

@@ -111,17 +111,11 @@ class CompanyUserWriterStep extends PublishAwareStep implements DataImportStepIn
         return $this->idCompanyListCache[$companyKey];
     }
 
-    /**
-     * @return \Orm\Zed\Customer\Persistence\SpyCustomerQuery
-     */
     protected function getCustomerQuery(): SpyCustomerQuery
     {
         return SpyCustomerQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Company\Persistence\SpyCompanyQuery
-     */
     protected function getCompanyQuery(): SpyCompanyQuery
     {
         return SpyCompanyQuery::create();

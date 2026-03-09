@@ -21,11 +21,6 @@ class PriceProductVolumesRestApiDependencyProvider extends AbstractBundleDepende
      */
     public const CLIENT_PRICE_PRODUCT_VOLUME = 'CLIENT_PRICE_PRODUCT_VOLUME';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -34,11 +29,6 @@ class PriceProductVolumesRestApiDependencyProvider extends AbstractBundleDepende
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addPriceProductVolumeClient(Container $container): Container
     {
         $container->set(static::CLIENT_PRICE_PRODUCT_VOLUME, function (Container $container) {

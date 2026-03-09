@@ -43,18 +43,12 @@ class SalesOrderAmendmentOmsBusinessTester extends Actor
      */
     public const DEFAULT_OMS_PROCESS_NAME = 'OrderAmendmentTest01';
 
-    /**
-     * @return void
-     */
     public function configureOrderAmendmentTestStateMachine(): void
     {
         $xmlFolder = realpath(__DIR__ . '/../../../../_data/state-machine/');
         $this->configureTestStateMachine([static::DEFAULT_OMS_PROCESS_NAME], $xmlFolder);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function haveOrderWithTwoItems(): SaveOrderTransfer
     {
         return $this->haveOrderFromQuote(
@@ -63,11 +57,6 @@ class SalesOrderAmendmentOmsBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param int $idOrderItem
-     *
-     * @return string
-     */
     public function getOrderItemCurrentState(int $idOrderItem): string
     {
         return $this->getSalesOrderItemQuery()
@@ -89,9 +78,6 @@ class SalesOrderAmendmentOmsBusinessTester extends Actor
         return $omsFacadeMock;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function createQuoteTransfer(): QuoteTransfer
     {
         return (new QuoteBuilder())
@@ -106,9 +92,6 @@ class SalesOrderAmendmentOmsBusinessTester extends Actor
             ->build();
     }
 
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery
-     */
     protected function getSalesOrderItemQuery(): SpySalesOrderItemQuery
     {
         return SpySalesOrderItemQuery::create();

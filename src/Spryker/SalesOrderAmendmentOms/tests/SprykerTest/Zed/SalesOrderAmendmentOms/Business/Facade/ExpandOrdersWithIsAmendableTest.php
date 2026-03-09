@@ -40,9 +40,6 @@ class ExpandOrdersWithIsAmendableTest extends Unit
      */
     protected SalesOrderAmendmentOmsBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testThrowsExceptionWhenOrderReferenceIsNotProvided(): void
     {
         //Arrange

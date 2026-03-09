@@ -13,9 +13,6 @@ use SprykerShop\Yves\ProductReplacementForWidget\ProductReplacementForWidgetConf
 
 class ProductReplacementForWidgetConfig extends SprykerShopProductReplacementForWidgetConfig
 {
-    /**
-     * @return bool
-     */
     public function isProductReplacementFilterActive(): bool
     {
         return true;

@@ -54,9 +54,6 @@ class InitializeDatabaseConsoleTest extends Unit
         $this->assertSame($moduleName, $expectedModuleName);
     }
 
-    /**
-     * @return array
-     */
     public function _classFullNameDataProvider(): array
     {
         return [

@@ -85,11 +85,6 @@ class ProductOfferStorageEntityManager extends AbstractEntityManager implements 
         return $this->getProductOfferStorageEntitiesIndexedBySkuAndStore($productConcreteProductOffersStorageEntityCollection);
     }
 
-    /**
-     * @param \Propel\Runtime\Collection\Collection $productConcreteProductOffersStorageEntityCollection
-     *
-     * @return array
-     */
     protected function getProductOfferStorageEntitiesIndexedBySkuAndStore(Collection $productConcreteProductOffersStorageEntityCollection): array
     {
         $result = [];
@@ -101,11 +96,6 @@ class ProductOfferStorageEntityManager extends AbstractEntityManager implements 
         return $result;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return void
-     */
     public function saveProductOfferStorage(ProductOfferTransfer $productOfferTransfer): void
     {
         foreach ($productOfferTransfer->getStores() as $storeTransfer) {

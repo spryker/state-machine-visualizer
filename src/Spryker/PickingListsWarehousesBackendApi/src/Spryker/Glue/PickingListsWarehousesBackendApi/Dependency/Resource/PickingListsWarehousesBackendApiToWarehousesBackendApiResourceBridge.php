@@ -25,11 +25,6 @@ class PickingListsWarehousesBackendApiToWarehousesBackendApiResourceBridge imple
         $this->warehousesBackendApiResource = $warehousesBackendApiResource;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockCriteriaTransfer $stockCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseResourceCollectionTransfer
-     */
     public function getWarehouseResourceCollection(StockCriteriaTransfer $stockCriteriaTransfer): WarehouseResourceCollectionTransfer
     {
         return $this->warehousesBackendApiResource->getWarehouseResourceCollection($stockCriteriaTransfer);

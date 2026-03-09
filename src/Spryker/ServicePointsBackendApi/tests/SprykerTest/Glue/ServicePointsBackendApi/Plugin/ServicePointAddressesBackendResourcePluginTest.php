@@ -42,9 +42,6 @@ class ServicePointAddressesBackendResourcePluginTest extends Unit
      */
     protected ServicePointsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetTypeShouldReturnCorrectType(): void
     {
         // Arrange
@@ -57,9 +54,6 @@ class ServicePointAddressesBackendResourcePluginTest extends Unit
         $this->assertSame(static::RESOURCE_SERVICE_POINT_ADDRESSES, $type);
     }
 
-    /**
-     * @return void
-     */
     public function testGetParentResourceTypeShouldReturnCorrectType(): void
     {
         // Arrange
@@ -72,9 +66,6 @@ class ServicePointAddressesBackendResourcePluginTest extends Unit
         $this->assertSame(static::RESOURCE_SERVICE_POINTS, $parentResourceType);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsCorrectGlueResourceMethodCollection(): void
     {
         // Arrange

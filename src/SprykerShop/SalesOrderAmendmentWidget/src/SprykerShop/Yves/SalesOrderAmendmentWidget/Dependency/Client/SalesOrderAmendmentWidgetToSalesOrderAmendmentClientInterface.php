@@ -9,8 +9,5 @@ namespace SprykerShop\Yves\SalesOrderAmendmentWidget\Dependency\Client;
 
 interface SalesOrderAmendmentWidgetToSalesOrderAmendmentClientInterface
 {
-    /**
-     * @return void
-     */
     public function cancelOrderAmendment(): void;
 }

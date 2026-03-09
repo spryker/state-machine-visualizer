@@ -39,9 +39,6 @@ class WriteCollectionByProductOfferStoreEventsTest extends Unit
      */
     protected ProductOfferStorageBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -56,9 +53,6 @@ class WriteCollectionByProductOfferStoreEventsTest extends Unit
         $this->tester->clearProductOfferData();
     }
 
-    /**
-     * @return void
-     */
     public function testCreatesNewProductOffersStorageEntity(): void
     {
         // Arrange
@@ -77,9 +71,6 @@ class WriteCollectionByProductOfferStoreEventsTest extends Unit
         $this->tester->assertProductOfferStorageEntities($this->tester->getProductOfferStorageEntities(), $productOfferTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testCreatesNewProductOffersStorageEntityForAssignedStoreAndRemovesForNotAssigned(): void
     {
         // Arrange

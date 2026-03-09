@@ -26,22 +26,12 @@ class ProductConfigurationShoppingListToShoppingListClientBridge implements Prod
         $this->shoppingListClient = $shoppingListClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer
-     */
     public function getShoppingListItemCollectionByUuid(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListItemCollectionTransfer {
         return $this->shoppingListClient->getShoppingListItemCollectionByUuid($shoppingListItemCollectionTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemResponseTransfer
-     */
     public function updateShoppingListItemByUuid(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ShoppingListItemResponseTransfer {

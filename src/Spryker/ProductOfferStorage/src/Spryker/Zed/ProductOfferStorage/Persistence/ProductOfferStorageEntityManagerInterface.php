@@ -27,11 +27,6 @@ interface ProductOfferStorageEntityManagerInterface
      */
     public function saveProductConcreteProductOffersStorageBatch(array $productOfferToSaveCollection): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return void
-     */
     public function saveProductOfferStorage(ProductOfferTransfer $productOfferTransfer): void;
 
     /**

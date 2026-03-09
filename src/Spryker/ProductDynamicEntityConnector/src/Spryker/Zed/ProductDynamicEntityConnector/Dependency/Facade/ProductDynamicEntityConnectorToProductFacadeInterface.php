@@ -14,18 +14,8 @@ use Generated\Shared\Transfer\ProductUrlTransfer;
 
 interface ProductDynamicEntityConnectorToProductFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductUrlTransfer
-     */
     public function updateProductUrl(ProductAbstractTransfer $productAbstractTransfer): ProductUrlTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractCriteriaTransfer $productAbstractCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductAbstractCollectionTransfer
-     */
     public function getProductAbstractCollection(ProductAbstractCriteriaTransfer $productAbstractCriteriaTransfer): ProductAbstractCollectionTransfer;
 
     /**

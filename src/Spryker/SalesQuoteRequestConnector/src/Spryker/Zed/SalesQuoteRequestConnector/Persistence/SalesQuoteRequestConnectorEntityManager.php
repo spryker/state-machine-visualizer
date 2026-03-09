@@ -14,12 +14,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class SalesQuoteRequestConnectorEntityManager extends AbstractEntityManager implements SalesQuoteRequestConnectorEntityManagerInterface
 {
-    /**
-     * @param int $idSalesOrder
-     * @param string $quoteRequestVersionReference
-     *
-     * @return void
-     */
     public function saveOrderQuoteRequestVersionReference(int $idSalesOrder, string $quoteRequestVersionReference): void
     {
         $salesOrderEntity = $this->getFactory()

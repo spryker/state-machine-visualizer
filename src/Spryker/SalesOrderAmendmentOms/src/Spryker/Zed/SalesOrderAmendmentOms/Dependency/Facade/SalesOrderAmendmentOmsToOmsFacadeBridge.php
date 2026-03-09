@@ -38,32 +38,16 @@ class SalesOrderAmendmentOmsToOmsFacadeBridge implements SalesOrderAmendmentOmsT
         return $this->omsFacade->triggerEventForOrderItems($eventId, $orderItemIds, $data);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param string $flag
-     *
-     * @return bool
-     */
     public function areOrderItemsSatisfiedByFlag(OrderTransfer $orderTransfer, string $flag): bool
     {
         return $this->omsFacade->areOrderItemsSatisfiedByFlag($orderTransfer, $flag);
     }
 
-    /**
-     * @param string $stateName
-     *
-     * @return \Generated\Shared\Transfer\OmsOrderItemStateTransfer
-     */
     public function getOmsOrderItemState(string $stateName): OmsOrderItemStateTransfer
     {
         return $this->omsFacade->getOmsOrderItemState($stateName);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReservationRequestTransfer $reservationRequestTransfer
-     *
-     * @return void
-     */
     public function updateReservation(ReservationRequestTransfer $reservationRequestTransfer): void
     {
         $this->omsFacade->updateReservation($reservationRequestTransfer);

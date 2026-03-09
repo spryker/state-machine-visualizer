@@ -38,11 +38,6 @@ class PickingListItemResourceFilter implements PickingListItemResourceFilterInte
         return $filteredGlueResourceTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return bool
-     */
     protected function isApplicablePickingListListResource(GlueResourceTransfer $glueResourceTransfer): bool
     {
         if ($glueResourceTransfer->getType() !== static::RESOURCE_PICKING_LIST_ITEMS) {

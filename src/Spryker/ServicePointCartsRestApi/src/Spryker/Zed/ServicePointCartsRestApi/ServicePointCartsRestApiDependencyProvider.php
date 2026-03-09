@@ -21,11 +21,6 @@ class ServicePointCartsRestApiDependencyProvider extends AbstractBundleDependenc
      */
     public const FACADE_SERVICE_POINT_CART = 'FACADE_SERVICE_POINT_CART';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -35,11 +30,6 @@ class ServicePointCartsRestApiDependencyProvider extends AbstractBundleDependenc
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addServicePointCartFacade(Container $container): Container
     {
         $container->set(static::FACADE_SERVICE_POINT_CART, function (Container $container) {

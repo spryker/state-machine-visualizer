@@ -18,9 +18,6 @@ class ProductOfferCriteriaTransferProvider implements ProductOfferCriteriaTransf
      */
     protected const STATUS_APPROVED = 'approved';
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductOfferCriteriaTransfer
-     */
     public function createSellableProductOfferCriteriaTransfer(): ProductOfferCriteriaTransfer
     {
         $productOfferCriteriaTransfer = (new ProductOfferCriteriaTransfer())

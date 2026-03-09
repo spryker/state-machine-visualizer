@@ -17,9 +17,6 @@ class MerchantRelationshipRequestFilter implements MerchantRelationshipRequestFi
      */
     protected $merchantRelationshipApiConfig;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipApi\MerchantRelationshipApiConfig $merchantRelationshipApiConfig
-     */
     public function __construct(MerchantRelationshipApiConfig $merchantRelationshipApiConfig)
     {
         $this->merchantRelationshipApiConfig = $merchantRelationshipApiConfig;

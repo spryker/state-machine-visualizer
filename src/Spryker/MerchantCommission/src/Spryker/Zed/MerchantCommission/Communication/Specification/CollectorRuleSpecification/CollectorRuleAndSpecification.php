@@ -23,10 +23,6 @@ class CollectorRuleAndSpecification implements CollectorRuleSpecificationInterfa
      */
     protected CollectorRuleSpecificationInterface $rightNode;
 
-    /**
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\CollectorRuleSpecificationInterface $leftNode
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\CollectorRuleSpecificationInterface $rightNode
-     */
     public function __construct(CollectorRuleSpecificationInterface $leftNode, CollectorRuleSpecificationInterface $rightNode)
     {
         $this->leftNode = $leftNode;

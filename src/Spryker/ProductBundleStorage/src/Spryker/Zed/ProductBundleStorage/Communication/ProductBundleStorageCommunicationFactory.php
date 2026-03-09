@@ -19,9 +19,6 @@ use Spryker\Zed\ProductBundleStorage\ProductBundleStorageDependencyProvider;
  */
 class ProductBundleStorageCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductBundleStorage\Dependency\Facade\ProductBundleStorageToProductBundleFacadeInterface
-     */
     public function getProductBundleFacade(): ProductBundleStorageToProductBundleFacadeInterface
     {
         return $this->getProvidedDependency(ProductBundleStorageDependencyProvider::FACADE_PRODUCT_BUNDLE);

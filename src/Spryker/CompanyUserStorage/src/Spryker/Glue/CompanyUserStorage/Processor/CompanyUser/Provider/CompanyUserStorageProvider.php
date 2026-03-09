@@ -28,10 +28,6 @@ class CompanyUserStorageProvider implements CompanyUserStorageProviderInterface
      */
     protected $companyUserStorageMapper;
 
-    /**
-     * @param \Spryker\Client\CompanyUserStorage\CompanyUserStorageClientInterface $companyUserStorageClient
-     * @param \Spryker\Glue\CompanyUserStorage\Processor\CompanyUser\Mapper\CompanyUserStorageMapperInterface $companyUserStorageMapper
-     */
     public function __construct(
         CompanyUserStorageClientInterface $companyUserStorageClient,
         CompanyUserStorageMapperInterface $companyUserStorageMapper
@@ -40,11 +36,6 @@ class CompanyUserStorageProvider implements CompanyUserStorageProviderInterface
         $this->companyUserStorageMapper = $companyUserStorageMapper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function provideCompanyUserFromStorage(CompanyUserTransfer $companyUserTransfer): CompanyUserTransfer
     {
         $companyUserStorageTransfer = $this->companyUserStorageClient->findCompanyUserByMapping(

@@ -40,9 +40,6 @@ class SalesOmsFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -50,9 +47,6 @@ class SalesOmsFacadeTest extends Unit
         $this->tester->configureTestStateMachine([static::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderItemWithReference(): void
     {
         // Arrange
@@ -69,9 +63,6 @@ class SalesOmsFacadeTest extends Unit
         $this->assertNotEmpty($salesOrderItemEntityTransfer->getOrderItemReference());
     }
 
-    /**
-     * @return void
-     */
     public function testFindSalesOrderItemByOrderItemReference(): void
     {
         // Arrange

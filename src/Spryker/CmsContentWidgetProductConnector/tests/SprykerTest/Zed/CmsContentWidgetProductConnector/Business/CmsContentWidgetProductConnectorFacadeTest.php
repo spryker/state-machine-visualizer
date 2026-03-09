@@ -23,9 +23,6 @@ use Spryker\Zed\CmsContentWidgetProductConnector\Business\CmsContentWidgetProduc
  */
 class CmsContentWidgetProductConnectorFacadeTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testMapProductSkuListShouldMapSkuToPrimaryKey(): void
     {
         $productAbstractTransfer1 = $this->tester->haveProductAbstract();

@@ -18,9 +18,6 @@ use Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\PublishAndSynchronizeHeal
  */
 class PublishAndSynchronizeHealthCheckSearchCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Dependency\Facade\PublishAndSynchronizeHealthCheckSearchToPublishAndSynchronizeHealthCheckFacadeInterface
-     */
     public function getPublishAndSynchronizeHealthCheckFacade(): PublishAndSynchronizeHealthCheckSearchToPublishAndSynchronizeHealthCheckFacadeInterface
     {
         return $this->getProvidedDependency(PublishAndSynchronizeHealthCheckSearchDependencyProvider::FACADE_PUBLISH_AND_SYNCHRONIZE_HEALTH_CHECK);

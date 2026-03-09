@@ -17,11 +17,6 @@ use Spryker\Zed\PublishAndSynchronizeHealthCheckSearch\Exception\PublishAndSynch
  */
 class PublishAndSynchronizeHealthCheckSearchRepository extends AbstractRepository implements PublishAndSynchronizeHealthCheckSearchRepositoryInterface
 {
-    /**
-     * @param int $idPublishAndSynchronizeHealthCheck
-     *
-     * @return \Orm\Zed\PublishAndSynchronizeHealthCheckSearch\Persistence\SpyPublishAndSynchronizeHealthCheckSearch
-     */
     public function findOrCreatePublishAndSynchronizeHealthCheckSearchByIdPublishAndSynchronizeHealthCheck(
         int $idPublishAndSynchronizeHealthCheck
     ): SpyPublishAndSynchronizeHealthCheckSearch {

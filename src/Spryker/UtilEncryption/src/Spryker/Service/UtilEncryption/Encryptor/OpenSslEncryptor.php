@@ -16,22 +16,11 @@ class OpenSslEncryptor implements OpenSslEncryptorInterface
      */
     protected $utilEncryptionConfig;
 
-    /**
-     * @param \Spryker\Service\UtilEncryption\UtilEncryptionConfig $utilEncryptionConfig
-     */
     public function __construct(UtilEncryptionConfig $utilEncryptionConfig)
     {
         $this->utilEncryptionConfig = $utilEncryptionConfig;
     }
 
-    /**
-     * @param string $plainText
-     * @param string $initVector
-     * @param string $encryptionKey
-     * @param string|null $encryptionMethod
-     *
-     * @return string
-     */
     public function encryptOpenSsl(string $plainText, string $initVector, string $encryptionKey, ?string $encryptionMethod = null): string
     {
         /** @var string $string */

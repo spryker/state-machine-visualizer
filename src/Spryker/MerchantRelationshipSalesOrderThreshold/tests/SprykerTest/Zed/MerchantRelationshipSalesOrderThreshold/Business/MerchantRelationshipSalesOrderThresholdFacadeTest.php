@@ -54,9 +54,6 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testSaveMerchantRelationshipHardAndSoftThresholds(): void
     {
         $this->setupDependencies();
@@ -130,9 +127,6 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
         $this->tester->cleanupMerchantRelationshipSalesOrderThresholds();
     }
 
-    /**
-     * @return void
-     */
     public function testFindApplicableThresholds(): void
     {
         // Arrange
@@ -142,9 +136,6 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
         $this->getFacade()->findApplicableThresholds($quoteTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testMapMerchantRelationshipToDeleteThresholdCollectionCriteriaReturnsMerchantRelationshipSalesOrderThresholdCollectionResponseTransfer(): void
     {
         // Arrange
@@ -161,9 +152,6 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testMapMerchantRelationshipToDeleteThresholdCollectionCriteriaHasIsTransactionalIsTrue(): void
     {
         // Arrange
@@ -179,9 +167,6 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testMapMerchantRelationshipToDeleteThresholdCollectionCriteriaHasIdMerchantRelationship(): void
     {
         // Arrange
@@ -197,9 +182,6 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
         $this->assertSame($merchantRelationshipTransfer->getIdMerchantRelationship(), $merchantRelationshipIds[0] ?? null);
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteMerchantRelationshipSalesOrderThresholdCollectionDeletesMerchantRelationshipSalesOrderThresholds(): void
     {
         // Arrange
@@ -230,9 +212,6 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteMerchantRelationshipSalesOrderThresholdCollectionDeactivatesGlossaryKey(): void
     {
         // Arrange
@@ -262,17 +241,11 @@ class MerchantRelationshipSalesOrderThresholdFacadeTest extends Unit
         $this->assertFalse($glossaryKeyTransfer->getIsActive());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\MerchantRelationshipSalesOrderThresholdFacadeInterface
-     */
     protected function getFacade(): MerchantRelationshipSalesOrderThresholdFacadeInterface
     {
         return $this->tester->getFacade();
     }
 
-    /**
-     * @return void
-     */
     protected function setupDependencies(): void
     {
         $strategies = [

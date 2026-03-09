@@ -70,12 +70,6 @@ class SalesOrdersResourceMapper implements SalesOrdersResourceMapperInterface
         return $this->executeOrdersBackendApiAttributesMapperPlugins($orderTransfers->getArrayCopy(), $ordersBackendApiAttributesTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrdersBackendApiAttributesTransfer $ordersBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function mapOrdersBackendApiAttributesTransferToGlueResourceTransfer(
         OrdersBackendApiAttributesTransfer $ordersBackendApiAttributesTransfer,
         GlueResourceTransfer $glueResourceTransfer
@@ -86,12 +80,6 @@ class SalesOrdersResourceMapper implements SalesOrdersResourceMapperInterface
             ->setAttributes($ordersBackendApiAttributesTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\OrdersBackendApiAttributesTransfer $ordersBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrdersBackendApiAttributesTransfer
-     */
     protected function mapOrderTransferToOrdersBackendApiAttributesTransfer(
         OrderTransfer $orderTransfer,
         OrdersBackendApiAttributesTransfer $ordersBackendApiAttributesTransfer

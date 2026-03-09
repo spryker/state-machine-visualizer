@@ -57,11 +57,6 @@ class QuoteRequestAgentEditController extends QuoteRequestAgentAbstractControlle
         return $this->view($response, [], '@QuoteRequestAgentPage/views/quote-request-edit/quote-request-edit.twig');
     }
 
-    /**
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function sendToCustomerAction(string $quoteRequestReference): RedirectResponse
     {
         $response = $this->executeSendToCustomerAction($quoteRequestReference);
@@ -69,11 +64,6 @@ class QuoteRequestAgentEditController extends QuoteRequestAgentAbstractControlle
         return $response;
     }
 
-    /**
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeSendToCustomerAction(string $quoteRequestReference): RedirectResponse
     {
         $quoteRequestFilterTransfer = (new QuoteRequestFilterTransfer())
@@ -150,11 +140,6 @@ class QuoteRequestAgentEditController extends QuoteRequestAgentAbstractControlle
         ];
     }
 
-    /**
-     * @param \Symfony\Component\Form\FormInterface $quoteRequestForm
-     *
-     * @return \Symfony\Component\Form\FormInterface
-     */
     protected function assertQuoteRequestVersion(FormInterface $quoteRequestForm): FormInterface
     {
         if ($quoteRequestForm->getConfig()->getOption(QuoteRequestAgentForm::OPTION_IS_QUOTE_VALID)) {
@@ -179,12 +164,6 @@ class QuoteRequestAgentEditController extends QuoteRequestAgentAbstractControlle
         return $quoteRequestForm;
     }
 
-    /**
-     * @param \Symfony\Component\Form\FormInterface $quoteRequestForm
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function processQuoteRequestAgentForm(FormInterface $quoteRequestForm, Request $request): RedirectResponse
     {
         /** @var \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer */

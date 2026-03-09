@@ -47,9 +47,6 @@ class CompanyUserStorageCommunicationTester extends Actor
      */
     protected const DEFAULT_CURRENCY = 'EUR';
 
-    /**
-     * @return void
-     */
     public function addDependencies(): void
     {
         $this->setDependency(QueueDependencyProvider::QUEUE_ADAPTERS, function (Container $container) {
@@ -64,11 +61,6 @@ class CompanyUserStorageCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @param bool $isActiveCompany
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function haveCompanyUserTransfer(bool $isActiveCompany = true): CompanyUserTransfer
     {
         $companyTransfer = $this->haveCompany([
@@ -85,9 +77,6 @@ class CompanyUserStorageCommunicationTester extends Actor
         ]);
     }
 
-    /**
-     * @return \Spryker\Client\StoreExtension\Dependency\Plugin\StoreExpanderPluginInterface
-     */
     protected function createStoreStorageStoreExpanderPluginMock(): StoreExpanderPluginInterface
     {
         $storeTransfer = (new StoreTransfer())

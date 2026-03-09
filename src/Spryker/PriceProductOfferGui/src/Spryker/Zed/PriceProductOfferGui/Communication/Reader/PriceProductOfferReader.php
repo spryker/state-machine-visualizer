@@ -40,11 +40,6 @@ class PriceProductOfferReader implements PriceProductOfferReaderInterface
      */
     protected static $grossPriceModeIdentifier;
 
-    /**
-     * @param \Spryker\Zed\PriceProductOfferGui\Dependency\Facade\PriceProductOfferGuiToPriceProductFacadeInterface $priceProductFacade
-     * @param \Spryker\Zed\PriceProductOfferGui\Dependency\Facade\PriceProductOfferGuiToPriceFacadeInterface $priceFacade
-     * @param \Spryker\Zed\PriceProductOfferGui\Dependency\Service\PriceProductOfferGuiToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         PriceProductOfferGuiToPriceProductFacadeInterface $priceProductFacade,
         PriceProductOfferGuiToPriceFacadeInterface $priceFacade,
@@ -143,17 +138,11 @@ class PriceProductOfferReader implements PriceProductOfferReaderInterface
         return $priceData;
     }
 
-    /**
-     * @return string
-     */
     protected function getPriceModeIdentifierForBothType(): string
     {
         return $this->priceProductFacade->getPriceModeIdentifierForBothType();
     }
 
-    /**
-     * @return string
-     */
     protected function getNetPriceModeIdentifier(): string
     {
         if (!static::$netPriceModeIdentifier) {
@@ -163,9 +152,6 @@ class PriceProductOfferReader implements PriceProductOfferReaderInterface
         return static::$netPriceModeIdentifier;
     }
 
-    /**
-     * @return string
-     */
     protected function getGrossPriceModeIdentifier(): string
     {
         if (!static::$grossPriceModeIdentifier) {

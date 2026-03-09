@@ -56,11 +56,6 @@ class MerchantRelationshipApiBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param int $requiredCount
-     *
-     * @return void
-     */
     public function ensureRequiredNumberOdMerchantRelationshipsExist(int $requiredCount = 30): void
     {
         $count = $this->getMerchantRelationshipQuery()->count();
@@ -86,9 +81,6 @@ class MerchantRelationshipApiBusinessTester extends Actor
             ->setFilter($apiFilterTransfer);
     }
 
-    /**
-     * @return \Orm\Zed\MerchantRelationship\Persistence\SpyMerchantRelationshipQuery
-     */
     protected function getMerchantRelationshipQuery(): SpyMerchantRelationshipQuery
     {
         return SpyMerchantRelationshipQuery::create();

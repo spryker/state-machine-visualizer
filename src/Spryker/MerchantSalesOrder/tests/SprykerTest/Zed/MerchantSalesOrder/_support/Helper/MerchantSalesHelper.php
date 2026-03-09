@@ -20,11 +20,6 @@ use Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderTotals;
 
 class MerchantSalesHelper extends Module
 {
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function haveMerchantOrder(array $seedData = []): MerchantOrderTransfer
     {
         $merchantOrderTransfer = (new MerchantOrderBuilder($seedData))->build();
@@ -44,11 +39,6 @@ class MerchantSalesHelper extends Module
         return $merchantOrderTransfer;
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemTransfer
-     */
     public function haveMerchantOrderItem(array $seedData = []): MerchantOrderItemTransfer
     {
         $merchantOrderItemTransfer = (new MerchantOrderItemBuilder($seedData))->build();
@@ -68,12 +58,6 @@ class MerchantSalesHelper extends Module
         return $merchantOrderItemTransfer;
     }
 
-    /**
-     * @param int $idMerchantOrder
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\TotalsTransfer
-     */
     public function haveMerchantOrderTotals(int $idMerchantOrder, array $seedData = []): TotalsTransfer
     {
         $totalsTransfer = (new TotalsBuilder($seedData))->build();

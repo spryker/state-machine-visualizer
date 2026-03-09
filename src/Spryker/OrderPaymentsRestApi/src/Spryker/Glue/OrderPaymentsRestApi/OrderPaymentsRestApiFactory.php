@@ -21,9 +21,6 @@ use Spryker\Glue\OrderPaymentsRestApi\Processor\RestResponseBuilder\OrderPayment
  */
 class OrderPaymentsRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\OrderPaymentsRestApi\Processor\OrderPayment\OrderPaymentUpdaterInterface
-     */
     public function createOrderPaymentUpdater(): OrderPaymentUpdaterInterface
     {
         return new OrderPaymentUpdater(
@@ -33,17 +30,11 @@ class OrderPaymentsRestApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\OrderPaymentsRestApi\Processor\OrderPayment\OrderPaymentMapperInterface
-     */
     public function createOrderPaymentMapper(): OrderPaymentMapperInterface
     {
         return new OrderPaymentMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\OrderPaymentsRestApi\Processor\RestResponseBuilder\OrderPaymentRestResponseBuilderInterface
-     */
     public function createOrderPaymentRestResponseBuilder(): OrderPaymentRestResponseBuilderInterface
     {
         return new OrderPaymentRestResponseBuilder($this->getResourceBuilder());

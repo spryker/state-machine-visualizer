@@ -56,33 +56,21 @@ class SalesConfig extends SprykerSalesConfig
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public function isOldDeterminationForOrderItemProcessEnabled(): bool
     {
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public function shouldPersistModifiedOrderItemProperties(): bool
     {
         return true;
     }
 
-    /**
-     * @return bool
-     */
     public function useUniqueRandomIdOrderReferenceGenerator(): bool
     {
         return true;
     }
 
-    /**
-     * @return string
-     */
     public function getItemHashColumn(): string
     {
         return 'OrderItemReference';

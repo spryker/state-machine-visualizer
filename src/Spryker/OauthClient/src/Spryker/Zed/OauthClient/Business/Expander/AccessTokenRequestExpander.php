@@ -18,19 +18,11 @@ class AccessTokenRequestExpander implements AccessTokenRequestExpanderInterface
      */
     protected OauthClientConfig $oauthClientConfig;
 
-    /**
-     * @param \Spryker\Zed\OauthClient\OauthClientConfig $oauthClientConfig
-     */
     public function __construct(OauthClientConfig $oauthClientConfig)
     {
         $this->oauthClientConfig = $oauthClientConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenRequestTransfer
-     */
     public function expandAccessTokenRequestWithTenantIdentifier(AccessTokenRequestTransfer $accessTokenRequestTransfer): AccessTokenRequestTransfer
     {
         $tenantIdentifier = $this->oauthClientConfig->getTenantIdentifier();

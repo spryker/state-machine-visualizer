@@ -14,12 +14,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class CustomerDiscountConnectorRepository extends AbstractRepository implements CustomerDiscountConnectorRepositoryInterface
 {
-    /**
-     * @param int $idCustomer
-     * @param int $idDiscount
-     *
-     * @return int
-     */
     public function countCustomerDiscountUsages(int $idCustomer, int $idDiscount): int
     {
         return $this->getFactory()

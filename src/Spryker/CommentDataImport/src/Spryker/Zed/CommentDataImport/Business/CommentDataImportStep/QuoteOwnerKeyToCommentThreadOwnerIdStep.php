@@ -26,11 +26,6 @@ class QuoteOwnerKeyToCommentThreadOwnerIdStep implements DataImportStepInterface
      */
     protected $idQuoteBuffer;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if ($dataSet[CommentDataSetInterface::COLUMN_OWNER_TYPE] !== static::OWNER_TYPE) {
@@ -42,11 +37,6 @@ class QuoteOwnerKeyToCommentThreadOwnerIdStep implements DataImportStepInterface
         $dataSet[CommentDataSetInterface::COMMENT_THREAD_OWNER_ID] = $this->getIdQuoteByQuoteKey($quoteKey);
     }
 
-    /**
-     * @param string $quoteKey
-     *
-     * @return int
-     */
     protected function getIdQuoteByQuoteKey(string $quoteKey): int
     {
         if (isset($this->idQuoteBuffer[$quoteKey])) {
@@ -79,9 +69,6 @@ class QuoteOwnerKeyToCommentThreadOwnerIdStep implements DataImportStepInterface
         return $idQuote;
     }
 
-    /**
-     * @return \Orm\Zed\Quote\Persistence\SpyQuoteQuery
-     */
     protected function createQuoteQuery(): SpyQuoteQuery
     {
         return SpyQuoteQuery::create();

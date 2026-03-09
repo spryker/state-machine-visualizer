@@ -25,11 +25,6 @@ class PickingListsUsersBackendApiToUsersBackendApiResourceBridge implements Pick
         $this->usersBackendApiResource = $usersBackendApiResource;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserCriteriaTransfer $userCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserResourceCollectionTransfer
-     */
     public function getUsersResources(UserCriteriaTransfer $userCriteriaTransfer): UserResourceCollectionTransfer
     {
         return $this->usersBackendApiResource->getUsersResources($userCriteriaTransfer);

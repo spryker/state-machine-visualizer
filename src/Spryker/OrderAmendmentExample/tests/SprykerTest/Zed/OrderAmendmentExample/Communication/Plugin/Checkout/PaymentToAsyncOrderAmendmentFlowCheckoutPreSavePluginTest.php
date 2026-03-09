@@ -45,9 +45,6 @@ class PaymentToAsyncOrderAmendmentFlowCheckoutPreSavePluginTest extends Unit
      */
     protected const ORDER_AMENDMENT_ASYNC_ORDER_ITEM_INITIAL_STATE = 'order amendment draft applied';
 
-    /**
-     * @return void
-     */
     public function testPreSaveShouldHydrateQuoteWithQuoteProcessFlowAndShouldSkipStateMachineRunProperty(): void
     {
         // Arrange
@@ -66,9 +63,6 @@ class PaymentToAsyncOrderAmendmentFlowCheckoutPreSavePluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveShouldNotHydrateQuoteWhenDefaultOmsOrderItemStateIsSet(): void
     {
         // Arrange
@@ -85,9 +79,6 @@ class PaymentToAsyncOrderAmendmentFlowCheckoutPreSavePluginTest extends Unit
         $this->assertSame(static::QUOTE_PROCESS_FLOW_NAME_1, $quoteTransfer->getQuoteProcessFlow()->getName());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveShouldNotHydrateQuoteWhenPaymentSelectionIsNotSet(): void
     {
         // Arrange
@@ -102,9 +93,6 @@ class PaymentToAsyncOrderAmendmentFlowCheckoutPreSavePluginTest extends Unit
         $this->assertSame(static::QUOTE_PROCESS_FLOW_NAME_1, $quoteTransfer->getQuoteProcessFlow()->getName());
     }
 
-    /**
-     * @return void
-     */
     public function testPreSaveShouldNotHydrateQuoteWhenPaymentMethodIsNotInvoice(): void
     {
         // Arrange

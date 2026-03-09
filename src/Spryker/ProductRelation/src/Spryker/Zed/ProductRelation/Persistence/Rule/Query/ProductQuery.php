@@ -48,11 +48,6 @@ class ProductQuery implements QueryInterface
      */
     protected ProductRelationConfig $productRelationConfig;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Dependency\QueryContainer\ProductRelationToProductInterface $productQueryContainer
-     * @param \Spryker\Zed\ProductRelation\Dependency\Facade\ProductRelationToLocaleInterface $localeFacade
-     * @param \Spryker\Zed\ProductRelation\ProductRelationConfig $productRelationConfig
-     */
     public function __construct(
         ProductRelationToProductInterface $productQueryContainer,
         ProductRelationToLocaleInterface $localeFacade,

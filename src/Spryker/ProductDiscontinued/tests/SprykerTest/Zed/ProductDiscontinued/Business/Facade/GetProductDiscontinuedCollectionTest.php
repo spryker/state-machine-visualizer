@@ -42,9 +42,6 @@ class GetProductDiscontinuedCollectionTest extends Unit
      */
     protected ProductDiscontinuedBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetProductDiscontinuedCollectionWhileNoCriteriaMatchedReturnsEmptyCollection(): void
     {
         // Arrange
@@ -66,9 +63,6 @@ class GetProductDiscontinuedCollectionTest extends Unit
         $this->assertCount(0, $productDiscontinuedCollectionTransfer->getDiscontinuedProducts());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductDiscontinuedCollectionReturnsCollectionWithOneProductDiscontinuedWhileAllCriteriasMatched(): void
     {
         // Arrange
@@ -96,9 +90,6 @@ class GetProductDiscontinuedCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductDiscontinuedCollectionReturnsCollectionWithTwoProductsDiscontinuedWhileHavingLimitOffsetPaginationApplied(): void
     {
         // Arrange
@@ -120,9 +111,6 @@ class GetProductDiscontinuedCollectionTest extends Unit
         $this->assertSame(4, $productDiscontinuedCollectionTransfer->getPagination()->getNbResults());
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductDiscontinuedCollectionReturnsCollectionWithOneProductDiscontinuedNote(): void
     {
         // Arrange

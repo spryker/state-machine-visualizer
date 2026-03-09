@@ -15,9 +15,6 @@ use Spryker\Glue\ProductPackagingUnitsBackendApi\Processor\Mapper\ProductPackagi
 
 class ProductPackagingUnitsBackendApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\ProductPackagingUnitsBackendApi\Processor\Mapper\ProductPackagingUnitPickingListItemsMapperInterface
-     */
     public function createProductPackagingUnitPickingListItemsMapper(): ProductPackagingUnitPickingListItemsMapperInterface
     {
         return new ProductPackagingUnitPickingListItemsMapper(
@@ -25,9 +22,6 @@ class ProductPackagingUnitsBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\ProductPackagingUnitsBackendApi\Processor\Mapper\ProductMeasurementSalesUnitMapperInterface
-     */
     public function createProductMeasurementSalesUnitMapper(): ProductMeasurementSalesUnitMapperInterface
     {
         return new ProductMeasurementSalesUnitMapper();

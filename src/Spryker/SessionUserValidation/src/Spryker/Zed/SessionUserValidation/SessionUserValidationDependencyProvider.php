@@ -35,11 +35,6 @@ class SessionUserValidationDependencyProvider extends AbstractBundleDependencyPr
      */
     public const FACADE_USER = 'FACADE_USER';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         $container = $this->addSessionUserSaverPlugin($container);
@@ -49,11 +44,6 @@ class SessionUserValidationDependencyProvider extends AbstractBundleDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addSessionUserSaverPlugin(Container $container): Container
     {
         $container->set(static::PLUGIN_SESSION_USER_SAVER, function () {
@@ -82,11 +72,6 @@ class SessionUserValidationDependencyProvider extends AbstractBundleDependencyPr
         );
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addSessionUserValidatorPlugin(Container $container): Container
     {
         $container->set(static::PLUGIN_SESSION_USER_VALIDATOR, function () {
@@ -115,11 +100,6 @@ class SessionUserValidationDependencyProvider extends AbstractBundleDependencyPr
         );
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUserFacade(Container $container): Container
     {
         $container->set(static::FACADE_USER, function (Container $container) {

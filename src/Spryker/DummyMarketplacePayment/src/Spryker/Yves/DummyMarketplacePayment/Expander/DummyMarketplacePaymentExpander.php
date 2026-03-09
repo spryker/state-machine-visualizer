@@ -12,11 +12,6 @@ use Spryker\Shared\DummyMarketplacePayment\DummyMarketplacePaymentConfig;
 
 class DummyMarketplacePaymentExpander implements DummyMarketplacePaymentExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function addPaymentToQuote(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         $quoteTransfer->getPayment()

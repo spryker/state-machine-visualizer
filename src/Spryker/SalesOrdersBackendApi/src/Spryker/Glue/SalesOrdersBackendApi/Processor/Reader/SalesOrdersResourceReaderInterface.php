@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\OrderResourceCollectionTransfer;
 
 interface SalesOrdersResourceReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderListTransfer $orderListTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderResourceCollectionTransfer
-     */
     public function getOrderResourceCollection(OrderListTransfer $orderListTransfer): OrderResourceCollectionTransfer;
 }

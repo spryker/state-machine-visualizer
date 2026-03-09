@@ -11,8 +11,5 @@ use Symfony\Component\Form\CallbackTransformer;
 
 interface CompanyBusinessUnitTransformerInterface
 {
-    /**
-     * @return \Symfony\Component\Form\CallbackTransformer
-     */
     public function transformCollection(): CallbackTransformer;
 }

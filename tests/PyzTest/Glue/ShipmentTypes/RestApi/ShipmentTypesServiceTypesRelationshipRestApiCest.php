@@ -31,11 +31,6 @@ class ShipmentTypesServiceTypesRelationshipRestApiCest
      */
     protected ShipmentTypesRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\ShipmentTypes\ShipmentTypesApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(ShipmentTypesApiTester $I): void
     {
         /** @var \PyzTest\Glue\ShipmentTypes\RestApi\ShipmentTypesRestApiFixtures $fixtures */

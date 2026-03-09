@@ -11,32 +11,11 @@ use Generated\Shared\Transfer\MoneyTransfer;
 
 interface MerchantCommissionToMoneyFacadeInterface
 {
-    /**
-     * @param int $amount
-     * @param string|null $isoCode
-     *
-     * @return \Generated\Shared\Transfer\MoneyTransfer
-     */
     public function fromInteger(int $amount, ?string $isoCode = null): MoneyTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MoneyTransfer $moneyTransfer
-     *
-     * @return string
-     */
     public function formatWithSymbol(MoneyTransfer $moneyTransfer): string;
 
-    /**
-     * @param int $value
-     *
-     * @return float
-     */
     public function convertIntegerToDecimal(int $value): float;
 
-    /**
-     * @param float $value
-     *
-     * @return int
-     */
     public function convertDecimalToInteger(float $value): int;
 }

@@ -37,9 +37,6 @@ class GetWarehouseUserTypeOauthScopesTest extends Unit
      */
     protected OauthWarehouseUserTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldReturnConfiguratedWarehouseUserScopes(): void
     {
         // Arrange
@@ -53,9 +50,6 @@ class GetWarehouseUserTypeOauthScopesTest extends Unit
         $this->assertSame($oauthScopeTransfers[0]->getIdentifier(), static::SCOPE_WAREHOUSE_USER);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotReturnWarehouseUserScopesWhileUserIsUnknown(): void
     {
         // Arrange
@@ -69,9 +63,6 @@ class GetWarehouseUserTypeOauthScopesTest extends Unit
         $this->assertEmpty($oauthScopeTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotReturnWarehouseUserScopesWhileUserIsNotAWarehouseUser(): void
     {
         // Arrange

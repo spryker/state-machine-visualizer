@@ -19,11 +19,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class SalesReturnEntityManager extends AbstractEntityManager implements SalesReturnEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function updateOrderItem(ItemTransfer $itemTransfer): ItemTransfer
     {
         $salesOrderItemEntity = $this->getFactory()
@@ -38,11 +33,6 @@ class SalesReturnEntityManager extends AbstractEntityManager implements SalesRet
         return $itemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer
-     */
     public function createReturn(ReturnTransfer $returnTransfer): ReturnTransfer
     {
         $salesReturnEntity = $this->getFactory()
@@ -55,11 +45,6 @@ class SalesReturnEntityManager extends AbstractEntityManager implements SalesRet
         return $returnTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnItemTransfer $returnItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnItemTransfer
-     */
     public function createReturnItem(ReturnItemTransfer $returnItemTransfer): ReturnItemTransfer
     {
         $salesReturnItemEntity = $this->getFactory()

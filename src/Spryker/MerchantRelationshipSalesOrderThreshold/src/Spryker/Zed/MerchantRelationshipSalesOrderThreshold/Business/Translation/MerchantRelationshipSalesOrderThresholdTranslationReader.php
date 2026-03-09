@@ -25,10 +25,6 @@ class MerchantRelationshipSalesOrderThresholdTranslationReader implements Mercha
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Dependency\Facade\MerchantRelationshipSalesOrderThresholdToGlossaryFacadeInterface $glossaryFacade
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Dependency\Facade\MerchantRelationshipSalesOrderThresholdToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         MerchantRelationshipSalesOrderThresholdToGlossaryFacadeInterface $glossaryFacade,
         MerchantRelationshipSalesOrderThresholdToStoreFacadeInterface $storeFacade
@@ -37,11 +33,6 @@ class MerchantRelationshipSalesOrderThresholdTranslationReader implements Mercha
         $this->storeFacade = $storeFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer
-     */
     public function hydrateLocalizedMessages(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
     ): MerchantRelationshipSalesOrderThresholdTransfer {
@@ -58,12 +49,6 @@ class MerchantRelationshipSalesOrderThresholdTranslationReader implements Mercha
         return $merchantRelationshipSalesOrderThresholdTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     * @param string $localeIsoCode
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer
-     */
     protected function initOrUpdateLocalizedMessages(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer,
         string $localeIsoCode
@@ -90,23 +75,12 @@ class MerchantRelationshipSalesOrderThresholdTranslationReader implements Mercha
         return $merchantRelationshipSalesOrderThresholdTransfer;
     }
 
-    /**
-     * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\LocaleTransfer
-     */
     protected function createLocaleTransfer(string $localeName): LocaleTransfer
     {
         return (new LocaleTransfer())
             ->setLocaleName($localeName);
     }
 
-    /**
-     * @param string $keyName
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     *
-     * @return string|null
-     */
     protected function findTranslationValue(string $keyName, LocaleTransfer $localeTransfer): ?string
     {
         if (!$this->glossaryFacade->hasTranslation($keyName, $localeTransfer)) {

@@ -34,9 +34,6 @@ class SendOrderInvoicesTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -47,9 +44,6 @@ class SendOrderInvoicesTest extends Unit
         $this->tester->setDependency(SalesInvoiceDependencyProvider::FACADE_MAIL, $this->getMailFacadeMock());
     }
 
-    /**
-     * @return void
-     */
     public function testSendOrderInvoicesSendsEmailForUnprocessedInvoices(): void
     {
         // Arrange
@@ -64,9 +58,6 @@ class SendOrderInvoicesTest extends Unit
         $this->assertSame(1, $orderInvoiceSendResponseTransfer->getCount());
     }
 
-    /**
-     * @return void
-     */
     public function testSendOrderInvoicesNotSendsEmailForProcessedInvoices(): void
     {
         // Arrange
@@ -85,9 +76,6 @@ class SendOrderInvoicesTest extends Unit
         $this->assertSame(0, $orderInvoiceSendResponseTransfer->getCount());
     }
 
-    /**
-     * @return void
-     */
     public function testSendOrderInvoicesSendsEmailForProcessedInvoicesWithForcedFlag(): void
     {
         // Arrange
@@ -108,9 +96,6 @@ class SendOrderInvoicesTest extends Unit
         $this->assertSame(1, $orderInvoiceSendResponseTransfer->getCount());
     }
 
-    /**
-     * @return void
-     */
     public function testSendOrderInvoicesSendsEmailByOrderId(): void
     {
         // Arrange
@@ -144,9 +129,6 @@ class SendOrderInvoicesTest extends Unit
         return $mailFacadeMock;
     }
 
-    /**
-     * @return \Twig\Environment
-     */
     protected function getTwigEnvironmentMock(): Environment
     {
         $twigEnvironmentMock = $this->getMockBuilder(Environment::class)

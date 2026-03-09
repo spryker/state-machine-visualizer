@@ -16,9 +16,6 @@ use Symfony\Component\Form\FormView;
  */
 class CartOperationsWidget extends AbstractWidget
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     */
     public function __construct(QuoteTransfer $quoteTransfer)
     {
         $this->addParameter('cart', $quoteTransfer)
@@ -32,25 +29,16 @@ class CartOperationsWidget extends AbstractWidget
         $this->addWidgets($this->getFactory()->getViewExtendWidgetPlugins());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'CartOperationsWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MultiCartWidget/views/cart-operations/cart-operations.twig';
     }
 
-    /**
-     * @return bool
-     */
     protected function isMultiCartAllowed(): bool
     {
         return $this->getFactory()
@@ -58,9 +46,6 @@ class CartOperationsWidget extends AbstractWidget
             ->isMultiCartAllowed();
     }
 
-    /**
-     * @return bool
-     */
     protected function isDeleteCartAllowed(): bool
     {
         $numberOfQuotes = count($this->getFactory()
@@ -71,25 +56,16 @@ class CartOperationsWidget extends AbstractWidget
         return $numberOfQuotes > 1;
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormView
-     */
     protected function getMultiCartClearFormView(): FormView
     {
         return $this->getFactory()->getMultiCartClearForm()->createView();
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormView
-     */
     protected function getMultiCartDuplicateFormView(): FormView
     {
         return $this->getFactory()->getMultiCartDuplicateForm()->createView();
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormView
-     */
     protected function getMultiCartSetDefaultFormView(): FormView
     {
         return $this->getFactory()->getMultiCartSetDefaultForm()->createView();

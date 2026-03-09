@@ -23,10 +23,6 @@ class ItemRemunerationAmountSetter implements ItemRemunerationAmountSetterInterf
      */
     protected $salesReturnEntityManager;
 
-    /**
-     * @param \Spryker\Zed\SalesReturn\Persistence\SalesReturnRepositoryInterface $salesReturnRepository
-     * @param \Spryker\Zed\SalesReturn\Persistence\SalesReturnEntityManagerInterface $salesReturnEntityManager
-     */
     public function __construct(
         SalesReturnRepositoryInterface $salesReturnRepository,
         SalesReturnEntityManagerInterface $salesReturnEntityManager
@@ -35,11 +31,6 @@ class ItemRemunerationAmountSetter implements ItemRemunerationAmountSetterInterf
         $this->salesReturnEntityManager = $salesReturnEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return void
-     */
     public function setOrderItemRemunerationAmount(ItemTransfer $itemTransfer): void
     {
         $itemTransfer->requireIdSalesOrderItem();

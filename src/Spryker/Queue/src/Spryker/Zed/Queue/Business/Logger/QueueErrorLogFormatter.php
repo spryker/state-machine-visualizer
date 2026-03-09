@@ -12,9 +12,7 @@ use Monolog\Formatter\FormatterInterface;
 class QueueErrorLogFormatter implements FormatterInterface
 {
     /**
-     * @param array $record
-     *
-     * @return string
+     * @param array<string, string> $record
      */
     public function format(array $record): string
     {
@@ -22,7 +20,7 @@ class QueueErrorLogFormatter implements FormatterInterface
     }
 
     /**
-     * @param array<array> $records
+     * @param array<array<string>> $records
      *
      * @return array<string>
      */

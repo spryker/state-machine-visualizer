@@ -54,14 +54,6 @@ class PickingListItemUpdater implements PickingListItemUpdaterInterface
      */
     protected PickingListRequestMapperInterface $pickingListRequestMapper;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Reader\PickingListReaderInterface $pickingListReader
-     * @param \Spryker\Glue\PickingListsBackendApi\Dependency\Facade\PickingListsBackendApiToPickingListFacadeInterface $pickingListFacade
-     * @param \Spryker\Glue\PickingListsBackendApi\Dependency\Service\PickingListsBackendApiToUtilEncodingServiceInterface $utilEncodingService
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListMapperInterface $pickingListMapper
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Creator\PickingListResponseCreatorInterface $pickingListResponseCreator
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListRequestMapperInterface $pickingListRequestMapper
-     */
     public function __construct(
         PickingListReaderInterface $pickingListReader,
         PickingListsBackendApiToPickingListFacadeInterface $pickingListFacade,
@@ -78,11 +70,6 @@ class PickingListItemUpdater implements PickingListItemUpdaterInterface
         $this->pickingListRequestMapper = $pickingListRequestMapper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updatePickingListItems(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $pickingListTransfer = $this->pickingListReader
@@ -136,11 +123,6 @@ class PickingListItemUpdater implements PickingListItemUpdaterInterface
             ->createPickingListSuccessfulResponse($pickingListTransferCollection);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function getParentGlueResourceTransfer(GlueRequestTransfer $glueRequestTransfer): GlueResourceTransfer
     {
         /** @var \ArrayObject<array-key, \Generated\Shared\Transfer\GlueResourceTransfer|null> $parentResourceCollection */
@@ -164,11 +146,6 @@ class PickingListItemUpdater implements PickingListItemUpdaterInterface
         return $this->utilEncodingService->decodeJson($requestBody);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCollectionRequestTransfer
-     */
     protected function createPickingListCollectionRequestTransfer(
         PickingListTransfer $pickingListTransfer
     ): PickingListCollectionRequestTransfer {

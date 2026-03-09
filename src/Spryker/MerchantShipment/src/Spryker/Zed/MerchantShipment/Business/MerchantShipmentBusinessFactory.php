@@ -21,9 +21,6 @@ use Spryker\Zed\MerchantShipment\MerchantShipmentDependencyProvider;
  */
 class MerchantShipmentBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantShipment\Business\Reader\MerchantShipmentReaderInterface
-     */
     public function createMerchantShipmentReader(): MerchantShipmentReaderInterface
     {
         return new MerchantShipmentReader(
@@ -32,17 +29,11 @@ class MerchantShipmentBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantShipment\Business\Expander\ShipmentExpanderInterface
-     */
     public function createShipmentExpander(): ShipmentExpanderInterface
     {
         return new ShipmentExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantShipment\Dependency\Facade\MerchantShipmentToShipmentFacadeInterface
-     */
     public function getShipmentFacade(): MerchantShipmentToShipmentFacadeInterface
     {
         return $this->getProvidedDependency(MerchantShipmentDependencyProvider::FACADE_SHIPMENT);

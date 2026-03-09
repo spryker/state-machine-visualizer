@@ -18,19 +18,11 @@ class MerchantProductApprovalProductAbstractExpander implements MerchantProductA
      */
     protected $merchantProductFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantProductApproval\Dependency\Facade\MerchantProductApprovalToMerchantProductFacadeInterface $merchantProductFacade
-     */
     public function __construct(MerchantProductApprovalToMerchantProductFacadeInterface $merchantProductFacade)
     {
         $this->merchantProductFacade = $merchantProductFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductAbstractTransfer
-     */
     public function expand(ProductAbstractTransfer $productAbstractTransfer): ProductAbstractTransfer
     {
         if ($productAbstractTransfer->getApprovalStatus() !== null) {

@@ -9,13 +9,6 @@ namespace Spryker\Zed\Publisher\Dependency\Facade;
 
 interface PublisherToEventBehaviorFacadeInterface
 {
-    /**
-     * @param array $resources
-     * @param array $ids
-     * @param array $resourcePublisherPlugins
-     *
-     * @return void
-     */
     public function executeResolvedPluginsBySources(array $resources, array $ids = [], array $resourcePublisherPlugins = []): void;
 
     /**

@@ -27,22 +27,12 @@ class ProductConfiguratorGatewayPageToProductConfigurationClientBridge implement
         $this->productConfigurationClient = $productConfigurationClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer
-     */
     public function expandProductConfiguratorRequestWithContextData(
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
     ): ProductConfiguratorRequestTransfer {
         return $this->productConfigurationClient->expandProductConfiguratorRequestWithContextData($productConfiguratorRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer
-     */
     public function sendProductConfiguratorAccessTokenRequest(
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
     ): ProductConfiguratorRedirectTransfer {

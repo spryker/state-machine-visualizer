@@ -39,10 +39,6 @@ class MerchantRelationRequestHandler implements MerchantRelationRequestHandlerIn
      */
     protected CompanyUserReaderInterface $companyUserReader;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToMerchantRelationRequestClientInterface $merchantRelationRequestClient
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyUserReaderInterface $companyUserReader
-     */
     public function __construct(
         MerchantRelationRequestPageToMerchantRelationRequestClientInterface $merchantRelationRequestClient,
         CompanyUserReaderInterface $companyUserReader
@@ -51,11 +47,6 @@ class MerchantRelationRequestHandler implements MerchantRelationRequestHandlerIn
         $this->companyUserReader = $companyUserReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationRequestTransfer $merchantRelationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationRequestCollectionResponseTransfer
-     */
     public function createMerchantRelationRequest(
         MerchantRelationRequestTransfer $merchantRelationRequestTransfer
     ): MerchantRelationRequestCollectionResponseTransfer {
@@ -68,11 +59,6 @@ class MerchantRelationRequestHandler implements MerchantRelationRequestHandlerIn
             ->createMerchantRelationRequestCollection($merchantRelationRequestCollectionRequestTransfer);
     }
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationRequestCollectionResponseTransfer
-     */
     public function cancelMerchantRelationRequest(string $uuid): MerchantRelationRequestCollectionResponseTransfer
     {
         $merchantRelationRequestTransfer = (new MerchantRelationRequestTransfer())

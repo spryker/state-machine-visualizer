@@ -20,9 +20,6 @@ use Spryker\Zed\PaymentAppShipment\PaymentAppShipmentDependencyProvider;
  */
 class PaymentAppShipmentBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\PaymentAppShipment\Business\RequestExecutor\ExpressCheckoutPaymentRequestExecutorInterface
-     */
     public function createExpressCheckoutPaymentRequestExecutor(): ExpressCheckoutPaymentRequestExecutorInterface
     {
         return new ExpressCheckoutPaymentRequestExecutor(
@@ -32,17 +29,11 @@ class PaymentAppShipmentBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PaymentAppShipment\Business\Assigner\ShipmentAssignerInterface
-     */
     public function createShipmentAssigner(): ShipmentAssignerInterface
     {
         return new ShipmentAssigner($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\PaymentAppShipment\Dependency\Facade\PaymentAppShipmentToShipmentFacadeInterface
-     */
     public function getShipmentFacade(): PaymentAppShipmentToShipmentFacadeInterface
     {
         return $this->getProvidedDependency(PaymentAppShipmentDependencyProvider::FACADE_SHIPMENT);

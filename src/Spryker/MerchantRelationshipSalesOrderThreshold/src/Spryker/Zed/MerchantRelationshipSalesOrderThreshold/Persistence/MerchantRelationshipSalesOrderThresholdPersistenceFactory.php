@@ -19,17 +19,11 @@ use Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\Propel\Mappe
  */
 class MerchantRelationshipSalesOrderThresholdPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\SpyMerchantRelationshipSalesOrderThresholdQuery
-     */
     public function createMerchantRelationshipSalesOrderThresholdQuery(): SpyMerchantRelationshipSalesOrderThresholdQuery
     {
         return SpyMerchantRelationshipSalesOrderThresholdQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\Propel\Mapper\MerchantRelationshipSalesOrderThresholdMapperInterface
-     */
     public function createMerchantRelationshipSalesOrderThresholdMapper(): MerchantRelationshipSalesOrderThresholdMapperInterface
     {
         return new MerchantRelationshipSalesOrderThresholdMapper();

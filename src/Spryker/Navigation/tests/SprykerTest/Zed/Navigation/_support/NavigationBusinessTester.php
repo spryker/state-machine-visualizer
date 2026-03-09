@@ -33,24 +33,11 @@ class NavigationBusinessTester extends Actor
 {
     use _generated\NavigationBusinessTesterActions;
 
-    /**
-     * @param string $name
-     * @param string $key
-     * @param bool $isActive
-     *
-     * @return \Generated\Shared\Transfer\NavigationTransfer
-     */
     public function createNavigation(string $name, string $key, bool $isActive): NavigationTransfer
     {
         return $this->getFacade()->createNavigation($this->createNavigationTransfer($key, $name, $isActive));
     }
 
-    /**
-     * @param int $idNavigation
-     * @param int|null $idParentNavigationNode
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeTransfer
-     */
     public function createNavigationNode(int $idNavigation, ?int $idParentNavigationNode = null): NavigationNodeTransfer
     {
         $navigationNodeTransfer = new NavigationNodeTransfer();
@@ -77,13 +64,6 @@ class NavigationBusinessTester extends Actor
         return $this->getFacade()->createNavigationNode($navigationNodeTransfer);
     }
 
-    /**
-     * @param int $idLocale
-     * @param string $nodeTitle
-     * @param string $externalUrl
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeLocalizedAttributesTransfer
-     */
     protected function createNavigationNodeLocalizedAttributesTransfer(
         int $idLocale,
         string $nodeTitle,
@@ -95,13 +75,6 @@ class NavigationBusinessTester extends Actor
             ->setExternalUrl($externalUrl);
     }
 
-    /**
-     * @param string $key
-     * @param string $name
-     * @param bool $isActive
-     *
-     * @return \Generated\Shared\Transfer\NavigationTransfer
-     */
     public function createNavigationTransfer(string $key, string $name, bool $isActive): NavigationTransfer
     {
         return (new NavigationTransfer())
@@ -110,13 +83,6 @@ class NavigationBusinessTester extends Actor
             ->setIsActive($isActive);
     }
 
-    /**
-     * @param string $key
-     * @param string $name
-     * @param int $idBaseNavigation
-     *
-     * @return \Generated\Shared\Transfer\DuplicateNavigationTransfer
-     */
     public function createDuplicateNavigationTransfer(string $key, string $name, int $idBaseNavigation): DuplicateNavigationTransfer
     {
         return (new DuplicateNavigationTransfer())

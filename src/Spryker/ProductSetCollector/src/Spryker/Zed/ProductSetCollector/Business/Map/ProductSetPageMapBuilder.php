@@ -29,10 +29,6 @@ class ProductSetPageMapBuilder implements PageMapInterface
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductSetCollector\Business\Image\StorageProductImageReaderInterface $storageProductImageReader
-     * @param \Spryker\Zed\ProductSetCollector\Dependency\Facade\ProductSetCollectorToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         StorageProductImageReaderInterface $storageProductImageReader,
         ProductSetCollectorToStoreFacadeInterface $storeFacade

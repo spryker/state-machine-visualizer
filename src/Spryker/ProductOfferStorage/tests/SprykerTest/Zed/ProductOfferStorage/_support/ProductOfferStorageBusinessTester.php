@@ -51,9 +51,6 @@ class ProductOfferStorageBusinessTester extends Actor
      */
     protected const PRODUCT_OFFER_STATUS_WAITING_FOR_APPROVAL = 'waiting_for_approval';
 
-    /**
-     * @return void
-     */
     public function clearProductOfferData(): void
     {
         $this->createProductOfferStoreQuery()->deleteAll();
@@ -88,20 +85,12 @@ class ProductOfferStorageBusinessTester extends Actor
             ->find();
     }
 
-    /**
-     * @return void
-     */
     public function clearProductOfferDataFromStorage(): void
     {
         $this->createProductConcreteProductOffersStorageQuery()->deleteAll();
         $this->createProductOfferStorageQuery()->deleteAll();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function createProductOffer(StoreTransfer $storeTransfer): ProductOfferTransfer
     {
         $productOfferData = [];
@@ -112,12 +101,6 @@ class ProductOfferStorageBusinessTester extends Actor
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param string $sku
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function createProductOfferWithConcreteSku(StoreTransfer $storeTransfer, string $sku): ProductOfferTransfer
     {
         $productOfferData = [];
@@ -128,12 +111,6 @@ class ProductOfferStorageBusinessTester extends Actor
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageTransfer $productOfferStorageTransfer
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     public function haveProductOfferStorage(ProductOfferStorageTransfer $productOfferStorageTransfer, StoreTransfer $storeTransfer): void
     {
         $productOfferStorageEntity = $this->createProductOfferStorageQuery()
@@ -163,11 +140,6 @@ class ProductOfferStorageBusinessTester extends Actor
         $productConcreteProductOffersStorageEntity->save();
     }
 
-    /**
-     * @param string $storeName
-     *
-     * @return \Generated\Shared\Transfer\StoreTransfer
-     */
     public function haveStoreByName(string $storeName): StoreTransfer
     {
         return $this->haveStore([StoreTransfer::NAME => $storeName]);
@@ -261,25 +233,16 @@ class ProductOfferStorageBusinessTester extends Actor
         $this->assertSame($productOfferTransfer->getConcreteSkuOrFail(), $data['product_concrete_sku']);
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferStorage\Persistence\SpyProductOfferStorageQuery
-     */
     protected function createProductOfferStorageQuery(): SpyProductOfferStorageQuery
     {
         return SpyProductOfferStorageQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOfferStorage\Persistence\SpyProductConcreteProductOffersStorageQuery
-     */
     protected function createProductConcreteProductOffersStorageQuery(): SpyProductConcreteProductOffersStorageQuery
     {
         return SpyProductConcreteProductOffersStorageQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferStoreQuery
-     */
     protected function createProductOfferStoreQuery(): SpyProductOfferStoreQuery
     {
         return SpyProductOfferStoreQuery::create();

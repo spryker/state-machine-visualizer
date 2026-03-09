@@ -37,11 +37,6 @@ class PickingListResourceFilter implements PickingListResourceFilterInterface
         return $pickingListsResourceTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return bool
-     */
     protected function isApplicablePickingListsResource(
         GlueResourceTransfer $glueResourceTransfer
     ): bool {

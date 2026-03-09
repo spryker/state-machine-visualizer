@@ -24,11 +24,6 @@ class ShoppingListSessionPluginsExecutor implements ShoppingListSessionPluginsEx
         $this->shoppingListCollectionOutdatedPlugins = $shoppingListCollectionOutdatedPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListSessionTransfer $shoppingListSessionTransfer
-     *
-     * @return bool
-     */
     public function executeCollectionOutdatedPlugins(ShoppingListSessionTransfer $shoppingListSessionTransfer): bool
     {
         foreach ($this->shoppingListCollectionOutdatedPlugins as $shoppingListCollectionOutdatedPlugin) {

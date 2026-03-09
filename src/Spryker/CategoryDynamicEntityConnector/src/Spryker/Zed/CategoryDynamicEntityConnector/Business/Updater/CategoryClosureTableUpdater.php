@@ -27,10 +27,6 @@ class CategoryClosureTableUpdater implements CategoryClosureTableUpdaterInterfac
      */
     protected CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade;
 
-    /**
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\CategoryDynamicEntityConnectorConfig $categoryDynamicEntityConnectorConfig
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\Dependency\Facade\CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade
-     */
     public function __construct(
         CategoryDynamicEntityConnectorConfig $categoryDynamicEntityConnectorConfig,
         CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade
@@ -39,11 +35,6 @@ class CategoryClosureTableUpdater implements CategoryClosureTableUpdaterInterfac
         $this->categoryFacade = $categoryFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DynamicEntityPostEditResponseTransfer
-     */
     public function updateCategoryClosureTableByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): DynamicEntityPostEditResponseTransfer {
@@ -65,11 +56,6 @@ class CategoryClosureTableUpdater implements CategoryClosureTableUpdaterInterfac
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return bool
-     */
     protected function isApplicable(DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer): bool
     {
         return in_array(
@@ -79,11 +65,6 @@ class CategoryClosureTableUpdater implements CategoryClosureTableUpdaterInterfac
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryClosureTableCollectionRequestTransfer
-     */
     protected function createCategoryClosureTableCollectionRequestTransfer(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): CategoryClosureTableCollectionRequestTransfer {
@@ -98,11 +79,6 @@ class CategoryClosureTableUpdater implements CategoryClosureTableUpdaterInterfac
         return $categoryClosureTableCollectionRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RawDynamicEntityTransfer $rawDynamicEntityTransfer
-     *
-     * @return \Generated\Shared\Transfer\NodeTransfer
-     */
     protected function createNodeTransfer(RawDynamicEntityTransfer $rawDynamicEntityTransfer): NodeTransfer
     {
         return (new NodeTransfer())->fromArray($rawDynamicEntityTransfer->getFields(), true);

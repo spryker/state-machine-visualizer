@@ -59,9 +59,6 @@ class TaxIdValidationControllerTest extends Unit
      */
     protected TaxAppRestApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function _before(): void
     {
         parent::_before();
@@ -69,9 +66,6 @@ class TaxIdValidationControllerTest extends Unit
         $this->tester->getContainer()->set(static::SERVICE_RESOURCE_BUILDER, new RestResourceBuilder());
     }
 
-    /**
-     * @return void
-     */
     public function testPostValidateTaxIdWhenRequestIsValidReturnsSuccessfulResponse(): void
     {
         // Arrange
@@ -102,9 +96,6 @@ class TaxIdValidationControllerTest extends Unit
         $this->assertSame(Response::HTTP_OK, $restResponse->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testGivenAMalformedRequestWhenTheTaxIdValidationApiIsCalledThenTheErrorMessageIsReturnedInTheResponse(): void
     {
         // Arrange

@@ -220,9 +220,6 @@ class ProjectModuleFinder implements ProjectModuleFinderInterface
         return $moduleCollection;
     }
 
-    /**
-     * @return void
-     */
     protected function addUsedCoreModules(ModuleTransfer|Module $moduleTransfer): void
     {
         $usedModules = $this->findUsedCoreModules($moduleTransfer);

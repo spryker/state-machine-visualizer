@@ -36,11 +36,6 @@ class ProductRelationBuilder implements ProductRelationBuilderInterface
      */
     protected $productRelationConfig;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Business\Relation\Updater\ProductRelationUpdaterInterface $productRelationUpdater
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationRepositoryInterface $productRelationRepository
-     * @param \Spryker\Zed\ProductRelation\ProductRelationConfig $productRelationConfig
-     */
     public function __construct(
         ProductRelationUpdaterInterface $productRelationUpdater,
         ProductRelationRepositoryInterface $productRelationRepository,
@@ -51,9 +46,6 @@ class ProductRelationBuilder implements ProductRelationBuilderInterface
         $this->productRelationConfig = $productRelationConfig;
     }
 
-    /**
-     * @return void
-     */
     public function rebuildRelations(): void
     {
         $isInstancePoolingDisabledSuccessfully = $this->disableInstancePooling();
@@ -78,11 +70,6 @@ class ProductRelationBuilder implements ProductRelationBuilderInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationCriteriaFilterTransfer $productRelationCriteriaFilterTransfer
-     *
-     * @return void
-     */
     protected function rebuildProductRelationBatch(
         ProductRelationCriteriaFilterTransfer $productRelationCriteriaFilterTransfer
     ): void {
@@ -94,11 +81,6 @@ class ProductRelationBuilder implements ProductRelationBuilderInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return void
-     */
     protected function processRebuildRelations(ProductRelationTransfer $productRelationTransfer): void
     {
         try {

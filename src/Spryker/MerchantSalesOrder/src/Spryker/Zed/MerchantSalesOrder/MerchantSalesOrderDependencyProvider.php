@@ -53,11 +53,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
      */
     public const PLUGINS_MERCHANT_ORDER_TOTALS_PRE_RECALCULATE = 'PLUGINS_MERCHANT_ORDER_TOTALS_PRE_RECALCULATE';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -73,11 +68,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addCalculationFacade(Container $container): Container
     {
         $container->set(static::FACADE_CALCULATION, function (Container $container) {
@@ -87,11 +77,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantFacade(Container $container): Container
     {
         $container->set(static::FACADE_MERCHANT, function (Container $container) {
@@ -101,11 +86,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addSalesFacade(Container $container): Container
     {
         $container->set(static::FACADE_SALES, function (Container $container) {
@@ -117,11 +97,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantOrderPostCreatePlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_MERCHANT_ORDER_POST_CREATE, function () {
@@ -139,11 +114,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
         return [];
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantOrderExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_MERCHANT_ORDER_EXPANDER, function () {
@@ -153,11 +123,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantOrderFilterPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_MERCHANT_ORDER_FILTER, function () {
@@ -167,11 +132,6 @@ class MerchantSalesOrderDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantOrderTotalsPreRecalculatePlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_MERCHANT_ORDER_TOTALS_PRE_RECALCULATE, function () {

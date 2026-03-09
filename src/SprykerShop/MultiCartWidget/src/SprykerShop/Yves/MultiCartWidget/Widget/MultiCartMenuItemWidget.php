@@ -19,35 +19,21 @@ class MultiCartMenuItemWidget extends AbstractWidget
      */
     protected const PAGE_KEY_MULTI_CART = 'multiCart';
 
-    /**
-     * @param string $activePage
-     */
     public function __construct(string $activePage)
     {
         $this->addParameter('isActivePage', $this->isMultiCartPageActive($activePage));
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'MultiCartMenuItemWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MultiCartWidget/views/cart-list-menu-item/cart-list-menu-item.twig';
     }
 
-    /**
-     * @param string $activePage
-     *
-     * @return bool
-     */
     protected function isMultiCartPageActive(string $activePage): bool
     {
         return $activePage === static::PAGE_KEY_MULTI_CART;

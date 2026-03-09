@@ -29,9 +29,6 @@ class ExpandPriceProductsWithProductConfigurationPricesTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandPriceProductsWithProductConfigurationPricesWithoutProductConfigurationInstance(): void
     {
         // Arrange
@@ -47,9 +44,6 @@ class ExpandPriceProductsWithProductConfigurationPricesTest extends Unit
         $this->assertEmpty($priceProductTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandPriceProductsWithProductConfigurationPricesWithoutProductConfigurationPrices(): void
     {
         // Arrange
@@ -67,9 +61,6 @@ class ExpandPriceProductsWithProductConfigurationPricesTest extends Unit
         $this->assertEmpty($priceProductTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandPriceProductsWithProductConfigurationPricesWithProductConfigurationPrices(): void
     {
         // Arrange
@@ -95,9 +86,6 @@ class ExpandPriceProductsWithProductConfigurationPricesTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandPriceProductsWithProductConfigurationPricesWithAlreadyProvidedPrices(): void
     {
         // Arrange

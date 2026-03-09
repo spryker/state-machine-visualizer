@@ -13,17 +13,11 @@ use SprykerShop\Yves\AvailabilityNotificationPage\Dependency\Client\Availability
 
 class AvailabilityNotificationPageFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\AvailabilityNotificationPage\Dependency\Client\AvailabilityNotificationPageToAvailabilityNotificationClientInterface
-     */
     public function getAvailabilityNotificationClient(): AvailabilityNotificationPageToAvailabilityNotificationClientInterface
     {
         return $this->getProvidedDependency(AvailabilityNotificationPageDependencyProvider::CLIENT_AVAILABILITY_NOTIFICATION);
     }
 
-    /**
-     * @return \SprykerShop\Yves\AvailabilityNotificationPage\Dependency\Client\AvailabilityNotificationPageToCustomerClientInterface
-     */
     public function getCustomerClient(): AvailabilityNotificationPageToCustomerClientInterface
     {
         return $this->getProvidedDependency(AvailabilityNotificationPageDependencyProvider::CLIENT_CUSTOMER);

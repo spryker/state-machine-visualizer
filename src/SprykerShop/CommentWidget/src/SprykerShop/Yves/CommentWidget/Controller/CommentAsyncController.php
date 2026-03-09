@@ -17,11 +17,6 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class CommentAsyncController extends CommentWidgetAbstractController
 {
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\JsonResponse
-     */
     public function addAction(Request $request): JsonResponse
     {
         if (!$this->validateCsrfTokenInRequest($request, static::CSRF_TOKEN_ID_ADD_COMMENT_FORM)) {
@@ -45,11 +40,6 @@ class CommentAsyncController extends CommentWidgetAbstractController
         return $this->getCommentThreadResponse($commentThreadResponseTransfer);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\JsonResponse
-     */
     public function updateAction(Request $request): JsonResponse
     {
         if (!$this->validateCsrfTokenInRequest($request, static::CSRF_TOKEN_ID_UPDATE_COMMENT_FORM)) {
@@ -72,11 +62,6 @@ class CommentAsyncController extends CommentWidgetAbstractController
         return $this->getCommentThreadResponse($commentThreadResponseTransfer);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\JsonResponse
-     */
     public function removeAction(Request $request): JsonResponse
     {
         if (!$this->validateCsrfTokenInRequest($request, static::CSRF_TOKEN_ID_UPDATE_COMMENT_FORM)) {
@@ -94,11 +79,6 @@ class CommentAsyncController extends CommentWidgetAbstractController
         return $this->getCommentThreadResponse($commentThreadResponseTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CommentTransfer $commentTransfer
-     *
-     * @return bool
-     */
     protected function validateComment(CommentTransfer $commentTransfer): bool
     {
         if (!$this->getFactory()->createCommentChecker()->checkCommentMessageLength($commentTransfer)) {

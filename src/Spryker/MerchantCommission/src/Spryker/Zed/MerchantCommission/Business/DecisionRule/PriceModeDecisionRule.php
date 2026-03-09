@@ -18,20 +18,11 @@ class PriceModeDecisionRule implements DecisionRuleInterface
      */
     protected MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade
-     */
     public function __construct(MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade)
     {
         $this->ruleEngineFacade = $ruleEngineFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     * @param \Generated\Shared\Transfer\RuleEngineClauseTransfer $ruleEngineClauseTransfer
-     *
-     * @return bool
-     */
     public function isSatisfiedBy(
         MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer,
         RuleEngineClauseTransfer $ruleEngineClauseTransfer

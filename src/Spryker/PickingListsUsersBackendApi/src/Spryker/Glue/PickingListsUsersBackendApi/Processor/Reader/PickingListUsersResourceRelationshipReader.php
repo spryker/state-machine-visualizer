@@ -28,10 +28,6 @@ class PickingListUsersResourceRelationshipReader implements PickingListUsersReso
      */
     protected PickingListsUsersBackendApiToUsersBackendApiResourceInterface $usersBackendApiResource;
 
-    /**
-     * @param \Spryker\Glue\PickingListsUsersBackendApi\Dependency\Facade\PickingListsUsersBackendApiToPickingListFacadeInterface $pickingListFacade
-     * @param \Spryker\Glue\PickingListsUsersBackendApi\Dependency\Resource\PickingListsUsersBackendApiToUsersBackendApiResourceInterface $usersBackendApiResource
-     */
     public function __construct(
         PickingListsUsersBackendApiToPickingListFacadeInterface $pickingListFacade,
         PickingListsUsersBackendApiToUsersBackendApiResourceInterface $usersBackendApiResource

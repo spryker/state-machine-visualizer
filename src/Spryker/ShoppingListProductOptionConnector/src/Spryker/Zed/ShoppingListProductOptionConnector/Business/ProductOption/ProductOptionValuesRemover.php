@@ -17,19 +17,11 @@ class ProductOptionValuesRemover implements ProductOptionValuesRemoverInterface
      */
     protected $shoppingListProductOptionConnectorEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ShoppingListProductOptionConnector\Persistence\ShoppingListProductOptionConnectorEntityManagerInterface $shoppingListProductOptionConnectorEntityManager
-     */
     public function __construct(ShoppingListProductOptionConnectorEntityManagerInterface $shoppingListProductOptionConnectorEntityManager)
     {
         $this->shoppingListProductOptionConnectorEntityManager = $shoppingListProductOptionConnectorEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOptionGroupTransfer $productOptionGroupTransfer
-     *
-     * @return void
-     */
     public function deleteShoppingListItemProductOptionsByRemovedProductOptionValues(ProductOptionGroupTransfer $productOptionGroupTransfer): void
     {
         $productOptionValueIds = $productOptionGroupTransfer->getProductOptionValuesToBeRemoved();

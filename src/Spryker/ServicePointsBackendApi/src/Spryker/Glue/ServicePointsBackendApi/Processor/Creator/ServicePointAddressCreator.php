@@ -41,12 +41,6 @@ class ServicePointAddressCreator implements ServicePointAddressCreatorInterface
      */
     protected ServicePointAddressResponseBuilderInterface $servicePointAddressResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointAddressMapperInterface $servicePointAddressMapper
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServicePointAddressResponseBuilderInterface $servicePointAddressResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ErrorResponseBuilderInterface $errorResponseBuilder,
@@ -59,11 +53,6 @@ class ServicePointAddressCreator implements ServicePointAddressCreatorInterface
         $this->servicePointAddressResponseBuilder = $servicePointAddressResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createServicePointAddress(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         /** @var \Generated\Shared\Transfer\ServicePointAddressesBackendApiAttributesTransfer|null $servicePointAddressesBackendApiAttributesTransfer */
@@ -100,11 +89,6 @@ class ServicePointAddressCreator implements ServicePointAddressCreatorInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function getParentGlueResourceTransfer(GlueRequestTransfer $glueRequestTransfer): GlueResourceTransfer
     {
         /** @var \ArrayObject<int, \Generated\Shared\Transfer\GlueResourceTransfer> $parentGlueResourceTransfers */
@@ -115,11 +99,6 @@ class ServicePointAddressCreator implements ServicePointAddressCreatorInterface
         return $parentGlueResourceTransfer ?: new GlueResourceTransfer();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressTransfer $servicePointAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressCollectionRequestTransfer
-     */
     protected function createServicePointAddressCollectionRequestTransfer(
         ServicePointAddressTransfer $servicePointAddressTransfer
     ): ServicePointAddressCollectionRequestTransfer {

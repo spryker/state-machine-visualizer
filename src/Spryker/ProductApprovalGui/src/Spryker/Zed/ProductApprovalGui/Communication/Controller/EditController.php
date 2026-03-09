@@ -50,11 +50,6 @@ class EditController extends AbstractController
      */
     protected const URL_PRODUCTS = '/product-management';
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function updateApprovalStatusAction(Request $request): RedirectResponse
     {
         $idProductAbstract = $this->castId($request->get(static::PARAM_ID_PRODUCT_ABSTRACT));

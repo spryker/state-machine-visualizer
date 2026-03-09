@@ -12,20 +12,10 @@ use Generated\Shared\Transfer\MerchantCommissionTransfer;
 
 interface MerchantCommissionEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function createMerchantCommission(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountTransfer
-     */
     public function createMerchantCommissionAmount(
         MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
     ): MerchantCommissionAmountTransfer;
@@ -46,29 +36,14 @@ interface MerchantCommissionEntityManagerInterface
      */
     public function createMerchantCommissionMerchants(int $idMerchantCommission, array $merchantIds): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function updateMerchantCommission(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountTransfer
-     */
     public function updateMerchantCommissionAmount(
         MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
     ): MerchantCommissionAmountTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return void
-     */
     public function deleteMerchantCommissionAmount(MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer): void;
 
     /**

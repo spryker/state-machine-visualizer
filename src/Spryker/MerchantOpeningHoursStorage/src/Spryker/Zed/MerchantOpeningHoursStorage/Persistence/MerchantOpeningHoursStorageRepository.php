@@ -80,12 +80,6 @@ class MerchantOpeningHoursStorageRepository extends AbstractRepository implement
             ->find();
     }
 
-    /**
-     * @param \Orm\Zed\MerchantOpeningHoursStorage\Persistence\SpyMerchantOpeningHoursStorageQuery $merchantOpeningHoursStoragePropelQuery
-     * @param \Generated\Shared\Transfer\MerchantOpeningHoursStorageCriteriaTransfer $merchantOpeningHoursStorageCriteriaTransfer
-     *
-     * @return \Orm\Zed\MerchantOpeningHoursStorage\Persistence\SpyMerchantOpeningHoursStorageQuery
-     */
     protected function applyFilters(
         SpyMerchantOpeningHoursStorageQuery $merchantOpeningHoursStoragePropelQuery,
         MerchantOpeningHoursStorageCriteriaTransfer $merchantOpeningHoursStorageCriteriaTransfer

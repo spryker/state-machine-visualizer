@@ -49,13 +49,6 @@ class ProductOfferShipmentTypeAvailabilityReader implements ProductOfferShipment
      */
     protected SellableItemRequestFilterInterface $sellableItemRequestFilter;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Reader\ProductOfferReaderInterface $productOfferReader
-     * @param \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Extractor\SellableItemRequestExtractorInterface $sellableItemRequestExtractor
-     * @param \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Reader\ProductOfferShipmentTypeReaderInterface $productOfferShipmentTypeReader
-     * @param \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Expander\SellableItemsResponseExpanderInterface $sellableItemsResponseExpander
-     * @param \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Filter\SellableItemRequestFilterInterface $sellableItemRequestFilter
-     */
     public function __construct(
         ProductOfferReaderInterface $productOfferReader,
         SellableItemRequestExtractorInterface $sellableItemRequestExtractor,
@@ -70,12 +63,6 @@ class ProductOfferShipmentTypeAvailabilityReader implements ProductOfferShipment
         $this->sellableItemRequestFilter = $sellableItemRequestFilter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SellableItemsRequestTransfer $sellableItemsRequestTransfer
-     * @param \Generated\Shared\Transfer\SellableItemsResponseTransfer $sellableItemsResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\SellableItemsResponseTransfer
-     */
     public function getItemsAvailabilityForStore(
         SellableItemsRequestTransfer $sellableItemsRequestTransfer,
         SellableItemsResponseTransfer $sellableItemsResponseTransfer

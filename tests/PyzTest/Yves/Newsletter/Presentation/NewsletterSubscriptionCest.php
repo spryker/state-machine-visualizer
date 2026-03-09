@@ -28,21 +28,11 @@ use PyzTest\Yves\Newsletter\PageObject\NewsletterSubscriptionHomePage;
  */
 class NewsletterSubscriptionCest
 {
-    /**
-     * @param \PyzTest\Yves\Newsletter\NewsletterPresentationTester $i
-     *
-     * @return void
-     */
     public function _before(NewsletterPresentationTester $i): void
     {
         $i->amYves();
     }
 
-    /**
-     * @param \PyzTest\Yves\Newsletter\NewsletterPresentationTester $i
-     *
-     * @return void
-     */
     public function iCanSubscribeWithAnUnsubscribedEmail(NewsletterPresentationTester $i): void
     {
         $i->wantTo('Submit the homepage newsletter form with a fresh email address that has never been subscribed.');
@@ -58,11 +48,6 @@ class NewsletterSubscriptionCest
         $i->seeInPageSource(NewsletterSubscriptionHomePage::SUCCESS_MESSAGE);
     }
 
-    /**
-     * @param \PyzTest\Yves\Newsletter\NewsletterPresentationTester $i
-     *
-     * @return void
-     */
     public function iCanNotSubscribeWithAnAlreadySubscribedEmail(NewsletterPresentationTester $i): void
     {
         $i->wantTo('Submit the homepage newsletter form with an email address that is already subscribed.');
@@ -80,11 +65,6 @@ class NewsletterSubscriptionCest
         $i->seeInPageSource(NewsletterSubscriptionHomePage::ERROR_MESSAGE);
     }
 
-    /**
-     * @param \PyzTest\Yves\Newsletter\NewsletterPresentationTester $i
-     *
-     * @return void
-     */
     public function subscribedEmailIsLinkedWithCustomerAfterRegistration(NewsletterPresentationTester $i): void
     {
         $i->wantTo('Subscribe to the newsletter as a guest and then register a customer account with the same email.');
@@ -103,11 +83,6 @@ class NewsletterSubscriptionCest
         $i->see(CustomerOverviewPage::NEWSLETTER_SUBSCRIBED);
     }
 
-    /**
-     * @param \PyzTest\Yves\Newsletter\NewsletterPresentationTester $i
-     *
-     * @return void
-     */
     public function subscribedEmailCanBeUnsubscribedByCustomerAfterRegistration(NewsletterPresentationTester $i): void
     {
         $i->wantTo('Subscribe to the newsletter as a guest and then unsubscribe as a registered customer.');

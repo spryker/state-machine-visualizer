@@ -18,9 +18,6 @@ use Spryker\Zed\ShoppingListStorage\Business\ShoppingListCustomerPublisher\Shopp
  */
 class ShoppingListStorageBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ShoppingListStorage\Business\ShoppingListCustomerPublisher\ShoppingListCustomerStoragePublisherInterface
-     */
     public function createShoppingListCustomerStoragePublisher(): ShoppingListCustomerStoragePublisherInterface
     {
         return new ShoppingListCustomerStoragePublisher(

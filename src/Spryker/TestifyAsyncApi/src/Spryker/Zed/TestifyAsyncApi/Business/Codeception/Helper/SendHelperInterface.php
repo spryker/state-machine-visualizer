@@ -12,23 +12,11 @@ namespace Spryker\Zed\TestifyAsyncApi\Business\Codeception\Helper;
  */
 interface SendHelperInterface
 {
-    /**
-     * @return void
-     */
     public function setUpMessageBroker(): void;
 
-    /**
-     * @return void
-     */
     public function preSendMessage(): void;
 
-    /**
-     * @return void
-     */
     public function sendMessage(): void;
 
-    /**
-     * @return void
-     */
     public function postSendMessage(): void;
 }

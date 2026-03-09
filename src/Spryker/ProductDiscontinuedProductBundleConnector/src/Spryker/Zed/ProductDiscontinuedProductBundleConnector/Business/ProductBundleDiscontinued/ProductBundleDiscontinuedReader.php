@@ -30,10 +30,6 @@ class ProductBundleDiscontinuedReader implements ProductBundleDiscontinuedReader
      */
     protected $productBundleFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Dependency\Facade\ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeInterface $productDiscontinuedFacade
-     * @param \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Dependency\Facade\ProductDiscontinuedProductBundleConnectorToProductBundleFacadeInterface $productBundleFacade
-     */
     public function __construct(
         ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeInterface $productDiscontinuedFacade,
         ProductDiscontinuedProductBundleConnectorToProductBundleFacadeInterface $productBundleFacade
@@ -42,11 +38,6 @@ class ProductBundleDiscontinuedReader implements ProductBundleDiscontinuedReader
         $this->productBundleFacade = $productBundleFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function checkBundledProducts(ProductDiscontinuedTransfer $productDiscontinuedTransfer): ProductDiscontinuedResponseTransfer
     {
         $productDiscontinuedResponseTransfer = (new ProductDiscontinuedResponseTransfer())

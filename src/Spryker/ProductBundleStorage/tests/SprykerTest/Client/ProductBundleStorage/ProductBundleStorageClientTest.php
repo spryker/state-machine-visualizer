@@ -41,9 +41,6 @@ class ProductBundleStorageClientTest extends Unit
      */
     protected const LOCALE_NAME = 'DE';
 
-    /**
-     * @return void
-     */
     public function testExpandProductViewTransferWithBundledProductsExpandsWithBundledProducts(): void
     {
         // Arrange
@@ -63,9 +60,6 @@ class ProductBundleStorageClientTest extends Unit
         $this->assertSame($productViewTransfer->getUrl(), $expandedBundledProductTransfers->getIterator()->current()->getUrl());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandProductViewTransferWithBundledProductsDoesNothingWhenIdProductConcreteIsNotProvidedAndEmptyProductBundlesInStorage(): void
     {
         // Arrange

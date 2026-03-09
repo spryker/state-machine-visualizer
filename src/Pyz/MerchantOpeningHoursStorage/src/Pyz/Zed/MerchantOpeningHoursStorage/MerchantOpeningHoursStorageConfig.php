@@ -15,17 +15,11 @@ use Spryker\Zed\MerchantOpeningHoursStorage\MerchantOpeningHoursStorageConfig as
 
 class MerchantOpeningHoursStorageConfig extends SprykerMerchantOpeningHoursStorageConfig
 {
-    /**
-     * @return string|null
-     */
     public function getMerchantOpeningHoursSynchronizationPoolName(): ?string
     {
         return SynchronizationConfig::DEFAULT_SYNCHRONIZATION_POOL_NAME;
     }
 
-    /**
-     * @return string|null
-     */
     public function getEventQueueName(): ?string
     {
         return PublisherConfig::PUBLISH_QUEUE;

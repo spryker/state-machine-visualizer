@@ -30,11 +30,6 @@ class ServicePointByServiceRelationshipExpander implements ServicePointByService
      */
     protected GlueResourceExtractorInterface $serviceGlueResourceExtractor;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Reader\ServicePointByServiceResourceRelationshipReaderInterface $servicePointByServiceResourceRelationshipReader
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Filter\GlueResourceFilterInterface $glueResourceFilter
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Extractor\GlueResourceExtractorInterface $serviceGlueResourceExtractor
-     */
     public function __construct(
         ServicePointByServiceResourceRelationshipReaderInterface $servicePointByServiceResourceRelationshipReader,
         GlueResourceFilterInterface $glueResourceFilter,

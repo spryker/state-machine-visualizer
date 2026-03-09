@@ -35,12 +35,6 @@ class DataImportMerchantBusinessTester extends Actor
 {
     use _generated\DataImportMerchantBusinessTesterActions;
 
-    /**
-     * @param string|null $merchantReference
-     * @param int|null $idUser
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     public function createValidDataImportMerchantFile(?string $merchantReference = null, ?int $idUser = null): DataImportMerchantFileTransfer
     {
         return (new DataImportMerchantFileBuilder())
@@ -50,11 +44,6 @@ class DataImportMerchantBusinessTester extends Actor
             ->setMerchantReference($merchantReference ?? $this->haveMerchant()->getMerchantReference());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFile
-     */
     public function findDataImportMerchantEntity(
         DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
     ): SpyDataImportMerchantFile {
@@ -63,17 +52,11 @@ class DataImportMerchantBusinessTester extends Actor
             ->findOne();
     }
 
-    /**
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery
-     */
     public function getDataImportMerchantFileQuery(): SpyDataImportMerchantFileQuery
     {
         return SpyDataImportMerchantFileQuery::create();
     }
 
-    /**
-     * @return void
-     */
     public function ensureDataImportMerchantTablesAreEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty(

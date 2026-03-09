@@ -34,10 +34,6 @@ class RequestAuthorizationDataExpander implements RequestAuthorizationDataExpand
      */
     protected $oauthClientConfig;
 
-    /**
-     * @param \Spryker\Zed\OauthClient\Business\Provider\OauthAccessTokenProviderInterface $oauthAccessTokenProvider
-     * @param \Spryker\Zed\OauthClient\OauthClientConfig $oauthClientConfig
-     */
     public function __construct(
         OauthAccessTokenProviderInterface $oauthAccessTokenProvider,
         OauthClientConfig $oauthClientConfig
@@ -46,11 +42,6 @@ class RequestAuthorizationDataExpander implements RequestAuthorizationDataExpand
         $this->oauthClientConfig = $oauthClientConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AcpHttpRequestTransfer $acpHttpRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\AcpHttpRequestTransfer
-     */
     public function expandAcpRequest(
         AcpHttpRequestTransfer $acpHttpRequestTransfer
     ): AcpHttpRequestTransfer {
@@ -68,11 +59,6 @@ class RequestAuthorizationDataExpander implements RequestAuthorizationDataExpand
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PaymentAuthorizeRequestTransfer $paymentAuthorizeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PaymentAuthorizeRequestTransfer
-     */
     public function expandPaymentAuthorizeRequest(
         PaymentAuthorizeRequestTransfer $paymentAuthorizeRequestTransfer
     ): PaymentAuthorizeRequestTransfer {
@@ -89,11 +75,6 @@ class RequestAuthorizationDataExpander implements RequestAuthorizationDataExpand
         return $paymentAuthorizeRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MessageAttributesTransfer $messageAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\MessageAttributesTransfer
-     */
     public function expandMessageAttributes(
         MessageAttributesTransfer $messageAttributesTransfer
     ): MessageAttributesTransfer {
@@ -119,11 +100,6 @@ class RequestAuthorizationDataExpander implements RequestAuthorizationDataExpand
         return $messageAttributesTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\HttpRequestTransfer $httpRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\HttpRequestTransfer
-     */
     public function expandHttpChannelMessageReceiverRequest(HttpRequestTransfer $httpRequestTransfer): HttpRequestTransfer
     {
         $accessTokenRequestOptionsTransfer = (new AccessTokenRequestOptionsTransfer())

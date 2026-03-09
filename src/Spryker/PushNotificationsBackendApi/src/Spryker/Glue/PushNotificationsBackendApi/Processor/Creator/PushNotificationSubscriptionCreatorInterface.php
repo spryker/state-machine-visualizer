@@ -13,12 +13,6 @@ use Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesT
 
 interface PushNotificationSubscriptionCreatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createPushNotificationSubscription(
         PushNotificationSubscriptionsBackendApiAttributesTransfer $pushNotificationSubscriptionsBackendApiAttributesTransfer,
         GlueRequestTransfer $glueRequestTransfer

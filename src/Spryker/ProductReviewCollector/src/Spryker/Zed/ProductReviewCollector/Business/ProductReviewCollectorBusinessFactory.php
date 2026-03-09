@@ -94,25 +94,16 @@ class ProductReviewCollectorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(ProductReviewCollectorDependencyProvider::FACADE_COLLECTOR);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductReviewCollector\Dependency\Facade\ProductReviewCollectorToSearchInterface
-     */
     public function getSearchFacade(): ProductReviewCollectorToSearchInterface
     {
         return $this->getProvidedDependency(ProductReviewCollectorDependencyProvider::FACADE_SEARCH);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductReviewCollector\Dependency\Facade\ProductReviewCollectorToStoreFacadeInterface
-     */
     public function getStoreFacade(): ProductReviewCollectorToStoreFacadeInterface
     {
         return $this->getProvidedDependency(ProductReviewCollectorDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductReviewCollector\Business\Collector\ProductReviewCollectorRunnerInterface
-     */
     public function createSearchProductReviewCollectorRunner(): ProductReviewCollectorRunnerInterface
     {
         return new ProductReviewCollectorRunner(
@@ -121,9 +112,6 @@ class ProductReviewCollectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductReviewCollector\Business\Collector\ProductReviewCollectorRunnerInterface
-     */
     public function createStorageProductAbstractReviewCollectorRunner(): ProductReviewCollectorRunnerInterface
     {
         return new ProductReviewCollectorRunner(

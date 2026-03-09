@@ -26,10 +26,6 @@ class ProductRelationStoreRelationUpdater implements ProductRelationStoreRelatio
      */
     protected $productRelationEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationRepositoryInterface $productRelationRepository
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationEntityManagerInterface $productRelationEntityManager
-     */
     public function __construct(
         ProductRelationRepositoryInterface $productRelationRepository,
         ProductRelationEntityManagerInterface $productRelationEntityManager
@@ -38,11 +34,6 @@ class ProductRelationStoreRelationUpdater implements ProductRelationStoreRelatio
         $this->productRelationEntityManager = $productRelationEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     *
-     * @return void
-     */
     public function update(StoreRelationTransfer $storeRelationTransfer): void
     {
         $this->getTransactionHandler()->handleTransaction(function () use ($storeRelationTransfer) {
@@ -50,11 +41,6 @@ class ProductRelationStoreRelationUpdater implements ProductRelationStoreRelatio
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     *
-     * @return void
-     */
     protected function executeUpdateStoreRelationTransaction(StoreRelationTransfer $storeRelationTransfer): void
     {
         $storeRelationTransfer->requireIdEntity();

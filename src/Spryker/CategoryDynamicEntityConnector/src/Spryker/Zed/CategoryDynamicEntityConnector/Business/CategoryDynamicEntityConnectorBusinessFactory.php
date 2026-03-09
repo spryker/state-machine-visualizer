@@ -29,9 +29,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class CategoryDynamicEntityConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Business\Creator\CategoryUrlCreatorInterface
-     */
     public function createCategoryUrlCreator(): CategoryUrlCreatorInterface
     {
         return new CategoryUrlCreator(
@@ -41,9 +38,6 @@ class CategoryDynamicEntityConnectorBusinessFactory extends AbstractBusinessFact
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Business\Updater\CategoryUrlUpdaterInterface
-     */
     public function createCategoryUrlUpdater(): CategoryUrlUpdaterInterface
     {
         return new CategoryUrlUpdater(
@@ -53,9 +47,6 @@ class CategoryDynamicEntityConnectorBusinessFactory extends AbstractBusinessFact
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Business\Creator\CategoryClosureTableCreatorInterface
-     */
     public function createCategoryClosureTableCreator(): CategoryClosureTableCreatorInterface
     {
         return new CategoryClosureTableCreator(
@@ -64,9 +55,6 @@ class CategoryDynamicEntityConnectorBusinessFactory extends AbstractBusinessFact
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Business\Updater\CategoryClosureTableUpdaterInterface
-     */
     public function createCategoryClosureTableUpdater(): CategoryClosureTableUpdaterInterface
     {
         return new CategoryClosureTableUpdater(
@@ -75,9 +63,6 @@ class CategoryDynamicEntityConnectorBusinessFactory extends AbstractBusinessFact
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Business\Publisher\CategoryTreePublisherInterface
-     */
     public function createCategoryTreePublisher(): CategoryTreePublisherInterface
     {
         return new CategoryTreePublisher(
@@ -86,25 +71,16 @@ class CategoryDynamicEntityConnectorBusinessFactory extends AbstractBusinessFact
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Business\Reader\CategoryReaderInterface
-     */
     public function createCategoryReader(): CategoryReaderInterface
     {
         return new CategoryReader($this->getCategoryFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Dependency\Facade\CategoryDynamicEntityConnectorToCategoryFacadeInterface
-     */
     public function getCategoryFacade(): CategoryDynamicEntityConnectorToCategoryFacadeInterface
     {
         return $this->getProvidedDependency(CategoryDynamicEntityConnectorDependencyProvider::FACADE_CATEGORY);
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryDynamicEntityConnector\Dependency\Facade\CategoryDynamicEntityConnectorToEventFacadeInterface
-     */
     public function getEventFacade(): CategoryDynamicEntityConnectorToEventFacadeInterface
     {
         return $this->getProvidedDependency(CategoryDynamicEntityConnectorDependencyProvider::FACADE_EVENT);

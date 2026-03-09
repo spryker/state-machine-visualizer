@@ -98,13 +98,6 @@ class ProductAttributeDecisionRule implements ProductAttributeDecisionRuleInterf
         return $productConcreteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $currentItemTransfer
-     * @param \Generated\Shared\Transfer\ClauseTransfer $clauseTransfer
-     *
-     * @return bool
-     */
     protected function executeProductAttributeDecisionRuleExpanderPlugins(
         QuoteTransfer $quoteTransfer,
         ItemTransfer $currentItemTransfer,

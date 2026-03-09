@@ -55,17 +55,11 @@ class ZedNavigationConfig extends SprykerZedNavigationConfig
         return $paths;
     }
 
-    /**
-     * @return string
-     */
     public function getMergeStrategy(): string
     {
         return static::BREADCRUMB_MERGE_STRATEGY;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultNavigationType(): string
     {
         if (APPLICATION === 'MERCHANT_PORTAL') {

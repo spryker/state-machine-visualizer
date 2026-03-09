@@ -31,10 +31,6 @@ class InstallMultiPathFinder implements PathFinderInterface
      */
     protected $pathPatternValidator;
 
-    /**
-     * @param array $pathPatterns
-     * @param \Spryker\Zed\SetupFrontend\Business\Model\Installer\PathFinder\PathPatternValidatorInterface $pathPatternValidator
-     */
     public function __construct(
         array $pathPatterns,
         PathPatternValidatorInterface $pathPatternValidator

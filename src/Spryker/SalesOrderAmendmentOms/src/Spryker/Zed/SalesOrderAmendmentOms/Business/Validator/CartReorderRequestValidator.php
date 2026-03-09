@@ -18,19 +18,10 @@ class CartReorderRequestValidator implements CartReorderRequestValidatorInterfac
      */
     protected const GLOSSARY_KEY_VALIDATION_ORDER_NOT_AMENDABLE = 'sales_order_amendment_oms.validation.order_not_amendable';
 
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\OrderValidatorInterface $orderValidator
-     */
     public function __construct(protected OrderValidatorInterface $orderValidator)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderRequestTransfer $cartReorderRequestTransfer
-     * @param \Generated\Shared\Transfer\CartReorderResponseTransfer $cartReorderResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartReorderResponseTransfer
-     */
     public function validate(
         CartReorderRequestTransfer $cartReorderRequestTransfer,
         CartReorderResponseTransfer $cartReorderResponseTransfer

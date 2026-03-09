@@ -20,19 +20,11 @@ class CustomerDiscountSaver implements CustomerDiscountSaverInterface
      */
     protected $entityManager;
 
-    /**
-     * @param \Spryker\Zed\CustomerDiscountConnector\Persistence\CustomerDiscountConnectorEntityManagerInterface $entityManager
-     */
     public function __construct(CustomerDiscountConnectorEntityManagerInterface $entityManager)
     {
         $this->entityManager = $entityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function saveCustomerDiscounts(QuoteTransfer $quoteTransfer): void
     {
         $this->handleDatabaseTransaction(function () use ($quoteTransfer): void {
@@ -40,11 +32,6 @@ class CustomerDiscountSaver implements CustomerDiscountSaverInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     protected function executeCustomerDiscountSaveTransaction(QuoteTransfer $quoteTransfer): void
     {
         if (!$quoteTransfer->getCustomer() || !$quoteTransfer->getCustomer()->getIdCustomer()) {
@@ -56,12 +43,6 @@ class CustomerDiscountSaver implements CustomerDiscountSaverInterface
         $this->saveOrderDiscounts($idCustomer, $quoteTransfer);
     }
 
-    /**
-     * @param int $idCustomer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     protected function saveOrderDiscounts(int $idCustomer, QuoteTransfer $quoteTransfer): void
     {
         $discountTransfers = $quoteTransfer->getVoucherDiscounts()->getArrayCopy();

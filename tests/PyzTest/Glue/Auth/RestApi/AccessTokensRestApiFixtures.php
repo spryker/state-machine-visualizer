@@ -26,11 +26,6 @@ class AccessTokensRestApiFixtures implements FixturesBuilderInterface, FixturesC
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Auth\AuthRestApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(AuthRestApiTester $I): FixturesContainerInterface
     {
         $I->haveCompanyMailConnectorToMailDependency();
@@ -40,19 +35,11 @@ class AccessTokensRestApiFixtures implements FixturesBuilderInterface, FixturesC
         return $this;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerTransfer(): CustomerTransfer
     {
         return $this->customerTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\Auth\AuthRestApiTester $I
-     *
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     protected function createCustomerTransfer(AuthRestApiTester $I): CustomerTransfer
     {
         $customerTransfer = $I->haveCustomer([

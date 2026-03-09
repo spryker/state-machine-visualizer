@@ -21,33 +21,21 @@ use Spryker\Zed\ProductOffer\ProductOfferDependencyProvider;
  */
 class ProductOfferPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferQuery
-     */
     public function createProductOfferPropelQuery(): SpyProductOfferQuery
     {
         return SpyProductOfferQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductOffer\Persistence\SpyProductOfferStoreQuery
-     */
     public function createProductOfferStoreQuery(): SpyProductOfferStoreQuery
     {
         return SpyProductOfferStoreQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOffer\Persistence\Propel\Mapper\ProductOfferMapper
-     */
     public function createProductOfferMapper(): ProductOfferMapper
     {
         return new ProductOfferMapper();
     }
 
-    /**
-     * @return \Orm\Zed\Store\Persistence\SpyStoreQuery
-     */
     public function getStorePropelQuery(): SpyStoreQuery
     {
         return $this->getProvidedDependency(ProductOfferDependencyProvider::PROPEL_QUERY_STORE);

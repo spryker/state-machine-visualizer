@@ -47,11 +47,6 @@ class PickingListsWarehousesBackendApiTester extends Actor
      */
     protected const RESOURCE_PICKING_LISTS = 'picking-lists';
 
-    /**
-     * @param \Generated\Shared\Transfer\StockTransfer|null $stockTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function createPickingList(?StockTransfer $stockTransfer = null): PickingListTransfer
     {
         $stockTransfer = $stockTransfer ?? $this->haveStock();
@@ -63,11 +58,6 @@ class PickingListsWarehousesBackendApiTester extends Actor
         return $this->havePickingList($pickingListTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     public function createPickingListResource(PickingListTransfer $pickingListTransfer): GlueResourceTransfer
     {
         return (new GlueResourceTransfer())

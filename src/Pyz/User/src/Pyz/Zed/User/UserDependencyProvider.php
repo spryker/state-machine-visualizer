@@ -29,11 +29,6 @@ use Spryker\Zed\WarehouseUserGui\Communication\Plugin\User\WarehouseUserAssignme
 
 class UserDependencyProvider extends SprykerUserDependencyProvider
 {
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addGroupPlugin(Container $container): Container
     {
         $container->set(static::PLUGIN_GROUP, function (Container $container) { // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter

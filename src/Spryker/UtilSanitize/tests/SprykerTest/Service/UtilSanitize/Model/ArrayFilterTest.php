@@ -27,9 +27,6 @@ class ArrayFilterTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testArrayFilterRecursive(): void
     {
         //Arrange
@@ -44,9 +41,6 @@ class ArrayFilterTest extends Unit
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * @return void
-     */
     public function testFilterOutBlankValuesRecursively(): void
     {
         //Arrange
@@ -61,9 +55,6 @@ class ArrayFilterTest extends Unit
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * @return \Spryker\Service\UtilSanitize\Model\ArrayFilter
-     */
     protected function createArrayFilterModel(): ArrayFilter
     {
         return new ArrayFilter();

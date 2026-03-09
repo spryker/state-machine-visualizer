@@ -18,19 +18,11 @@ class ServiceTypeResourceBuilder implements ServiceTypeResourceBuilderInterface
      */
     protected RestResourceBuilderInterface $restResourceBuilder;
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceBuilderInterface $restResourceBuilder
-     */
     public function __construct(RestResourceBuilderInterface $restResourceBuilder)
     {
         $this->restResourceBuilder = $restResourceBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $serviceTypeGlueResourceTransfer
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceInterface
-     */
     public function createServiceTypesRestResource(GlueResourceTransfer $serviceTypeGlueResourceTransfer): RestResourceInterface
     {
         return $this->restResourceBuilder->createRestResource(

@@ -23,10 +23,6 @@ class RestCheckoutRequestAttributesChecker implements RestCheckoutRequestAttribu
      */
     protected RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Extractor\RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor
-     */
     public function __construct(
         ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader,
         RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor
@@ -35,11 +31,6 @@ class RestCheckoutRequestAttributesChecker implements RestCheckoutRequestAttribu
         $this->restCheckoutRequestAttributesExtractor = $restCheckoutRequestAttributesExtractor;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return bool
-     */
     public function hasApplicableShipmentTypes(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): bool
     {
         $shipmentMethodIds = $restCheckoutRequestAttributesTransfer->getShipments()->count() > 0

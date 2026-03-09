@@ -36,20 +36,11 @@ class ProductViewOfferExpander implements ProductViewOfferExpanderInterface
      */
     protected $productConcreteDefaultProductOfferReader;
 
-    /**
-     * @param \Spryker\Client\ProductOfferStorage\Reader\ProductConcreteDefaultProductOfferReaderInterface $productConcreteDefaultProductOfferReader
-     */
     public function __construct(ProductConcreteDefaultProductOfferReaderInterface $productConcreteDefaultProductOfferReader)
     {
         $this->productConcreteDefaultProductOfferReader = $productConcreteDefaultProductOfferReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     * @param \Generated\Shared\Transfer\ProductStorageCriteriaTransfer|null $productStorageCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
-     */
     public function expandProductViewTransfer(
         ProductViewTransfer $productViewTransfer,
         ?ProductStorageCriteriaTransfer $productStorageCriteriaTransfer = null

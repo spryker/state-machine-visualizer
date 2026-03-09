@@ -14,30 +14,13 @@ use Generated\Shared\Transfer\DataExportWriteResponseTransfer;
 
 interface MerchantSalesOrderDataExportToDataExportServiceInterface
 {
-    /**
-     * @param string $filePath
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationsTransfer
-     */
     public function parseConfiguration(string $filePath): DataExportConfigurationsTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportActionConfigurationTransfer
-     * @param \Generated\Shared\Transfer\DataExportConfigurationsTransfer $additionalDataExportConfigurationsTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationTransfer
-     */
     public function resolveDataExportActionConfiguration(
         DataExportConfigurationTransfer $dataExportActionConfigurationTransfer,
         DataExportConfigurationsTransfer $additionalDataExportConfigurationsTransfer
     ): DataExportConfigurationTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportBatchTransfer $dataExportBatchTransfer
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportWriteResponseTransfer
-     */
     public function write(
         DataExportBatchTransfer $dataExportBatchTransfer,
         DataExportConfigurationTransfer $dataExportConfigurationTransfer

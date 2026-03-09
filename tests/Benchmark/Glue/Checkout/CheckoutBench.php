@@ -52,18 +52,12 @@ class CheckoutBench
      */
     protected $httpHelper;
 
-    /**
-     * @return void
-     */
     public function prepareRequestHelpers(): void
     {
         $this->requestBuilder = RequestBuilderFactory::createRequestBuilder();
         $this->httpHelper = HttpHelperFactory::createHttpHelper();
     }
 
-    /**
-     * @return void
-     */
     public function prepareCartId(): void
     {
         $this->customerId = uniqid('', true);
@@ -92,9 +86,6 @@ class CheckoutBench
         $this->idCart = $data['data']['id'];
     }
 
-    /**
-     * @return void
-     */
     public function prepareCheckoutRequestData(): void
     {
         $addressData = (new AddressBuilder())->build()->toArray(true, true);

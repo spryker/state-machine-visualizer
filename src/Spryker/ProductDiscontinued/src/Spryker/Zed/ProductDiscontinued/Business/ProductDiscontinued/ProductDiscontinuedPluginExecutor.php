@@ -42,11 +42,6 @@ class ProductDiscontinuedPluginExecutor implements ProductDiscontinuedPluginExec
         $this->postDeleteBulkProductDiscontinuedPlugins = $postDeleteBulkProductDiscontinuedPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return void
-     */
     public function executePostProductDiscontinuePlugins(ProductDiscontinuedTransfer $productDiscontinuedTransfer): void
     {
         foreach ($this->postProductDiscontinuePlugins as $postCreateProductDiscontinuePlugin) {
@@ -68,11 +63,6 @@ class ProductDiscontinuedPluginExecutor implements ProductDiscontinuedPluginExec
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer
-     *
-     * @return void
-     */
     public function executeBulkPostDeleteProductDiscontinuedPlugins(ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer): void
     {
         $this->executePostDeleteProductDiscontinuedPluginsForProductDiscontinuedCollection($productDiscontinuedCollectionTransfer);

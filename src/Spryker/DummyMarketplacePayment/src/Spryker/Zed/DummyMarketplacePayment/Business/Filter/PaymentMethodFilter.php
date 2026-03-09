@@ -15,12 +15,6 @@ use Spryker\Shared\DummyMarketplacePayment\DummyMarketplacePaymentConfig;
 
 class PaymentMethodFilter implements PaymentMethodFilterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PaymentMethodsTransfer $paymentMethodsTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\PaymentMethodsTransfer
-     */
     public function filterPaymentMethods(
         PaymentMethodsTransfer $paymentMethodsTransfer,
         QuoteTransfer $quoteTransfer
@@ -32,11 +26,6 @@ class PaymentMethodFilter implements PaymentMethodFilterInterface
         return $this->removeDummyMarketplacePaymentMethods($paymentMethodsTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PaymentMethodsTransfer $paymentMethodsTransfer
-     *
-     * @return \Generated\Shared\Transfer\PaymentMethodsTransfer
-     */
     protected function removeDummyMarketplacePaymentMethods(PaymentMethodsTransfer $paymentMethodsTransfer): PaymentMethodsTransfer
     {
         $allowedPaymentMethods = new ArrayObject();
@@ -52,11 +41,6 @@ class PaymentMethodFilter implements PaymentMethodFilterInterface
         return $paymentMethodsTransfer->setMethods($allowedPaymentMethods);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function hasMerchantItems(QuoteTransfer $quoteTransfer): bool
     {
         $merchantItemsCount = 0;
@@ -72,11 +56,6 @@ class PaymentMethodFilter implements PaymentMethodFilterInterface
         return $merchantItemsCount === $quoteTransfer->getItems()->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PaymentMethodTransfer $paymentMethodTransfer
-     *
-     * @return bool
-     */
     protected function isPaymentMethodDummyMarketplace(PaymentMethodTransfer $paymentMethodTransfer): bool
     {
         return $paymentMethodTransfer->getPaymentProvider()

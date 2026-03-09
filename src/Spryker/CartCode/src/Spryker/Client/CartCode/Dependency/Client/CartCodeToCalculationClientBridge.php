@@ -24,11 +24,6 @@ class CartCodeToCalculationClientBridge implements CartCodeToCalculationClientIn
         $this->calculationClient = $calculationClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function recalculate(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         return $this->calculationClient->recalculate($quoteTransfer);

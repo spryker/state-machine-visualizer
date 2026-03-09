@@ -17,17 +17,11 @@ use Spryker\Zed\SalesOms\Persistence\Mapper\SalesOmsMapper;
  */
 class SalesOmsPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery
-     */
     public function getSalesOrderItemPropelQuery(): SpySalesOrderItemQuery
     {
         return SpySalesOrderItemQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOms\Persistence\Mapper\SalesOmsMapper
-     */
     public function createSalesOmsMapper(): SalesOmsMapper
     {
         return new SalesOmsMapper();

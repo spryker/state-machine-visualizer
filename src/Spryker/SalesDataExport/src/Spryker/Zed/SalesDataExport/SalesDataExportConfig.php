@@ -31,9 +31,6 @@ class SalesDataExportConfig extends AbstractBundleConfig
         return $this->getModuleDataExportConfigurationPath() . 'sales_export_config.yml';
     }
 
-    /**
-     * @return string
-     */
     protected function getModuleDataExportConfigurationPath(): string
     {
         $moduleRoot = (string)realpath(

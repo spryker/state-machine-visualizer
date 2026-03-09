@@ -56,9 +56,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
      */
     protected ProductOfferServicePointAvailabilityCalculatorStorageClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testExecutesProductOfferServicePointAvailabilityCalculatorStrategyPlugins(): void
     {
         // Arrange
@@ -85,9 +82,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->tester->getClient()->calculateProductOfferServicePointAvailabilities($productOfferServicePointAvailabilityCriteriaTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsNotAvailableResponseWhenProductOfferReferenceWasNotProvided(): void
     {
         // Arrange
@@ -136,9 +130,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->assertSame(ProductOfferServicePointAvailabilityCalculatorStorageClientTester::SERVICE_POINT_UUID_2, $productOfferServicePointAvailabilityResponseItemTransfer->getServicePointUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsAvailabilitiesWhenNoOfferAvailabilitiesFound(): void
     {
         // Arrange
@@ -186,9 +177,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsAvailabilitiesWhenAvailabilitiesAreFound(): void
     {
         // Arrange
@@ -254,9 +242,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->assertSame(ProductOfferServicePointAvailabilityCalculatorStorageClientTester::SERVICE_POINT_UUID_2, $productOfferServicePointAvailabilityResponseItemTransfer->getServicePointUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testSharesTheSameOfferForSplitItemsWithFullAvailability(): void
     {
         // Arrange
@@ -320,9 +305,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->assertSame(ProductOfferServicePointAvailabilityCalculatorStorageClientTester::SERVICE_POINT_UUID_1, $productOfferServicePointAvailabilityResponseItemTransfer->getServicePointUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testSharesTheSameOfferForSplitItemsWithPartialAvailability(): void
     {
         // Arrange
@@ -386,9 +368,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->assertSame(ProductOfferServicePointAvailabilityCalculatorStorageClientTester::SERVICE_POINT_UUID_1, $productOfferServicePointAvailabilityResponseItemTransfer->getServicePointUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testSharesTheSameOfferForSplitItemsWithNeverOutOfStock(): void
     {
         // Arrange
@@ -452,9 +431,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->assertSame(ProductOfferServicePointAvailabilityCalculatorStorageClientTester::SERVICE_POINT_UUID_1, $productOfferServicePointAvailabilityResponseItemTransfer->getServicePointUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testSetsCurrentStoreWhenStoreIsMissingInRequest(): void
     {
         // Arrange
@@ -481,9 +457,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->tester->getClient()->calculateProductOfferServicePointAvailabilities($productOfferServicePointAvailabilityCriteriaTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUsesStoreFromRequestWhenProvided(): void
     {
         // Arrange
@@ -514,9 +487,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->tester->getClient()->calculateProductOfferServicePointAvailabilities($productOfferServicePointAvailabilityCriteriaTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testThrowsExceptionWhenProductOfferServicePointAvailabilityConditionsPropertyIsMissing(): void
     {
         // Arrange
@@ -536,9 +506,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->tester->getClient()->calculateProductOfferServicePointAvailabilities($productOfferServicePointAvailabilityCriteriaTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testThrowsExceptionWhenProductOfferServicePointAvailabilityRequestItemsPropertyIsMissing(): void
     {
         // Arrange
@@ -556,9 +523,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->tester->getClient()->calculateProductOfferServicePointAvailabilities($productOfferServicePointAvailabilityCriteriaTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testThrowsExceptionWhenProductConcreteSkuPropertyIsMissing(): void
     {
         // Arrange
@@ -591,9 +555,6 @@ class CalculateProductOfferServicePointAvailabilitiesTest extends Unit
         $this->tester->getClient()->calculateProductOfferServicePointAvailabilities($productOfferServicePointAvailabilityCriteriaTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testThrowsExceptionWhenQuantityPropertyIsMissing(): void
     {
         // Arrange

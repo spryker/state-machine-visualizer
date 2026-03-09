@@ -76,9 +76,6 @@ class ServiceTypeByShipmentTypesResourceRelationshipPluginTest extends Unit
      */
     protected ShipmentTypeServicePointsRestApiTester $tester;
 
-    /**
-     * @return void
-     */
     protected function _before(): void
     {
         parent::_before();
@@ -89,9 +86,6 @@ class ServiceTypeByShipmentTypesResourceRelationshipPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testAddResourceRelationshipsAddsServiceTypesRelationship(): void
     {
         // Arrange

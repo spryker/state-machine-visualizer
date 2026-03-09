@@ -9,17 +9,7 @@ namespace Spryker\Zed\Vault\Business\Converter;
 
 interface InitialVectorConverterInterface
 {
-    /**
-     * @param string $initialVector
-     *
-     * @return string
-     */
     public function convertToHex(string $initialVector): string;
 
-    /**
-     * @param string $initialVector
-     *
-     * @return string
-     */
     public function convertToBin(string $initialVector): string;
 }

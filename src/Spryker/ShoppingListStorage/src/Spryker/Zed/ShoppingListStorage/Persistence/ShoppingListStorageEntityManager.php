@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ShoppingListStorageEntityManager extends AbstractEntityManager implements ShoppingListStorageEntityManagerInterface
 {
-    /**
-     * @param \Orm\Zed\ShoppingListStorage\Persistence\SpyShoppingListCustomerStorage $shoppingListCustomerStorageEntity
-     *
-     * @return void
-     */
     public function saveShoppingListCustomerStorage(SpyShoppingListCustomerStorage $shoppingListCustomerStorageEntity): void
     {
         $shoppingListCustomerStorageEntity->save();

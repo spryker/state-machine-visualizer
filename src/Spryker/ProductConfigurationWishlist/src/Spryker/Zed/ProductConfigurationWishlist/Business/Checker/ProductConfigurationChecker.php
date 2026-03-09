@@ -22,19 +22,11 @@ class ProductConfigurationChecker implements ProductConfigurationCheckerInterfac
      */
     protected $productConfigurationFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductConfigurationWishlist\Dependency\Facade\ProductConfigurationWishlistToProductConfigurationFacadeInterface $productConfigurationFacade
-     */
     public function __construct(ProductConfigurationWishlistToProductConfigurationFacadeInterface $productConfigurationFacade)
     {
         $this->productConfigurationFacade = $productConfigurationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistPreAddItemCheckResponseTransfer
-     */
     public function checkWishlistItemProductConfiguration(
         WishlistItemTransfer $wishlistItemTransfer
     ): WishlistPreAddItemCheckResponseTransfer {
@@ -42,11 +34,6 @@ class ProductConfigurationChecker implements ProductConfigurationCheckerInterfac
             ->setIsSuccess($this->hasProductConfiguration($wishlistItemTransfer));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistPreUpdateItemCheckResponseTransfer
-     */
     public function checkUpdateWishlistItemProductConfiguration(
         WishlistItemTransfer $wishlistItemTransfer
     ): WishlistPreUpdateItemCheckResponseTransfer {
@@ -54,11 +41,6 @@ class ProductConfigurationChecker implements ProductConfigurationCheckerInterfac
             ->setIsSuccess($this->hasProductConfiguration($wishlistItemTransfer));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return bool
-     */
     protected function hasProductConfiguration(WishlistItemTransfer $wishlistItemTransfer): bool
     {
         if (!$wishlistItemTransfer->getProductConfigurationInstance()) {
@@ -70,11 +52,6 @@ class ProductConfigurationChecker implements ProductConfigurationCheckerInterfac
             ->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationCollectionTransfer
-     */
     protected function getProductConfigurationCollection(WishlistItemTransfer $wishlistItemTransfer): ProductConfigurationCollectionTransfer
     {
         $productConfigurationConditionsTransfer = (new ProductConfigurationConditionsTransfer())->addSku($wishlistItemTransfer->getSkuOrFail());

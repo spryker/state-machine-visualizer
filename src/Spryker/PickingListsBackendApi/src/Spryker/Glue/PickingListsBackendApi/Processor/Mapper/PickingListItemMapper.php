@@ -30,12 +30,6 @@ class PickingListItemMapper implements PickingListItemMapperInterface
         $this->pickingListItemsBackendApiAttributesMapperPlugins = $pickingListItemsBackendApiAttributesMapperPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     * @param \Generated\Shared\Transfer\PickingListItemTransfer $pickingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListItemTransfer
-     */
     public function mapPickingListItemGlueResourceTransferToPickingListItemTransfer(
         GlueResourceTransfer $glueResourceTransfer,
         PickingListItemTransfer $pickingListItemTransfer
@@ -92,12 +86,6 @@ class PickingListItemMapper implements PickingListItemMapperInterface
         return $glueRelationshipTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListItemTransfer $pickingListItemTransfer
-     * @param \Generated\Shared\Transfer\PickingListItemsBackendApiAttributesTransfer $pickingListItemsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListItemsBackendApiAttributesTransfer
-     */
     public function mapPickingListItemTransferToPickingListItemsBackendApiAttributesTransfer(
         PickingListItemTransfer $pickingListItemTransfer,
         PickingListItemsBackendApiAttributesTransfer $pickingListItemsBackendApiAttributesTransfer
@@ -116,12 +104,6 @@ class PickingListItemMapper implements PickingListItemMapperInterface
         return $pickingListItemsBackendApiAttributesTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\OrderItemsBackendApiAttributesTransfer $orderItemsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderItemsBackendApiAttributesTransfer
-     */
     protected function mapItemTransferToOrderItemsBackendApiAttributesTransfer(
         ItemTransfer $itemTransfer,
         OrderItemsBackendApiAttributesTransfer $orderItemsBackendApiAttributesTransfer

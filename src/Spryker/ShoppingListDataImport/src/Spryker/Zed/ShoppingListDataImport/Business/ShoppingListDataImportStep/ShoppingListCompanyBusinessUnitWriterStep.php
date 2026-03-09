@@ -14,11 +14,6 @@ use Spryker\Zed\ShoppingListDataImport\Business\DataSet\ShoppingListCompanyBusin
 
 class ShoppingListCompanyBusinessUnitWriterStep implements DataImportStepInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $shoppingListCompanyUserEntity = $this->createShoppingListCompanyBusinessUnitQuery()
@@ -31,9 +26,6 @@ class ShoppingListCompanyBusinessUnitWriterStep implements DataImportStepInterfa
             ->save();
     }
 
-    /**
-     * @return \Orm\Zed\ShoppingList\Persistence\SpyShoppingListCompanyBusinessUnitQuery
-     */
     protected function createShoppingListCompanyBusinessUnitQuery(): SpyShoppingListCompanyBusinessUnitQuery
     {
         return SpyShoppingListCompanyBusinessUnitQuery::create();

@@ -13,11 +13,6 @@ use Generated\Shared\Transfer\ContentTypeContextTransfer;
 
 class ContentFileListTermToFileListListTypeExecutor implements ContentFileListTermExecutorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ContentTypeContextTransfer $contentTypeContextTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentFileListTypeTransfer
-     */
     public function execute(ContentTypeContextTransfer $contentTypeContextTransfer): ContentFileListTypeTransfer
     {
         $contentFileListTermTransfer = $this->mapContentTypeContextTransferToContentFileListTermTransfer(
@@ -30,11 +25,6 @@ class ContentFileListTermToFileListListTypeExecutor implements ContentFileListTe
         return $contentFileListTypeTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentTypeContextTransfer $contentTypeContextTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentFileListTermTransfer
-     */
     protected function mapContentTypeContextTransferToContentFileListTermTransfer(
         ContentTypeContextTransfer $contentTypeContextTransfer
     ): ContentFileListTermTransfer {

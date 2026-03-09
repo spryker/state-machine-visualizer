@@ -55,17 +55,11 @@ class Aws3v3AdapterBuilder implements AdapterBuilderInterface
      */
     protected $client;
 
-    /**
-     * @param \Generated\Shared\Transfer\FlysystemConfigAws3v3Transfer $adapterConfig
-     */
     public function __construct(FlysystemConfigAws3v3Transfer $adapterConfig)
     {
         $this->adapterConfig = $adapterConfig;
     }
 
-    /**
-     * @return \League\Flysystem\FilesystemAdapter
-     */
     public function build(): FilesystemAdapter
     {
         $this->buildS3Client()

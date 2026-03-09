@@ -39,9 +39,6 @@ class GetUserResourceCollectionTest extends Unit
      */
     protected UsersBackendApiResourceTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldReturnCollectionOfUserResourcesFilteredByUuid(): void
     {
         // Arrange
@@ -58,9 +55,6 @@ class GetUserResourceCollectionTest extends Unit
         $this->assertUserResourceCollectionTransfer($userResourceCollectionTransfer, $userTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnCollectionOfUserResourcesFilteredByIdUser(): void
     {
         // Arrange
@@ -77,9 +71,6 @@ class GetUserResourceCollectionTest extends Unit
         $this->assertUserResourceCollectionTransfer($userResourceCollectionTransfer, $userTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnCollectionOfUserResourcesFilteredByUsername(): void
     {
         // Arrange
@@ -96,12 +87,6 @@ class GetUserResourceCollectionTest extends Unit
         $this->assertUserResourceCollectionTransfer($userResourceCollectionTransfer, $userTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserResourceCollectionTransfer $userResourceCollectionTransfer
-     * @param \Generated\Shared\Transfer\UserTransfer $expectedUserTransfer
-     *
-     * @return void
-     */
     protected function assertUserResourceCollectionTransfer(
         UserResourceCollectionTransfer $userResourceCollectionTransfer,
         UserTransfer $expectedUserTransfer

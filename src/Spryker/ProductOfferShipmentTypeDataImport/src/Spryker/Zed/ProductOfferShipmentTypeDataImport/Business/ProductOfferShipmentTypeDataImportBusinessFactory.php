@@ -21,11 +21,6 @@ use Spryker\Zed\ProductOfferShipmentTypeDataImport\Business\DataImportStep\Produ
  */
 class ProductOfferShipmentTypeDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getProductOfferShipmentTypeDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -45,33 +40,21 @@ class ProductOfferShipmentTypeDataImportBusinessFactory extends DataImportBusine
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductOfferShipmentTypeDataSetValidationStep(): DataImportStepInterface
     {
         return new ProductOfferShipmentTypeDataSetValidationStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductOfferReferenceToIdProductOfferDataImportStep(): DataImportStepInterface
     {
         return new ProductOfferReferenceToIdProductOfferDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShipmentTypeKeyToIdShipmentTypeDataImportStep(): DataImportStepInterface
     {
         return new ShipmentTypeKeyToIdShipmentTypeDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductOfferShipmentTypeWriteDataImportStep(): DataImportStepInterface
     {
         return new ProductOfferShipmentTypeWriteDataImportStep();

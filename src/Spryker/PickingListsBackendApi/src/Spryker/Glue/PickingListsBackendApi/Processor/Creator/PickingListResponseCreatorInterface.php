@@ -29,11 +29,5 @@ interface PickingListResponseCreatorInterface
      */
     public function createPickingListErrorResponse(ArrayObject $errorTransfers, ?string $localeName): GlueResponseTransfer;
 
-    /**
-     * @param string $message
-     * @param string|null $localeName
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createPickingListSingleErrorResponse(string $message, ?string $localeName): GlueResponseTransfer;
 }

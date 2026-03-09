@@ -41,12 +41,6 @@ class WarehouseUserAssignmentUpdater implements WarehouseUserAssignmentUpdaterIn
      */
     protected ResponseCreatorInterface $responseCreator;
 
-    /**
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Dependency\Facade\WarehouseUsersBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Validator\WarehouseUserAssignmentValidatorInterface $warehouseUserAssignmentValidator
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Mapper\WarehouseUserAssignmentMapperInterface $warehouseUserAssignmentMapper
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Processor\Creator\ResponseCreatorInterface $responseCreator
-     */
     public function __construct(
         WarehouseUsersBackendApiToWarehouseUserFacadeInterface $warehouseUserFacade,
         WarehouseUserAssignmentValidatorInterface $warehouseUserAssignmentValidator,
@@ -59,12 +53,6 @@ class WarehouseUserAssignmentUpdater implements WarehouseUserAssignmentUpdaterIn
         $this->responseCreator = $responseCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updateWarehouseUserAssignment(
         WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer,
         GlueRequestTransfer $glueRequestTransfer
@@ -110,11 +98,6 @@ class WarehouseUserAssignmentUpdater implements WarehouseUserAssignmentUpdaterIn
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentCollectionRequestTransfer
-     */
     protected function createWarehouseUserAssignmentCollectionRequestTransfer(
         WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
     ): WarehouseUserAssignmentCollectionRequestTransfer {
@@ -122,11 +105,6 @@ class WarehouseUserAssignmentUpdater implements WarehouseUserAssignmentUpdaterIn
             ->addWarehouseUserAssignment($warehouseUserAssignmentTransfer);
     }
 
-    /**
-     * @param string $warehouseUserAssignmentUuid
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer|null
-     */
     protected function findWarehouseUserAssignmentTransfer(string $warehouseUserAssignmentUuid): ?WarehouseUserAssignmentTransfer
     {
         $warehouseUserAssignmentConditionsTransfer = (new WarehouseUserAssignmentConditionsTransfer())->addUuid($warehouseUserAssignmentUuid);

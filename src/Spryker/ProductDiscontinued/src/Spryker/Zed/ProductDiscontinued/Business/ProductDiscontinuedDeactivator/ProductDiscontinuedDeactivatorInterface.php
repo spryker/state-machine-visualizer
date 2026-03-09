@@ -9,8 +9,5 @@ namespace Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinuedDeactivato
 
 interface ProductDiscontinuedDeactivatorInterface
 {
-    /**
-     * @return void
-     */
     public function deactivate(): void;
 }

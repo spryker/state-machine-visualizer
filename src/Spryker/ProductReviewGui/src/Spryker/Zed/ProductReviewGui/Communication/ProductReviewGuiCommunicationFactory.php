@@ -31,9 +31,6 @@ class ProductReviewGuiCommunicationFactory extends AbstractCommunicationFactory
         return new ProductReviewTable($this->getQueryContainer(), $localeTransfer, $this->getUtilDateTimeService(), $this->getUtilSanitizeServiceInterface());
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormInterface
-     */
     public function createDeleteProductReviewForm(): FormInterface
     {
         return $this->getFormFactory()->create(DeleteProductReviewForm::class, [], [
@@ -73,9 +70,6 @@ class ProductReviewGuiCommunicationFactory extends AbstractCommunicationFactory
         return $this->getProvidedDependency(ProductReviewGuiDependencyProvider::FACADE_LOCALE);
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormInterface
-     */
     public function getStatusProductReviewForm(): FormInterface
     {
         return $this->getFormFactory()->create(StatusProductReviewForm::class);

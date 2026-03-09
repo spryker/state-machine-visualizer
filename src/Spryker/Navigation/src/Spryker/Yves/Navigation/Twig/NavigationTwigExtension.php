@@ -39,10 +39,6 @@ class NavigationTwigExtension extends TwigExtension
      */
     protected static $buffer = [];
 
-    /**
-     * @param \Spryker\Client\Navigation\NavigationClientInterface $navigationClient
-     * @param string $locale
-     */
     public function __construct(NavigationClientInterface $navigationClient, string $locale)
     {
         $this->navigationClient = $navigationClient;

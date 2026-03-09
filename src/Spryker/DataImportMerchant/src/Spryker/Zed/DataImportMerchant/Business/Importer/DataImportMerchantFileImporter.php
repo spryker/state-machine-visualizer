@@ -65,14 +65,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
      */
     protected const GENERIC_ERROR_MESSAGE = 'Internal error occurred during import processing.';
 
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\Persistence\DataImportMerchantRepositoryInterface $dataImportMerchantRepository
-     * @param \Spryker\Zed\DataImportMerchant\Persistence\DataImportMerchantEntityManagerInterface $dataImportMerchantEntityManager
-     * @param \Spryker\Zed\DataImportMerchant\DataImportMerchantConfig $dataImportMerchantConfig
-     * @param \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToDataImportFacadeInterface $dataImportFacade
-     * @param \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToUtilEncodingServiceInterface $utilEncodingService
-     * @param \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToMerchantFacadeInterface $merchantFacade
-     */
     public function __construct(
         protected DataImportMerchantRepositoryInterface $dataImportMerchantRepository,
         protected DataImportMerchantEntityManagerInterface $dataImportMerchantEntityManager,
@@ -83,9 +75,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
     ) {
     }
 
-    /**
-     * @return void
-     */
     public function import(): void
     {
         $dataImportMerchantFileTransfers = $this->dataImportMerchantRepository
@@ -135,11 +124,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
         return $indexedMerchantIds;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return void
-     */
     protected function beforeImport(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): void
     {
         $dataImportMerchantFileTransfer
@@ -149,12 +133,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
         $this->dataImportMerchantEntityManager->saveDataImportMerchantFile($dataImportMerchantFileTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     * @param \Generated\Shared\Transfer\DataImporterReportTransfer $dataImporterReportTransfer
-     *
-     * @return void
-     */
     protected function afterImport(
         DataImportMerchantFileTransfer $dataImportMerchantFileTransfer,
         DataImporterReportTransfer $dataImporterReportTransfer
@@ -168,11 +146,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
         $this->dataImportMerchantEntityManager->saveDataImportMerchantFile($dataImportMerchantFileTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return void
-     */
     protected function onImportException(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): void
     {
         $errors = [$this->getGenericDataImportErrorData()];
@@ -187,11 +160,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
         $this->dataImportMerchantEntityManager->saveDataImportMerchantFile($dataImportMerchantFileTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterReportTransfer $dataImporterReportTransfer
-     *
-     * @return string
-     */
     protected function resolveStatus(DataImporterReportTransfer $dataImporterReportTransfer): string
     {
         if (!$dataImporterReportTransfer->getIsSuccess() && $dataImporterReportTransfer->getImportedDataSetCount() > 0) {
@@ -203,11 +171,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
             : SharedDataImportMerchantConfig::STATUS_FAILED;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterReportTransfer $dataImporterReportTransfer
-     *
-     * @return string
-     */
     protected function extractErrors(DataImporterReportTransfer $dataImporterReportTransfer): string
     {
         $errors = [];
@@ -289,9 +252,6 @@ class DataImportMerchantFileImporter implements DataImportMerchantFileImporterIn
             ->setContext($this->createDataImporterConfigurationContextTransfer($dataImportMerchantFileTransfer, $indexedMerchantIds));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCriteriaTransfer
-     */
     protected function createDataImportMerchantFileCriteriaTransfer(): DataImportMerchantFileCriteriaTransfer
     {
         $dataImportMerchantFileConditionsTransfer = (new DataImportMerchantFileConditionsTransfer())

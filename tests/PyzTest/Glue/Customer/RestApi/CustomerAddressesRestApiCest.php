@@ -37,11 +37,6 @@ class CustomerAddressesRestApiCest
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $I): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -62,11 +57,6 @@ class CustomerAddressesRestApiCest
         $I->amBearerAuthenticated($oauthResponseTransfer->getAccessToken());
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestGetCustomerAddresses(CustomerApiTester $I): void
     {
         // Act
@@ -86,11 +76,6 @@ class CustomerAddressesRestApiCest
         $I->seeResponseMatchesOpenApiSchema();
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestGetCustomerAddressesForbidden(CustomerApiTester $I): void
     {
         // Act

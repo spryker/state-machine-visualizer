@@ -16,9 +16,6 @@ class ImageSetReader implements ImageSetReaderInterface
      */
     protected $categoryImageRepository;
 
-    /**
-     * @param \Spryker\Zed\CategoryImage\Persistence\CategoryImageRepositoryInterface $categoryImageRepository
-     */
     public function __construct(CategoryImageRepositoryInterface $categoryImageRepository)
     {
         $this->categoryImageRepository = $categoryImageRepository;

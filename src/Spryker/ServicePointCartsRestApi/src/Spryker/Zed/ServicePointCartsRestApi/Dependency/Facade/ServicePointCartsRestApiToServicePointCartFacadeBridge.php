@@ -25,11 +25,6 @@ class ServicePointCartsRestApiToServicePointCartFacadeBridge implements ServiceP
         $this->servicePointCartFacade = $servicePointCartFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteReplacementResponseTransfer
-     */
     public function replaceQuoteItems(QuoteTransfer $quoteTransfer): QuoteReplacementResponseTransfer
     {
         return $this->servicePointCartFacade->replaceQuoteItems($quoteTransfer);

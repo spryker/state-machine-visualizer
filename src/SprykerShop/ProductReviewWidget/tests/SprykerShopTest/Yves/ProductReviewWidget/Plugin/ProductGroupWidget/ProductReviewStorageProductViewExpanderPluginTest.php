@@ -100,13 +100,6 @@ class ProductReviewStorageProductViewExpanderPluginTest extends Unit
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     * @param float $expectedAverageRating
-     * @param int $expectedTotalReview
-     *
-     * @return void
-     */
     protected function assertProductViewTransferRating(
         ProductViewTransfer $productViewTransfer,
         float $expectedAverageRating,

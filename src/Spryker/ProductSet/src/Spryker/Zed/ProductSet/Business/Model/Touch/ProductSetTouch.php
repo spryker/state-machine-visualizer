@@ -24,10 +24,6 @@ class ProductSetTouch implements ProductSetTouchInterface
      */
     protected $productSetQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Dependency\Facade\ProductSetToTouchInterface $touchFacade
-     * @param \Spryker\Zed\ProductSet\Persistence\ProductSetQueryContainerInterface $productSetQueryContainer
-     */
     public function __construct(ProductSetToTouchInterface $touchFacade, ProductSetQueryContainerInterface $productSetQueryContainer)
     {
         $this->touchFacade = $touchFacade;

@@ -21,11 +21,6 @@ class SalesQuoteRequestConnectorDependencyProvider extends AbstractBundleDepende
      */
     public const PROPEL_QUERY_SALES_ORDER = 'PROPEL_QUERY_SALES_ORDER';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = $this->addSalesOrderPropelQuery($container);

@@ -12,18 +12,8 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 interface ItemExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function expandOrderItemsWithMerchantStockAddressSplitByStockAvailability(OrderTransfer $orderTransfer): OrderTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\CalculableObjectTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     public function expandCalculableObjectItemsWithMerchantStockAddressSplitByStockAvailability(
         CalculableObjectTransfer $quoteTransfer
     ): CalculableObjectTransfer;

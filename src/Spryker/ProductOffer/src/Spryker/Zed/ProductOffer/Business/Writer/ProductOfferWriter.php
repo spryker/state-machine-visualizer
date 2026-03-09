@@ -90,11 +90,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
         $this->productOfferPostUpdatePlugins = $productOfferPostUpdatePlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function create(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         $productOfferTransfer = $this->setDefaultValues($productOfferTransfer);
@@ -107,11 +102,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferResponseTransfer
-     */
     public function update(ProductOfferTransfer $productOfferTransfer): ProductOfferResponseTransfer
     {
         if (
@@ -136,11 +126,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
             ->setProductOffer($productOfferTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function executeCreateTransaction(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         $productOfferTransfer = $this->productOfferEntityManager->createProductOffer($productOfferTransfer);
@@ -157,11 +142,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function executeUpdateTransaction(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         $productOfferTransfer = $this->productOfferEntityManager->updateProductOffer($productOfferTransfer);
@@ -171,11 +151,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function updateProductOfferStores(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         if (!$productOfferTransfer->isPropertyModified(ProductOfferTransfer::STORES)) {
@@ -205,11 +180,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function executeProductOfferPostCreatePlugins(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         foreach ($this->productOfferPostCreatePlugins as $productOfferPostCreatePlugin) {
@@ -219,11 +189,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function executeProductOfferPostUpdatePlugins(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         foreach ($this->productOfferPostUpdatePlugins as $productOfferPostUpdatePlugin) {
@@ -233,11 +198,6 @@ class ProductOfferWriter implements ProductOfferWriterInterface
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function setDefaultValues(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         if ($productOfferTransfer->getProductOfferReference() === null) {

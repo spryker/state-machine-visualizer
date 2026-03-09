@@ -67,11 +67,6 @@ class ProductOfferServicePointAvailabilityReader implements ProductOfferServiceP
         $this->productOfferServicePointAvailabilityFilterPlugins = $productOfferServicePointAvailabilityFilterPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     public function getProductOfferServicePointAvailabilityCollection(
         ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
     ): ProductOfferServicePointAvailabilityCollectionTransfer {
@@ -191,13 +186,6 @@ class ProductOfferServicePointAvailabilityReader implements ProductOfferServiceP
         return $productOfferServicePointAvailabilityCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferAvailabilityStorageTransfer $productOfferAvailabilityStorageTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferStorageTransfer $productOfferStorageTransfer
-     * @param string $servicePointUuid
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer
-     */
     protected function createProductOfferServicePointAvailabilityResponseItem(
         ProductOfferAvailabilityStorageTransfer $productOfferAvailabilityStorageTransfer,
         ProductOfferStorageTransfer $productOfferStorageTransfer,
@@ -211,12 +199,6 @@ class ProductOfferServicePointAvailabilityReader implements ProductOfferServiceP
             ->setAvailableQuantity($productOfferAvailabilityStorageTransfer->getAvailabilityOrFail()->toInt());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     protected function executeProductOfferServicePointAvailabilityFilterPlugins(
         ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer,
         ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer

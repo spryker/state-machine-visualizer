@@ -20,11 +20,6 @@ class PriceProductSalesOrderAmendmentDependencyProvider extends AbstractBundleDe
      */
     public const SERVICE_PRICE_PRODUCT_SALES_ORDER_AMENDMENT = 'SERVICE_PRICE_PRODUCT_SALES_ORDER_AMENDMENT';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -33,11 +28,6 @@ class PriceProductSalesOrderAmendmentDependencyProvider extends AbstractBundleDe
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addPriceProductSalesOrderAmendmentService(Container $container): Container
     {
         $container->set(static::SERVICE_PRICE_PRODUCT_SALES_ORDER_AMENDMENT, function (Container $container) {

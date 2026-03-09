@@ -35,9 +35,6 @@ class ServicesBackendResourcePluginTest extends Unit
      */
     protected ServicePointsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetTypeShouldReturnCorrectType(): void
     {
         // Arrange
@@ -50,9 +47,6 @@ class ServicesBackendResourcePluginTest extends Unit
         $this->assertSame(static::RESOURCE_SERVICES, $type);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsCorrectGlueResourceMethodCollection(): void
     {
         // Arrange

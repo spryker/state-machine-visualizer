@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ShoppingListSessionTransfer;
 
 interface ShoppingListSessionPluginsExecutorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListSessionTransfer $shoppingListSessionTransfer
-     *
-     * @return bool
-     */
     public function executeCollectionOutdatedPlugins(ShoppingListSessionTransfer $shoppingListSessionTransfer): bool;
 }

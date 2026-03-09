@@ -13,12 +13,6 @@ use Generated\Shared\Transfer\SaveOrderTransfer;
 
 interface OmsOrderItemStateReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OmsOrderItemStateTransfer
-     */
     public function getInitialItemState(
         QuoteTransfer $quoteTransfer,
         SaveOrderTransfer $saveOrderTransfer

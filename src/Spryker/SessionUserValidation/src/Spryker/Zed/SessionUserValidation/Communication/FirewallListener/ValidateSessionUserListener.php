@@ -41,11 +41,6 @@ class ValidateSessionUserListener extends AbstractListener
      */
     protected $sessionUserValidatorPlugin;
 
-    /**
-     * @param \Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface $tokenStorage
-     * @param \Spryker\Zed\SessionUserValidation\Dependency\Facade\SessionUserValidationToUserFacadeInterface $userFacade
-     * @param \Spryker\Zed\SessionUserValidationExtension\Dependency\Plugin\SessionUserValidatorPluginInterface $sessionUserValidatorPlugin
-     */
     public function __construct(
         TokenStorageInterface $tokenStorage,
         SessionUserValidationToUserFacadeInterface $userFacade,
@@ -56,21 +51,11 @@ class ValidateSessionUserListener extends AbstractListener
         $this->sessionUserValidatorPlugin = $sessionUserValidatorPlugin;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return bool|null
-     */
     public function supports(Request $request): ?bool
     {
         return null;
     }
 
-    /**
-     * @param \Symfony\Component\HttpKernel\Event\RequestEvent $event
-     *
-     * @return void
-     */
     public function authenticate(RequestEvent $event): void
     {
         $token = $this->tokenStorage->getToken();

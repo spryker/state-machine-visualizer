@@ -22,9 +22,6 @@ class MerchantPortalBootstrap
     use BundleDependencyProviderResolverAwareTrait;
     use FactoryResolverAwareTrait;
 
-    /**
-     * @return \Spryker\Shared\MerchantPortalApplication\MerchantPortalApplicationInterface
-     */
     public function boot(): MerchantPortalApplicationInterface
     {
         return $this->getFactory()
@@ -32,12 +29,6 @@ class MerchantPortalBootstrap
             ->boot();
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\AbstractBundleDependencyProvider $dependencyProvider
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function provideExternalDependencies(AbstractBundleDependencyProvider $dependencyProvider, Container $container): Container
     {
         $dependencyProvider->provideCommunicationLayerDependencies($container);

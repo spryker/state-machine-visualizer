@@ -205,11 +205,6 @@ use Spryker\Zed\Store\Business\StoreFacadeInterface;
  */
 class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface|null
-     */
     public function getDataImporterByType(DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer): ?DataImporterInterface
     {
         switch ($dataImportConfigurationActionTransfer->getDataEntity()) {
@@ -304,23 +299,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         }
     }
 
-    /**
-     * @param string $importType
-     * @param \Spryker\Zed\DataImport\Business\Model\DataReader\DataReaderInterface $reader
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\DataImporterConditional
-     */
     public function createDataImporterConditional(string $importType, DataReaderInterface $reader): DataImporterConditional
     {
         return new DataImporterConditional($importType, $reader, $this->getGracefulRunnerFacade());
     }
 
-    /**
-     * @param string $importType
-     * @param \Spryker\Zed\DataImport\Business\Model\DataReader\DataReaderInterface $reader
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\DataImporterDataSetWriterAwareConditional
-     */
     public function createDataImporterWriterAwareConditional(
         string $importType,
         DataReaderInterface $reader,
@@ -328,11 +311,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new DataImporterDataSetWriterAwareConditional($importType, $reader, $this->getGracefulRunnerFacade());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer $dataImporterConfigurationTransfer
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\DataImporterConditional
-     */
     public function getConditionalCsvDataImporterFromConfig(
         DataImporterConfigurationTransfer $dataImporterConfigurationTransfer,
     ): DataImporterConditional {
@@ -341,11 +319,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $this->createDataImporterConditional($dataImporterConfigurationTransfer->getImportType(), $csvReader);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer $dataImporterConfigurationTransfer
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\DataImporterDataSetWriterAwareConditional
-     */
     public function getConditionalCsvDataImporterWriterAwareFromConfig(
         DataImporterConfigurationTransfer $dataImporterConfigurationTransfer,
     ): DataImporterDataSetWriterAwareConditional {
@@ -354,9 +327,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $this->createDataImporterWriterAwareConditional($dataImporterConfigurationTransfer->getImportType(), $csvReader);
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductPriceBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -369,9 +339,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductPriceBulkPdoPostgresDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductPriceBulkPdoDataSetWriter(
@@ -382,9 +349,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductPriceBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductPriceBulkPdoMariaDbDataSetWriter(
@@ -395,9 +359,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductPricePropelDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductPricePropelDataSetWriter(
@@ -407,9 +368,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductImageBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -422,9 +380,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductImageBulkPdoPostgresDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductImageBulkPdoDataSetWriter(
@@ -435,9 +390,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductImageBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductImageBulkPdoMariaDbDataSetWriter(
@@ -448,9 +400,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductImagePropelDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductImagePropelDataSetWriter(
@@ -458,9 +407,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductStockBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -473,9 +419,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductStockBulkPdoPostgresDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductStockBulkPdoDataSetWriter(
@@ -490,9 +433,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductStockBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductStockBulkPdoMariaDbDataSetWriter(
@@ -507,9 +447,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductStockPropelDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductStockPropelDataSetWriter(
@@ -520,9 +457,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductAbstractStoreBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -535,9 +469,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductAbstractStoreBulkPdoPostgresDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductAbstractStoreBulkPdoDataSetWriter(
@@ -548,9 +479,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductAbstractStoreBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductAbstractStoreBulkPdoMariaDbDataSetWriter(
@@ -561,17 +489,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductAbstractStorePropelDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductAbstractStorePropelDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductAbstractBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -583,9 +505,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductAbstractBulkPostgresPdoDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductAbstractBulkPdoDataSetWriter(
@@ -596,9 +515,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductAbstractPropelDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductAbstractPropelDataSetWriter(
@@ -606,9 +522,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductConcreteBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -621,9 +534,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductConcreteBulkPdoPostgresDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductConcreteBulkPdoDataSetWriter(
@@ -634,9 +544,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductConcreteBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductConcreteBulkPdoMariaDbDataSetWriter(
@@ -647,9 +554,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createCombinedProductConcretePropelDataSetWriter(): DataSetWriterInterface
     {
         return new CombinedProductConcretePropelDataSetWriter(
@@ -657,11 +561,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductPriceImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -683,17 +582,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductPriceMandatoryColumnCondition(): DataSetConditionInterface
     {
         return new CombinedProductPriceMandatoryColumnCondition();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createCombinedProductPriceDataSetWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -704,17 +597,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductPriceDataSetWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductPricePropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductPriceBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductPriceBulkPdoWriterPlugin();
@@ -749,11 +636,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductImageAbstractImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -779,11 +661,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductImageConcreteImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -809,17 +686,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductImageMandatoryColumnCondition(): DataSetConditionInterface
     {
         return new CombinedProductImageMandatoryColumnCondition();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createCombinedProductImageDataSetWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -830,27 +701,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductImageDataSetWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductImagePropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductImageBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductImageBulkPdoWriterPlugin();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductStockImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -869,17 +729,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductStockMandatoryColumnCondition(): DataSetConditionInterface
     {
         return new CombinedProductStockMandatoryColumnCondition();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createCombinedProductStockDataSetWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -890,27 +744,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductStockDataSetWriterPlugins(): DataSetWriterPluginInterface
     {
         return new CombinedProductStockPropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductStockBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductStockBulkPdoWriterPlugin();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductAbstractStoreImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -928,17 +771,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductAbstractStoreMandatoryColumnCondition(): DataSetConditionInterface
     {
         return new CombinedProductAbstractStoreMandatoryColumnCondition();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createCombinedProductAbstractStoreDataSetWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -949,27 +786,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductAbstractStoreDataSetWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductAbstractStorePropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductAbstractStoreBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductAbstractStoreBulkPdoWriterPlugin();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductAbstractImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1000,17 +826,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductAbstractTypeDataSetCondition(): DataSetConditionInterface
     {
         return new CombinedProductAbstractTypeDataSetCondition();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createCombinedProductAbstractDataSetWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -1021,27 +841,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductAbstractDataSetWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductAbstractPropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductAbstractBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductAbstractBulkPdoWriterPlugin();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductConcreteImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1070,33 +879,21 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductConcreteTypeDataSetCondition(): DataSetConditionInterface
     {
         return new CombinedProductConcreteTypeDataSetCondition();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductImageConcreteTypeDataSetCondition(): DataSetConditionInterface
     {
         return new CombinedProductImageConcreteTypeDataSetCondition();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductImageAbstractTypeDataSetCondition(): DataSetConditionInterface
     {
         return new CombinedProductImageAbstractTypeDataSetCondition();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createCombinedProductConcreteDataSetWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -1107,27 +904,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductConcreteDataSetWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductConcretePropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createCombinedProductConcreteBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new CombinedProductConcreteBulkPdoWriterPlugin();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createCombinedProductGroupImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1145,17 +931,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataSet\DataSetConditionInterface
-     */
     protected function createCombinedProductGroupMandatoryColumnCondition(): DataSetConditionInterface
     {
         return new CombinedProductGroupMandatoryColumnCondition();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractBulkPdoWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -1168,9 +948,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         return new ProductAbstractBulkPdoDataSetWriter(
@@ -1181,9 +958,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new ProductAbstractBulkPdoMariaDbDataSetWriter(
@@ -1194,25 +968,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAbstract\Writer\Sql\ProductAbstractSqlInterface
-     */
     protected function createProductAbstractSql(): ProductAbstractSqlInterface
     {
         return new ProductAbstractSql();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAbstract\Writer\Sql\ProductAbstractSqlInterface
-     */
     protected function createProductAbstractMariaDbSql(): ProductAbstractSqlInterface
     {
         return new ProductAbstractMariaDbSql();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractPropelWriter(): DataSetWriterInterface
     {
         return new ProductAbstractPropelDataSetWriter(
@@ -1220,9 +985,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductPriceBulkPdoWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -1235,9 +997,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductPriceBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         return new ProductPriceBulkPdoDataSetWriter(
@@ -1248,9 +1007,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductPriceBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new ProductPriceBulkPdoMariaDbDataSetWriter(
@@ -1261,25 +1017,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductPrice\Writer\Sql\ProductPriceSqlInterface
-     */
     protected function createProductPriceSql(): ProductPriceSqlInterface
     {
         return new ProductPriceSql();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductPrice\Writer\Sql\ProductPriceSqlInterface
-     */
     protected function createProductPriceMariaDbSql(): ProductPriceSqlInterface
     {
         return new ProductPriceMariaDbSql();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductPricePropelWriter(): DataSetWriterInterface
     {
         return new ProductPricePropelDataSetWriter(
@@ -1289,9 +1036,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractStoreBulkPdoWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -1304,9 +1048,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractStoreBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         return new ProductAbstractStoreBulkPdoDataSetWriter(
@@ -1317,9 +1058,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractStoreBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new ProductAbstractStoreBulkPdoMariaDbDataSetWriter(
@@ -1330,41 +1068,26 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAbstractStore\Writer\Sql\ProductAbstractStoreSqlInterface
-     */
     public function createProductAbstractStoreSql(): ProductAbstractStoreSqlInterface
     {
         return new ProductAbstractStoreSql();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAbstractStore\Writer\Sql\ProductAbstractStoreSqlInterface
-     */
     public function createProductAbstractStoreMariaDbSql(): ProductAbstractStoreSqlInterface
     {
         return new ProductAbstractStoreMariaDbSql();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductAbstractStorePropelWriter(): DataSetWriterInterface
     {
         return new ProductAbstractStorePropelDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductConcretePropelWriter(): DataSetWriterInterface
     {
         return new ProductConcretePropelDataSetWriter($this->createProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductConcreteBulkPdoWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -1377,9 +1100,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductConcreteBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         return new ProductConcreteBulkPdoDataSetWriter(
@@ -1390,9 +1110,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductConcreteBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new ProductConcreteBulkPdoMariaDbDataSetWriter(
@@ -1403,35 +1120,21 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductConcrete\Writer\Sql\ProductConcreteSqlInterface
-     */
     public function createProductConcreteSql(): ProductConcreteSqlInterface
     {
         return new ProductConcreteSql();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductConcrete\Writer\Sql\ProductConcreteSqlInterface
-     */
     public function createProductConcreteMariaDbSql(): ProductConcreteSqlInterface
     {
         return new ProductConcreteMariaDbSql();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\PropelExecutorInterface
-     */
     public function createPropelExecutor(): PropelExecutorInterface
     {
         return new PropelExecutor();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createProductConcreteImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1460,9 +1163,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductConcreteAttributesUniqueCheckStep(): DataImportStepInterface
     {
         return new ProductConcreteAttributesUniqueCheckStep(
@@ -1472,9 +1172,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductImagePropelWriter(): DataSetWriterInterface
     {
         return new ProductImagePropelDataSetWriter(
@@ -1482,9 +1179,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductImageBulkPdoWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -1497,9 +1191,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductImage\Writer\ProductImageBulkPdoMariaDbDataSetWriter
-     */
     public function createProductImageBulkPdoMariaDbDataSetWriter(): ProductImageBulkPdoMariaDbDataSetWriter
     {
         return new ProductImageBulkPdoMariaDbDataSetWriter(
@@ -1510,9 +1201,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductImage\Writer\ProductImageBulkPdoDataSetWriter
-     */
     public function createProductImageBulkPdoDataSetWriter(): ProductImageBulkPdoDataSetWriter
     {
         return new ProductImageBulkPdoDataSetWriter(
@@ -1523,9 +1211,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductImage\Writer\Sql\ProductImageSqlInterface
-     */
     public function createProductImageSql(): ProductImageSqlInterface
     {
         return new ProductImageSql();
@@ -1539,9 +1224,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new ProductImageMariaDbSql();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductStockPropelWriter(): DataSetWriterInterface
     {
         return new ProductStockPropelDataSetWriter(
@@ -1552,9 +1234,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductStockBulkPdoWriter(): DataSetWriterInterface
     {
         $determineStrategy = new DatabaseDetermineStrategy(
@@ -1567,9 +1246,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $determineStrategy->getApplicableDataSetWriter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductStockBulkPdoDataSetWriter(): DataSetWriterInterface
     {
         return new ProductStockBulkPdoDataSetWriter(
@@ -1584,9 +1260,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     public function createProductStockBulkPdoMariaDbDataSetWriter(): DataSetWriterInterface
     {
         return new ProductStockBulkPdoMariaDbDataSetWriter(
@@ -1601,27 +1274,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductStock\Writer\Sql\ProductStockSqlInterface
-     */
     public function createProductStockSql(): ProductStockSqlInterface
     {
         return new ProductStockSql();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductStock\Writer\Sql\ProductStockSqlInterface
-     */
     public function createProductStockMariaDbSql(): ProductStockSqlInterface
     {
         return new ProductStockMariaDbSql();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCurrencyImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1637,11 +1299,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createOrderSourceImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1657,11 +1314,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createGlossaryImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1679,11 +1331,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCategoryTemplateImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1701,11 +1348,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCustomerImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1721,11 +1363,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCmsTemplateImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1742,11 +1379,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCmsBlockImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1772,19 +1404,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\CmsBlock\Category\Repository\CategoryRepositoryInterface
-     */
     protected function createCategoryRepository(): CategoryRepositoryInterface
     {
         return new CategoryRepository();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCmsBlockStoreImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1799,11 +1423,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCmsBlockCategoryPositionImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1820,11 +1439,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createCmsBlockCategoryImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1841,11 +1455,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createDiscountImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1862,11 +1471,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createDiscountStoreImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1881,11 +1485,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createDiscountAmountImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1902,11 +1501,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createDiscountVoucherImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1923,9 +1517,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\Discount\DiscountConfig
-     */
     protected function createDiscountConfig(): DiscountConfig
     {
         return new DiscountConfig();
@@ -1959,11 +1550,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductOptionImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -1986,11 +1572,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductOptionPriceImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2007,11 +1588,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createProductStockImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2029,11 +1605,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createAbstractGiftCardConfigurationImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2049,11 +1620,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createConcreteGiftCardConfigurationImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2069,9 +1635,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createProductPriceDataImportWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -2082,25 +1645,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductPricePropelWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductPricePropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductPriceBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductPriceBulkPdoWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createProductStockDataImportWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -2111,43 +1665,26 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductStockPropelWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductStockPropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductStockBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductStockBulkPdoWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\Stock\Business\StockFacadeInterface
-     */
     protected function getStockFacade(): StockFacadeInterface
     {
         return $this->getProvidedDependency(DataImportDependencyProvider::FACADE_STOCK);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductBundle\Business\ProductBundleFacadeInterface
-     */
     protected function getProductBundleFacade(): ProductBundleFacadeInterface
     {
         return $this->getProvidedDependency(DataImportDependencyProvider::FACADE_PRODUCT_BUNDLE);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createProductImageImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2174,9 +1711,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createProductImageDataWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -2187,35 +1721,21 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductImageBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductImageBulkPdoWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductImagePropelWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductImagePropelWriterPlugin();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\Locale\Repository\LocaleRepositoryInterface
-     */
     protected function createLocaleRepository(): LocaleRepositoryInterface
     {
         return new LocaleRepository();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createTaxImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2232,19 +1752,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\Country\Repository\CountryRepositoryInterface
-     */
     protected function createCountryRepository(): CountryRepositoryInterface
     {
         return new CountryRepository();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createNavigationImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2261,11 +1773,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createNavigationNodeImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2290,12 +1797,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param string $source
-     * @param string $target
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\Navigation\NavigationKeyToIdNavigationStep
-     */
     protected function createNavigationKeyToIdNavigationStep(
         string $source = NavigationKeyToIdNavigationStep::KEY_SOURCE,
         string $target = NavigationKeyToIdNavigationStep::KEY_TARGET,
@@ -2303,12 +1804,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new NavigationKeyToIdNavigationStep($source, $target);
     }
 
-    /**
-     * @param string $keyValidFrom
-     * @param string $keyValidTo
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\NavigationNode\NavigationNodeValidityDatesStep
-     */
     protected function createNavigationNodeValidityDatesStep(
         string $keyValidFrom,
         string $keyValidTo,
@@ -2316,11 +1811,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new NavigationNodeValidityDatesStep($keyValidFrom, $keyValidTo);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createProductAbstractImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2351,9 +1841,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createProductAbstractDataImportWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -2364,27 +1851,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductAbstractPropelWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductAbstractPropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductAbstractBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductAbstractBulkPdoWriterPlugin();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createProductAbstractStoreImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2402,9 +1878,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createProductAbstractStoreDataImportWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -2415,25 +1888,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductAbstractStorePropelWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductAbstractStorePropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductAbstractStoreBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductAbstractStoreBulkPdoWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterInterface
-     */
     protected function createProductConcreteDataImportWriters(): DataSetWriterInterface
     {
         return new DataSetWriterCollection(
@@ -2444,35 +1908,21 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductConcretePropelWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductConcretePropelWriterPlugin();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportExtension\Dependency\Plugin\DataSetWriterPluginInterface
-     */
     protected function createProductConcreteBulkPdoWriterPlugin(): DataSetWriterPluginInterface
     {
         return new ProductConcreteBulkPdoWriterPlugin();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\Product\Repository\ProductRepository
-     */
     protected function createProductRepository(): ProductRepository
     {
         return new ProductRepository();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductAttributeKeyImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2489,11 +1939,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductManagementAttributeImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2513,19 +1958,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductManagementAttribute\ProductManagementLocalizedAttributesExtractorStep
-     */
     protected function createProductManagementLocalizedAttributesExtractorStep(): ProductManagementLocalizedAttributesExtractorStep
     {
         return new ProductManagementLocalizedAttributesExtractorStep();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductGroupImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2544,11 +1981,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductReviewImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2567,11 +1999,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductSetImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2602,27 +2029,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductSet\ProductSetImageExtractorStep
-     */
     protected function createProductSetImageExtractorStep(): ProductSetImageExtractorStep
     {
         return new ProductSetImageExtractorStep();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductSet\ProductSetImageLocalizedAttributesExtractorStep
-     */
     protected function createProductSetImageLocalizedAttributesExtractorStep(): ProductSetImageLocalizedAttributesExtractorStep
     {
         return new ProductSetImageLocalizedAttributesExtractorStep();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductSearchAttributeMapImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2640,11 +2056,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     protected function createProductSearchAttributeImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2667,41 +2078,26 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductSearchAttribute\Hook\ProductSearchAfterImportHook
-     */
     protected function createProductSearchAfterImportHook(): ProductSearchAfterImportHook
     {
         return new ProductSearchAfterImportHook();
     }
 
-    /**
-     * @return \Spryker\Shared\ProductSearch\Code\KeyBuilder\FilterGlossaryKeyBuilder
-     */
     protected function createSearchGlossaryKeyBuilder(): FilterGlossaryKeyBuilder
     {
         return new FilterGlossaryKeyBuilder();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAbstract\AddCategoryKeysStep
-     */
     protected function createAddCategoryKeysStep(): AddCategoryKeysStep
     {
         return new AddCategoryKeysStep();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\Product\AttributesExtractorStep
-     */
     protected function createAttributesExtractorStep(): AttributesExtractorStep
     {
         return new AttributesExtractorStep();
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\Product\AttributesExtractorStep
-     */
     protected function createCombinedAttributesExtractorStep(): AttributesExtractorStep
     {
         return new CombinedAttributesExtractorStep();
@@ -2729,20 +2125,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new CombinedProductLocalizedAttributesExtractorStep($defaultAttributes);
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAbstract\AddProductAbstractSkusStep
-     */
     protected function createAddProductAbstractSkusStep(): AddProductAbstractSkusStep
     {
         return new AddProductAbstractSkusStep();
     }
 
-    /**
-     * @param string $source
-     * @param string $target
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\Locale\LocaleNameToIdLocaleStep
-     */
     protected function createLocaleNameToIdStep(
         string $source = LocaleNameToIdLocaleStep::KEY_SOURCE,
         string $target = LocaleNameToIdLocaleStep::KEY_TARGET,
@@ -2750,12 +2137,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new LocaleNameToIdLocaleStep($source, $target);
     }
 
-    /**
-     * @param string $source
-     * @param string $target
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAbstract\ProductAbstractSkuToIdProductAbstractStep
-     */
     protected function createProductAbstractSkuToIdProductAbstractStep(
         string $source = ProductAbstractSkuToIdProductAbstractStep::KEY_SOURCE,
         string $target = ProductAbstractSkuToIdProductAbstractStep::KEY_TARGET,
@@ -2763,12 +2144,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new ProductAbstractSkuToIdProductAbstractStep($source, $target);
     }
 
-    /**
-     * @param string $source
-     * @param string $target
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductConcrete\ProductSkuToIdProductStep
-     */
     protected function createProductSkuToIdProductStep(
         string $source = ProductSkuToIdProductStep::KEY_SOURCE,
         string $target = ProductSkuToIdProductStep::KEY_TARGET,
@@ -2776,12 +2151,6 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new ProductSkuToIdProductStep($source, $target);
     }
 
-    /**
-     * @param string $source
-     * @param string $target
-     *
-     * @return \Pyz\Zed\DataImport\Business\Model\Tax\TaxSetNameToIdTaxSetStep
-     */
     protected function createTaxSetNameToIdTaxSetStep(
         string $source = TaxSetNameToIdTaxSetStep::KEY_SOURCE,
         string $target = TaxSetNameToIdTaxSetStep::KEY_TARGET,
@@ -2789,41 +2158,26 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return new TaxSetNameToIdTaxSetStep($source, $target);
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductAttributeKey\AddProductAttributeKeysStep
-     */
     protected function createAddProductAttributeKeysStep(): AddProductAttributeKeysStep
     {
         return new AddProductAttributeKeysStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Dependency\Facade\DataImportToEventFacadeInterface
-     */
     protected function getEventFacade(): DataImportToEventFacadeInterface
     {
         return $this->getProvidedDependency(DataImportDependencyProvider::FACADE_EVENT);
     }
 
-    /**
-     * @return \Spryker\Zed\Store\Business\StoreFacadeInterface
-     */
     protected function getStoreFacade(): StoreFacadeInterface
     {
         return $this->getProvidedDependency(DataImportDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\Currency\Business\CurrencyFacadeInterface
-     */
     protected function getCurrencyFacade(): CurrencyFacadeInterface
     {
         return $this->getProvidedDependency(DataImportDependencyProvider::FACADE_CURRENCY);
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\DataFormatter\DataImportDataFormatterInterface
-     */
     protected function createDataFormatter(): DataImportDataFormatterInterface
     {
         return new DataImportDataFormatter(
@@ -2831,27 +2185,16 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProduct\Business\PriceProductFacadeInterface
-     */
     public function getPriceProductFacade(): PriceProductFacadeInterface
     {
         return $this->getProvidedDependency(DataImportDependencyProvider::FACADE_PRICE_PRODUCT);
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductImage\Repository\ProductImageRepositoryInterface
-     */
     public function createProductImageRepository(): ProductImageRepositoryInterface
     {
         return new ProductImageRepository();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createMerchantUserImporter(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
     ): DataImporterInterface {
@@ -2869,17 +2212,11 @@ class DataImportBusinessFactory extends SprykerDataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductStock\Reader\ProductStockReaderInterface
-     */
     public function createProductStockReader(): ProductStockReaderInterface
     {
         return new ProductStockReader();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantUser\Business\MerchantUserFacadeInterface
-     */
     public function getMerchantUserFacade(): MerchantUserFacadeInterface
     {
         return $this->getProvidedDependency(DataImportDependencyProvider::FACADE_MERCHANT_USER);

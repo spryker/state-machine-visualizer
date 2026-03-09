@@ -30,9 +30,6 @@ class CopyProductConfigurationFromShoppingListItemToQuoteItemTest extends Unit
      */
     protected ProductConfigurationShoppingListClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCopyProductConfigurationFromShoppingListItemToQuoteItemCopiesConfigurationToItem(): void
     {
         // Arrange
@@ -51,9 +48,6 @@ class CopyProductConfigurationFromShoppingListItemToQuoteItemTest extends Unit
         $this->assertSame($productConfigurationInstanceTransfer, $itemTransfer->getProductConfigurationInstance());
     }
 
-    /**
-     * @return void
-     */
     public function testCopyProductConfigurationFromShoppingListItemToQuoteItemCopiesNothingWhenShoppingListItemWithoutConfiguration(): void
     {
         // Arrange

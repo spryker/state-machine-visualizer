@@ -32,9 +32,6 @@ use Spryker\Zed\MerchantRelationshipApi\MerchantRelationshipApiDependencyProvide
  */
 class MerchantRelationshipApiBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Business\Creator\MerchantRelationshipCreatorInterface
-     */
     public function createMerchantRelationshipCreator(): MerchantRelationshipCreatorInterface
     {
         return new MerchantRelationshipCreator(
@@ -45,9 +42,6 @@ class MerchantRelationshipApiBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Business\Reader\MerchantRelationshipReaderInterface
-     */
     public function createMerchantRelationshipReader(): MerchantRelationshipReaderInterface
     {
         return new MerchantRelationshipReader(
@@ -57,9 +51,6 @@ class MerchantRelationshipApiBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Business\Updater\MerchantRelationshipUpdaterInterface
-     */
     public function createMerchantRelationshipUpdater(): MerchantRelationshipUpdaterInterface
     {
         return new MerchantRelationshipUpdater(
@@ -71,9 +62,6 @@ class MerchantRelationshipApiBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Business\Deleter\MerchantRelationshipDeleterInterface
-     */
     public function createMerchantRelationshipDeleter(): MerchantRelationshipDeleterInterface
     {
         return new MerchantRelationshipDeleter(
@@ -82,9 +70,6 @@ class MerchantRelationshipApiBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Business\Mapper\MerchantRelationshipMapperInterface
-     */
     public function createMerchantRelationshipMapper(): MerchantRelationshipMapperInterface
     {
         return new MerchantRelationshipMapper(
@@ -92,41 +77,26 @@ class MerchantRelationshipApiBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Business\Validator\MerchantRelationshipApiValidatorInterface
-     */
     public function createMerchantRelationshipApiValidator(): MerchantRelationshipApiValidatorInterface
     {
         return new MerchantRelationshipApiValidator();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Business\Filter\MerchantRelationshipRequestFilterInterface
-     */
     public function createMerchantRelationshipRequestFilter(): MerchantRelationshipRequestFilterInterface
     {
         return new MerchantRelationshipRequestFilter($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Dependency\Service\MerchantRelationshipApiToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): MerchantRelationshipApiToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipApiDependencyProvider::SERVICE_UTIL_ENCODING);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToMerchantRelationshipFacadeInterface
-     */
     public function getMerchantRelationshipFacade(): MerchantRelationshipApiToMerchantRelationshipFacadeInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipApiDependencyProvider::FACADE_MERCHANT_RELATIONSHIP);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToApiFacadeInterface
-     */
     public function getApiFacade(): MerchantRelationshipApiToApiFacadeInterface
     {
         return $this->getProvidedDependency(MerchantRelationshipApiDependencyProvider::FACADE_API);

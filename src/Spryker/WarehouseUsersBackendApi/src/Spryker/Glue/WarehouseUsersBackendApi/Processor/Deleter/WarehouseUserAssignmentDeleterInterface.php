@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\GlueResponseTransfer;
 
 interface WarehouseUserAssignmentDeleterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function deleteWarehouseUserAssignment(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer;
 }

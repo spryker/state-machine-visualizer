@@ -29,11 +29,6 @@ class ShipmentGrouper implements ShipmentGrouperInterface
      */
     protected $quoteChecker;
 
-    /**
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Service\QuoteRequestAgentPageToShipmentServiceInterface $shipmentService
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Extractor\ItemExtractorInterface $itemExtractor
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Checker\QuoteCheckerInterface $quoteChecker
-     */
     public function __construct(
         QuoteRequestAgentPageToShipmentServiceInterface $shipmentService,
         ItemExtractorInterface $itemExtractor,

@@ -30,11 +30,6 @@ class ContentBannerReader implements ContentBannerReaderInterface
      */
     protected $contentBannerRestApiResource;
 
-    /**
-     * @param \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Dependency\Client\CmsPagesContentBannersResourceRelationshipToCmsStorageClientInterface $cmsStorageClient
-     * @param \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Dependency\Client\CmsPagesContentBannersResourceRelationshipToStoreClientInterface $storeClient
-     * @param \Spryker\Glue\CmsPagesContentBannersResourceRelationship\Dependency\RestApiResource\CmsPagesContentBannersResourceRelationshipToContentBannersRestApiResourceInterface $contentBannerRestApiResource
-     */
     public function __construct(
         CmsPagesContentBannersResourceRelationshipToCmsStorageClientInterface $cmsStorageClient,
         CmsPagesContentBannersResourceRelationshipToStoreClientInterface $storeClient,

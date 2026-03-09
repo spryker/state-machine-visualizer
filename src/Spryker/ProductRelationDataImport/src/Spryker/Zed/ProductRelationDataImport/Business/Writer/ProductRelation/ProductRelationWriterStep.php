@@ -16,11 +16,6 @@ use Spryker\Zed\ProductRelationDataImport\ProductRelationDataImportConfig;
 
 class ProductRelationWriterStep extends PublishAwareStep implements DataImportStepInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $productRelationEntity = SpyProductRelationQuery::create()

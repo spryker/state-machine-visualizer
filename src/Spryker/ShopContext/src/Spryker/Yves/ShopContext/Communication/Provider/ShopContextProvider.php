@@ -24,9 +24,6 @@ class ShopContextProvider implements ShopContextProviderInterface
         $this->shopContextExpanderPlugins = $shopContextExpanderPlugins;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShopContextTransfer
-     */
     public function provide(): ShopContextTransfer
     {
         $shopContextTransfer = new ShopContextTransfer();

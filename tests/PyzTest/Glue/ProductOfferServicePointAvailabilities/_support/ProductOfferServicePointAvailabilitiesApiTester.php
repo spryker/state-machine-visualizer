@@ -36,9 +36,6 @@ class ProductOfferServicePointAvailabilitiesApiTester extends ApiEndToEndTester
 {
     use _generated\ProductOfferServicePointAvailabilitiesApiTesterActions;
 
-    /**
-     * @return void
-     */
     public function assertProductOfferServicePointAvailabilitiesResourceHasCorrectData(): void
     {
         $this->seeResponseDataContainsSingleResourceOfType(ProductOfferServicePointAvailabilitiesRestApiConfig::RESOURCE_PRODUCT_OFFER_SERVICE_POINT_AVAILABILITIES);

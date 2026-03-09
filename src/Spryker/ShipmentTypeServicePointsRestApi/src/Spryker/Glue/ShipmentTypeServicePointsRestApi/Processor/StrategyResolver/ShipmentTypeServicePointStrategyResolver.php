@@ -41,11 +41,6 @@ class ShipmentTypeServicePointStrategyResolver implements ShipmentTypeServicePoi
         $this->strategyContainer = $strategyContainer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Expander\ServicePointAddressExpanderInterface
-     */
     public function resolveAddressExpander(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): ServicePointAddressExpanderInterface {
@@ -60,11 +55,6 @@ class ShipmentTypeServicePointStrategyResolver implements ShipmentTypeServicePoi
         return call_user_func($this->strategyContainer[static::STRATEGY_KEY_WITH_MULTI_SHIPMENT]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Validator\ShipmentTypeServicePointValidatorInterface
-     */
     public function resolveValidator(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): ShipmentTypeServicePointValidatorInterface {

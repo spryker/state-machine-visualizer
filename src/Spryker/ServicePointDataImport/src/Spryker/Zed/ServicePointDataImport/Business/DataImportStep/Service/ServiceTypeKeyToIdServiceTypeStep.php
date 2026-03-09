@@ -70,9 +70,6 @@ class ServiceTypeKeyToIdServiceTypeStep implements DataImportStepInterface
         return $idServiceType;
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServiceTypeQuery
-     */
     protected function getServiceTypeQuery(): SpyServiceTypeQuery
     {
         return SpyServiceTypeQuery::create();

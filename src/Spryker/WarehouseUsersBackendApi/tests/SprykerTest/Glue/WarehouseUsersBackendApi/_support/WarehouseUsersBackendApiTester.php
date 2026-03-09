@@ -34,12 +34,6 @@ class WarehouseUsersBackendApiTester extends Actor
 {
     use _generated\WarehouseUsersBackendApiTesterActions;
 
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $warehouseUserAssignmentsResource
-     *
-     * @return void
-     */
     public function assertWarehouseUserAssignmentsResource(
         WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer,
         GlueResourceTransfer $warehouseUserAssignmentsResource
@@ -73,11 +67,6 @@ class WarehouseUsersBackendApiTester extends Actor
         return null;
     }
 
-    /**
-     * @param int $idWarehouseUserAssignment
-     *
-     * @return void
-     */
     public function assertWarehouseUserAssignmentPersisted(int $idWarehouseUserAssignment): void
     {
         $this->assertTrue(
@@ -87,11 +76,6 @@ class WarehouseUsersBackendApiTester extends Actor
         );
     }
 
-    /**
-     * @param int $idWarehouseUserAssignment
-     *
-     * @return void
-     */
     public function assertWarehouseUserAssignmentNotPersisted(int $idWarehouseUserAssignment): void
     {
         $this->assertSame(
@@ -102,9 +86,6 @@ class WarehouseUsersBackendApiTester extends Actor
         );
     }
 
-    /**
-     * @return \Orm\Zed\WarehouseUser\Persistence\SpyWarehouseUserAssignmentQuery
-     */
     protected function getWarehouseUserAssignmentQuery(): SpyWarehouseUserAssignmentQuery
     {
         return SpyWarehouseUserAssignmentQuery::create();

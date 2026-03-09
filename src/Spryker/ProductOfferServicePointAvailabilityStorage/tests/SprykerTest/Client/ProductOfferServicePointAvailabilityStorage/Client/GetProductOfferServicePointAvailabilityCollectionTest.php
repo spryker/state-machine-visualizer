@@ -82,9 +82,6 @@ class GetProductOfferServicePointAvailabilityCollectionTest extends Unit
      */
     protected ProductOfferServicePointAvailabilityStorageClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldReturnOneAvailabilityWhenProductConcreteSkuProvidedWithAvailabilityAndSingleServicePointRelationship(): void
     {
         // Arrange
@@ -145,9 +142,6 @@ class GetProductOfferServicePointAvailabilityCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnMultipleAvailabilityWhenProductConcreteSkuProvidedWithAvailabilityAndMultipleServicePointRelationship(): void
     {
         // Arrange
@@ -226,9 +220,6 @@ class GetProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->assertCount(0, $servicePointUuids);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotReturnAvailabilityWhenProductConcreteSkuProvidedWithoutAvailability(): void
     {
         // Arrange
@@ -276,9 +267,6 @@ class GetProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->assertCount(0, $productOfferServicePointAvailabilityResponseItemTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnAvailabilityWhenProductConcreteSkuProvidedWithAvailabilityAndMultipleServicePointRelationshipFilteredByServicePointUuid(): void
     {
         // Arrange
@@ -346,9 +334,6 @@ class GetProductOfferServicePointAvailabilityCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnAvailabilityWhenProductConcreteSkuProvidedWithAvailabilityAndMultipleServicePointRelationshipFilteredByServiceTypeUuid(): void
     {
         // Arrange
@@ -514,12 +499,6 @@ class GetProductOfferServicePointAvailabilityCollectionTest extends Unit
         ];
     }
 
-    /**
-     * @param int $getProductOfferStoragesBySkusMethodCallCount
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
-     *
-     * @return void
-     */
     protected function mockProductOfferStorageClient(
         int $getProductOfferStoragesBySkusMethodCallCount,
         ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
@@ -554,14 +533,6 @@ class GetProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->tester->setDependency(ProductOfferServicePointAvailabilityStorageDependencyProvider::CLIENT_PRODUCT_OFFER_AVAILABILITY_STORAGE, $productOfferAvailabilityStorageClientMock);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageTransfer $productOfferStorageTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer $productOfferServicePointAvailabilityResponseItemTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferAvailabilityStorageTransfer $productOfferAvailabilityStorageTransfer
-     * @param \Generated\Shared\Transfer\ServiceStorageTransfer|null $serviceStorageTransfer2
-     *
-     * @return void
-     */
     protected function assertProductOfferServicePointAvailabilityResponseItem(
         ProductOfferStorageTransfer $productOfferStorageTransfer,
         ProductOfferServicePointAvailabilityResponseItemTransfer $productOfferServicePointAvailabilityResponseItemTransfer,

@@ -33,10 +33,6 @@ class MerchantRelationRequestSearchHandler implements MerchantRelationRequestSea
      */
     protected CompanyUserReaderInterface $companyUserReader;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToMerchantRelationRequestClientInterface $merchantRelationRequestClient
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyUserReaderInterface $companyUserReader
-     */
     public function __construct(
         MerchantRelationRequestPageToMerchantRelationRequestClientInterface $merchantRelationRequestClient,
         CompanyUserReaderInterface $companyUserReader
@@ -45,12 +41,6 @@ class MerchantRelationRequestSearchHandler implements MerchantRelationRequestSea
         $this->companyUserReader = $companyUserReader;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     * @param \Symfony\Component\Form\FormInterface $merchantRelationRequestSearchForm
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationRequestCollectionTransfer
-     */
     public function handleSearchFormSubmit(
         Request $request,
         FormInterface $merchantRelationRequestSearchForm
@@ -78,11 +68,6 @@ class MerchantRelationRequestSearchHandler implements MerchantRelationRequestSea
         return $this->merchantRelationRequestClient->getMerchantRelationRequestCollection($merchantRelationRequestCriteriaTransfer);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationRequestCriteriaTransfer
-     */
     protected function getMerchantRelationRequestCriteriaTransfer(Request $request): MerchantRelationRequestCriteriaTransfer
     {
         $merchantRelationRequestConditionsTransfer = (new MerchantRelationRequestConditionsTransfer())
@@ -136,11 +121,6 @@ class MerchantRelationRequestSearchHandler implements MerchantRelationRequestSea
         return $merchantRelationRequestCriteriaTransfer;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Generated\Shared\Transfer\PaginationTransfer
-     */
     protected function getPaginationTransfer(Request $request): PaginationTransfer
     {
         return (new PaginationTransfer())

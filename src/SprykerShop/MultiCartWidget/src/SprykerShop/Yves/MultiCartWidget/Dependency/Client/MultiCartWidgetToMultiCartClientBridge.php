@@ -25,25 +25,16 @@ class MultiCartWidgetToMultiCartClientBridge implements MultiCartWidgetToMultiCa
         $this->multiCartClient = $multiCartClient;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteCollectionTransfer
-     */
     public function getQuoteCollection(): QuoteCollectionTransfer
     {
         return $this->multiCartClient->getQuoteCollection();
     }
 
-    /**
-     * @return bool
-     */
     public function isMultiCartAllowed(): bool
     {
         return $this->multiCartClient->isMultiCartAllowed();
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function getDefaultCart(): QuoteTransfer
     {
         return $this->multiCartClient->getDefaultCart();

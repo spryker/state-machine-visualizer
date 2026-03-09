@@ -40,9 +40,6 @@ class ProductOfferPackagingUnitFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGetAggregatedReservations(): void
     {
         // Arrange

@@ -18,20 +18,11 @@ class ServicePointQuoteItemReplacer implements ServicePointQuoteItemReplacerInte
      */
     protected ServicePointCartsRestApiToServicePointCartFacadeInterface $servicePointCartFacade;
 
-    /**
-     * @param \Spryker\Zed\ServicePointCartsRestApi\Dependency\Facade\ServicePointCartsRestApiToServicePointCartFacadeInterface $servicePointCartFacade
-     */
     public function __construct(ServicePointCartsRestApiToServicePointCartFacadeInterface $servicePointCartFacade)
     {
         $this->servicePointCartFacade = $servicePointCartFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function replaceServicePointQuoteItems(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer,
         QuoteTransfer $quoteTransfer

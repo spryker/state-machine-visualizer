@@ -43,11 +43,6 @@ use Symfony\Component\Form\FormInterface;
  */
 class MerchantRelationRequestPageFactory extends AbstractFactory
 {
-    /**
-     * @param string $merchantReference
-     *
-     * @return \Symfony\Component\Form\FormInterface
-     */
     public function getMerchantRelationRequestForm(string $merchantReference): FormInterface
     {
         $dataProvider = $this->createMerchantRelationRequestFormDataProvider();
@@ -60,9 +55,6 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormInterface
-     */
     public function getMerchantRelationRequestSearchForm(): FormInterface
     {
         return $this->getFormFactory()->create(
@@ -72,9 +64,6 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyUserReaderInterface
-     */
     public function createCompanyUserReader(): CompanyUserReaderInterface
     {
         return new CompanyUserReader(
@@ -82,9 +71,6 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Form\Handler\MerchantRelationRequestSearchHandlerInterface
-     */
     public function createMerchantRelationRequestSearchHandler(): MerchantRelationRequestSearchHandlerInterface
     {
         return new MerchantRelationRequestSearchHandler(
@@ -93,17 +79,11 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Transformer\CompanyBusinessUnitTransformerInterface
-     */
     public function createCompanyBusinessUnitTransformer(): CompanyBusinessUnitTransformerInterface
     {
         return new CompanyBusinessUnitTransformer();
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Form\DataProvider\MerchantRelationRequestFormDataProvider
-     */
     public function createMerchantRelationRequestFormDataProvider(): MerchantRelationRequestFormDataProvider
     {
         return new MerchantRelationRequestFormDataProvider(
@@ -114,9 +94,6 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Form\DataProvider\MerchantRelationRequestSearchFormDataProvider
-     */
     public function createMerchantRelationRequestSearchFormDataProvider(): MerchantRelationRequestSearchFormDataProvider
     {
         return new MerchantRelationRequestSearchFormDataProvider(
@@ -127,9 +104,6 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Reader\MerchantSearchReaderInterface
-     */
     public function createMerchantSearchReader(): MerchantSearchReaderInterface
     {
         return new MerchantSearchReader(
@@ -137,17 +111,11 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Form\FormFactory
-     */
     public function getFormFactory(): FormFactory
     {
         return $this->getProvidedDependency(ApplicationConstants::FORM_FACTORY);
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Form\Handler\MerchantRelationRequestHandlerInterface
-     */
     public function createMerchantRelationRequestHandler(): MerchantRelationRequestHandlerInterface
     {
         return new MerchantRelationRequestHandler(
@@ -156,9 +124,6 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyBusinessUnitReaderInterface
-     */
     public function createCompanyBusinessUnitReader(): CompanyBusinessUnitReaderInterface
     {
         return new CompanyBusinessUnitReader(
@@ -166,9 +131,6 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Reader\MerchantStorageReaderInterface
-     */
     public function createMerchantStorageReader(): MerchantStorageReaderInterface
     {
         return new MerchantStorageReader(
@@ -176,57 +138,36 @@ class MerchantRelationRequestPageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Hydrator\MerchantRelationRequestFormHydratorInterface
-     */
     public function createMerchantRelationRequestFormHydrator(): MerchantRelationRequestFormHydratorInterface
     {
         return new MerchantRelationRequestFormHydrator();
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToCompanyUserClientInterface
-     */
     public function getCompanyUserClient(): MerchantRelationRequestPageToCompanyUserClientInterface
     {
         return $this->getProvidedDependency(MerchantRelationRequestPageDependencyProvider::CLIENT_COMPANY_USER);
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToCompanyBusinessUnitClientInterface
-     */
     public function getCompanyBusinessUnitClient(): MerchantRelationRequestPageToCompanyBusinessUnitClientInterface
     {
         return $this->getProvidedDependency(MerchantRelationRequestPageDependencyProvider::CLIENT_COMPANY_BUSINESS_UNIT);
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToCustomerClientInterface
-     */
     public function getCustomerClient(): MerchantRelationRequestPageToCustomerClientInterface
     {
         return $this->getProvidedDependency(MerchantRelationRequestPageDependencyProvider::CLIENT_CUSTOMER);
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToMerchantSearchClientInterface
-     */
     public function getMerchantSearchClient(): MerchantRelationRequestPageToMerchantSearchClientInterface
     {
         return $this->getProvidedDependency(MerchantRelationRequestPageDependencyProvider::CLIENT_MERCHANT_SEARCH);
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToMerchantStorageClientInterface
-     */
     public function getMerchantStorageClient(): MerchantRelationRequestPageToMerchantStorageClientInterface
     {
         return $this->getProvidedDependency(MerchantRelationRequestPageDependencyProvider::CLIENT_MERCHANT_STORAGE);
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToMerchantRelationRequestClientInterface
-     */
     public function getMerchantRelationRequestClient(): MerchantRelationRequestPageToMerchantRelationRequestClientInterface
     {
         return $this->getProvidedDependency(MerchantRelationRequestPageDependencyProvider::CLIENT_MERCHANT_RELATION_REQUEST);

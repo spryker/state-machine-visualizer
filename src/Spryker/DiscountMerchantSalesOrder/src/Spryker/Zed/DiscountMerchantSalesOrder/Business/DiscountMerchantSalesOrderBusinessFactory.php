@@ -16,9 +16,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class DiscountMerchantSalesOrderBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DiscountMerchantSalesOrder\Business\Filter\MerchantOrderDiscountFilterInterface
-     */
     public function createMerchantOrderDiscountFilter(): MerchantOrderDiscountFilterInterface
     {
         return new MerchantOrderDiscountFilter();

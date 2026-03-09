@@ -27,9 +27,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class CartCodeBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CartCode\Business\Operation\CartCodeAdderInterface
-     */
     public function createCartCodeAdder(): CartCodeAdderInterface
     {
         return new CartCodeAdder(
@@ -41,9 +38,6 @@ class CartCodeBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CartCode\Business\Operation\CartCodeRemoverInterface
-     */
     public function createCartCodeRemover(): CartCodeRemoverInterface
     {
         return new CartCodeRemover(
@@ -54,9 +48,6 @@ class CartCodeBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CartCode\Business\Operation\CartCodeClearerInterface
-     */
     public function createCartCodeClearer(): CartCodeClearerInterface
     {
         return new CartCodeClearer(
@@ -66,33 +57,21 @@ class CartCodeBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CartCode\Business\Operation\QuoteOperationCheckerInterface
-     */
     public function createQuoteOperationChecker(): QuoteOperationCheckerInterface
     {
         return new QuoteOperationChecker($this->getQuoteFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\CartCode\Business\Operation\RecalculationResultProcessorInterface
-     */
     public function createRecalculationResultProcessor(): RecalculationResultProcessorInterface
     {
         return new RecalculationResultProcessor($this->getCartCodePlugins());
     }
 
-    /**
-     * @return \Spryker\Zed\CartCode\Dependency\Facade\CartCodeToCalculationFacadeInterface
-     */
     public function getCalculationFacade(): CartCodeToCalculationFacadeInterface
     {
         return $this->getProvidedDependency(CartCodeDependencyProvider::FACADE_CALCULATION);
     }
 
-    /**
-     * @return \Spryker\Zed\CartCode\Dependency\Facade\CartCodeToQuoteFacadeInterface
-     */
     public function getQuoteFacade(): CartCodeToQuoteFacadeInterface
     {
         return $this->getProvidedDependency(CartCodeDependencyProvider::FACADE_QUOTE);

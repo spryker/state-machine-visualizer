@@ -46,9 +46,6 @@ class SspVolumeSspAssetFilesTest extends Unit
      */
     protected const BATCH_SIZE = 1000;
 
-    /**
-     * @return void
-     */
     public function testAttachFilesToAssets(): void
     {
         $iteration = 0;

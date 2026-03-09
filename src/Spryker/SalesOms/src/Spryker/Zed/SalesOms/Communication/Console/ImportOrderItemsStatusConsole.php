@@ -107,9 +107,6 @@ class ImportOrderItemsStatusConsole extends Console
         ];
     }
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         $this->setName(static::COMMAND_NAME)
@@ -233,9 +230,6 @@ class ImportOrderItemsStatusConsole extends Console
         return static::CODE_SUCCESS;
     }
 
-    /**
-     * @return string|null
-     */
     protected function resolveFilePath(): ?string
     {
         /** @var string $filePath */
@@ -253,17 +247,11 @@ class ImportOrderItemsStatusConsole extends Console
         return $filePathResolverResponseTransfer->getFilePath();
     }
 
-    /**
-     * @return int
-     */
     protected function getStartFromOption(): int
     {
         return max((int)$this->input->getOption(static::OPTION_START_FROM) - 1, 0);
     }
 
-    /**
-     * @return void
-     */
     protected function prepareOutputTable(): void
     {
         if (!$this->output->isVerbose()) {

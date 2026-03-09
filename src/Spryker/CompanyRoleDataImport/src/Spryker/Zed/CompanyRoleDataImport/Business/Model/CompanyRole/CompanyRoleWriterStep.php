@@ -70,9 +70,6 @@ class CompanyRoleWriterStep implements DataImportStepInterface
         return $this->idCompanyListCache[$companyKey];
     }
 
-    /**
-     * @return \Orm\Zed\Company\Persistence\SpyCompanyQuery
-     */
     protected function getCompanyQuery(): SpyCompanyQuery
     {
         return SpyCompanyQuery::create();

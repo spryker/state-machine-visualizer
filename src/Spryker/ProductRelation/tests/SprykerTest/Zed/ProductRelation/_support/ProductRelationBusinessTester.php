@@ -36,9 +36,6 @@ class ProductRelationBusinessTester extends Actor
      */
     public const ID_TEST_LOCALE = 66;
 
-    /**
-     * @return void
-     */
     public function mockLocale(): void
     {
         $localeTransfer = new LocaleTransfer();

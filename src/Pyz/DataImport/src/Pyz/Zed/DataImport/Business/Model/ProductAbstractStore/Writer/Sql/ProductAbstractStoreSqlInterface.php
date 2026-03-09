@@ -11,8 +11,5 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductAbstractStore\Writer\Sql;
 
 interface ProductAbstractStoreSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createAbstractProductStoreSQL(): string;
 }

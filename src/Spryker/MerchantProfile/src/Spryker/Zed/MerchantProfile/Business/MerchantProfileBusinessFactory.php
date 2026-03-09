@@ -34,9 +34,6 @@ use Spryker\Zed\MerchantProfile\MerchantProfileDependencyProvider;
  */
 class MerchantProfileBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\MerchantProfile\MerchantProfileWriterInterface
-     */
     public function createMerchantProfileWriter(): MerchantProfileWriterInterface
     {
         return new MerchantProfileWriter(
@@ -46,9 +43,6 @@ class MerchantProfileBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\MerchantProfile\MerchantProfileReaderInterface
-     */
     public function createMerchantProfileReader(): MerchantProfileReaderInterface
     {
         return new MerchantProfileReader(
@@ -56,9 +50,6 @@ class MerchantProfileBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\MerchantProfileGlossary\MerchantProfileGlossaryWriterInterface
-     */
     public function createMerchantProfileGlossaryWriter(): MerchantProfileGlossaryWriterInterface
     {
         return new MerchantProfileGlossaryWriter(
@@ -68,9 +59,6 @@ class MerchantProfileBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\MerchantProfileAddress\MerchantProfileAddressWriterInterface
-     */
     public function createMerchantProfileAddressWriter(): MerchantProfileAddressWriterInterface
     {
         return new MerchantProfileAddressWriter(
@@ -78,41 +66,26 @@ class MerchantProfileBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\GlossaryKeyBuilder\MerchantProfileGlossaryKeyBuilderInterface
-     */
     public function createMerchantProfileGlossaryKeyBuilder(): MerchantProfileGlossaryKeyBuilderInterface
     {
         return new MerchantProfileGlossaryKeyBuilder();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Dependency\Facade\MerchantProfileToGlossaryFacadeInterface
-     */
     public function getGlossaryFacade(): MerchantProfileToGlossaryFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProfileDependencyProvider::FACADE_GLOSSARY);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Dependency\Facade\MerchantProfileToLocaleFacadeInterface
-     */
     public function getLocaleFacade(): MerchantProfileToLocaleFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProfileDependencyProvider::FACADE_LOCALE);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\MerchantDataOrder\MerchantDataOrderHydrate
-     */
     public function createMerchantDataOrderHydrate(): MerchantDataOrderHydrate
     {
         return new MerchantDataOrderHydrate($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\Expander\MerchantProfileMerchantExpanderInterface
-     */
     public function createMerchantProfileMerchantExpander(): MerchantProfileMerchantExpanderInterface
     {
         return new MerchantProfileMerchantExpander(
@@ -122,9 +95,6 @@ class MerchantProfileBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProfile\Business\MerchantProfileQuote\MerchantProfileItemExpanderInterface
-     */
     public function createMerchantProfileItemExpander(): MerchantProfileItemExpanderInterface
     {
         return new MerchantProfileItemExpander($this->createMerchantProfileReader());

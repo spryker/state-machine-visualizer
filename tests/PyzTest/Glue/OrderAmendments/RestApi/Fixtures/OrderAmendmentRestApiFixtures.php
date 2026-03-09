@@ -65,35 +65,21 @@ class OrderAmendmentRestApiFixtures implements FixturesBuilderInterface, Fixture
      */
     protected SaveOrderTransfer $notReadyForAmendmentOrderTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerTransfer(): CustomerTransfer
     {
         return $this->customerTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function getReadyForAmendmentOrderTransfer(): SaveOrderTransfer
     {
         return $this->readyForAmendmentOrderTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function getNotReadyForAmendmentOrderTransfer(): SaveOrderTransfer
     {
         return $this->notReadyForAmendmentOrderTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\OrderAmendments\OrderAmendmentsApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(OrderAmendmentsApiTester $I): FixturesContainerInterface
     {
         $this->configureStateMachine($I);
@@ -116,11 +102,6 @@ class OrderAmendmentRestApiFixtures implements FixturesBuilderInterface, Fixture
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\OrderAmendments\OrderAmendmentsApiTester $I
-     *
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     protected function createCustomerTransfer(OrderAmendmentsApiTester $I): CustomerTransfer
     {
         $customerTransfer = $I->haveCustomer([
@@ -132,11 +113,6 @@ class OrderAmendmentRestApiFixtures implements FixturesBuilderInterface, Fixture
         return $I->confirmCustomer($customerTransfer);
     }
 
-    /**
-     * @param \PyzTest\Glue\OrderAmendments\OrderAmendmentsApiTester $I
-     *
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     protected function createOrderWithProductConcretes(OrderAmendmentsApiTester $I): SaveOrderTransfer
     {
         $product1Transfer = $I->haveProductWithPriceAndStock();
@@ -177,11 +153,6 @@ class OrderAmendmentRestApiFixtures implements FixturesBuilderInterface, Fixture
         }
     }
 
-    /**
-     * @param \PyzTest\Glue\OrderAmendments\OrderAmendmentsApiTester $I
-     *
-     * @return void
-     */
     protected function configureStateMachine(OrderAmendmentsApiTester $I): void
     {
         $I->configureTestStateMachine([static::STATE_MACHINE_NAME]);

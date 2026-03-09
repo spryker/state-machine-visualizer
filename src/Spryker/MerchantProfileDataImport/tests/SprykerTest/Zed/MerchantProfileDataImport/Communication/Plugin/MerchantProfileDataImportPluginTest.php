@@ -36,17 +36,11 @@ class MerchantProfileDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
     }
 
-    /**
-     * @return void
-     */
     public function testMerchantProfileDataImportFacade(): void
     {
         // Arrange
@@ -75,9 +69,6 @@ class MerchantProfileDataImportPluginTest extends Unit
         $this->assertNotEmpty($merchantEntity->getSpyMerchantProfiles()->getArrayCopy());
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Arrange

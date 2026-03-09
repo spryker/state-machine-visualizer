@@ -55,9 +55,6 @@ class UpdateCategoryUrlByDynamicEntityRequestTest extends Unit
      */
     protected CategoryDynamicEntityConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testUpdatesCategoryUrlWhenLocalizedAttributeIsChanged(): void
     {
         // Arrange
@@ -95,9 +92,6 @@ class UpdateCategoryUrlByDynamicEntityRequestTest extends Unit
         $this->assertRegExp('/.*\/new-name/', $categoryUrlEntity->getUrl());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenCategoryDoesNotHaveNode(): void
     {
         $this->tester->setDependency(
@@ -130,9 +124,6 @@ class UpdateCategoryUrlByDynamicEntityRequestTest extends Unit
         $this->assertCount(0, $dynamicEntityPostEditResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenCategoryDontHaveLocalizedAttribute(): void
     {
         // Arrange
@@ -158,9 +149,6 @@ class UpdateCategoryUrlByDynamicEntityRequestTest extends Unit
         $this->assertNull($this->tester->findUrlCategoryEntityByNodeAndLocale($categoryNodeTransfer, $localeTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenNotApplicableTableNameIsProvided(): void
     {
         // Arrange

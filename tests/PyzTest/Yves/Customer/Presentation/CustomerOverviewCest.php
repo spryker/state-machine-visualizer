@@ -28,21 +28,11 @@ use PyzTest\Yves\Customer\PageObject\CustomerProfilePage;
  */
 class CustomerOverviewCest
 {
-    /**
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
     public function _before(CustomerPresentationTester $i): void
     {
         $i->amYves();
     }
 
-    /**
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
     public function testICanOpenOverviewPage(CustomerPresentationTester $i): void
     {
         $i->amLoggedInCustomer();
@@ -53,11 +43,6 @@ class CustomerOverviewCest
         $i->see(CustomerOverviewPage::BOX_HEADLINE_NEWSLETTER, 'h5');
     }
 
-    /**
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
     public function testCustomerWithoutAddressShouldSeeAddAddressInfoText(CustomerPresentationTester $i): void
     {
         $i->amLoggedInCustomer();
@@ -68,11 +53,6 @@ class CustomerOverviewCest
         $i->dontSee(CustomerOverviewPage::BOX_HEADLINE_SHIPPING_ADDRESS);
     }
 
-    /**
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
     public function testICanGoFromOverviewToProfilePage(CustomerPresentationTester $i): void
     {
         $i->amLoggedInCustomer();
@@ -81,11 +61,6 @@ class CustomerOverviewCest
         $i->seeCurrentUrlEquals(CustomerProfilePage::URL);
     }
 
-    /**
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
     public function testICanGoFromOverviewToAddressesPage(CustomerPresentationTester $i): void
     {
         $i->amLoggedInCustomer();
@@ -94,11 +69,6 @@ class CustomerOverviewCest
         $i->seeCurrentUrlEquals(CustomerAddressesPage::URL);
     }
 
-    /**
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
     public function testICanGoFromOverviewToOrdersPage(CustomerPresentationTester $i): void
     {
         $i->amLoggedInCustomer();
@@ -107,11 +77,6 @@ class CustomerOverviewCest
         $i->seeCurrentUrlEquals(CustomerOrdersPage::URL);
     }
 
-    /**
-     * @param \PyzTest\Yves\Customer\CustomerPresentationTester $i
-     *
-     * @return void
-     */
     public function testICanGoFromOverviewToNewsletterPage(CustomerPresentationTester $i): void
     {
         $i->amLoggedInCustomer();

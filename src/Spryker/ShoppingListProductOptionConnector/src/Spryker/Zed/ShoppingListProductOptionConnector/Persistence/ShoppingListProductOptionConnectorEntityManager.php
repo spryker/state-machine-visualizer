@@ -17,12 +17,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ShoppingListProductOptionConnectorEntityManager extends AbstractEntityManager implements ShoppingListProductOptionConnectorEntityManagerInterface
 {
-    /**
-     * @param int $idShoppingListItem
-     * @param int $idProductOption
-     *
-     * @return void
-     */
     public function saveShoppingListItemProductOption(int $idShoppingListItem, int $idProductOption): void
     {
         $this->getFactory()
@@ -56,11 +50,6 @@ class ShoppingListProductOptionConnectorEntityManager extends AbstractEntityMana
         $shoppingListItemObjectCollection->save();
     }
 
-    /**
-     * @param int $idShoppingListItem
-     *
-     * @return void
-     */
     public function removeShoppingListItemProductOptions(int $idShoppingListItem): void
     {
         /** @var \Propel\Runtime\Collection\ObjectCollection $shoppingListProductOptionEntities */

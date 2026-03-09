@@ -19,19 +19,11 @@ class MerchantCommissionStoreRelationExpander implements MerchantCommissionStore
      */
     protected StoreReaderInterface $storeReader;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\StoreReaderInterface $storeReader
-     */
     public function __construct(StoreReaderInterface $storeReader)
     {
         $this->storeReader = $storeReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function expandMerchantCommissionCollectionWithStores(
         MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
     ): MerchantCommissionCollectionTransfer {

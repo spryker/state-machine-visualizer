@@ -24,11 +24,6 @@ class ProductConfiguratorGatewayPageToProductStorageClientBridge implements Prod
         $this->productStorageClient = $productStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcreteStorageTransfer $productConcreteStorageTransfer
-     *
-     * @return string
-     */
     public function buildProductConcreteUrl(ProductConcreteStorageTransfer $productConcreteStorageTransfer): string
     {
         return $this->productStorageClient->buildProductConcreteUrl($productConcreteStorageTransfer);

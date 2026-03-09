@@ -13,12 +13,6 @@ use Generated\Shared\Transfer\MerchantOrderTransfer;
 
 interface MerchantOrderItemCreatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemTransfer
-     */
     public function createMerchantOrderItem(
         ItemTransfer $itemTransfer,
         MerchantOrderTransfer $merchantOrderTransfer

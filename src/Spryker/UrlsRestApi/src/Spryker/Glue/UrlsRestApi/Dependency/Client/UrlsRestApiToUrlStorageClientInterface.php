@@ -18,10 +18,5 @@ interface UrlsRestApiToUrlStorageClientInterface
      */
     public function findUrlStorageTransferByUrl($url);
 
-    /**
-     * @param int $idRedirectUrl
-     *
-     * @return \Generated\Shared\Transfer\UrlRedirectStorageTransfer|null
-     */
     public function findUrlRedirectStorageById(int $idRedirectUrl): ?UrlRedirectStorageTransfer;
 }

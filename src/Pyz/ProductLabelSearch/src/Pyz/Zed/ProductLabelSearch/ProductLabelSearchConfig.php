@@ -14,9 +14,6 @@ use Spryker\Zed\ProductLabelSearch\ProductLabelSearchConfig as SprykerProductLab
 
 class ProductLabelSearchConfig extends SprykerProductLabelSearchConfig
 {
-    /**
-     * @return string|null
-     */
     public function getEventQueueName(): ?string
     {
         return PublisherConfig::PUBLISH_QUEUE;

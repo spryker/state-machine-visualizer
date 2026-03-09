@@ -13,9 +13,6 @@ use Spryker\Service\ProductOffer\Expander\OriginalSalesOrderItemGroupKeyExpander
 
 class ProductOfferServiceFactory extends AbstractServiceFactory
 {
-    /**
-     * @return \Spryker\Service\ProductOffer\Expander\OriginalSalesOrderItemGroupKeyExpanderInterface
-     */
     public function createOriginalSalesOrderItemGroupKeyExpander(): OriginalSalesOrderItemGroupKeyExpanderInterface
     {
         return new OriginalSalesOrderItemGroupKeyExpander();

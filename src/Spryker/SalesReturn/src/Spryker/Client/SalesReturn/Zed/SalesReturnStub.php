@@ -20,9 +20,6 @@ class SalesReturnStub implements SalesReturnStubInterface
      */
     protected $zedRequestClient;
 
-    /**
-     * @param \Spryker\Client\SalesReturn\Dependency\Client\SalesReturnToZedRequestClientInterface $zedRequestClient
-     */
     public function __construct(SalesReturnToZedRequestClientInterface $zedRequestClient)
     {
         $this->zedRequestClient = $zedRequestClient;

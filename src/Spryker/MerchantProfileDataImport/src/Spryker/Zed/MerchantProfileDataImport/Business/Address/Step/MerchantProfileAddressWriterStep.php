@@ -28,11 +28,6 @@ class MerchantProfileAddressWriterStep extends PublishAwareStep implements DataI
         MerchantProfileAddressDataSetInterface::MERCHANT_REFERENCE,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->validateDataSet($dataSet);
@@ -56,22 +51,12 @@ class MerchantProfileAddressWriterStep extends PublishAwareStep implements DataI
         $this->addPublishEvents(MerchantEvents::MERCHANT_PUBLISH, $merchantProfileAddressEntity->getSpyMerchantProfile()->getFkMerchant());
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function validateDataSet(DataSetInterface $dataSet): void
     {
         $this->validateSimpleRequiredDataSet($dataSet);
         $this->validateCombinedRequiredDataSet($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function validateSimpleRequiredDataSet(DataSetInterface $dataSet): void
     {
         foreach (static::REQUIRED_DATA_SET_KEYS as $requiredDataSetKey) {

@@ -32,11 +32,6 @@ class ProductBundleStorageReader implements ProductBundleStorageReaderInterface
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Client\ProductBundleStorage\Dependency\Client\ProductBundleStorageToStorageClientInterface $storageClient
-     * @param \Spryker\Client\ProductBundleStorage\Dependency\Service\ProductBundleStorageToSynchronizationServiceInterface $synchronizationService
-     * @param \Spryker\Client\ProductBundleStorage\Dependency\Service\ProductBundleStorageToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         ProductBundleStorageToStorageClientInterface $storageClient,
         ProductBundleStorageToSynchronizationServiceInterface $synchronizationService,
@@ -99,11 +94,6 @@ class ProductBundleStorageReader implements ProductBundleStorageReaderInterface
         return $productBundleStorageKeys;
     }
 
-    /**
-     * @param int $idProductConcrete
-     *
-     * @return string
-     */
     protected function generateKey(int $idProductConcrete): string
     {
         $synchronizationDataTransfer = (new SynchronizationDataTransfer())

@@ -182,9 +182,6 @@ class Case07Test extends Unit
      */
     protected SalesMerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -193,9 +190,6 @@ class Case07Test extends Unit
         $this->tester->configureDefaultTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testGlobalCommissionShouldBeAppliedToAllOrderItems(): void
     {
         // Arrange
@@ -232,12 +226,6 @@ class Case07Test extends Unit
         );
     }
 
-    /**
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrderItem $salesOrderItemEntity
-     * @param int $expectedMerchantCommissionAmount
-     *
-     * @return void
-     */
     protected function assertSalesOrderItemMerchantCommission(SpySalesOrderItem $salesOrderItemEntity, int $expectedMerchantCommissionAmount): void
     {
         $salesMerchantCommissionEntities = $this->tester->getSalesMerchantCommissionEntities($salesOrderItemEntity->getIdSalesOrderItem());
@@ -251,11 +239,6 @@ class Case07Test extends Unit
         $this->assertSame($expectedMerchantCommissionAmount, $salesOrderItemEntity->getMerchantCommissionAmountFullAggregation());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantTransfer
-     */
     protected function createMerchant(StoreTransfer $storeTransfer): MerchantTransfer
     {
         return $this->tester->haveMerchant([
@@ -265,12 +248,6 @@ class Case07Test extends Unit
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return void
-     */
     protected function createMerchantCommissions(StoreTransfer $storeTransfer, MerchantTransfer $merchantTransfer): void
     {
         $merchantCommissionGroupTransfer = $this->tester->haveMerchantCommissionGroup();
@@ -311,9 +288,6 @@ class Case07Test extends Unit
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function createOrderWithItems(): OrderTransfer
     {
         $this->tester->haveFullProduct(

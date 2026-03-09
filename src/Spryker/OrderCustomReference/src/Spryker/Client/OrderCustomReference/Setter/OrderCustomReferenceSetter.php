@@ -32,10 +32,6 @@ class OrderCustomReferenceSetter implements OrderCustomReferenceSetterInterface
      */
     protected $orderCustomReferenceConfig;
 
-    /**
-     * @param \Spryker\Client\OrderCustomReference\Dependency\Client\OrderCustomReferenceToPersistentCartClientInterface $persistentCartClient
-     * @param \Spryker\Client\OrderCustomReference\OrderCustomReferenceConfig $orderCustomReferenceConfig
-     */
     public function __construct(
         OrderCustomReferenceToPersistentCartClientInterface $persistentCartClient,
         OrderCustomReferenceConfig $orderCustomReferenceConfig
@@ -44,12 +40,6 @@ class OrderCustomReferenceSetter implements OrderCustomReferenceSetterInterface
         $this->orderCustomReferenceConfig = $orderCustomReferenceConfig;
     }
 
-    /**
-     * @param string $orderCustomReference
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteResponseTransfer
-     */
     public function setOrderCustomReference(
         string $orderCustomReference,
         QuoteTransfer $quoteTransfer
@@ -68,11 +58,6 @@ class OrderCustomReferenceSetter implements OrderCustomReferenceSetterInterface
         return $this->persistentCartClient->updateQuote($quoteUpdateRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteUpdateRequestTransfer
-     */
     protected function createQuoteUpdateRequestTransfer(QuoteTransfer $quoteTransfer): QuoteUpdateRequestTransfer
     {
         $quoteUpdateRequestAttributesTransfer = (new QuoteUpdateRequestAttributesTransfer())
@@ -84,11 +69,6 @@ class OrderCustomReferenceSetter implements OrderCustomReferenceSetterInterface
             ->setQuoteUpdateRequestAttributes($quoteUpdateRequestAttributesTransfer);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\QuoteResponseTransfer
-     */
     protected function createQuoteResponseTransferWithError(string $message): QuoteResponseTransfer
     {
         $quoteErrorTransfer = (new QuoteErrorTransfer())->setMessage($message);
@@ -98,11 +78,6 @@ class OrderCustomReferenceSetter implements OrderCustomReferenceSetterInterface
             ->addError($quoteErrorTransfer);
     }
 
-    /**
-     * @param string|null $orderCustomReference
-     *
-     * @return bool
-     */
     protected function isOrderCustomReferenceLengthValid(?string $orderCustomReference): bool
     {
         if (!$orderCustomReference) {

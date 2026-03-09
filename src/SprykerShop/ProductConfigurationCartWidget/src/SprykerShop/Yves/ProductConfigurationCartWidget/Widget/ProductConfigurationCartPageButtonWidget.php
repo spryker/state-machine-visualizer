@@ -31,9 +31,6 @@ class ProductConfigurationCartPageButtonWidget extends AbstractWidget
      */
     protected const PARAMETER_PRODUCT_CONFIGURATOR_ROUTE_NAME = 'productConfiguratorRouteName';
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     */
     public function __construct(ItemTransfer $itemTransfer)
     {
         $this->addIsVisibleParameter($itemTransfer);
@@ -46,37 +43,21 @@ class ProductConfigurationCartPageButtonWidget extends AbstractWidget
         $this->addProductConfigurationRouteNameParameter();
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'ProductConfigurationCartPageButtonWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@ProductConfigurationCartWidget/views/cart-item-configuration-button/cart-item-configuration-button.twig';
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return void
-     */
     protected function addIsVisibleParameter(ItemTransfer $itemTransfer): void
     {
         $this->addParameter(static::PARAMETER_IS_VISIBLE, $itemTransfer->getProductConfigurationInstance() !== null);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return void
-     */
     protected function addFormParameter(ItemTransfer $itemTransfer): void
     {
         $productConfiguratorButtonFormCartPageDataProvider = $this->getFactory()
@@ -90,9 +71,6 @@ class ProductConfigurationCartPageButtonWidget extends AbstractWidget
         $this->addParameter(static::PARAMETER_FORM, $productConfigurationButtonForm);
     }
 
-    /**
-     * @return void
-     */
     protected function addProductConfigurationRouteNameParameter(): void
     {
         $this->addParameter(

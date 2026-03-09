@@ -47,12 +47,6 @@ class RelatedProductReader implements RelatedProductReaderInterface
      */
     protected $storeClient;
 
-    /**
-     * @param \Spryker\Glue\RelatedProductsRestApi\Dependency\Client\RelatedProductsRestApiToProductStorageClientInterface $productStorageClient
-     * @param \Spryker\Glue\RelatedProductsRestApi\Dependency\Client\RelatedProductsRestApiToProductRelationStorageClientInterface $productRelationStorageClient
-     * @param \Spryker\Glue\RelatedProductsRestApi\Processor\RestResponseBuilder\RelatedProductRestResponseBuilderInterface $relatedProductRestResponseBuilder
-     * @param \Spryker\Glue\RelatedProductsRestApi\Dependency\Client\RelatedProductsRestApiToStoreClientInterface $storeClient
-     */
     public function __construct(
         RelatedProductsRestApiToProductStorageClientInterface $productStorageClient,
         RelatedProductsRestApiToProductRelationStorageClientInterface $productRelationStorageClient,
@@ -65,11 +59,6 @@ class RelatedProductReader implements RelatedProductReaderInterface
         $this->storeClient = $storeClient;
     }
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\Request\Data\RestRequestInterface $restRequest
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function readRelatedProducts(RestRequestInterface $restRequest): RestResponseInterface
     {
         $parentResource = $restRequest->findParentResourceByType(ProductsRestApiConfig::RESOURCE_ABSTRACT_PRODUCTS);

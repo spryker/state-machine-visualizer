@@ -30,11 +30,6 @@ class MultiShipmentServicePointAddressExpander extends AbstractServicePointAddre
      */
     protected RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ServicePointReaderInterface $servicePointReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Extractor\RestCheckoutRequestAttributesExtractorInterface $restCheckoutRequestAttributesExtractor
-     */
     public function __construct(
         ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader,
         ServicePointReaderInterface $servicePointReader,
@@ -45,11 +40,6 @@ class MultiShipmentServicePointAddressExpander extends AbstractServicePointAddre
         $this->restCheckoutRequestAttributesExtractor = $restCheckoutRequestAttributesExtractor;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function expandRestCheckoutRequestAttributesTransfer(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): RestCheckoutRequestAttributesTransfer {

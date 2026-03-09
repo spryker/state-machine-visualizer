@@ -35,9 +35,6 @@ class PushNotificationSubscriptionsBackendResourcePluginTest extends Unit
      */
     protected PushNotificationsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetTypeShouldReturnCorrectType(): void
     {
         // Arrange
@@ -50,9 +47,6 @@ class PushNotificationSubscriptionsBackendResourcePluginTest extends Unit
         $this->assertSame(static::RESOURCE_PUSH_NOTIFICATION_SUBSCRIPTIONS, $type);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsCorrectGlueResourceMethodCollection(): void
     {
         // Arrange

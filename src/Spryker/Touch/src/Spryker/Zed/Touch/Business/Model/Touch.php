@@ -28,10 +28,6 @@ class Touch implements TouchInterface
      */
     protected $touchConfig;
 
-    /**
-     * @param \Spryker\Zed\Touch\Persistence\TouchQueryContainerInterface $queryContainer
-     * @param \Spryker\Zed\Touch\TouchConfig $touchConfig
-     */
     public function __construct(
         TouchQueryContainerInterface $queryContainer,
         TouchConfig $touchConfig

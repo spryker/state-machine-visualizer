@@ -30,10 +30,6 @@ class QuoteRequestConverter implements QuoteRequestConverterInterface
      */
     protected $quoteRequestAgentClient;
 
-    /**
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Client\QuoteRequestAgentPageToMessengerClientInterface $messengerClient
-     * @param \SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Client\QuoteRequestAgentPageToQuoteRequestAgentClientInterface $quoteRequestAgentClient
-     */
     public function __construct(
         QuoteRequestAgentPageToMessengerClientInterface $messengerClient,
         QuoteRequestAgentPageToQuoteRequestAgentClientInterface $quoteRequestAgentClient
@@ -42,12 +38,6 @@ class QuoteRequestConverter implements QuoteRequestConverterInterface
         $this->quoteRequestAgentClient = $quoteRequestAgentClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestTransfer $quoteRequestTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function convertQuoteRequestToQuote(QuoteRequestTransfer $quoteRequestTransfer, QuoteTransfer $quoteTransfer): void
     {
         if ($quoteTransfer->getQuoteRequestReference() !== $quoteRequestTransfer->getQuoteRequestReference()) {
@@ -57,11 +47,6 @@ class QuoteRequestConverter implements QuoteRequestConverterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteResponseTransfer $quoteResponseTransfer
-     *
-     * @return void
-     */
     protected function handleImpersonationConvertQuoteResponseMessages(QuoteResponseTransfer $quoteResponseTransfer): void
     {
         if ($quoteResponseTransfer->getIsSuccessful()) {

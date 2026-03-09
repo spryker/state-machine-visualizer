@@ -26,10 +26,6 @@ class ProductSetOrganizer implements ProductSetOrganizerInterface
      */
     protected $productSetTouch;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Business\Model\ProductSetEntityReaderInterface $productSetEntityReader
-     * @param \Spryker\Zed\ProductSet\Business\Model\Touch\ProductSetTouchInterface $productSetTouch
-     */
     public function __construct(ProductSetEntityReaderInterface $productSetEntityReader, ProductSetTouchInterface $productSetTouch)
     {
         $this->productSetEntityReader = $productSetEntityReader;

@@ -48,11 +48,6 @@ class PriceProductScheduleLeanCsvExporter implements PriceProductScheduleCsvExpo
     ) {
     }
 
-    /**
-     * @param int $idPriceProductScheduleList
-     *
-     * @return \Symfony\Component\HttpFoundation\StreamedResponse
-     */
     public function exportToCsvFile(int $idPriceProductScheduleList): StreamedResponse
     {
         $csvFileTransfer = (new CsvFileTransfer())

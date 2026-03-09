@@ -16,23 +16,11 @@ use Generated\Shared\Transfer\PickingListTransfer;
 
 interface PickingListMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function mapGlueRequestTransferToPickingListTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         PickingListTransfer $pickingListTransfer
     ): PickingListTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     * @param \Generated\Shared\Transfer\PickingListsBackendApiAttributesTransfer $pickingListsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListsBackendApiAttributesTransfer
-     */
     public function mapPickingListTransferToPickingListsBackendApiAttributesTransfer(
         PickingListTransfer $pickingListTransfer,
         PickingListsBackendApiAttributesTransfer $pickingListsBackendApiAttributesTransfer
@@ -49,23 +37,11 @@ interface PickingListMapperInterface
         PickingListTransfer $pickingListTransfer
     ): PickingListTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PickingListConditionsTransfer $pickingListConditionsTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListConditionsTransfer
-     */
     public function mapGlueRequestTransferToPickingListConditionsTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         PickingListConditionsTransfer $pickingListConditionsTransfer
     ): PickingListConditionsTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PickingListCriteriaTransfer $pickingListCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCriteriaTransfer
-     */
     public function mapGlueRequestTransferToPickingListCriteriaTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         PickingListCriteriaTransfer $pickingListCriteriaTransfer

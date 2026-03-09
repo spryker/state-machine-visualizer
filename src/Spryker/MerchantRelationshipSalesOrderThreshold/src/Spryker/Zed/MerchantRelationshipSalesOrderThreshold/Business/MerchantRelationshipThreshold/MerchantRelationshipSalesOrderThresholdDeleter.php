@@ -42,12 +42,6 @@ class MerchantRelationshipSalesOrderThresholdDeleter implements MerchantRelation
      */
     protected MerchantRelationshipSalesOrderThresholdMapperInterface $merchantRelationshipSalesOrderThresholdMapper;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\MerchantRelationshipSalesOrderThresholdEntityManagerInterface $merchantRelationshipSalesOrderThresholdEntityManager
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\MerchantRelationshipSalesOrderThresholdRepositoryInterface $merchantRelationshipSalesOrderThresholdRepository
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\Translation\MerchantRelationshipSalesOrderThresholdTranslationWriterInterface $merchantRelationshipSalesOrderThresholdTranslationWriter
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\MerchantRelationshipThreshold\MerchantRelationshipSalesOrderThresholdMapperInterface $merchantRelationshipSalesOrderThresholdMapper
-     */
     public function __construct(
         MerchantRelationshipSalesOrderThresholdEntityManagerInterface $merchantRelationshipSalesOrderThresholdEntityManager,
         MerchantRelationshipSalesOrderThresholdRepositoryInterface $merchantRelationshipSalesOrderThresholdRepository,
@@ -60,11 +54,6 @@ class MerchantRelationshipSalesOrderThresholdDeleter implements MerchantRelation
         $this->merchantRelationshipSalesOrderThresholdMapper = $merchantRelationshipSalesOrderThresholdMapper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer $merchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     */
     public function deleteMerchantRelationshipSalesOrderThresholdCollection(
         MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer $merchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer
     ): MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer {
@@ -91,11 +80,6 @@ class MerchantRelationshipSalesOrderThresholdDeleter implements MerchantRelation
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer $merchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionTransfer
-     */
     protected function getMerchantRelationshipSalesOrderThresholdCollection(
         MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer $merchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer
     ): MerchantRelationshipSalesOrderThresholdCollectionTransfer {
@@ -110,12 +94,6 @@ class MerchantRelationshipSalesOrderThresholdDeleter implements MerchantRelation
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionTransfer $merchantRelationshipSalesOrderThresholdCollectionTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     */
     protected function nonTransactionalDeleteMerchantRelationshipSalesOrderThresholdCollection(
         MerchantRelationshipSalesOrderThresholdCollectionTransfer $merchantRelationshipSalesOrderThresholdCollectionTransfer,
         MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer
@@ -132,12 +110,6 @@ class MerchantRelationshipSalesOrderThresholdDeleter implements MerchantRelation
         return $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionTransfer $merchantRelationshipSalesOrderThresholdCollectionTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     */
     protected function transactionalDeleteMerchantRelationshipSalesOrderThresholdCollection(
         MerchantRelationshipSalesOrderThresholdCollectionTransfer $merchantRelationshipSalesOrderThresholdCollectionTransfer,
         MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer
@@ -158,12 +130,6 @@ class MerchantRelationshipSalesOrderThresholdDeleter implements MerchantRelation
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     */
     protected function executeDeleteMerchantRelationshipSalesOrderThresholdTransaction(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer,
         MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer
@@ -185,11 +151,6 @@ class MerchantRelationshipSalesOrderThresholdDeleter implements MerchantRelation
         return $merchantRelationshipSalesOrderThresholdCollectionResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\ErrorTransfer
-     */
     protected function createMerchantRelationshipSalesOrderThresholdErrorMessage(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
     ): ErrorTransfer {

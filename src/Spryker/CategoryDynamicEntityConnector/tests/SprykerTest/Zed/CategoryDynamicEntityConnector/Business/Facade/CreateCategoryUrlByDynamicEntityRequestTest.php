@@ -98,9 +98,6 @@ class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
         $this->assertNotNull($this->tester->findUrlCategoryEntityByNodeAndLocale($nodeTransfer, $localeTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenCategoryDontHaveNode(): void
     {
         // Arrange
@@ -134,9 +131,6 @@ class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
         $this->assertCount(0, $dynamicEntityPostEditResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenCategoryDontHaveLocalizedAttribute(): void
     {
         // Arrange
@@ -162,9 +156,6 @@ class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
         $this->assertNull($this->tester->findUrlCategoryEntityByNodeAndLocale($categoryNodeTransfer, $localeTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenNotApplicableTableNameIsProvided(): void
     {
         // Arrange

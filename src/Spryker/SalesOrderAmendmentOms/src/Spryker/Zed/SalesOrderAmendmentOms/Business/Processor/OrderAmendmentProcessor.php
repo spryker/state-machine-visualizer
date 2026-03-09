@@ -13,18 +13,10 @@ use Spryker\Zed\SalesOrderAmendmentOms\Business\Triggerer\OmsEventTriggererInter
 
 class OrderAmendmentProcessor implements OrderAmendmentProcessorInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Triggerer\OmsEventTriggererInterface $omsEventTriggerer
-     */
     public function __construct(protected OmsEventTriggererInterface $omsEventTriggerer)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderTransfer $cartReorderTransfer
-     *
-     * @return void
-     */
     public function startOrderAmendment(CartReorderTransfer $cartReorderTransfer): void
     {
         if ($cartReorderTransfer->getQuoteOrFail()->getAmendmentOrderReference() === null) {
@@ -34,11 +26,6 @@ class OrderAmendmentProcessor implements OrderAmendmentProcessorInterface
         $this->omsEventTriggerer->triggerStartOrderAmendmentEvent($cartReorderTransfer->getQuoteOrFail());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function cancelOrderAmendment(QuoteTransfer $quoteTransfer): void
     {
         if ($quoteTransfer->getAmendmentOrderReference() === null) {
@@ -48,11 +35,6 @@ class OrderAmendmentProcessor implements OrderAmendmentProcessorInterface
         $this->omsEventTriggerer->triggerCancelOrderAmendmentEvent($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function finishOrderAmendment(QuoteTransfer $quoteTransfer): void
     {
         if ($quoteTransfer->getAmendmentOrderReference() === null) {
@@ -62,11 +44,6 @@ class OrderAmendmentProcessor implements OrderAmendmentProcessorInterface
         $this->omsEventTriggerer->triggerFinishSalesOrderAmendmentEvent($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function startOrderAmendmentDraft(QuoteTransfer $quoteTransfer): void
     {
         if ($quoteTransfer->getAmendmentOrderReference() === null) {

@@ -135,11 +135,6 @@ class ServicePointsPatchCest
         $I->seeResponseJsonPathContains($example[static::KEY_EXPECTED_SERVICE_POINT_DATA]);
     }
 
-    /**
-     * @param \SprykerTest\Glue\ServicePointsBackendApi\ServicePointsBackendApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchShouldReturnNotFoundWhenEntityIsNotFound(ServicePointsBackendApiTester $I): void
     {
         // Arrange
@@ -162,11 +157,6 @@ class ServicePointsPatchCest
         ]);
     }
 
-    /**
-     * @param \SprykerTest\Glue\ServicePointsBackendApi\ServicePointsBackendApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchShouldReturnBadRequestWhenKeyIsNotUnique(ServicePointsBackendApiTester $I): void
     {
         // Arrange

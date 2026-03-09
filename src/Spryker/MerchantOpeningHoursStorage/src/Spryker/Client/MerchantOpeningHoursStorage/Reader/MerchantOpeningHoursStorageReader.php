@@ -43,13 +43,6 @@ class MerchantOpeningHoursStorageReader implements MerchantOpeningHoursStorageRe
      */
     protected $dateScheduleFilter;
 
-    /**
-     * @param \Spryker\Client\MerchantOpeningHoursStorage\Dependency\Client\MerchantOpeningHoursStorageToStorageClientInterface $storageClient
-     * @param \Spryker\Client\MerchantOpeningHoursStorage\Dependency\Service\MerchantOpeningHoursStorageToSynchronizationServiceInterface $synchronizationService
-     * @param \Spryker\Client\MerchantOpeningHoursStorage\Mapper\MerchantOpeningHoursMapperInterface $merchantOpeningHoursMapper
-     * @param \Spryker\Client\MerchantOpeningHoursStorage\Dependency\Service\MerchantOpeningHoursStorageToUtilEncodingServiceInterface $utilEncodingService
-     * @param \Spryker\Client\MerchantOpeningHoursStorage\Reader\Filter\DateScheduleFilterInterface $dateScheduleFilter
-     */
     public function __construct(
         MerchantOpeningHoursStorageToStorageClientInterface $storageClient,
         MerchantOpeningHoursStorageToSynchronizationServiceInterface $synchronizationService,
@@ -64,11 +57,6 @@ class MerchantOpeningHoursStorageReader implements MerchantOpeningHoursStorageRe
         $this->dateScheduleFilter = $dateScheduleFilter;
     }
 
-    /**
-     * @param int $idMerchant
-     *
-     * @return \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer|null
-     */
     public function findMerchantOpeningHoursByIdMerchant(int $idMerchant): ?MerchantOpeningHoursStorageTransfer
     {
         $merchantOpeningHoursStorageData = $this->storageClient->get(
@@ -121,11 +109,6 @@ class MerchantOpeningHoursStorageReader implements MerchantOpeningHoursStorageRe
         return $merchantOpeningHoursStorageTransfers;
     }
 
-    /**
-     * @param string $storageKey
-     *
-     * @return int
-     */
     protected function getIdMerchant(string $storageKey): int
     {
         $storageKeyArray = explode(':', $storageKey);
@@ -148,11 +131,6 @@ class MerchantOpeningHoursStorageReader implements MerchantOpeningHoursStorageRe
         return $merchantOpeningHoursStorageKeys;
     }
 
-    /**
-     * @param int $idMerchant
-     *
-     * @return string
-     */
     protected function generateKey(int $idMerchant): string
     {
         $synchronizationDataTransfer = (new SynchronizationDataTransfer())

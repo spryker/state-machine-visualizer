@@ -20,11 +20,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class DataImportMerchantRepository extends AbstractRepository implements DataImportMerchantRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionTransfer
-     */
     public function getDataImportMerchantFileCollection(
         DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
     ): DataImportMerchantFileCollectionTransfer {
@@ -60,12 +55,6 @@ class DataImportMerchantRepository extends AbstractRepository implements DataImp
             );
     }
 
-    /**
-     * @param \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
-     *
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery
-     */
     protected function applyDataImportMerchantFileFilters(
         SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery,
         DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
@@ -133,12 +122,6 @@ class DataImportMerchantRepository extends AbstractRepository implements DataImp
         return $dataImportMerchantFileQuery;
     }
 
-    /**
-     * @param \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
-     *
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery
-     */
     protected function applyDataImportMerchantFileSorting(
         SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery,
         DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
@@ -151,12 +134,6 @@ class DataImportMerchantRepository extends AbstractRepository implements DataImp
         return $dataImportMerchantFileQuery;
     }
 
-    /**
-     * @param \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     *
-     * @return \Propel\Runtime\ActiveQuery\ModelCriteria
-     */
     protected function applyDataImportMerchantFilePagination(
         SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery,
         PaginationTransfer $paginationTransfer
@@ -189,12 +166,6 @@ class DataImportMerchantRepository extends AbstractRepository implements DataImp
         return $dataImportMerchantFileQuery;
     }
 
-    /**
-     * @param \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer
-     *
-     * @return \Orm\Zed\DataImportMerchant\Persistence\SpyDataImportMerchantFileQuery
-     */
     protected function applyDataImportMerchantFileSearch(
         SpyDataImportMerchantFileQuery $dataImportMerchantFileQuery,
         DataImportMerchantFileCriteriaTransfer $dataImportMerchantFileCriteriaTransfer

@@ -32,11 +32,6 @@ class AgentAccessTokensRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\AgentAuth\AgentAuthRestApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(AgentAuthRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\AgentAuth\RestApi\Fixtures\AgentAccessTokensRestApiFixtures $fixtures */

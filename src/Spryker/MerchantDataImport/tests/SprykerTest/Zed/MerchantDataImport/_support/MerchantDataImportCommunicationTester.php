@@ -40,45 +40,28 @@ class MerchantDataImportCommunicationTester extends Actor
         $this->getMerchantQuery()->filterByMerchantReference_In($references)->delete();
     }
 
-    /**
-     * @return void
-     */
     public function truncateMerchantRelations(): void
     {
         $this->truncateTableRelations($this->getMerchantQuery(), ['\\' . SpyUrlQuery::class]);
     }
 
-    /**
-     * @return void
-     */
     public function ensureMerchantStoreTableIsEmpty(): void
     {
         $merchantStoreQuery = $this->getMerchantStoreQuery();
         $merchantStoreQuery->deleteAll();
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return void
-     */
     public function deleteMerchantByReference(string $reference): void
     {
         $merchantQuery = $this->getMerchantQuery()->filterByMerchantReference($reference);
         $merchantQuery->delete();
     }
 
-    /**
-     * @return \Orm\Zed\Merchant\Persistence\SpyMerchantQuery
-     */
     protected function getMerchantQuery(): SpyMerchantQuery
     {
         return SpyMerchantQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Merchant\Persistence\SpyMerchantStoreQuery
-     */
     protected function getMerchantStoreQuery(): SpyMerchantStoreQuery
     {
         return SpyMerchantStoreQuery::create();

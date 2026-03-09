@@ -36,9 +36,6 @@ class UniqueIdGeneratorTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGenerateUniqueIdShouldReturnString(): void
     {
         // Act
@@ -49,9 +46,6 @@ class UniqueIdGeneratorTest extends Unit
         $this->assertNotEmpty($uniqueId);
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateUniqueIdShouldReturnStringWithAdditionalEntropy(): void
     {
         // Act
@@ -61,9 +55,6 @@ class UniqueIdGeneratorTest extends Unit
         $this->assertIsString(stristr($uniqueId, '.'));
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateUniqueIdShouldReturnStringWithPrefixWhenPrefixProvidedAsParameter(): void
     {
         // Act
@@ -73,9 +64,6 @@ class UniqueIdGeneratorTest extends Unit
         $this->assertEquals(0, strpos($uniqueId, static::PARAM_STRING_PREFIX));
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateUniqueIdShouldReturnUniqueValue(): void
     {
         // Arrange

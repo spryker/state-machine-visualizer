@@ -25,11 +25,6 @@ class ProductOfferReservationGuiToOmsProductOfferReservationFacadeBridge impleme
         $this->omsProductOfferReservationFacade = $omsProductOfferReservationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OmsProductOfferReservationCriteriaTransfer $omsProductOfferReservationCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReservationResponseTransfer
-     */
     public function getQuantity(
         OmsProductOfferReservationCriteriaTransfer $omsProductOfferReservationCriteriaTransfer
     ): ReservationResponseTransfer {

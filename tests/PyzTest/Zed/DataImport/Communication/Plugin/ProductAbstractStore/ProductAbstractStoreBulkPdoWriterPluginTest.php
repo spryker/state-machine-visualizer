@@ -42,9 +42,6 @@ class ProductAbstractStoreBulkPdoWriterPluginTest extends AbstractWriterPluginTe
      */
     public const DATA_IMPORTER_TYPE = 'product-abstract-store';
 
-    /**
-     * @return void
-     */
     public function testProductAbstractStoreBulkPdoWriterPlugin(): void
     {
         $this->markTestSkippedOnDatabaseConstraintsMismatch();
@@ -63,9 +60,6 @@ class ProductAbstractStoreBulkPdoWriterPluginTest extends AbstractWriterPluginTe
         $this->assertInstanceOf(DataImporterReportTransfer::class, $dataImporterReportTransfer);
     }
 
-    /**
-     * @return array
-     */
     public function getDataImportWriterPlugins(): array
     {
         return [
@@ -73,9 +67,6 @@ class ProductAbstractStoreBulkPdoWriterPluginTest extends AbstractWriterPluginTe
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     public function getDataImportConfigurationActionTransfer(): DataImportConfigurationActionTransfer
     {
         return (new DataImportConfigurationActionTransfer())
@@ -83,9 +74,6 @@ class ProductAbstractStoreBulkPdoWriterPluginTest extends AbstractWriterPluginTe
             ->setSource(static::CSV_IMPORT_FILE);
     }
 
-    /**
-     * @return \Spryker\Zed\Product\Business\ProductFacadeInterface
-     */
     private function getProductFacade(): ProductFacadeInterface
     {
         return $this->getLocator()->product()->facade();

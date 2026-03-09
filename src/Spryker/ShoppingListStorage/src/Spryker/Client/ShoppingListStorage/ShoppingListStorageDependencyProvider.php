@@ -30,11 +30,6 @@ class ShoppingListStorageDependencyProvider extends AbstractDependencyProvider
      */
     public const SHOPPING_LIST_STORAGE_SYNCHRONIZATION_SERVICE = 'SHOPPING_LIST_STORAGE_SYNCHRONIZATION_SERVICE';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -45,11 +40,6 @@ class ShoppingListStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addCustomerClient(Container $container): Container
     {
         $container->set(static::SHOPPING_LIST_STORAGE_CUSTOMER_CLIENT, function (Container $container) {
@@ -59,11 +49,6 @@ class ShoppingListStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addStorageClient(Container $container): Container
     {
         $container->set(static::SHOPPING_LIST_STORAGE_STORAGE_CLIENT, function (Container $container) {
@@ -73,11 +58,6 @@ class ShoppingListStorageDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addSynchronizationService(Container $container): Container
     {
         $container->set(static::SHOPPING_LIST_STORAGE_SYNCHRONIZATION_SERVICE, function (Container $container) {

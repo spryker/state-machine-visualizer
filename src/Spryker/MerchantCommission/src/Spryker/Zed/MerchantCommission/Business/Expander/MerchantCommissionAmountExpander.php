@@ -23,10 +23,6 @@ class MerchantCommissionAmountExpander implements MerchantCommissionAmountExpand
      */
     protected CurrencyDataExtractorInterface $currencyDataExtractor;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\CurrencyReaderInterface $currencyReader
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\CurrencyDataExtractorInterface $currencyDataExtractor
-     */
     public function __construct(CurrencyReaderInterface $currencyReader, CurrencyDataExtractorInterface $currencyDataExtractor)
     {
         $this->currencyReader = $currencyReader;

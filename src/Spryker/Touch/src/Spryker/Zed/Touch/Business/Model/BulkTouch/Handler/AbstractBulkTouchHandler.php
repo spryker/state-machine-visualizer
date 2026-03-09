@@ -28,10 +28,6 @@ abstract class AbstractBulkTouchHandler implements BulkTouchInterface
      */
     protected $filter;
 
-    /**
-     * @param \Spryker\Zed\Touch\Persistence\TouchQueryContainerInterface $touchQueryContainer
-     * @param \Spryker\Zed\Touch\Business\Model\BulkTouch\Filter\FilterInterface $filter
-     */
     public function __construct(TouchQueryContainerInterface $touchQueryContainer, FilterInterface $filter)
     {
         $this->touchQueryContainer = $touchQueryContainer;

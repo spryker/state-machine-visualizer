@@ -149,9 +149,6 @@ class Case06Test extends Unit
      */
     protected SalesMerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -160,9 +157,6 @@ class Case06Test extends Unit
         $this->tester->configureDefaultTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testGlobalCommissionShouldBeAppliedToAllOrderItems(): void
     {
         // Arrange
@@ -220,13 +214,6 @@ class Case06Test extends Unit
         );
     }
 
-    /**
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrderItem $salesOrderItemEntity
-     * @param int $expectedMerchantCommissionsCount
-     * @param int|null $expectedMerchantCommissionAmount
-     *
-     * @return void
-     */
     protected function assertSalesOrderItemMerchantCommission(
         SpySalesOrderItem $salesOrderItemEntity,
         int $expectedMerchantCommissionsCount,
@@ -268,12 +255,6 @@ class Case06Test extends Unit
         return $merchants;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return void
-     */
     protected function createMerchantCommission(StoreTransfer $storeTransfer, MerchantTransfer $merchantTransfer): void
     {
         $merchantCommissionGroupTransfer = $this->tester->haveMerchantCommissionGroup();
@@ -296,9 +277,6 @@ class Case06Test extends Unit
         ]);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function createOrderWithItems(): OrderTransfer
     {
         $this->tester->haveFullProduct(

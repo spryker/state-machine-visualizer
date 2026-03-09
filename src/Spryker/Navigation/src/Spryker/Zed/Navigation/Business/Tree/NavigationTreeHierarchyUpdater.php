@@ -30,10 +30,6 @@ class NavigationTreeHierarchyUpdater implements NavigationTreeHierarchyUpdaterIn
      */
     protected $navigationTouch;
 
-    /**
-     * @param \Spryker\Zed\Navigation\Persistence\NavigationQueryContainerInterface $navigationQueryContainer
-     * @param \Spryker\Zed\Navigation\Business\Navigation\NavigationTouchInterface $navigationTouch
-     */
     public function __construct(NavigationQueryContainerInterface $navigationQueryContainer, NavigationTouchInterface $navigationTouch)
     {
         $this->navigationQueryContainer = $navigationQueryContainer;

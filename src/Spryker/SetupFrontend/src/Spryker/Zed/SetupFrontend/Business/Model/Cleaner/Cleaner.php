@@ -16,9 +16,6 @@ class Cleaner implements CleanerInterface
      */
     protected $directories;
 
-    /**
-     * @param array $directories
-     */
     public function __construct(array $directories)
     {
         $this->directories = $directories;

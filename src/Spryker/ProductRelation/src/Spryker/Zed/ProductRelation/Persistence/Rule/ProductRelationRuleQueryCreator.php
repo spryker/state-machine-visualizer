@@ -25,10 +25,6 @@ class ProductRelationRuleQueryCreator implements ProductRelationRuleQueryCreator
      */
     protected $productQuery;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Dependency\QueryContainer\ProductRelationToPropelQueryBuilderInterface $queryPropelRuleQueryContainer
-     * @param \Spryker\Zed\ProductRelation\Persistence\Rule\Query\QueryInterface $productQuery
-     */
     public function __construct(
         ProductRelationToPropelQueryBuilderInterface $queryPropelRuleQueryContainer,
         QueryInterface $productQuery

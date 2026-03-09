@@ -11,12 +11,6 @@ use Generated\Shared\Transfer\GlueResponseTransfer;
 
 interface GlossaryReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueResponseTransfer $glueResponseTransfer
-     * @param string $localeName
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function translateGlueResponseTransfer(
         GlueResponseTransfer $glueResponseTransfer,
         string $localeName

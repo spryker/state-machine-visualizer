@@ -22,9 +22,6 @@ class QuerySetValidatorStep implements DataImportStepInterface
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\ProductRelationDataImport\Dependency\Service\ProductRelationDataImportToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         ProductRelationDataImportToUtilEncodingServiceInterface $utilEncodingService
     ) {

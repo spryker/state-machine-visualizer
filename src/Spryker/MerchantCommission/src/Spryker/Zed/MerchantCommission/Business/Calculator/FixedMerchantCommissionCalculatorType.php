@@ -33,21 +33,11 @@ class FixedMerchantCommissionCalculatorType implements MerchantCommissionCalcula
      */
     protected MerchantCommissionConfig $merchantCommissionConfig;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\MerchantCommissionConfig $merchantCommissionConfig
-     */
     public function __construct(MerchantCommissionConfig $merchantCommissionConfig)
     {
         $this->merchantCommissionConfig = $merchantCommissionConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     *
-     * @return int
-     */
     public function calculateMerchantCommissionAmount(
         MerchantCommissionTransfer $merchantCommissionTransfer,
         MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer,
@@ -61,12 +51,6 @@ class FixedMerchantCommissionCalculatorType implements MerchantCommissionCalcula
         return $merchantCommissionAmount * $merchantCommissionCalculationRequestItemTransfer->getQuantityOrFail();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     *
-     * @return int
-     */
     protected function getMerchantCommissionAmount(
         MerchantCommissionTransfer $merchantCommissionTransfer,
         MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
@@ -88,13 +72,6 @@ class FixedMerchantCommissionCalculatorType implements MerchantCommissionCalcula
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     * @param string $priceMode
-     *
-     * @return int
-     */
     protected function getMerchantCommissionAmountForPriceMode(
         MerchantCommissionTransfer $merchantCommissionTransfer,
         MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer,

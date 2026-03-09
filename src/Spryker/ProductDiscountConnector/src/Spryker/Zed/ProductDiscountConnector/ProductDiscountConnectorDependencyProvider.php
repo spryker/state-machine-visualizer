@@ -73,11 +73,6 @@ class ProductDiscountConnectorDependencyProvider extends AbstractBundleDependenc
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductAttributeCollectorExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PRODUCT_ATTRIBUTE_COLLECTOR_EXPANDER, function () {
@@ -87,11 +82,6 @@ class ProductDiscountConnectorDependencyProvider extends AbstractBundleDependenc
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductAttributeDecisionRuleExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PRODUCT_ATTRIBUTE_DECISION_RULE_EXPANDER, function () {

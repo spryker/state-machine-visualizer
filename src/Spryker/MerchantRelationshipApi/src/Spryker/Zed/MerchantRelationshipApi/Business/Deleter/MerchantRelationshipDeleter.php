@@ -26,10 +26,6 @@ class MerchantRelationshipDeleter implements MerchantRelationshipDeleterInterfac
      */
     protected $apiFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToMerchantRelationshipFacadeInterface $merchantRelationshipFacade
-     * @param \Spryker\Zed\MerchantRelationshipApi\Dependency\Facade\MerchantRelationshipApiToApiFacadeInterface $apiFacade
-     */
     public function __construct(
         MerchantRelationshipApiToMerchantRelationshipFacadeInterface $merchantRelationshipFacade,
         MerchantRelationshipApiToApiFacadeInterface $apiFacade
@@ -38,11 +34,6 @@ class MerchantRelationshipDeleter implements MerchantRelationshipDeleterInterfac
         $this->apiFacade = $apiFacade;
     }
 
-    /**
-     * @param int $idMerchantRelationship
-     *
-     * @return \Generated\Shared\Transfer\ApiItemTransfer
-     */
     public function delete(int $idMerchantRelationship): ApiItemTransfer
     {
         $merchantRelationshipTransfer = (new MerchantRelationshipTransfer())->setIdMerchantRelationship($idMerchantRelationship);

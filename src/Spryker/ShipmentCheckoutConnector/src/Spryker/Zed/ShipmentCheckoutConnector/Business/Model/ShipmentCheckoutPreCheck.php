@@ -28,9 +28,6 @@ class ShipmentCheckoutPreCheck implements ShipmentCheckoutPreCheckInterface
      */
     protected $shipmentFacade;
 
-    /**
-     * @param \Spryker\Zed\ShipmentCheckoutConnector\Dependency\Facade\ShipmentCheckoutConnectorToShipmentFacadeInterface $shipmentFacade
-     */
     public function __construct(ShipmentCheckoutConnectorToShipmentFacadeInterface $shipmentFacade)
     {
         $this->shipmentFacade = $shipmentFacade;

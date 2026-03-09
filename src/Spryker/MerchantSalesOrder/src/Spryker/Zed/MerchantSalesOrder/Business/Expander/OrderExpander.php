@@ -19,19 +19,11 @@ class OrderExpander implements OrderExpanderInterface
      */
     protected $merchantSalesOrderReader;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrder\Business\Reader\MerchantSalesOrderReaderInterface $merchantSalesOrderReader
-     */
     public function __construct(MerchantSalesOrderReaderInterface $merchantSalesOrderReader)
     {
         $this->merchantSalesOrderReader = $merchantSalesOrderReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function expandOrderWithMerchantOrderData(OrderTransfer $orderTransfer): OrderTransfer
     {
         $merchantOrderCriteriaTransfer = (new MerchantOrderCriteriaTransfer())
@@ -47,11 +39,6 @@ class OrderExpander implements OrderExpanderInterface
         return $orderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function expandOrderWithMerchantReferences(OrderTransfer $orderTransfer): OrderTransfer
     {
         /** @var array<string> $merchantReferences */
@@ -60,12 +47,6 @@ class OrderExpander implements OrderExpanderInterface
         return $orderTransfer->setMerchantReferences($merchantReferences);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function expandOrderItemsWithMerchantOrderReference(
         OrderTransfer $orderTransfer,
         MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer

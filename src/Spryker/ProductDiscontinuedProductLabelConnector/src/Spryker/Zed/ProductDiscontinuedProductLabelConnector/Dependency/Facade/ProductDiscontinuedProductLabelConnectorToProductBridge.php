@@ -22,11 +22,6 @@ class ProductDiscontinuedProductLabelConnectorToProductBridge implements Product
         $this->productFacade = $productFacade;
     }
 
-    /**
-     * @param int $idConcrete
-     *
-     * @return int|null
-     */
     public function findProductAbstractIdByConcreteId(int $idConcrete): ?int
     {
         return $this->productFacade->findProductAbstractIdByConcreteId($idConcrete);
@@ -42,11 +37,6 @@ class ProductDiscontinuedProductLabelConnectorToProductBridge implements Product
         return $this->productFacade->findProductConcreteIdsByAbstractProductId($idProductAbstract);
     }
 
-    /**
-     * @param array $productConcreteIds
-     *
-     * @return array
-     */
     public function getProductAbstractIdsByProductConcreteIds(array $productConcreteIds): array
     {
         return $this->productFacade->getProductAbstractIdsByProductConcreteIds($productConcreteIds);

@@ -107,12 +107,6 @@ class ShoppingListSynchronizationDataBulkPlugin extends AbstractPlugin implement
         return $this->getFactory()->getConfig()->getShoppingListSynchronizationPoolName();
     }
 
-    /**
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\FilterTransfer
-     */
     protected function createFilterTransfer(int $offset, int $limit): FilterTransfer
     {
         return (new FilterTransfer())
@@ -121,11 +115,6 @@ class ShoppingListSynchronizationDataBulkPlugin extends AbstractPlugin implement
             ->setLimit($limit);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SpyShoppingListCustomerStorageEntityTransfer $shoppingListCustomerStorageEntityTransfer
-     *
-     * @return \Generated\Shared\Transfer\SynchronizationDataTransfer
-     */
     protected function createSynchronizationDataTransfer(
         SpyShoppingListCustomerStorageEntityTransfer $shoppingListCustomerStorageEntityTransfer
     ): SynchronizationDataTransfer {

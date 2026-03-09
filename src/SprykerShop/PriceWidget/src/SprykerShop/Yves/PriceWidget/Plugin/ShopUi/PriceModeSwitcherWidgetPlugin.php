@@ -18,9 +18,6 @@ use SprykerShop\Yves\ShopUi\Dependency\Plugin\PriceWidget\PriceModeSwitcherWidge
  */
 class PriceModeSwitcherWidgetPlugin extends AbstractWidgetPlugin implements PriceModeSwitcherWidgetPluginInterface
 {
-    /**
-     * @return void
-     */
     public function initialize(): void
     {
         $widget = new PriceModeSwitcherWidget();
@@ -28,17 +25,11 @@ class PriceModeSwitcherWidgetPlugin extends AbstractWidgetPlugin implements Pric
         $this->parameters = $widget->getParameters();
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return static::NAME;
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return PriceModeSwitcherWidget::getTemplate();

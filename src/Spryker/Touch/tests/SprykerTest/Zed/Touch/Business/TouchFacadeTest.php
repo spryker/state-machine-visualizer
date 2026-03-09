@@ -89,9 +89,6 @@ class TouchFacadeTest extends Unit
      */
     protected $touchFacade;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -103,9 +100,6 @@ class TouchFacadeTest extends Unit
         $this->createTouchEntity(SpyTouchTableMap::COL_ITEM_EVENT_DELETED, static::ITEM_ID_3);
     }
 
-    /**
-     * @return array
-     */
     public function bulkTouchMethodsDataProvider(): array
     {
         return [
@@ -144,9 +138,6 @@ class TouchFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return array
-     */
     public function bulkTouchSetMethodsDataProvider(): array
     {
         return [
@@ -164,13 +155,6 @@ class TouchFacadeTest extends Unit
         ];
     }
 
-    /**
-     * @param string $itemEvent
-     * @param int $itemId
-     * @param string $itemType
-     *
-     * @return \Orm\Zed\Touch\Persistence\SpyTouch
-     */
     protected function createTouchEntity(string $itemEvent, int $itemId, string $itemType = self::ITEM_TYPE): SpyTouch
     {
         $date = new DateTime();
@@ -187,12 +171,6 @@ class TouchFacadeTest extends Unit
         return $touchEntity;
     }
 
-    /**
-     * @param int $itemId
-     * @param string $itemEvent
-     *
-     * @return \Orm\Zed\Touch\Persistence\SpyTouch|null
-     */
     protected function getTouchEntityByItemIdAndItemEvent(int $itemId, string $itemEvent): ?SpyTouch
     {
         $touchQuery = new SpyTouchQuery();
@@ -204,17 +182,11 @@ class TouchFacadeTest extends Unit
         return $touchQuery->findOne();
     }
 
-    /**
-     * @return \Spryker\Zed\Touch\Business\TouchFacadeInterface
-     */
     protected function createTouchFacade(): TouchFacadeInterface
     {
         return new TouchFacade();
     }
 
-    /**
-     * @return array
-     */
     public function bulkTouchSetUniqueIndexMethodsDataProvider(): array
     {
         return [
@@ -248,9 +220,6 @@ class TouchFacadeTest extends Unit
         $this->assertSame(count($itemIds), $affectedRows);
     }
 
-    /**
-     * @return void
-     */
     public function testCleanTouchEntitiesForDeletedItemEventShouldDeleteTouchEntitiesForDeletedItemEvent(): void
     {
         // Arrange
@@ -266,9 +235,6 @@ class TouchFacadeTest extends Unit
         $this->assertSame($touchEntitiesForDeletedItemEventCount + 1, $deletedTouchEntitiesCount);
     }
 
-    /**
-     * @return void
-     */
     public function testCleanTouchEntitiesForDeletedItemEventShouldNotDeleteTouchEntitiesForOtherItemEvents(): void
     {
         // Arrange

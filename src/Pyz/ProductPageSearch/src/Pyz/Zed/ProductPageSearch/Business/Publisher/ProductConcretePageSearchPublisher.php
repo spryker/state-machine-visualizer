@@ -183,11 +183,6 @@ class ProductConcretePageSearchPublisher extends SprykerProductConcretePageSearc
         $this->add($productConcretePageSearchTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcretePageSearchTransfer $productPageSearchTransfer
-     *
-     * @return void
-     */
     protected function add(ProductConcretePageSearchTransfer $productPageSearchTransfer): void
     {
         $synchronizedData = $this->buildSynchronizedData($productPageSearchTransfer, 'product_concrete');
@@ -219,12 +214,6 @@ class ProductConcretePageSearchPublisher extends SprykerProductConcretePageSearc
         return $data;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcretePageSearchTransfer $productPageSearchTransfer
-     * @param string $resourceName
-     *
-     * @return string
-     */
     protected function generateResourceKey(
         ProductConcretePageSearchTransfer $productPageSearchTransfer,
         string $resourceName,
@@ -274,9 +263,6 @@ class ProductConcretePageSearchPublisher extends SprykerProductConcretePageSearc
         return $queueSendTransfer;
     }
 
-    /**
-     * @return void
-     */
     public function write(): void
     {
         if (!$this->synchronizedDataCollection) {

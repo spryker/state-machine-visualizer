@@ -31,11 +31,6 @@ class ProductOfferReader implements ProductOfferReaderInterface
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOffer\Persistence\ProductOfferRepositoryInterface $productOfferRepository
-     * @param \Spryker\Zed\ProductOffer\Dependency\Facade\ProductOfferToStoreFacadeInterface $storeFacade
-     * @param array $productOfferExpanderPlugins
-     */
     public function __construct(
         ProductOfferRepositoryInterface $productOfferRepository,
         ProductOfferToStoreFacadeInterface $storeFacade,
@@ -46,11 +41,6 @@ class ProductOfferReader implements ProductOfferReaderInterface
         $this->storeFacade = $storeFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteria
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer|null
-     */
     public function findOne(ProductOfferCriteriaTransfer $productOfferCriteria): ?ProductOfferTransfer
     {
         $productOfferTransfer = $this->productOfferRepository->findOne($productOfferCriteria);
@@ -64,11 +54,6 @@ class ProductOfferReader implements ProductOfferReaderInterface
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteria
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function get(ProductOfferCriteriaTransfer $productOfferCriteria): ProductOfferCollectionTransfer
     {
         $productOfferCollectionTransfer = $this->productOfferRepository->get($productOfferCriteria);
@@ -86,11 +71,6 @@ class ProductOfferReader implements ProductOfferReaderInterface
         return $productOfferCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function executeProductOfferExpanderPlugins(ProductOfferTransfer $productOfferTransfer): ProductOfferTransfer
     {
         foreach ($this->productOfferExpanderPlugins as $productOfferExpanderPlugin) {

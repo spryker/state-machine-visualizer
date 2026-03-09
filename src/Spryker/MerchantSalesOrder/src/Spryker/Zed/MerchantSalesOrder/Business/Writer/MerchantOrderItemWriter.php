@@ -31,10 +31,6 @@ class MerchantOrderItemWriter implements MerchantOrderItemWriterInterface
      */
     protected $merchantSalesOrderRepository;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrder\Persistence\MerchantSalesOrderEntityManagerInterface $merchantSalesOrderEntityManager
-     * @param \Spryker\Zed\MerchantSalesOrder\Persistence\MerchantSalesOrderRepositoryInterface $merchantSalesOrderRepository
-     */
     public function __construct(
         MerchantSalesOrderEntityManagerInterface $merchantSalesOrderEntityManager,
         MerchantSalesOrderRepositoryInterface $merchantSalesOrderRepository
@@ -43,11 +39,6 @@ class MerchantOrderItemWriter implements MerchantOrderItemWriterInterface
         $this->merchantSalesOrderRepository = $merchantSalesOrderRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderItemTransfer $merchantOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemResponseTransfer
-     */
     public function update(MerchantOrderItemTransfer $merchantOrderItemTransfer): MerchantOrderItemResponseTransfer
     {
         $merchantOrderItemTransfer->requireIdMerchantOrderItem();

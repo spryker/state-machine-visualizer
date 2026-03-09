@@ -36,9 +36,6 @@ class PushNotificationPayloadGenerator implements PushNotificationPayloadGenerat
      */
     protected PickingListExtractorInterface $pickingListExtractor;
 
-    /**
-     * @param \Spryker\Zed\PickingListPushNotification\Business\Extractor\PickingListExtractorInterface $pickingListExtractor
-     */
     public function __construct(PickingListExtractorInterface $pickingListExtractor)
     {
         $this->pickingListExtractor = $pickingListExtractor;

@@ -23,11 +23,6 @@ class ProductOfferHelper extends Module
     use DataCleanupHelperTrait;
     use LocatorHelperTrait;
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     public function haveProductOffer(array $seedData = []): ProductOfferTransfer
     {
         /** @var \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer */
@@ -56,12 +51,6 @@ class ProductOfferHelper extends Module
         return $productOfferTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStoreTransfer
-     */
     public function haveProductOfferStore(
         ProductOfferTransfer $productOfferTransfer,
         StoreTransfer $storeTransfer
@@ -83,9 +72,6 @@ class ProductOfferHelper extends Module
         return $productOfferStoreTransfer->fromArray($productOfferStoreEntity->toArray(), true);
     }
 
-    /**
-     * @return \SprykerTest\Shared\Product\Helper\ProductDataHelper
-     */
     protected function getProductDataHelper(): ProductDataHelper
     {
         /** @var \SprykerTest\Shared\Product\Helper\ProductDataHelper $productHelper */

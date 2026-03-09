@@ -26,11 +26,6 @@ class SalesOrdersBackendApiDependencyProvider extends AbstractBundleDependencyPr
      */
     public const PLUGINS_ORDERS_BACKEND_API_ATTRIBUTES_MAPPER = 'PLUGINS_ORDERS_BACKEND_API_ATTRIBUTES_MAPPER';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     public function provideBackendDependencies(Container $container): Container
     {
         $container = parent::provideBackendDependencies($container);
@@ -41,11 +36,6 @@ class SalesOrdersBackendApiDependencyProvider extends AbstractBundleDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addSalesFacade(Container $container): Container
     {
         $container->set(static::FACADE_SALES, function (Container $container) {
@@ -57,11 +47,6 @@ class SalesOrdersBackendApiDependencyProvider extends AbstractBundleDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addOrdersBackendApiAttributesMapperPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_ORDERS_BACKEND_API_ATTRIBUTES_MAPPER, function () {

@@ -39,12 +39,6 @@ class MerchantSalesReturnBusinessTester extends Actor
 {
     use _generated\MerchantSalesReturnBusinessTesterActions;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     * @param string $stateMachine
-     *
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function getSaveOrderTransfer(MerchantTransfer $merchantTransfer, string $stateMachine): SaveOrderTransfer
     {
         $this->configureTestStateMachine([$stateMachine]);
@@ -56,12 +50,6 @@ class MerchantSalesReturnBusinessTester extends Actor
         ], $stateMachine);
     }
 
-    /**
-     * @param string $merchantReference
-     * @param int|null $idSalesOrder
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function createItemTransfer(string $merchantReference, ?int $idSalesOrder = null): ItemTransfer
     {
         $itemTransfer = (new ItemTransfer())
@@ -74,12 +62,6 @@ class MerchantSalesReturnBusinessTester extends Actor
         return $itemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function createMerchantOrderWithRelatedData(
         SaveOrderTransfer $saveOrderTransfer,
         MerchantTransfer $merchantTransfer
@@ -107,12 +89,6 @@ class MerchantSalesReturnBusinessTester extends Actor
         return $merchantOrderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return string
-     */
     public function createMerchantOrderReference(
         SaveOrderTransfer $saveOrderTransfer,
         MerchantTransfer $merchantTransfer
@@ -124,23 +100,12 @@ class MerchantSalesReturnBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param string $merchantReference
-     * @param int|null $idSalesOrder
-     *
-     * @return \Generated\Shared\Transfer\ReturnItemTransfer
-     */
     public function createReturnItem(string $merchantReference, ?int $idSalesOrder = null): ReturnItemTransfer
     {
         return (new ReturnItemTransfer())
             ->setOrderItem($this->createItemTransfer($merchantReference, $idSalesOrder));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     public function createMerchantReturnCollectionWithItem(
         MerchantTransfer $merchantTransfer
     ): ReturnCollectionTransfer {
@@ -149,11 +114,6 @@ class MerchantSalesReturnBusinessTester extends Actor
         return (new ReturnCollectionTransfer())->addReturn($returnTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer
-     */
     public function createMerchantReturnWithItem(MerchantTransfer $merchantTransfer): ReturnTransfer
     {
         $returnItemTransfer = $this->createReturnItem($merchantTransfer->getMerchantReference());

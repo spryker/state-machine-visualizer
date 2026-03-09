@@ -68,11 +68,6 @@ class MerchantRelationshipSalesOrderThresholdRepository extends AbstractReposito
         return $merchantRelationshipSalesOrderThresholdTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer|null
-     */
     public function findMerchantRelationshipSalesOrderThreshold(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
     ): ?MerchantRelationshipSalesOrderThresholdTransfer {
@@ -94,11 +89,6 @@ class MerchantRelationshipSalesOrderThresholdRepository extends AbstractReposito
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCriteriaTransfer $merchantRelationshipSalesOrderThresholdCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionTransfer
-     */
     public function getMerchantRelationshipSalesOrderThresholdCollection(
         MerchantRelationshipSalesOrderThresholdCriteriaTransfer $merchantRelationshipSalesOrderThresholdCriteriaTransfer
     ): MerchantRelationshipSalesOrderThresholdCollectionTransfer {
@@ -120,12 +110,6 @@ class MerchantRelationshipSalesOrderThresholdRepository extends AbstractReposito
             );
     }
 
-    /**
-     * @param \Orm\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\SpyMerchantRelationshipSalesOrderThresholdQuery $merchantRelationshipSalesOrderThresholdQuery
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCriteriaTransfer $merchantRelationshipSalesOrderThresholdCriteriaTransfer
-     *
-     * @return \Orm\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\SpyMerchantRelationshipSalesOrderThresholdQuery
-     */
     protected function applyMerchantRelationshipSalesOrderThresholdFilters(
         SpyMerchantRelationshipSalesOrderThresholdQuery $merchantRelationshipSalesOrderThresholdQuery,
         MerchantRelationshipSalesOrderThresholdCriteriaTransfer $merchantRelationshipSalesOrderThresholdCriteriaTransfer

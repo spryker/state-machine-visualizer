@@ -52,9 +52,6 @@ class OrderCustomReferenceFacadeTest extends Unit
      */
     protected $orderTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -65,9 +62,6 @@ class OrderCustomReferenceFacadeTest extends Unit
         $this->orderTransfer = (new OrderTransfer())->setIdSalesOrder($this->saveOrderTransfer->getIdSalesOrder());
     }
 
-    /**
-     * @return void
-     */
     public function testSaveOrderFromQuoteWithValidOrderCustomReferenceLength(): void
     {
         // Act
@@ -81,9 +75,6 @@ class OrderCustomReferenceFacadeTest extends Unit
         $this->assertTrue($orderCustomReferenceResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testSaveOrderFromQuoteWithEmptyOrderCustomReferenceLength(): void
     {
         // Arrange
@@ -106,9 +97,6 @@ class OrderCustomReferenceFacadeTest extends Unit
         $this->assertSame($this->quoteTransfer->getOrderCustomReference(), $orderTransfer->getOrderCustomReference());
     }
 
-    /**
-     * @return void
-     */
     public function testSavesEmptyOrderCustomReferenceWhenForceUpdateIsTrue(): void
     {
         // Arrange
@@ -128,9 +116,6 @@ class OrderCustomReferenceFacadeTest extends Unit
         $this->assertSame('', $orderTransfer->getOrderCustomReference());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateOrderCustomReferenceWithoutIdSalesOrder(): void
     {
         // Act
@@ -143,9 +128,6 @@ class OrderCustomReferenceFacadeTest extends Unit
         $this->assertFalse($orderCustomReferenceResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateOrderCustomReference(): void
     {
         // Act
@@ -158,11 +140,6 @@ class OrderCustomReferenceFacadeTest extends Unit
         $this->assertTrue($orderCustomReferenceResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function findOrder(SaveOrderTransfer $saveOrderTransfer): OrderTransfer
     {
         return $this->tester->getLocator()

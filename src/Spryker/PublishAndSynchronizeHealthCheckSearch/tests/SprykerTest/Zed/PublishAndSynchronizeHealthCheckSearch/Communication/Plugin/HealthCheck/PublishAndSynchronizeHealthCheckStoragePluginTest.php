@@ -33,18 +33,12 @@ class PublishAndSynchronizeHealthCheckStoragePluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGetNameReturnsTheNameOfTheHealthCheckPlugin(): void
     {
         $publishAndSynchronizeReadHealthCheckSearchPlugin = new PublishAndSynchronizeHealthCheckSearchPlugin();
         $this->assertEquals('publish-and-synchronize-search', $publishAndSynchronizeReadHealthCheckSearchPlugin->getName());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckReturnsFailedResponseWhenDataByKeyNotFound(): void
     {
         // Arrange
@@ -57,9 +51,6 @@ class PublishAndSynchronizeHealthCheckStoragePluginTest extends Unit
         $this->assertFalse($healthCheckServiceResponseTransfer->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckReturnsFailedResponseWhenDataIsOlderThanTheExpectedThreshold(): void
     {
         // Arrange
@@ -85,9 +76,6 @@ class PublishAndSynchronizeHealthCheckStoragePluginTest extends Unit
         $this->assertFalse($healthCheckServiceResponseTransfer->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckReturnsSuccessfulResponseWhenDataIsNotOlderThanTheExpectedThreshold(): void
     {
         // Arrange

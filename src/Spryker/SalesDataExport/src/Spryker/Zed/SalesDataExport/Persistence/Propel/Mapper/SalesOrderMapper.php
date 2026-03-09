@@ -63,9 +63,6 @@ class SalesOrderMapper
         'order_totals_tax_total' => 'OrderTotal.TaxTotal',
     ];
 
-    /**
-     * @param \Spryker\Zed\SalesDataExport\Persistence\Propel\Mapper\SalesOrderCommentMapper $salesOrderCommentMapper
-     */
     public function __construct(SalesOrderCommentMapper $salesOrderCommentMapper)
     {
         $this->salesOrderCommentMapper = $salesOrderCommentMapper;

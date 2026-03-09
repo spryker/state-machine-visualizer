@@ -14,11 +14,6 @@ use Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendm
 
 class PriceProductSalesOrderAmendmentConfig extends SprykerPriceProductSalesOrderAmendmentConfig
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer|null $quoteTransfer
-     *
-     * @return bool
-     */
     public function useBestPriceBetweenOriginalAndSalesOrderItemPrice(?QuoteTransfer $quoteTransfer = null): bool
     {
         if ($quoteTransfer && $quoteTransfer->getStore()?->getName() === 'AT') {

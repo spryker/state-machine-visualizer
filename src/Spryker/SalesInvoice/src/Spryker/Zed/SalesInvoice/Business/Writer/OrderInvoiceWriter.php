@@ -66,11 +66,6 @@ class OrderInvoiceWriter implements OrderInvoiceWriterInterface
         $this->orderInvoiceBeforeSavePlugins = $orderInvoiceBeforeSavePlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceResponseTransfer
-     */
     public function generateOrderInvoice(OrderTransfer $orderTransfer): OrderInvoiceResponseTransfer
     {
         $orderTransfer->requireIdSalesOrder();
@@ -85,11 +80,6 @@ class OrderInvoiceWriter implements OrderInvoiceWriterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceResponseTransfer
-     */
     protected function executeGenerateOrderInvoiceTransaction(OrderTransfer $orderTransfer): OrderInvoiceResponseTransfer
     {
         $orderInvoiceTransfer = (new OrderInvoiceTransfer())
@@ -107,12 +97,6 @@ class OrderInvoiceWriter implements OrderInvoiceWriterInterface
             ->setIsSuccessful(true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     protected function executeOrderInvoiceBeforeSavePlugins(
         OrderInvoiceTransfer $orderInvoiceTransfer,
         OrderTransfer $orderTransfer

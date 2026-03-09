@@ -24,9 +24,6 @@ use Spryker\Zed\ProductSet\Persistence\ProductSetQueryContainer;
  */
 class ProductSetQueryContainerTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testQueryAllProductSetDataReturnsCorrectQuery(): void
     {
         $productSetQueryContainer = new ProductSetQueryContainer();

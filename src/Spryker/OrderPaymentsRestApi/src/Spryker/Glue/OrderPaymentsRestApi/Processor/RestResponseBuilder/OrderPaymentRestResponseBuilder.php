@@ -20,19 +20,11 @@ class OrderPaymentRestResponseBuilder implements OrderPaymentRestResponseBuilder
      */
     protected $restResourceBuilder;
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceBuilderInterface $restResourceBuilder
-     */
     public function __construct(RestResourceBuilderInterface $restResourceBuilder)
     {
         $this->restResourceBuilder = $restResourceBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestOrderPaymentsAttributesTransfer $restOrderPaymentsAttributesTransfer
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function createOrderPaymentRestResponse(
         RestOrderPaymentsAttributesTransfer $restOrderPaymentsAttributesTransfer
     ): RestResponseInterface {
@@ -45,13 +37,6 @@ class OrderPaymentRestResponseBuilder implements OrderPaymentRestResponseBuilder
         return $this->restResourceBuilder->createRestResponse()->addResource($orderPaymentRestResource);
     }
 
-    /**
-     * @param string $errorCode
-     * @param int $status
-     * @param string $errorMessage
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function buildErrorRestResponse(
         string $errorCode,
         int $status,

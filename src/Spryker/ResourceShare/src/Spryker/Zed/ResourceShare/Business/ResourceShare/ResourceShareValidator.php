@@ -28,11 +28,6 @@ class ResourceShareValidator implements ResourceShareValidatorInterface
      */
     protected const GLOSSARY_KEY_CUSTOMER_REFERENCE_IS_NOT_DEFINED = 'resource_share.generation.error.customer_reference_is_not_defined';
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     public function validateResourceShareTransfer(ResourceShareTransfer $resourceShareTransfer): ResourceShareResponseTransfer
     {
         $resourceShareResponseTransfer = new ResourceShareResponseTransfer();
@@ -66,11 +61,6 @@ class ResourceShareValidator implements ResourceShareValidatorInterface
             ->setResourceShare($resourceShareTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return bool
-     */
     protected function isResourceShareExpired(ResourceShareTransfer $resourceShareTransfer): bool
     {
         if (!$resourceShareTransfer->getExpiryDate()) {

@@ -48,17 +48,11 @@ use Spryker\Zed\SalesOrderAmendmentOms\SalesOrderAmendmentOmsDependencyProvider;
  */
 class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\QuoteValidatorInterface
-     */
     public function createQuoteValidator(): QuoteValidatorInterface
     {
         return new QuoteValidator($this->createOrderValidator());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\OrderValidatorInterface
-     */
     public function createOrderValidator(): OrderValidatorInterface
     {
         return new OrderValidator(
@@ -67,9 +61,6 @@ class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Processor\OrderAmendmentProcessorInterface
-     */
     public function createOrderAmendmentProcessor(): OrderAmendmentProcessorInterface
     {
         return new OrderAmendmentProcessor(
@@ -77,9 +68,6 @@ class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Triggerer\OmsEventTriggererInterface
-     */
     public function createOmsEventTriggerer(): OmsEventTriggererInterface
     {
         return new OmsEventTriggerer(
@@ -89,9 +77,6 @@ class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\SalesOrderAmendmentValidatorInterface
-     */
     public function createSalesOrderAmendmentValidator(): SalesOrderAmendmentValidatorInterface
     {
         return new SalesOrderAmendmentValidator(
@@ -99,33 +84,21 @@ class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Validator\CartReorderRequestValidatorInterface
-     */
     public function createCartReorderRequestValidator(): CartReorderRequestValidatorInterface
     {
         return new CartReorderRequestValidator($this->createOrderValidator());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Reader\OrderReaderInterface
-     */
     public function createOrderReader(): OrderReaderInterface
     {
         return new OrderReader($this->getSalesFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Expander\OrderExpanderInterface
-     */
     public function createOrderExpander(): OrderExpanderInterface
     {
         return new OrderExpander($this->createOrderValidator());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Reader\OmsOrderItemStateReaderInterface
-     */
     public function createOmsOrderItemStateReader(): OmsOrderItemStateReaderInterface
     {
         return new OmsOrderItemStateReader(
@@ -134,9 +107,6 @@ class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Updater\ItemReservationUpdaterInterface
-     */
     public function createItemReservationUpdater(): ItemReservationUpdaterInterface
     {
         return new ItemReservationUpdater(
@@ -146,17 +116,11 @@ class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Checker\ConditionCheckerInterface
-     */
     public function createConditionChecker(): ConditionCheckerInterface
     {
         return new ConditionChecker($this->createSalesOrderAmendmentQuoteReader());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Sender\OrderAmendmentStatusMailNotificationSenderInterface
-     */
     public function createOrderAmendmentStatusMailNotificationSender(): OrderAmendmentStatusMailNotificationSenderInterface
     {
         return new OrderAmendmentStatusMailNotificationSender(
@@ -167,57 +131,36 @@ class SalesOrderAmendmentOmsBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Mapper\OrderMapperInterface
-     */
     public function createOrderMapper(): OrderMapperInterface
     {
         return new OrderMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Business\Reader\SalesOrderAmendmentQuoteReaderInterface
-     */
     public function createSalesOrderAmendmentQuoteReader(): SalesOrderAmendmentQuoteReaderInterface
     {
         return new SalesOrderAmendmentQuoteReader($this->getSalesOrderAmendmentFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToOmsFacadeInterface
-     */
     public function getOmsFacade(): SalesOrderAmendmentOmsToOmsFacadeInterface
     {
         return $this->getProvidedDependency(SalesOrderAmendmentOmsDependencyProvider::FACADE_OMS);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToSalesFacadeInterface
-     */
     public function getSalesFacade(): SalesOrderAmendmentOmsToSalesFacadeInterface
     {
         return $this->getProvidedDependency(SalesOrderAmendmentOmsDependencyProvider::FACADE_SALES);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface
-     */
     public function getSalesOrderAmendmentFacade(): SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface
     {
         return $this->getProvidedDependency(SalesOrderAmendmentOmsDependencyProvider::FACADE_SALES_ORDER_AMENDMENT);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToMailFacadeInterface
-     */
     public function getMailFacade(): SalesOrderAmendmentOmsToMailFacadeInterface
     {
         return $this->getProvidedDependency(SalesOrderAmendmentOmsDependencyProvider::FACADE_MAIL);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Service\SalesOrderAmendmentOmsToSalesOrderAmendmentServiceInterface
-     */
     public function getSalesOrderAmendmentService(): SalesOrderAmendmentOmsToSalesOrderAmendmentServiceInterface
     {
         return $this->getProvidedDependency(SalesOrderAmendmentOmsDependencyProvider::SERVICE_SALES_ORDER_AMENDMENT);

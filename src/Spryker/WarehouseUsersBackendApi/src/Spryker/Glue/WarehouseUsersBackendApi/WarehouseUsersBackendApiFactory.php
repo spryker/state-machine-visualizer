@@ -32,9 +32,6 @@ use Spryker\Glue\WarehouseUsersBackendApi\Processor\Validator\WarehouseUserAssig
  */
 class WarehouseUsersBackendApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Reader\WarehouseUserAssignmentReaderInterface
-     */
     public function createWarehouseUserAssignmentReader(): WarehouseUserAssignmentReaderInterface
     {
         return new WarehouseUserAssignmentReader(
@@ -44,9 +41,6 @@ class WarehouseUsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Creator\WarehouseUserAssignmentCreatorInterface
-     */
     public function createWarehouseUserAssignmentCreator(): WarehouseUserAssignmentCreatorInterface
     {
         return new WarehouseUserAssignmentCreator(
@@ -57,9 +51,6 @@ class WarehouseUsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Updater\WarehouseUserAssignmentUpdaterInterface
-     */
     public function createWarehouseUserAssignmentUpdater(): WarehouseUserAssignmentUpdaterInterface
     {
         return new WarehouseUserAssignmentUpdater(
@@ -70,9 +61,6 @@ class WarehouseUsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Deleter\WarehouseUserAssignmentDeleterInterface
-     */
     public function createWarehouseUserAssignmentDeleter(): WarehouseUserAssignmentDeleterInterface
     {
         return new WarehouseUserAssignmentDeleter(
@@ -83,25 +71,16 @@ class WarehouseUsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Validator\WarehouseUserAssignmentValidatorInterface
-     */
     public function createWarehouseUserAssignmentValidator(): WarehouseUserAssignmentValidatorInterface
     {
         return new WarehouseUserAssignmentValidator($this->createUserReader());
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Reader\UserReaderInterface
-     */
     public function createUserReader(): UserReaderInterface
     {
         return new UserReader($this->getUserFacade());
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Creator\ResponseCreatorInterface
-     */
     public function createResponseCreator(): ResponseCreatorInterface
     {
         return new ResponseCreator(
@@ -110,25 +89,16 @@ class WarehouseUsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Processor\Mapper\WarehouseUserAssignmentMapperInterface
-     */
     public function createWarehouseUserAssignmentMapper(): WarehouseUserAssignmentMapperInterface
     {
         return new WarehouseUserAssignmentMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Dependency\Facade\WarehouseUsersBackendApiToWarehouseUserFacadeInterface
-     */
     public function getWarehouseUserFacade(): WarehouseUsersBackendApiToWarehouseUserFacadeInterface
     {
         return $this->getProvidedDependency(WarehouseUsersBackendApiDependencyProvider::FACADE_WAREHOUSE_USER);
     }
 
-    /**
-     * @return \Spryker\Glue\WarehouseUsersBackendApi\Dependency\Facade\WarehouseUsersBackendApiToUserFacadeInterface
-     */
     public function getUserFacade(): WarehouseUsersBackendApiToUserFacadeInterface
     {
         return $this->getProvidedDependency(WarehouseUsersBackendApiDependencyProvider::FACADE_USER);

@@ -32,11 +32,6 @@ class MerchantCommissionKeyToIdMerchantCommissionDataImportStep implements DataI
      */
     protected array $merchantCommissionIdsIndexedByKey = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         /** @var string $merchantCommissionGroupKey */
@@ -71,9 +66,6 @@ class MerchantCommissionKeyToIdMerchantCommissionDataImportStep implements DataI
         return $idMerchantCommission;
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionQuery
-     */
     protected function getMerchantCommissionQuery(): SpyMerchantCommissionQuery
     {
         return SpyMerchantCommissionQuery::create();

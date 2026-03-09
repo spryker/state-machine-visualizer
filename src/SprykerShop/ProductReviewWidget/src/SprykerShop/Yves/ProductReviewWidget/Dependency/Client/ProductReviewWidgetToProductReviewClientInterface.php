@@ -35,12 +35,6 @@ interface ProductReviewWidgetToProductReviewClientInterface
      */
     public function submitCustomerReview(ProductReviewRequestTransfer $productReviewRequestTransfer);
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     * @param \Generated\Shared\Transfer\ProductReviewSearchRequestTransfer $productReviewSearchRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
-     */
     public function expandProductViewWithProductReviewData(
         ProductViewTransfer $productViewTransfer,
         ProductReviewSearchRequestTransfer $productReviewSearchRequestTransfer
@@ -57,10 +51,5 @@ interface ProductReviewWidgetToProductReviewClientInterface
         BulkProductReviewSearchRequestTransfer $bulkProductReviewSearchRequestTransfer
     ): array;
 
-    /**
-     * @param \Generated\Shared\Transfer\RatingAggregationTransfer $ratingAggregationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductReviewSummaryTransfer
-     */
     public function calculateProductReviewSummary(RatingAggregationTransfer $ratingAggregationTransfer): ProductReviewSummaryTransfer;
 }

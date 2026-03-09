@@ -37,10 +37,6 @@ class ContentKeyProvider implements ContentKeyProviderInterface
      */
     protected $contentRepository;
 
-    /**
-     * @param \Spryker\Zed\Content\Dependency\Service\ContentToUtilUuidGeneratorServiceInterface $utilUuidGeneratorService
-     * @param \Spryker\Zed\Content\Persistence\ContentRepositoryInterface $contentRepository
-     */
     public function __construct(
         ContentToUtilUuidGeneratorServiceInterface $utilUuidGeneratorService,
         ContentRepositoryInterface $contentRepository
@@ -70,11 +66,6 @@ class ContentKeyProvider implements ContentKeyProviderInterface
         return $candidate;
     }
 
-    /**
-     * @param int $idContent
-     *
-     * @return string
-     */
     public function getContentKeyByIdContent(int $idContent): string
     {
         $contentTransfer = $this->contentRepository->findContentById($idContent);
@@ -82,11 +73,6 @@ class ContentKeyProvider implements ContentKeyProviderInterface
         return $contentTransfer->getKey();
     }
 
-    /**
-     * @param int $index
-     *
-     * @return string
-     */
     protected function suggestCandidate(int $index): string
     {
         return $this->utilUuidGeneratorService->generateUuid5FromObjectId(
@@ -94,11 +80,6 @@ class ContentKeyProvider implements ContentKeyProviderInterface
         );
     }
 
-    /**
-     * @param string $candidate
-     *
-     * @return bool
-     */
     protected function isCandidateSuitable(string $candidate): bool
     {
         return $this->contentRepository->hasKey($candidate);

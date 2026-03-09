@@ -26,19 +26,11 @@ class CommentWriterStep implements DataImportStepInterface
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\CommentDataImport\Dependency\Service\CommentDataImportToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(CommentDataImportToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->assertOwnerId($dataSet);
@@ -81,11 +73,6 @@ class CommentWriterStep implements DataImportStepInterface
         );
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentThread
-     */
     protected function saveCommentThread(DataSetInterface $dataSet): SpyCommentThread
     {
         $commentThreadEntity = $this->createCommentThreadQuery()
@@ -125,12 +112,6 @@ class CommentWriterStep implements DataImportStepInterface
         return $commentTagIds;
     }
 
-    /**
-     * @param array $commentTagIds
-     * @param \Orm\Zed\Comment\Persistence\SpyComment $commentEntity
-     *
-     * @return void
-     */
     protected function saveCommentToCommentTags(array $commentTagIds, SpyComment $commentEntity): void
     {
         foreach ($commentTagIds as $idCommentTag) {
@@ -143,33 +124,21 @@ class CommentWriterStep implements DataImportStepInterface
         }
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentThreadQuery
-     */
     protected function createCommentThreadQuery(): SpyCommentThreadQuery
     {
         return SpyCommentThreadQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentQuery
-     */
     protected function createCommentQuery(): SpyCommentQuery
     {
         return SpyCommentQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentTagQuery
-     */
     protected function createCommentTagQuery(): SpyCommentTagQuery
     {
         return SpyCommentTagQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentToCommentTagQuery
-     */
     protected function createCommentToCommentTagQuery(): SpyCommentToCommentTagQuery
     {
         return SpyCommentToCommentTagQuery::create();

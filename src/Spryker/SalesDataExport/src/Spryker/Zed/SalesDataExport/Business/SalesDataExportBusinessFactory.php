@@ -23,9 +23,6 @@ use Spryker\Zed\SalesDataExport\SalesDataExportDependencyProvider;
  */
 class SalesDataExportBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesDataExport\Business\Exporter\ExporterInterface
-     */
     public function createOrderExporter(): ExporterInterface
     {
         return new LineExporter(
@@ -35,9 +32,6 @@ class SalesDataExportBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesDataExport\Business\Exporter\ExporterInterface
-     */
     public function createOrderItemExporter(): ExporterInterface
     {
         return new LineExporter(
@@ -47,9 +41,6 @@ class SalesDataExportBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesDataExport\Business\Exporter\ExporterInterface
-     */
     public function createOrderExpenseExporter(): ExporterInterface
     {
         return new LineExporter(
@@ -59,33 +50,21 @@ class SalesDataExportBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesDataExport\Business\Reader\ReaderInterface
-     */
     public function createOrderReader(): ReaderInterface
     {
         return new OrderReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesDataExport\Business\Reader\ReaderInterface
-     */
     public function createOrderItemReader(): ReaderInterface
     {
         return new OrderItemReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesDataExport\Business\Reader\ReaderInterface
-     */
     public function createOrderExpenseReader(): ReaderInterface
     {
         return new OrderExpenseReader($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesDataExport\Dependency\Service\SalesDataExportToDataExportServiceInterface
-     */
     public function getDataExportService(): SalesDataExportToDataExportServiceInterface
     {
         return $this->getProvidedDependency(SalesDataExportDependencyProvider::SERVICE_DATA_EXPORT);

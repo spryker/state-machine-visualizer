@@ -20,17 +20,11 @@ use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
  */
 class CompanyUserStorageCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\CompanyUserStorage\Dependency\Facade\CompanyUserStorageToEventBehaviorFacadeInterface
-     */
     public function getEventBehaviorFacade(): CompanyUserStorageToEventBehaviorFacadeInterface
     {
         return $this->getProvidedDependency(CompanyUserStorageDependencyProvider::FACADE_EVENT_BEHAVIOR);
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyUserStorage\Dependency\Facade\CompanyUserStorageToCompanyUserFacadeInterface
-     */
     public function getCompanyUserFacade(): CompanyUserStorageToCompanyUserFacadeInterface
     {
         return $this->getProvidedDependency(CompanyUserStorageDependencyProvider::FACADE_COMPANY_USER);

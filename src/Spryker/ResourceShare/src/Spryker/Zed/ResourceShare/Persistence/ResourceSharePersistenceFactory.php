@@ -20,17 +20,11 @@ use Spryker\Zed\ResourceShare\ResourceShareDependencyProvider;
  */
 class ResourceSharePersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ResourceShare\Persistence\SpyResourceShareQuery
-     */
     public function createResourceSharePropelQuery(): SpyResourceShareQuery
     {
         return SpyResourceShareQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\ResourceShare\Persistence\Propel\Mapper\ResourceShareMapper
-     */
     public function createResourceShareMapper(): ResourceShareMapper
     {
         return new ResourceShareMapper(
@@ -38,9 +32,6 @@ class ResourceSharePersistenceFactory extends AbstractPersistenceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ResourceShare\Dependency\Service\ResourceShareToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): ResourceShareToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(ResourceShareDependencyProvider::SERVICE_UTIL_ENCODING);

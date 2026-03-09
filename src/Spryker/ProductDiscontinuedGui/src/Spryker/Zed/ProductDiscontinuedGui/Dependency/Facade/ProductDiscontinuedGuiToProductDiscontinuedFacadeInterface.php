@@ -14,29 +14,14 @@ use Generated\Shared\Transfer\ProductDiscontinueRequestTransfer;
 
 interface ProductDiscontinuedGuiToProductDiscontinuedFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function unmarkProductAsDiscontinued(
         ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
     ): ProductDiscontinuedResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function markProductAsDiscontinued(
         ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
     ): ProductDiscontinuedResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCriteriaTransfer $productDiscontinuedCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer
-     */
     public function getProductDiscontinuedCollection(
         ProductDiscontinuedCriteriaTransfer $productDiscontinuedCriteriaTransfer
     ): ProductDiscontinuedCollectionTransfer;

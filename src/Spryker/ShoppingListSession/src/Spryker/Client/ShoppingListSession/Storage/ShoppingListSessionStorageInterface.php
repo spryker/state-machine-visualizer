@@ -11,20 +11,9 @@ use Generated\Shared\Transfer\ShoppingListSessionTransfer;
 
 interface ShoppingListSessionStorageInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListSessionTransfer $shoppingListSessionTransfer
-     *
-     * @return void
-     */
     public function setShoppingListCollection(ShoppingListSessionTransfer $shoppingListSessionTransfer): void;
 
-    /**
-     * @return \Generated\Shared\Transfer\ShoppingListSessionTransfer|null
-     */
     public function findShoppingListCollection(): ?ShoppingListSessionTransfer;
 
-    /**
-     * @return void
-     */
     public function removeShoppingListCollection(): void;
 }

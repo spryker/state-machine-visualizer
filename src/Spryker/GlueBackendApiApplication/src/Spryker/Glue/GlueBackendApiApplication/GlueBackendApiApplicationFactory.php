@@ -48,9 +48,6 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         return $this->getProvidedDependency(GlueBackendApiApplicationDependencyProvider::PLUGINS_APPLICATION);
     }
 
-    /**
-     * @return \Spryker\Shared\Application\ApplicationInterface
-     */
     public function createGlueBackendApiApplication(): ApplicationInterface
     {
         static $applicationCache = null;
@@ -61,17 +58,11 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Service\Container\ContainerInterface
-     */
     public function createServiceContainer(): ContainerInterface
     {
         return new ContainerProxy(['logger' => null, 'debug' => $this->getConfig()->isDebugModeEnabled(), 'charset' => 'UTF-8']);
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\RequestBuilder\LocaleRequestBuilderInterface
-     */
     public function createLocaleRequestBuilder(): LocaleRequestBuilderInterface
     {
         return new LocaleRequestBuilder(
@@ -79,9 +70,6 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Language\LanguageNegotiationInterface
-     */
     public function createLanguageNegotiation(): LanguageNegotiationInterface
     {
         return new LanguageNegotiation(
@@ -90,9 +78,6 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Dependency\Facade\GlueBackendApiApplicationToStoreFacadeInterface
-     */
     public function getStoreFacade(): GlueBackendApiApplicationToStoreFacadeInterface
     {
         return $this->getProvidedDependency(GlueBackendApiApplicationDependencyProvider::FACADE_STORE);
@@ -146,17 +131,11 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         return $this->getProvidedDependency(GlueBackendApiApplicationDependencyProvider::PLUGINS_ROUTE_PROVIDER);
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\RequestValidator\RequestValidatorInterface
-     */
     public function createRequestCorsValidator(): RequestValidatorInterface
     {
         return new RequestCorsValidator($this->getConfig());
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Collector\BackendScopeCollectorInterface
-     */
     public function createBackendScopeCollector(): BackendScopeCollectorInterface
     {
         return new BackendScopeCollector(
@@ -166,25 +145,16 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\RequestValidator\RequestValidatorInterface
-     */
     public function createScopeRequestAfterRoutingValidator(): RequestValidatorInterface
     {
         return new ScopeRequestAfterRoutingValidator();
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Dependency\External\GlueBackendApiApplicationToYamlAdapterInterface
-     */
     public function getYamlAdapter(): GlueBackendApiApplicationToYamlAdapterInterface
     {
         return $this->getProvidedDependency(GlueBackendApiApplicationDependencyProvider::ADAPTER_YAML);
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Finder\BackendScopeFinderInterface
-     */
     public function createBackendScopeFinder(): BackendScopeFinderInterface
     {
         return new BackendScopeFinder(
@@ -193,25 +163,16 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Expander\ContextExpanderInterface
-     */
     public function createResourcesContextExpander(): ContextExpanderInterface
     {
         return new ResourcesContextExpander($this->getResourcePlugins());
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Expander\ContextExpanderInterface
-     */
     public function createCustomRoutesContextExpander(): ContextExpanderInterface
     {
         return new CustomRoutesContextExpander($this->getRouteProviderPlugins());
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Cache\ControllerCacheCollectorInterface
-     */
     public function createControllerCacheCollector(): ControllerCacheCollectorInterface
     {
         return new ControllerCacheCollector(
@@ -220,25 +181,16 @@ class GlueBackendApiApplicationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Symfony\Component\Routing\RouteCollection
-     */
     public function createRouteCollection(): RouteCollection
     {
         return new RouteCollection();
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\ResourceRouteBuilder\ResourceRouteBuilderInterface
-     */
     public function createResourceRouteBuilder(): ResourceRouteBuilderInterface
     {
         return new ResourceRouteBuilder();
     }
 
-    /**
-     * @return \Spryker\Glue\GlueBackendApiApplication\Dependency\Service\GlueBackendApiApplicationToLocaleServiceInterface
-     */
     public function getLocaleService(): GlueBackendApiApplicationToLocaleServiceInterface
     {
         return $this->getProvidedDependency(GlueBackendApiApplicationDependencyProvider::SERVICE_LOCALE);

@@ -26,10 +26,6 @@ class ProductOfferServicePointAvailabilityReader implements ProductOfferServiceP
      */
     protected ProductOfferServicePointAvailabilityCalculatorStorageToStoreClientInterface $storeClient;
 
-    /**
-     * @param \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Dependency\Client\ProductOfferServicePointAvailabilityCalculatorStorageToProductOfferServicePointAvailabilityStorageClientInterface $productOfferServicePointAvailabilityStorageClient
-     * @param \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Dependency\Client\ProductOfferServicePointAvailabilityCalculatorStorageToStoreClientInterface $storeClient
-     */
     public function __construct(
         ProductOfferServicePointAvailabilityCalculatorStorageToProductOfferServicePointAvailabilityStorageClientInterface $productOfferServicePointAvailabilityStorageClient,
         ProductOfferServicePointAvailabilityCalculatorStorageToStoreClientInterface $storeClient
@@ -38,11 +34,6 @@ class ProductOfferServicePointAvailabilityReader implements ProductOfferServiceP
         $this->storeClient = $storeClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     public function getProductOfferServicePointAvailabilities(
         ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
     ): ProductOfferServicePointAvailabilityCollectionTransfer {
@@ -63,11 +54,6 @@ class ProductOfferServicePointAvailabilityReader implements ProductOfferServiceP
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $originalProductOfferServicePointAvailabilityCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer
-     */
     protected function createProductOfferServicePointAvailabilityCriteriaTransferForProductsWithProductOfferReferences(
         ProductOfferServicePointAvailabilityCriteriaTransfer $originalProductOfferServicePointAvailabilityCriteriaTransfer
     ): ProductOfferServicePointAvailabilityCriteriaTransfer {

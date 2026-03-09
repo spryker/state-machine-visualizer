@@ -18,9 +18,6 @@ class ItemSkuCollectorRule implements CollectorRuleInterface
      */
     protected MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade
-     */
     public function __construct(MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade)
     {
         $this->ruleEngineFacade = $ruleEngineFacade;

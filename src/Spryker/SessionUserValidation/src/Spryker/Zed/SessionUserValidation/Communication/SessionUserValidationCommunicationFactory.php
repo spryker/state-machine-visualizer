@@ -27,9 +27,6 @@ use Symfony\Component\Security\Http\Firewall\AbstractListener;
  */
 class SessionUserValidationCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Symfony\Component\EventDispatcher\EventSubscriberInterface
-     */
     public function createSaveSessionUserEventSubscriber(): EventSubscriberInterface
     {
         return new SaveSessionUserListener(
@@ -38,11 +35,6 @@ class SessionUserValidationCommunicationFactory extends AbstractCommunicationFac
         );
     }
 
-    /**
-     * @param \Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface $tokenStorage
-     *
-     * @return \Symfony\Component\Security\Http\Firewall\AbstractListener
-     */
     public function createValidateSessionUserListener(TokenStorageInterface $tokenStorage): AbstractListener
     {
         return new ValidateSessionUserListener(
@@ -52,33 +44,21 @@ class SessionUserValidationCommunicationFactory extends AbstractCommunicationFac
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SessionUserValidationExtension\Dependency\Plugin\SessionUserSaverPluginInterface
-     */
     public function getSessionUserSaverPlugin(): SessionUserSaverPluginInterface
     {
         return $this->getProvidedDependency(SessionUserValidationDependencyProvider::PLUGIN_SESSION_USER_SAVER);
     }
 
-    /**
-     * @return \Spryker\Zed\SessionUserValidationExtension\Dependency\Plugin\SessionUserValidatorPluginInterface
-     */
     public function getSessionUserValidatorPlugin(): SessionUserValidatorPluginInterface
     {
         return $this->getProvidedDependency(SessionUserValidationDependencyProvider::PLUGIN_SESSION_USER_VALIDATOR);
     }
 
-    /**
-     * @return \Spryker\Zed\SessionUserValidation\Dependency\Facade\SessionUserValidationToUserFacadeInterface
-     */
     public function getUserFacade(): SessionUserValidationToUserFacadeInterface
     {
         return $this->getProvidedDependency(SessionUserValidationDependencyProvider::FACADE_USER);
     }
 
-    /**
-     * @return \Spryker\Zed\SessionUserValidation\Communication\Extender\SecurityServiceExtenderInterface
-     */
     public function createSecurityServiceExtender(): SecurityServiceExtenderInterface
     {
         if (class_exists(AuthenticationProviderManager::class) === true) {

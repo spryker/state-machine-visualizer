@@ -27,9 +27,6 @@ class ResourceSharePageFactory extends AbstractFactory
         return $this->getProvidedDependency(ResourceSharePageDependencyProvider::PLUGINS_RESOURCE_SHARE_ROUTER_STRATEGY);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ResourceSharePage\Dependency\Client\ResourceSharePageToResourceShareClientInterface
-     */
     public function getResourceShareClient(): ResourceSharePageToResourceShareClientInterface
     {
         return $this->getProvidedDependency(ResourceSharePageDependencyProvider::CLIENT_RESOURCE_SHARE);
@@ -45,25 +42,16 @@ class ResourceSharePageFactory extends AbstractFactory
         return $this->getProvidedDependency(ResourceSharePageDependencyProvider::PLUGIN_APPLICATION);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ResourceSharePage\Dependency\Client\ResourceSharePageToCustomerClientInterface
-     */
     public function getCustomerClient(): ResourceSharePageToCustomerClientInterface
     {
         return $this->getProvidedDependency(ResourceSharePageDependencyProvider::CLIENT_CUSTOMER);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ResourceSharePage\Dependency\Client\ResourceSharePageToMessengerClientInterface
-     */
     public function getMessengerClient(): ResourceSharePageToMessengerClientInterface
     {
         return $this->getProvidedDependency(ResourceSharePageDependencyProvider::CLIENT_MESSENGER);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ResourceSharePage\RouteResolver\RouteResolverInterface
-     */
     public function createRouteResolver(): RouteResolverInterface
     {
         return new RouteResolver(
@@ -72,9 +60,6 @@ class ResourceSharePageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ResourceSharePage\Activator\ResourceShareActivatorInterface
-     */
     public function createResourceShareActivator(): ResourceShareActivatorInterface
     {
         return new ResourceShareActivator(

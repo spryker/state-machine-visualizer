@@ -35,9 +35,6 @@ class OrderAmendmentProductDiscontinuedCheckoutPreConditionPluginTest extends Un
      */
     protected ProductDiscontinuedCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnTrueForNotDiscontinuedProducts(): void
     {
         // Arrange
@@ -55,9 +52,6 @@ class OrderAmendmentProductDiscontinuedCheckoutPreConditionPluginTest extends Un
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnFalseForDiscontinuedProducts(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class OrderAmendmentProductDiscontinuedCheckoutPreConditionPluginTest extends Un
         $this->assertCount(1, $checkoutResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnTrueForDiscontinuedProductsFromOriginalOrder(): void
     {
         // Arrange

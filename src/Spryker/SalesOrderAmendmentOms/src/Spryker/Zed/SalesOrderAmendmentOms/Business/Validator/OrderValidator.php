@@ -13,21 +13,12 @@ use Spryker\Zed\SalesOrderAmendmentOms\SalesOrderAmendmentOmsConfig;
 
 class OrderValidator implements OrderValidatorInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\SalesOrderAmendmentOmsConfig $salesOrderAmendmentOmsConfig
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToOmsFacadeInterface $omsFacade
-     */
     public function __construct(
         protected SalesOrderAmendmentOmsConfig $salesOrderAmendmentOmsConfig,
         protected SalesOrderAmendmentOmsToOmsFacadeInterface $omsFacade
     ) {
     }
 
-    /**
-     * @param string $orderReference
-     *
-     * @return bool
-     */
     public function validateIsOrderAmendable(string $orderReference): bool
     {
         return $this->areOrderItemsSatisfiedByFlag(
@@ -36,11 +27,6 @@ class OrderValidator implements OrderValidatorInterface
         );
     }
 
-    /**
-     * @param string $orderReference
-     *
-     * @return bool
-     */
     public function validateIsOrderBeingAmended(string $orderReference): bool
     {
         return $this->areOrderItemsSatisfiedByFlag(
@@ -49,12 +35,6 @@ class OrderValidator implements OrderValidatorInterface
         );
     }
 
-    /**
-     * @param string $orderReference
-     * @param string $flag
-     *
-     * @return bool
-     */
     protected function areOrderItemsSatisfiedByFlag(string $orderReference, string $flag): bool
     {
         $orderTransfer = (new OrderTransfer())->setOrderReference($orderReference);

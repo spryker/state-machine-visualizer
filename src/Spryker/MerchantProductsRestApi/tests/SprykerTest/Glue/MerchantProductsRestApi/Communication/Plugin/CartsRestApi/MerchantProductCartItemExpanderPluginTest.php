@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Spryker Marketplace License Agreement. See LICENSE file.
  */
 
-namespace SprykerTest\Zed\MerchantProductsRestApi\Communication\Plugin;
+namespace SprykerTest\Glue\MerchantProductsRestApi\Communication\Plugin\CartsRestApi;
 
 use Codeception\Test\Unit;
 use Generated\Shared\Transfer\CartItemRequestTransfer;
@@ -16,10 +16,11 @@ use Spryker\Glue\MerchantProductsRestApi\Plugin\CartsRestApi\MerchantProductCart
  * Auto-generated group annotations
  *
  * @group SprykerTest
- * @group Zed
+ * @group Glue
  * @group MerchantProductsRestApi
  * @group Communication
  * @group Plugin
+ * @group CartsRestApi
  * @group MerchantProductCartItemExpanderPluginTest
  * Add your own group annotations below this line
  */
@@ -35,9 +36,6 @@ class MerchantProductCartItemExpanderPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandPopulatesRequestWithMerchantReference(): void
     {
         // Arrange

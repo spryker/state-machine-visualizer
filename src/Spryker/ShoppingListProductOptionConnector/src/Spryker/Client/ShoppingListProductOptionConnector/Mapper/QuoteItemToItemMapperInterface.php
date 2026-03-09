@@ -11,11 +11,5 @@ use Generated\Shared\Transfer\ItemTransfer;
 
 interface QuoteItemToItemMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $quoteItemTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function map(ItemTransfer $quoteItemTransfer, ItemTransfer $itemTransfer): ItemTransfer;
 }

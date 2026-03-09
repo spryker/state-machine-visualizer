@@ -29,19 +29,11 @@ class ProductListDeleteChecker implements ProductListDeleteCheckerInterface
      */
     protected $merchantRelationshipReader;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Business\Reader\MerchantRelationshipReaderInterface $merchantRelationshipReader
-     */
     public function __construct(MerchantRelationshipReaderInterface $merchantRelationshipReader)
     {
         $this->merchantRelationshipReader = $merchantRelationshipReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function isProductListDeletable(ProductListTransfer $productListTransfer): ProductListResponseTransfer
     {
         $productListResponseTransfer = (new ProductListResponseTransfer())

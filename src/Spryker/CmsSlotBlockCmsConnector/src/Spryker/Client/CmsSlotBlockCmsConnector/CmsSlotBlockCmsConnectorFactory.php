@@ -13,9 +13,6 @@ use Spryker\Client\Kernel\AbstractFactory;
 
 class CmsSlotBlockCmsConnectorFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\CmsSlotBlockCmsConnector\Resolver\CmsPageCmsSlotBlockConditionResolverInterface
-     */
     public function createCmsPageCmsSlotBlockConditionResolver(): CmsPageCmsSlotBlockConditionResolverInterface
     {
         return new CmsPageCmsSlotBlockConditionResolver();

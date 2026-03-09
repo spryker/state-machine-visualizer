@@ -26,10 +26,6 @@ class ContentValidator implements ContentValidatorInterface
      */
     protected $validationAdapter;
 
-    /**
-     * @param \Spryker\Zed\Content\Business\ContentValidator\ContentConstraintsProviderInterface $contentConstraintsProvider
-     * @param \Spryker\Zed\Content\Dependency\External\ContentToValidationAdapterInterface $validationAdapter
-     */
     public function __construct(
         ContentConstraintsProviderInterface $contentConstraintsProvider,
         ContentToValidationAdapterInterface $validationAdapter
@@ -38,11 +34,6 @@ class ContentValidator implements ContentValidatorInterface
         $this->validationAdapter = $validationAdapter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentTransfer $contentTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentValidationResponseTransfer
-     */
     public function validateContent(ContentTransfer $contentTransfer): ContentValidationResponseTransfer
     {
         $isSuccess = true;
@@ -63,12 +54,6 @@ class ContentValidator implements ContentValidatorInterface
         return $contentValidationResponseTransfer->setIsSuccess($isSuccess);
     }
 
-    /**
-     * @param string $parameter
-     * @param \Symfony\Component\Validator\ConstraintViolationListInterface $violations
-     *
-     * @return \Generated\Shared\Transfer\ContentParameterMessageTransfer
-     */
     protected function createContentParameterMessageTransfer(
         string $parameter,
         ConstraintViolationListInterface $violations

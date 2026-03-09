@@ -25,10 +25,6 @@ class ShoppingListCustomerStorage implements ShoppingListCustomerStorageInterfac
      */
     protected $synchronizationService;
 
-    /**
-     * @param \Spryker\Client\ShoppingListStorage\Dependency\Client\ShoppingListStorageToStorageClientInterface $storageClient
-     * @param \Spryker\Client\ShoppingListStorage\Dependency\Service\ShoppingListStorageToSynchronizationServiceInterface $synchronizationService
-     */
     public function __construct(
         ShoppingListStorageToStorageClientInterface $storageClient,
         ShoppingListStorageToSynchronizationServiceInterface $synchronizationService
@@ -37,11 +33,6 @@ class ShoppingListCustomerStorage implements ShoppingListCustomerStorageInterfac
         $this->synchronizationService = $synchronizationService;
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListCustomerStorageTransfer|null
-     */
     public function getShoppingListCustomerStorageByCustomerReference(string $customerReference): ?ShoppingListCustomerStorageTransfer
     {
         $key = $this->generateKey($customerReference);
@@ -54,11 +45,6 @@ class ShoppingListCustomerStorage implements ShoppingListCustomerStorageInterfac
         return $this->mapToShoppingListStorage($shoppingListStorageData);
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return string
-     */
     protected function generateKey(string $customerReference): string
     {
         $synchronizationDataTransfer = (new SynchronizationDataTransfer())
@@ -69,11 +55,6 @@ class ShoppingListCustomerStorage implements ShoppingListCustomerStorageInterfac
             ->generateKey($synchronizationDataTransfer);
     }
 
-    /**
-     * @param array $shoppingListStorageData
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListCustomerStorageTransfer
-     */
     protected function mapToShoppingListStorage(array $shoppingListStorageData): ShoppingListCustomerStorageTransfer
     {
         return (new ShoppingListCustomerStorageTransfer())

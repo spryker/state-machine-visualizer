@@ -84,11 +84,6 @@ class RouteResolver implements RouteResolverInterface
         throw new NotFoundHttpException();
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Generated\Shared\Transfer\RouteTransfer
-     */
     protected function getLoginRoute(Request $request): RouteTransfer
     {
         return (new RouteTransfer())

@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\CartReorderResponseTransfer;
 
 interface CartReorderRequestValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderRequestTransfer $cartReorderRequestTransfer
-     * @param \Generated\Shared\Transfer\CartReorderResponseTransfer $cartReorderResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartReorderResponseTransfer
-     */
     public function validate(
         CartReorderRequestTransfer $cartReorderRequestTransfer,
         CartReorderResponseTransfer $cartReorderResponseTransfer

@@ -16,11 +16,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class OauthClientEntityManager extends AbstractEntityManager implements OauthClientEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenCacheTransfer $accessTokenCacheTransfer
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenCacheTransfer
-     */
     public function saveAccessTokenCache(
         AccessTokenCacheTransfer $accessTokenCacheTransfer
     ): AccessTokenCacheTransfer {
@@ -42,11 +37,6 @@ class OauthClientEntityManager extends AbstractEntityManager implements OauthCli
         );
     }
 
-    /**
-     * @param string $cacheKey
-     *
-     * @return void
-     */
     public function deleteAccessTokenCacheEntityByCacheKey(string $cacheKey): void
     {
         $this->getFactory()->createSpyOauthClientAccessTokenCacheQuery()

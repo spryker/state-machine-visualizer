@@ -18,20 +18,12 @@ class ProductListReader implements ProductListReaderInterface
      */
     protected $merchantRelationshipProductListRepository;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Persistence\MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository
-     */
     public function __construct(
         MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository
     ) {
         $this->merchantRelationshipProductListRepository = $merchantRelationshipProductListRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyBusinessUnitTransfer $companyBusinessUnitTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListCollectionTransfer
-     */
     public function getProductListCollectionByIdCompanyBusinessUnit(CompanyBusinessUnitTransfer $companyBusinessUnitTransfer): ProductListCollectionTransfer
     {
         $companyBusinessUnitTransfer->requireIdCompanyBusinessUnit();

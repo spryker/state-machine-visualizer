@@ -25,10 +25,6 @@ class UserResourceReader implements UserResourceReaderInterface
      */
     protected UsersBackendApiToUserFacadeInterface $userFacade;
 
-    /**
-     * @param \Spryker\Glue\UsersBackendApi\Processor\Mapper\UserResourceMapperInterface $userResourceMapper
-     * @param \Spryker\Glue\UsersBackendApi\Dependency\Facade\UsersBackendApiToUserFacadeInterface $userFacade
-     */
     public function __construct(
         UserResourceMapperInterface $userResourceMapper,
         UsersBackendApiToUserFacadeInterface $userFacade
@@ -37,11 +33,6 @@ class UserResourceReader implements UserResourceReaderInterface
         $this->userFacade = $userFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UserCriteriaTransfer $userCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\UserResourceCollectionTransfer
-     */
     public function getUsersResources(UserCriteriaTransfer $userCriteriaTransfer): UserResourceCollectionTransfer
     {
         $userCollectionTransfer = $this->userFacade->getUserCollection($userCriteriaTransfer);

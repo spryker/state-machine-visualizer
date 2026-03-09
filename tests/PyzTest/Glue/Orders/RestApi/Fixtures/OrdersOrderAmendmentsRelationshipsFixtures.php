@@ -61,35 +61,21 @@ class OrdersOrderAmendmentsRelationshipsFixtures implements FixturesBuilderInter
      */
     protected SalesOrderAmendmentTransfer $salesOrderAmendmentTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerTransfer(): CustomerTransfer
     {
         return $this->customerTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function getSaveOrderTransfer(): SaveOrderTransfer
     {
         return $this->saveOrderTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SalesOrderAmendmentTransfer
-     */
     public function getSalesOrderAmendmentTransfer(): SalesOrderAmendmentTransfer
     {
         return $this->salesOrderAmendmentTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(OrdersApiTester $I): FixturesContainerInterface
     {
         $I->ensureSalesOrderAmendmentTableIsEmpty();

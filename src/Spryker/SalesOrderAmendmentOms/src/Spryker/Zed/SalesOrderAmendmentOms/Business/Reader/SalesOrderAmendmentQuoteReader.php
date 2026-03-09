@@ -14,20 +14,11 @@ use Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsT
 
 class SalesOrderAmendmentQuoteReader implements SalesOrderAmendmentQuoteReaderInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacade
-     */
     public function __construct(
         protected SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacade
     ) {
     }
 
-    /**
-     * @param string $orderReference
-     * @param bool $withExpanderPlugins
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer|null
-     */
     public function findSalesOrderAmendmentQuoteByOrderReference(
         string $orderReference,
         bool $withExpanderPlugins = false

@@ -45,11 +45,6 @@ class ProductOfferGroupKeyItemExpanderPlugin extends AbstractPlugin implements I
         return $cartChangeTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return string
-     */
     protected function buildGroupKey(ItemTransfer $itemTransfer): string
     {
         return $itemTransfer->getGroupKey() . static::GROUP_KEY_DELIMITER . $itemTransfer->getProductOfferReference();

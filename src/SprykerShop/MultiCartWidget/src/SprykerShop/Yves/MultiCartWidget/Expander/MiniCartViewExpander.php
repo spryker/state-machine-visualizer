@@ -29,10 +29,6 @@ class MiniCartViewExpander implements MiniCartViewExpanderInterface
      */
     protected Environment $twigEnvironment;
 
-    /**
-     * @param \SprykerShop\Yves\MultiCartWidget\DataProvider\MiniCartWidgetDataProviderInterface $miniCartWidgetDataProvider
-     * @param \Twig\Environment $twigEnvironment
-     */
     public function __construct(
         MiniCartWidgetDataProviderInterface $miniCartWidgetDataProvider,
         Environment $twigEnvironment
@@ -41,12 +37,6 @@ class MiniCartViewExpander implements MiniCartViewExpanderInterface
         $this->twigEnvironment = $twigEnvironment;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MiniCartViewTransfer $miniCartViewTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\MiniCartViewTransfer
-     */
     public function expand(
         MiniCartViewTransfer $miniCartViewTransfer,
         QuoteTransfer $quoteTransfer

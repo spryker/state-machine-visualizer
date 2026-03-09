@@ -38,11 +38,6 @@ class CustomerRegistrationCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $i
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $i): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -51,11 +46,6 @@ class CustomerRegistrationCest
         $this->fixtures = $fixtures;
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPostCustomerRegistersANewCustomer(CustomerApiTester $I): void
     {
         $I->markTestSkipped('The test is valid and should be re-enabled after GLUE-11142 is fixed.');
@@ -104,11 +94,6 @@ class CustomerRegistrationCest
             );
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPostCustomerFailsOnExistingEmailUsage(CustomerApiTester $I): void
     {
         /** @var \Generated\Shared\Transfer\RestCustomersAttributesTransfer $restCustomersAttributesTransfer */
@@ -179,9 +164,6 @@ class CustomerRegistrationCest
         }
     }
 
-    /**
-     * @return array
-     */
     protected function requestPostCustomerFailsValidationDataProvider(): array
     {
         return [

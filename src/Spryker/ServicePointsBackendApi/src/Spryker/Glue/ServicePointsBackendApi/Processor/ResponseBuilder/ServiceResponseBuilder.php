@@ -22,9 +22,6 @@ class ServiceResponseBuilder implements ServiceResponseBuilderInterface
      */
     protected ServiceMapperInterface $serviceMapper;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServiceMapperInterface $serviceMapper
-     */
     public function __construct(ServiceMapperInterface $serviceMapper)
     {
         $this->serviceMapper = $serviceMapper;
@@ -49,11 +46,6 @@ class ServiceResponseBuilder implements ServiceResponseBuilderInterface
         return $glueResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTransfer $serviceTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function createServiceResourceTransfer(
         ServiceTransfer $serviceTransfer
     ): GlueResourceTransfer {

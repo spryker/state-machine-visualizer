@@ -37,11 +37,6 @@ class ConvertGuestCartToCustomerCartRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Carts\CartsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(CartsApiTester $I): void
     {
         /** @var \PyzTest\Glue\Carts\RestApi\Fixtures\ConvertGuestCartToCustomerCartRestApiFixtures $fixtures */
@@ -133,11 +128,6 @@ class ConvertGuestCartToCustomerCartRestApiCest
         $I->seeResponseDataContainsEmptyCollection();
     }
 
-    /**
-     * @param \PyzTest\Glue\Carts\CartsApiTester $I
-     *
-     * @return void
-     */
     protected function authorizeCustomer(CartsApiTester $I): void
     {
         $token = $I->haveAuthorizationToGlue($this->fixtures->getCustomerTransfer())->getAccessToken();

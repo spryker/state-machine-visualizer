@@ -23,11 +23,6 @@ class DataImportMerchantFileValidator implements DataImportMerchantFileValidator
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function validate(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {
@@ -40,11 +35,6 @@ class DataImportMerchantFileValidator implements DataImportMerchantFileValidator
         return $this->executeDataImportMerchantFileValidatorPlugins($dataImportMerchantFileCollectionResponseTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     protected function executeDataImportMerchantFileValidatorRules(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {
@@ -61,13 +51,6 @@ class DataImportMerchantFileValidator implements DataImportMerchantFileValidator
         return $dataImportMerchantFileCollectionResponseTransfer;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\Business\Validator\Rule\DataImportMerchantFile\DataImportMerchantFileValidatorRuleInterface $validatorRule
-     * @param int $initialErrorsCount
-     * @param int $postValidationErrorsCount
-     *
-     * @return bool
-     */
     protected function isValidationTerminated(
         DataImportMerchantFileValidatorRuleInterface $validatorRule,
         int $initialErrorsCount,
@@ -80,11 +63,6 @@ class DataImportMerchantFileValidator implements DataImportMerchantFileValidator
         return $initialErrorsCount !== $postValidationErrorsCount;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     protected function executeDataImportMerchantFileValidatorPlugins(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {
