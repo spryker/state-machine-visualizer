@@ -26,89 +26,49 @@
 {% set singleStepValue = (data.maxValue - data.minValue) / (data.steps - 1) %}
 {% set precision = data.useHalfSteps ? 1 : 0 %}
 {% set value = data.value | round(precision, 'floor') %}
-{% set isActive = false %}
 {% set tabIndex = attributes.readonly ? '-1' : '0' %}
+{% set reviewSummaryTrans = 'product_review.summary' | trans %}
 
 {% block extraClass %}
-    {% if attributes.readonly %}{{ config.name }}--readonly{% endif %}
+    {% if attributes.readonly %}{{ componentName }}--readonly{% endif %}
 {% endblock %}
 
 {% block body %}
-    <span class="{{ config.name }}__steps">
-        {% apply spaceless %}
-            {% for step in data.steps..1 %}
-                {% set currentStepValue = step * singleStepValue %}
-                {% if value >= currentStepValue %}
-                    {% set isActive = true %}
-                {% endif %}
+    <span class="{{ componentName }}__steps">
+        {% for step in data.steps..1 %}
+            {% set currentStepValue = step * singleStepValue %}
+            {% set isActive = value >= currentStepValue %}
 
-                {% if data.useHalfSteps %}
-                    <span
-                        tabindex="{{ tabIndex }}"
-                        data-step-value="{{ currentStepValue }}"
-                        role="button"
-                        aria-label="{{ loop.index ~ ('product_review.summary' | trans) }}"
-                        class="
-                            {{ config.name }}__step
-                            {{ config.name }}__step--half
-                            {{ isActive ? config.name ~ '__step--active' }}
-                            {{ config.jsName }}__step">
-
-                        {% include atom('icon') with {
-                            class: config.name ~ '__star ' ~ config.name ~ '__star--half-right',
-                            data: {
-                                name: 'star-half',
-                            },
-                        } only %}
-                    </span>
-
-                    {% set currentStepValue = (step - 0.5) * singleStepValue %}
-                    {% if value >= currentStepValue %}
-                        {% set isActive = true %}
-                    {% endif %}
-
-                    <span
-                        tabindex="{{ tabIndex }}"
-                        data-step-value="{{ currentStepValue }}"
-                        role="button"
-                        aria-label="{{ loop.index ~ ('product_review.summary' | trans) }}"
-                        class="
-                            {{ config.name }}__step
-                            {{ config.name }}__step--half
-                            {{ isActive ? config.name ~ '__step--active' }}
-                            {{ config.jsName }}__step">
-
-                        {% include atom('icon') with {
-                            class: config.name ~ '__star ' ~ config.name ~ '__star--half-left',
-                            data: {
-                                name: 'star-half',
-                            },
-                        } only %}
-                    </span>
-                {% endif %}
-
-                {% if not data.useHalfSteps %}
-                    <span
-                        tabindex="{{ tabIndex }}"
-                        data-step-value="{{ currentStepValue }}"
-                        role="button"
-                        aria-label="{{ 'product_review_widget.product_review.summary.mark' | trans({ '%mark%': data.steps - loop.index0 }) }}"
-                        class="
-                            {{ config.name }}__step
-                            {{ config.name }}__step--full
-                            {{ isActive ? config.name ~ '__step--active' }}
-                            {{ config.jsName }}__step">
-
-                        {% include atom('icon') with {
-                            class: config.name ~ '__star',
-                            data: {
-                                name: 'star',
-                            },
-                        } only %}
-                    </span>
-                {% endif %}
-            {% endfor %}
-        {% endapply %}
+            {% if data.useHalfSteps %}
+                <span tabindex="{{ tabIndex }}" data-step-value="{{ currentStepValue }}" role="button" aria-label="{{ loop.index ~ reviewSummaryTrans }}" class="{{ componentName ~ '__step' }} {{ componentName ~ '__step' }}--half {% if isActive %}{{ componentName ~ '__step--active' }}{% endif %} {{ componentJsName }}__step">
+                    {%- include atom('icon') with {
+                        class: componentName ~ '__star' ~ ' ' ~ componentName ~ '__star' ~ '--half-right',
+                        data: {
+                            name: 'star-half',
+                        },
+                    } only -%}
+                </span>
+                {% set currentStepValue = (step - 0.5) * singleStepValue %}
+                {% set isActive = value >= currentStepValue %}
+                <span tabindex="{{ tabIndex }}" data-step-value="{{ currentStepValue }}" role="button" aria-label="{{ loop.index ~ reviewSummaryTrans }}" class="{{ componentName ~ '__step' }} {{ componentName ~ '__step' }}--half {% if isActive %}{{ componentName ~ '__step--active' }}{% endif %} {{ componentJsName }}__step">
+                    {%- include atom('icon') with {
+                        class: componentName ~ '__star' ~ ' ' ~ componentName ~ '__star' ~ '--half-left',
+                        data: {
+                            name: 'star-half',
+                        },
+                    } only -%}
+                </span>
+            {% else %}
+                <span tabindex="{{ tabIndex }}" data-step-value="{{ currentStepValue }}" role="button" aria-label="{{ 'product_review_widget.product_review.summary.mark' | trans({ '%mark%': data.steps - loop.index0 }) }}" class="{{ componentName ~ '__step' }} {{ componentName ~ '__step' }}--full {% if isActive %}{{ componentName ~ '__step--active' }}{% endif %} {{ componentJsName }}__step">
+                    {%- include atom('icon') with {
+                        class: componentName ~ '__star',
+                        data: {
+                            name: 'star',
+                        },
+                    } only -%}
+                </span>
+            {% endif %}
+        {% endfor %}
     </span>
 
     {% block input %}
