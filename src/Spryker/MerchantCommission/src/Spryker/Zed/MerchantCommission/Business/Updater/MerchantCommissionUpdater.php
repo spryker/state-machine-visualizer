@@ -46,13 +46,6 @@ class MerchantCommissionUpdater implements MerchantCommissionUpdaterInterface
      */
     protected MerchantCommissionGrouperInterface $merchantCommissionGrouper;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\MerchantCommissionValidatorInterface $merchantCommissionValidator
-     * @param \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionExpanderInterface $merchantCommissionExpander
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager
-     * @param \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionRelationUpdaterInterface $merchantCommissionRelationUpdater
-     * @param \Spryker\Zed\MerchantCommission\Business\Grouper\MerchantCommissionGrouperInterface $merchantCommissionGrouper
-     */
     public function __construct(
         MerchantCommissionValidatorInterface $merchantCommissionValidator,
         MerchantCommissionExpanderInterface $merchantCommissionExpander,
@@ -67,11 +60,6 @@ class MerchantCommissionUpdater implements MerchantCommissionUpdaterInterface
         $this->merchantCommissionGrouper = $merchantCommissionGrouper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer
-     */
     public function updateMerchantCommissionCollection(
         MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
     ): MerchantCommissionCollectionResponseTransfer {
@@ -142,11 +130,6 @@ class MerchantCommissionUpdater implements MerchantCommissionUpdaterInterface
         return $persistedMerchantCommissionTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredFields(MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer): void
     {
         $merchantCommissionCollectionRequestTransfer
@@ -193,11 +176,6 @@ class MerchantCommissionUpdater implements MerchantCommissionUpdaterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreRelationTransfer $storeRelationTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredStoreRelationFields(StoreRelationTransfer $storeRelationTransfer): void
     {
         $storeRelationTransfer->requireStores();

@@ -11,23 +11,11 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductConcrete\Writer\Sql;
 
 interface ProductConcreteSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createConcreteProductSQL(): string;
 
-    /**
-     * @return string
-     */
     public function createConcreteProductLocalizedAttributesSQL(): string;
 
-    /**
-     * @return string
-     */
     public function createConcreteProductSearchSQL(): string;
 
-    /**
-     * @return string
-     */
     public function createConcreteProductBundleSQL(): string;
 }

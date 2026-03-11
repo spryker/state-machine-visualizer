@@ -32,11 +32,6 @@ class CategoryUrlUpdater implements CategoryUrlUpdaterInterface
      */
     protected CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade;
 
-    /**
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\CategoryDynamicEntityConnectorConfig $categoryDynamicEntityConnectorConfig
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\Business\Reader\CategoryReaderInterface $categoryReader
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\Dependency\Facade\CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade
-     */
     public function __construct(
         CategoryDynamicEntityConnectorConfig $categoryDynamicEntityConnectorConfig,
         CategoryReaderInterface $categoryReader,
@@ -47,11 +42,6 @@ class CategoryUrlUpdater implements CategoryUrlUpdaterInterface
         $this->categoryFacade = $categoryFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DynamicEntityPostEditResponseTransfer
-     */
     public function updateCategoryUrlByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): DynamicEntityPostEditResponseTransfer {
@@ -78,11 +68,6 @@ class CategoryUrlUpdater implements CategoryUrlUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return bool
-     */
     protected function isApplicable(DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer): bool
     {
         return in_array(
@@ -92,11 +77,6 @@ class CategoryUrlUpdater implements CategoryUrlUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryCollectionTransfer $categoryCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryUrlCollectionRequestTransfer
-     */
     protected function createCategoryUrlCollectionRequestTransfer(
         CategoryCollectionTransfer $categoryCollectionTransfer
     ): CategoryUrlCollectionRequestTransfer {

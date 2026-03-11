@@ -74,9 +74,6 @@ class SspVolumeServiceTest extends Unit
      */
     protected SspTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGenerateServices(): void
     {
         $serviceProductClassEntity = SpyProductClassQuery::create()->findOneByName('Service');

@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ShoppingListItemTransfer;
 
 interface ProductConfigurationReplicatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     public function copyProductConfigurationFromShoppingListItemToQuoteItem(
         ShoppingListItemTransfer $shoppingListItemTransfer,
         ItemTransfer $itemTransfer

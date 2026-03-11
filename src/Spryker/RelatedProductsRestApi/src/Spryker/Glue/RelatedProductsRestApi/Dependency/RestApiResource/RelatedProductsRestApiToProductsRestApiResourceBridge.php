@@ -25,12 +25,6 @@ class RelatedProductsRestApiToProductsRestApiResourceBridge implements RelatedPr
         $this->productsRestApiResource = $productsRestApiResource;
     }
 
-    /**
-     * @param int $idProductAbstract
-     * @param \Spryker\Glue\GlueApplication\Rest\Request\Data\RestRequestInterface $restRequest
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceInterface|null
-     */
     public function findProductAbstractById(int $idProductAbstract, RestRequestInterface $restRequest): ?RestResourceInterface
     {
         return $this->productsRestApiResource->findProductAbstractById($idProductAbstract, $restRequest);

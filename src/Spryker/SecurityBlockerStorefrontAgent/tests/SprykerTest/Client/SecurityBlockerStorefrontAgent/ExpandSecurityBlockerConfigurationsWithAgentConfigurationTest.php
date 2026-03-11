@@ -32,9 +32,6 @@ class ExpandSecurityBlockerConfigurationsWithAgentConfigurationTest extends Unit
      */
     protected SecurityBlockerStorefrontAgentClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandSecurityBlockerConfigurationsWithAgentConfigurationShouldReturnCorrectSettingTransfers(): void
     {
         // Act

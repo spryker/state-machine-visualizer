@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\OauthAccessTokenValidationResponseTransfer;
 
 interface InvalidatedCustomerAccessTokenValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OauthAccessTokenValidationRequestTransfer $oauthAccessTokenValidationRequestTransfer
-     * @param \Generated\Shared\Transfer\OauthAccessTokenValidationResponseTransfer $oauthAccessTokenValidationResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\OauthAccessTokenValidationResponseTransfer
-     */
     public function validateInvalidatedCustomerAccessToken(
         OauthAccessTokenValidationRequestTransfer $oauthAccessTokenValidationRequestTransfer,
         OauthAccessTokenValidationResponseTransfer $oauthAccessTokenValidationResponseTransfer

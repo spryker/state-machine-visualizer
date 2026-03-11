@@ -36,9 +36,6 @@ class TouchTest extends Unit
      */
     protected $touchQueryContainer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -52,9 +49,6 @@ class TouchTest extends Unit
         $this->touchQueryContainer = new TouchQueryContainer();
     }
 
-    /**
-     * @return void
-     */
     public function testTouchActiveInsertsSomething(): void
     {
         $touchEntityQuery = $this->touchQueryContainer->queryTouchListByItemType('ProductTranslationWhatever');
@@ -66,9 +60,6 @@ class TouchTest extends Unit
         $this->assertTrue($touchCountAfterTouch > $touchCountBeforeTouch);
     }
 
-    /**
-     * @return void
-     */
     public function testTouchInactiveInsertsSomething(): void
     {
         $touchEntityQuery = $this->touchQueryContainer->queryTouchListByItemType('ProductTranslationWhatever');
@@ -80,9 +71,6 @@ class TouchTest extends Unit
         $this->assertTrue($touchCountAfterTouch > $touchCountBeforeTouch);
     }
 
-    /**
-     * @return void
-     */
     public function testTouchDeletedInsertsSomething(): void
     {
         $touchEntityQuery = $this->touchQueryContainer->queryTouchListByItemType('ProductTranslationWhatever');
@@ -94,9 +82,6 @@ class TouchTest extends Unit
         $this->assertTrue($touchCountAfterTouch > $touchCountBeforeTouch);
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteDeleted(): void
     {
         $this->touchFacade->touchDeleted('ProductTranslationWhatever', 3);

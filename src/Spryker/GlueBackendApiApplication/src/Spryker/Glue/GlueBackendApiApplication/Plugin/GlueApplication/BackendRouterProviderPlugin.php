@@ -46,11 +46,6 @@ class BackendRouterProviderPlugin extends AbstractPlugin implements ApiApplicati
         return 'GlueBackendApiApplication';
     }
 
-    /**
-     * @param \Symfony\Component\Routing\RouteCollection $routeCollection
-     *
-     * @return \Symfony\Component\Routing\RouteCollection
-     */
     protected function addCustomRoutesCollection(RouteCollection $routeCollection): RouteCollection
     {
         $routeProviderPlugins = $this->getFactory()->getRouteProviderPlugins();
@@ -61,11 +56,6 @@ class BackendRouterProviderPlugin extends AbstractPlugin implements ApiApplicati
         return $routeCollection;
     }
 
-    /**
-     * @param \Symfony\Component\Routing\RouteCollection $routeCollection
-     *
-     * @return \Symfony\Component\Routing\RouteCollection
-     */
     protected function addResourceRoutesCollection(RouteCollection $routeCollection): RouteCollection
     {
         $resourcePlugins = $this->getFactory()->getResourcePlugins();

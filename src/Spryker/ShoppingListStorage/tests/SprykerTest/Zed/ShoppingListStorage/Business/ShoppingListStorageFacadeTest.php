@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace SprykerTest\Zed\ShoppingListStorage\Business\ShoppingListStorageFacade;
+namespace SprykerTest\Zed\ShoppingListStorage\Business;
 
 use Codeception\Test\Unit;
 
@@ -16,16 +16,12 @@ use Codeception\Test\Unit;
  * @group Zed
  * @group ShoppingListStorage
  * @group Business
- * @group ShoppingListStorageFacade
  * @group Facade
  * @group ShoppingListStorageFacadeTest
  * Add your own group annotations below this line
  */
 class ShoppingListStorageFacadeTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testGetCustomerReferencesByCompanyUserIds(): void
     {
         // TODO: temporary disable until P&S is able to handle storage tests
@@ -37,9 +33,6 @@ class ShoppingListStorageFacadeTest extends Unit
         // Assert
     }
 
-    /**
-     * @return void
-     */
     public function testPublish(): void
     {
         // TODO: temporary empty until P&S is able to handle storage tests
@@ -51,9 +44,6 @@ class ShoppingListStorageFacadeTest extends Unit
         // Assert
     }
 
-    /**
-     * @return void
-     */
     public function testGetCustomerReferencesByShoppingListIds(): void
     {
         // TODO: temporary empty until P&S is able to handle storage tests
@@ -65,9 +55,6 @@ class ShoppingListStorageFacadeTest extends Unit
         // Assert
     }
 
-    /**
-     * @return void
-     */
     public function testGetCustomerReferencesByCompanyBusinessUnitIds(): void
     {
         // TODO: temporary empty until P&S is able to handle storage tests

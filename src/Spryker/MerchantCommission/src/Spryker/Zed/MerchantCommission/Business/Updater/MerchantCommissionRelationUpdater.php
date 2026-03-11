@@ -26,11 +26,6 @@ class MerchantCommissionRelationUpdater implements MerchantCommissionRelationUpd
      */
     protected MerchantCommissionStoreUpdaterInterface $merchantCommissionStoreUpdater;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionAmountUpdaterInterface $merchantCommissionAmountUpdater
-     * @param \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionMerchantUpdaterInterface $merchantCommissionMerchantUpdater
-     * @param \Spryker\Zed\MerchantCommission\Business\Updater\MerchantCommissionStoreUpdaterInterface $merchantCommissionStoreUpdater
-     */
     public function __construct(
         MerchantCommissionAmountUpdaterInterface $merchantCommissionAmountUpdater,
         MerchantCommissionMerchantUpdaterInterface $merchantCommissionMerchantUpdater,
@@ -41,11 +36,6 @@ class MerchantCommissionRelationUpdater implements MerchantCommissionRelationUpd
         $this->merchantCommissionStoreUpdater = $merchantCommissionStoreUpdater;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function updateMerchantCommissionRelations(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer {

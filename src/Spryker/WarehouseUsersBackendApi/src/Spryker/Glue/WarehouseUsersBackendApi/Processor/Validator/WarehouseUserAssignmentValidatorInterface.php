@@ -11,12 +11,6 @@ use Generated\Shared\Transfer\GlueRequestTransfer;
 
 interface WarehouseUserAssignmentValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param string $warehouseUserAssignmentUserUuid
-     *
-     * @return bool
-     */
     public function isCurrentUserAllowedToOperateWithWarehouseUserAssignment(
         GlueRequestTransfer $glueRequestTransfer,
         string $warehouseUserAssignmentUserUuid

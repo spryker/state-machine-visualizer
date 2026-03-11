@@ -31,9 +31,6 @@ class ShipmentCheckoutConnectorBusinessFactory extends AbstractBusinessFactory
         return new ShipmentCheckoutPreCheck($this->getShipmentFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\ShipmentCheckoutConnector\Business\Shipment\ShipmentCheckoutPreCheckInterface
-     */
     public function createShipmentCheckoutPreCheckWithMultipleShippingAddress(): ShipmentCheckoutPreCheckInterface
     {
         return new ShipmentCheckoutPreCheckWithMultipleShippingAddress(
@@ -50,9 +47,6 @@ class ShipmentCheckoutConnectorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(ShipmentCheckoutConnectorDependencyProvider::FACADE_SHIPMENT);
     }
 
-    /**
-     * @return \Spryker\Zed\ShipmentCheckoutConnector\Dependency\Service\ShipmentCheckoutConnectorToShipmentServiceInterface
-     */
     public function getShipmentService(): ShipmentCheckoutConnectorToShipmentServiceInterface
     {
         return $this->getProvidedDependency(ShipmentCheckoutConnectorDependencyProvider::SERVICE_SHIPMENT);

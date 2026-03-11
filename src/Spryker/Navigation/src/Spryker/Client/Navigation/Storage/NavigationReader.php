@@ -23,10 +23,6 @@ class NavigationReader implements NavigationReaderInterface
      */
     protected $keyBuilder;
 
-    /**
-     * @param \Spryker\Client\Storage\StorageClientInterface $storageClient
-     * @param \Spryker\Shared\KeyBuilder\KeyBuilderInterface $keyBuilder
-     */
     public function __construct(StorageClientInterface $storageClient, KeyBuilderInterface $keyBuilder)
     {
         $this->storageClient = $storageClient;

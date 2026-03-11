@@ -21,9 +21,6 @@ use Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Reader\
 
 class ProductOfferServicePointAvailabilityCalculatorStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Reader\ProductOfferServicePointAvailabilityReaderInterface
-     */
     public function createProductOfferServicePointAvailabilityReader(): ProductOfferServicePointAvailabilityReaderInterface
     {
         return new ProductOfferServicePointAvailabilityReader(
@@ -32,17 +29,11 @@ class ProductOfferServicePointAvailabilityCalculatorStorageFactory extends Abstr
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Expander\ProductOfferServicePointAvailabilityRequestItemsExpanderInterface
-     */
     public function createProductOfferServicePointAvailabilityRequestItemsExpander(): ProductOfferServicePointAvailabilityRequestItemsExpanderInterface
     {
         return new ProductOfferServicePointAvailabilityRequestItemsExpander();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Calculator\ProductOfferServicePointAvailabilityCalculatorInterface
-     */
     public function createProductOfferServicePointAvailabilityCalculator(): ProductOfferServicePointAvailabilityCalculatorInterface
     {
         return new ProductOfferServicePointAvailabilityCalculator(
@@ -53,25 +44,16 @@ class ProductOfferServicePointAvailabilityCalculatorStorageFactory extends Abstr
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Calculator\Strategy\ProductOfferServicePointAvailabilityCalculatorStrategyInterface
-     */
     public function createDefaultProductOfferServicePointAvailabilityCalculatorStrategy(): ProductOfferServicePointAvailabilityCalculatorStrategyInterface
     {
         return new DefaultProductOfferServicePointAvailabilityCalculatorStrategy();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Dependency\Client\ProductOfferServicePointAvailabilityCalculatorStorageToProductOfferServicePointAvailabilityStorageClientInterface
-     */
     public function getProductOfferServicePointAvailabilityStorageClient(): ProductOfferServicePointAvailabilityCalculatorStorageToProductOfferServicePointAvailabilityStorageClientInterface
     {
         return $this->getProvidedDependency(ProductOfferServicePointAvailabilityCalculatorStorageDependencyProvider::CLIENT_PRODUCT_OFFER_SERVICE_POINT_AVAILABILITY_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferServicePointAvailabilityCalculatorStorage\Dependency\Client\ProductOfferServicePointAvailabilityCalculatorStorageToStoreClientInterface
-     */
     public function getStoreClient(): ProductOfferServicePointAvailabilityCalculatorStorageToStoreClientInterface
     {
         return $this->getProvidedDependency(ProductOfferServicePointAvailabilityCalculatorStorageDependencyProvider::CLIENT_STORE);

@@ -16,9 +16,6 @@ class ItemSanitizer implements ItemSanitizerInterface
      */
     protected UrlPageToUrlStorageClientInterface $urlStorageClient;
 
-    /**
-     * @param \SprykerShop\Yves\UrlPage\Dependency\Client\UrlPageToUrlStorageClientInterface $urlStorageClient
-     */
     public function __construct(
         UrlPageToUrlStorageClientInterface $urlStorageClient
     ) {

@@ -19,9 +19,6 @@ class ProductPriceBulkPdoMariaDbDataSetWriter extends AbstractProductPriceBulkDa
 {
     use PropelMariaDbVersionConstraintTrait;
 
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_MYSQL
@@ -173,13 +170,6 @@ class ProductPriceBulkPdoMariaDbDataSetWriter extends AbstractProductPriceBulkDa
         }
     }
 
-    /**
-     * @param string $productIdKey
-     * @param string $productTable
-     * @param string $productFkKey
-     *
-     * @return void
-     */
     protected function persistPriceProductEntities(
         string $productIdKey,
         string $productTable,
@@ -318,9 +308,6 @@ class ProductPriceBulkPdoMariaDbDataSetWriter extends AbstractProductPriceBulkDa
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistPriceProductDefault(): void
     {
         $priceProductStoreCollection = $this->dataFormatter->getCollectionDataByKey(

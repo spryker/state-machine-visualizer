@@ -32,10 +32,6 @@ class ShoppingListItemProductConfigurationUpdater implements ShoppingListItemPro
      */
     protected ProductConfigurationShoppingListToCustomerClientInterface $customerClient;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToShoppingListClientInterface $shoppingListClient
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToCustomerClientInterface $customerClient
-     */
     public function __construct(
         ProductConfigurationShoppingListToShoppingListClientInterface $shoppingListClient,
         ProductConfigurationShoppingListToCustomerClientInterface $customerClient
@@ -44,11 +40,6 @@ class ShoppingListItemProductConfigurationUpdater implements ShoppingListItemPro
         $this->customerClient = $customerClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer
-     */
     public function updateShoppingListItemProductConfiguration(
         ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
     ): ProductConfiguratorResponseProcessorResponseTransfer {
@@ -99,12 +90,6 @@ class ShoppingListItemProductConfigurationUpdater implements ShoppingListItemPro
         return $productConfiguratorResponseProcessorResponseTransfer->setIsSuccessful(false);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     protected function prepareShoppingListItemForUpdate(
         ShoppingListItemTransfer $shoppingListItemTransfer,
         ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
@@ -119,11 +104,6 @@ class ShoppingListItemProductConfigurationUpdater implements ShoppingListItemPro
         return $shoppingListItemTransfer->setProductConfigurationInstance($productConfigurationInstanceTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     protected function setIdCompanyUser(ShoppingListItemTransfer $shoppingListItemTransfer): ShoppingListItemTransfer
     {
         $customerTransfer = $this->customerClient->getCustomer();
@@ -135,12 +115,6 @@ class ShoppingListItemProductConfigurationUpdater implements ShoppingListItemPro
         return $shoppingListItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     protected function setItemQuantity(
         ShoppingListItemTransfer $shoppingListItemTransfer,
         ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer
@@ -154,11 +128,6 @@ class ShoppingListItemProductConfigurationUpdater implements ShoppingListItemPro
         return $shoppingListItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer|null
-     */
     protected function findShoppingListItem(
         ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
     ): ?ShoppingListItemTransfer {

@@ -91,9 +91,6 @@ class ProductGroupCollectorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(ProductGroupCollectorDependencyProvider::FACADE_COLLECTOR);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductGroupCollector\Business\Collector\ProductGroupCollectorRunnerInterface
-     */
     public function createStorageProductAbstractGroupsCollectorRunner(): ProductGroupCollectorRunnerInterface
     {
         return new ProductGroupCollectorRunner(
@@ -102,9 +99,6 @@ class ProductGroupCollectorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductGroupCollector\Business\Collector\ProductGroupCollectorRunnerInterface
-     */
     public function createStorageProductGroupCollectorRunner(): ProductGroupCollectorRunnerInterface
     {
         return new ProductGroupCollectorRunner(

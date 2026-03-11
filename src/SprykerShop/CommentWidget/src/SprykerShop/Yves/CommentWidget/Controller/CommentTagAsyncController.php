@@ -21,12 +21,6 @@ class CommentTagAsyncController extends CommentWidgetAbstractController
      */
     protected const CSRF_TOKEN_ID_COMMENT_TAG_FORM = 'comment-tag-form';
 
-    /**
-     * @param string $uuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\JsonResponse
-     */
     public function addAction(string $uuid, Request $request): JsonResponse
     {
         if (!$this->validateCsrfTokenInRequest($request, static::CSRF_TOKEN_ID_COMMENT_TAG_FORM)) {
@@ -46,12 +40,6 @@ class CommentTagAsyncController extends CommentWidgetAbstractController
         return $this->getCommentThreadResponse($commentThreadResponseTransfer);
     }
 
-    /**
-     * @param string $uuid
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\JsonResponse
-     */
     public function removeAction(string $uuid, Request $request): JsonResponse
     {
         if (!$this->validateCsrfTokenInRequest($request, static::CSRF_TOKEN_ID_UPDATE_COMMENT_FORM)) {
@@ -78,12 +66,6 @@ class CommentTagAsyncController extends CommentWidgetAbstractController
         return $this->getCommentThreadResponse($commentThreadResponseTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CommentThreadResponseTransfer $commentThreadResponseTransfer
-     * @param string $removedTagName
-     *
-     * @return \Generated\Shared\Transfer\CommentThreadResponseTransfer
-     */
     protected function removeTagsFromCommentThreadResponse(
         CommentThreadResponseTransfer $commentThreadResponseTransfer,
         string $removedTagName

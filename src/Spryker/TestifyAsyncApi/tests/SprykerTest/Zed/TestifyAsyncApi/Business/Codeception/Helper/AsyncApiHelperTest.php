@@ -46,9 +46,6 @@ class AsyncApiHelperTest extends Unit
      */
     protected bool $messageHandlerWasCalled = false;
 
-    /**
-     * @return void
-     */
     public function testDiffRequiredFieldsThrowsExceptionWhenRequiredFieldsAreNotSet(): void
     {
         // Arrange
@@ -64,9 +61,6 @@ class AsyncApiHelperTest extends Unit
         $this->tester->runMessageReceiveTest($testifyAsyncApiFooTransfer, 'foo-events', [$this, 'handleMessage']);
     }
 
-    /**
-     * @return void
-     */
     public function testDiffRequiredFieldsThrowsExceptionWhenRequiredPropertyIsEmpty(): void
     {
         // Arrange
@@ -83,9 +77,6 @@ class AsyncApiHelperTest extends Unit
         $this->tester->runMessageReceiveTest($testifyAsyncApiFooTransfer, 'foo-events', [$this, 'handleMessage']);
     }
 
-    /**
-     * @return void
-     */
     public function testDiffRequiredFieldsThrowsExceptionWhenInnerRequiredPropertyIsNotSet(): void
     {
         // Arrange
@@ -111,9 +102,6 @@ class AsyncApiHelperTest extends Unit
         $this->tester->runMessageReceiveTest($testifyAsyncApiFooTransfer, 'foo-events', [$this, 'handleMessage']);
     }
 
-    /**
-     * @return void
-     */
     public function testDiffRequiredFieldsThrowsExceptionWhenNestedRequiredPropertyIsNotSet(): void
     {
         // Arrange
@@ -139,9 +127,6 @@ class AsyncApiHelperTest extends Unit
         $this->tester->runMessageReceiveTest($testifyAsyncApiFooTransfer, 'foo-events', [$this, 'handleMessage']);
     }
 
-    /**
-     * @return void
-     */
     public function testDiffRequiredFieldsThrowsExceptionWhenArrayFieldsHaveRequiredPropertyNotSet(): void
     {
         // Arrange
@@ -171,9 +156,6 @@ class AsyncApiHelperTest extends Unit
         $this->tester->runMessageReceiveTest($testifyAsyncApiFooTransfer, 'foo-events', [$this, 'handleMessage']);
     }
 
-    /**
-     * @return void
-     */
     public function testDiffRequiredFieldsDoesNotThrowAnExceptionWhenAllRequiredFieldsAreSet(): void
     {
         // Arrange
@@ -197,9 +179,6 @@ class AsyncApiHelperTest extends Unit
         $this->assertTrue($this->messageHandlerWasCalled);
     }
 
-    /**
-     * @return void
-     */
     public function testDiffRequiredFieldsThrowsExceptionWhenArrayFieldsHaveRequiredPropertyReset(): void
     {
         // Arrange

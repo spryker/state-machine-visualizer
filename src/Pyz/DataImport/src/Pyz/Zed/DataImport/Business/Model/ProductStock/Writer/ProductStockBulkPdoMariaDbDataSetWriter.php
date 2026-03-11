@@ -19,18 +19,12 @@ class ProductStockBulkPdoMariaDbDataSetWriter extends AbstractProductStockBulkDa
 {
     use PropelMariaDbVersionConstraintTrait;
 
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_MYSQL
             && $this->checkIsMariaDBSupportsBulkImport($this->propelExecutor);
     }
 
-    /**
-     * @return void
-     */
     protected function persistStockEntities(): void
     {
         $names = $this->dataFormatter->getCollectionDataByKey(static::$stockCollection, static::COLUMN_NAME);
@@ -49,9 +43,6 @@ class ProductStockBulkPdoMariaDbDataSetWriter extends AbstractProductStockBulkDa
         );
     }
 
-    /**
-     * @return void
-     */
     protected function persistStockProductEntities(): void
     {
         $sku = $this->dataFormatter->formatStringList(
@@ -78,9 +69,6 @@ class ProductStockBulkPdoMariaDbDataSetWriter extends AbstractProductStockBulkDa
         $this->propelExecutor->execute($sql, $parameters);
     }
 
-    /**
-     * @return void
-     */
     protected function persistAvailability(): void
     {
         $skus = $this->dataFormatter->getCollectionDataByKey(static::$stockProductCollection, static::COLUMN_CONCRETE_SKU);

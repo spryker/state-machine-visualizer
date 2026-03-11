@@ -48,17 +48,11 @@ class SspVolumeCompanyTest extends Unit
 
     protected SspTester $tester;
 
-    /**
-     * @return void
-     */
     protected function _before(): void
     {
         $this->tester->setDependency(static::LOCALE_CURRENT, 'en_US');
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateCompanies(): void
     {
         $customerTransfer = $this->tester->haveCustomer();

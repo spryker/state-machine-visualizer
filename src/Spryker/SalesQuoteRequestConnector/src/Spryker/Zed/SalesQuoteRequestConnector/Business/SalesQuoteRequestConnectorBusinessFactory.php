@@ -17,9 +17,6 @@ use Spryker\Zed\SalesQuoteRequestConnector\Business\Writer\SalesQuoteRequestWrit
  */
 class SalesQuoteRequestConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesQuoteRequestConnector\Business\Writer\SalesQuoteRequestWriterInterface
-     */
     public function createSalesQuoteRequestWriter(): SalesQuoteRequestWriterInterface
     {
         return new SalesQuoteRequestWriter($this->getEntityManager());

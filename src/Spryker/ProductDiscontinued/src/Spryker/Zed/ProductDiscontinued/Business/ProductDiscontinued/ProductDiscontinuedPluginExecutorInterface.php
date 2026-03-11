@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ProductDiscontinuedTransfer;
 
 interface ProductDiscontinuedPluginExecutorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return void
-     */
     public function executePostProductDiscontinuePlugins(ProductDiscontinuedTransfer $productDiscontinuedTransfer): void;
 
     /**
@@ -28,10 +23,5 @@ interface ProductDiscontinuedPluginExecutorInterface
      */
     public function executePostDeleteProductDiscontinuedPlugins(ProductDiscontinuedTransfer $productDiscontinuedTransfer): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer
-     *
-     * @return void
-     */
     public function executeBulkPostDeleteProductDiscontinuedPlugins(ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer): void;
 }

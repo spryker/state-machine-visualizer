@@ -22,11 +22,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 class MerchantRelationRequestViewController extends MerchantRelationRequestAbstractController
 {
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Spryker\Yves\Kernel\View\View
-     */
     public function indexAction(Request $request): View
     {
         return $this->view(
@@ -36,11 +31,6 @@ class MerchantRelationRequestViewController extends MerchantRelationRequestAbstr
         );
     }
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Spryker\Yves\Kernel\View\View
-     */
     public function detailsAction(string $uuid): View
     {
         return $this->view(
@@ -116,11 +106,6 @@ class MerchantRelationRequestViewController extends MerchantRelationRequestAbstr
         ];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantStorageTransfer $merchantStorageTransfer
-     *
-     * @return string|null
-     */
     protected function findMerchantUrlForCurrentLocale(MerchantStorageTransfer $merchantStorageTransfer): ?string
     {
         $currentLocaleName = $this->getLocale();
@@ -133,12 +118,6 @@ class MerchantRelationRequestViewController extends MerchantRelationRequestAbstr
         return null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationRequestTransfer $merchantRelationRequestTransfer
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return bool
-     */
     protected function isRequestCancellable(
         MerchantRelationRequestTransfer $merchantRelationRequestTransfer,
         CompanyUserTransfer $companyUserTransfer

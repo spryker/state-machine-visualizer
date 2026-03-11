@@ -56,9 +56,6 @@ class CommentDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -66,9 +63,6 @@ class CommentDataImportPluginTest extends Unit
         $this->tester->ensureCommentTablesIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         // Arrange
@@ -97,9 +91,6 @@ class CommentDataImportPluginTest extends Unit
         $this->tester->assertCommentDatabaseTablesContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenCustomerNotFound(): void
     {
         // Arrange
@@ -119,9 +110,6 @@ class CommentDataImportPluginTest extends Unit
         $commentDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenQuoteKeyNotFound(): void
     {
         // Arrange
@@ -146,9 +134,6 @@ class CommentDataImportPluginTest extends Unit
         $commentDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenWrongOwnerType(): void
     {
         // Arrange
@@ -178,9 +163,6 @@ class CommentDataImportPluginTest extends Unit
         $commentDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenEmptyCommentMessage(): void
     {
         // Arrange
@@ -210,9 +192,6 @@ class CommentDataImportPluginTest extends Unit
         $commentDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         // Act

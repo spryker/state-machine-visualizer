@@ -13,12 +13,6 @@ use Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransf
 
 interface WarehouseUserAssignmentUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updateWarehouseUserAssignment(
         WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer,
         GlueRequestTransfer $glueRequestTransfer

@@ -48,9 +48,6 @@ class PublisherTriggerEventsConsole extends Console
      */
     public const RESOURCE_IDS_OPTION_SHORTCUT = 'i';
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         $this->addOption(
@@ -75,12 +72,6 @@ class PublisherTriggerEventsConsole extends Console
             ->addUsage($this->getResourcesUsageText());
     }
 
-    /**
-     * @param \Symfony\Component\Console\Input\InputInterface $input
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $resources = [];
@@ -105,9 +96,6 @@ class PublisherTriggerEventsConsole extends Console
         return static::CODE_SUCCESS;
     }
 
-    /**
-     * @return string
-     */
     protected function getResourcesUsageText(): string
     {
         $availableResourceNames = $this->getFactory()->getEventBehaviorFacade()->getAvailableResourceNames(

@@ -29,9 +29,6 @@ class DiscountMerchantSalesOrderFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFilterMerchantDiscounts(): void
     {
         // Arrange

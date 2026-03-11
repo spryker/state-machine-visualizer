@@ -29,19 +29,11 @@ class ProductApprovalProductTableConfigurationExpander implements ProductApprova
      */
     protected $arrayExpander;
 
-    /**
-     * @param \Spryker\Zed\ProductApprovalGui\Communication\Expander\ArrayExpanderInterface $arrayExpander
-     */
     public function __construct(ArrayExpanderInterface $arrayExpander)
     {
         $this->arrayExpander = $arrayExpander;
     }
 
-    /**
-     * @param \Spryker\Zed\Gui\Communication\Table\TableConfiguration $config
-     *
-     * @return \Spryker\Zed\Gui\Communication\Table\TableConfiguration
-     */
     public function expandTableConfiguration(TableConfiguration $config): TableConfiguration
     {
         $header = $config->getHeader();

@@ -18,12 +18,6 @@ use Spryker\Glue\ServicePointsBackendApi\ServicePointsBackendApiConfig;
 
 class ServiceMapper implements ServiceMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTransfer $serviceTransfer
-     * @param \Generated\Shared\Transfer\ServicesBackendApiAttributesTransfer $servicesBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicesBackendApiAttributesTransfer
-     */
     public function mapServiceTransferToServicesBackendApiAttributesTransfer(
         ServiceTransfer $serviceTransfer,
         ServicesBackendApiAttributesTransfer $servicesBackendApiAttributesTransfer
@@ -31,12 +25,6 @@ class ServiceMapper implements ServiceMapperInterface
         return $servicesBackendApiAttributesTransfer->fromArray($serviceTransfer->modifiedToArray(), true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicesRequestBackendApiAttributesTransfer $servicesRequestBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\ServiceTransfer $serviceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTransfer
-     */
     public function mapServicesRequestBackendApiAttributesTransferToServiceTransfer(
         ServicesRequestBackendApiAttributesTransfer $servicesRequestBackendApiAttributesTransfer,
         ServiceTransfer $serviceTransfer
@@ -48,12 +36,6 @@ class ServiceMapper implements ServiceMapperInterface
         return $serviceTransfer->setServiceType($serviceTypeTransfer)->setServicePoint($servicePointTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTransfer $serviceTransfer
-     * @param \Generated\Shared\Transfer\GlueRelationshipTransfer $glueRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueRelationshipTransfer
-     */
     public function mapServiceTransferToGlueRelationshipTransfer(
         ServiceTransfer $serviceTransfer,
         GlueRelationshipTransfer $glueRelationshipTransfer

@@ -30,11 +30,6 @@ class ShoppingListSessionReader implements ShoppingListSessionReaderInterface
      */
     protected $shoppingListSessionPluginsExecutor;
 
-    /**
-     * @param \Spryker\Client\ShoppingListSession\Storage\ShoppingListSessionStorageInterface $shoppingListSessionStorage
-     * @param \Spryker\Client\ShoppingListSession\Dependency\Client\ShoppingListSessionToShoppingListClientBridgeInterface $shoppingListClient
-     * @param \Spryker\Client\ShoppingListSession\ShoppingListSessionPluginsExecutor\ShoppingListSessionPluginsExecutorInterface $shoppingListSessionPluginsExecutor
-     */
     public function __construct(
         ShoppingListSessionStorageInterface $shoppingListSessionStorage,
         ShoppingListSessionToShoppingListClientBridgeInterface $shoppingListClient,
@@ -45,9 +40,6 @@ class ShoppingListSessionReader implements ShoppingListSessionReaderInterface
         $this->shoppingListSessionPluginsExecutor = $shoppingListSessionPluginsExecutor;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShoppingListCollectionTransfer
-     */
     public function getCustomerShoppingListCollection(): ShoppingListCollectionTransfer
     {
         $shoppingListSessionTransfer = $this->shoppingListSessionStorage->findShoppingListCollection();
@@ -58,11 +50,6 @@ class ShoppingListSessionReader implements ShoppingListSessionReaderInterface
         return $shoppingListSessionTransfer->getShoppingLists();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListSessionTransfer|null $shoppingListSessionTransfer
-     *
-     * @return bool
-     */
     protected function needUpdateShoppingListSession(?ShoppingListSessionTransfer $shoppingListSessionTransfer): bool
     {
         return (
@@ -71,9 +58,6 @@ class ShoppingListSessionReader implements ShoppingListSessionReaderInterface
         );
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ShoppingListSessionTransfer
-     */
     protected function doUpdateShoppingListSession(): ShoppingListSessionTransfer
     {
         $customerShoppingListCollectionTransfer = $this->shoppingListClient->getCustomerShoppingListCollection();

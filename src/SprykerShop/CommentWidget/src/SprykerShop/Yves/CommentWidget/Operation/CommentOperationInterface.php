@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CommentThreadTransfer;
 
 interface CommentOperationInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CommentThreadTransfer $commentThreadTransfer
-     *
-     * @return void
-     */
     public function executeCommentThreadAfterOperationPlugins(CommentThreadTransfer $commentThreadTransfer): void;
 }

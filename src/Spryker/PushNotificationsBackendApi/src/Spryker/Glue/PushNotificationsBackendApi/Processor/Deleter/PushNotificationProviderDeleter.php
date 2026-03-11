@@ -45,13 +45,6 @@ class PushNotificationProviderDeleter implements PushNotificationProviderDeleter
      */
     protected PushNotificationProviderReaderInterface $pushNotificationProviderReader;
 
-    /**
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Dependency\Facade\PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\Mapper\PushNotificationProviderMapperInterface $pushNotificationProviderMapper
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\PushNotificationProviderResponseBuilderInterface $pushNotificationProviderResponseBuilder
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\Reader\PushNotificationProviderReaderInterface $pushNotificationProviderReader
-     */
     public function __construct(
         PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade,
         PushNotificationProviderMapperInterface $pushNotificationProviderMapper,
@@ -66,11 +59,6 @@ class PushNotificationProviderDeleter implements PushNotificationProviderDeleter
         $this->pushNotificationProviderReader = $pushNotificationProviderReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function deletePushNotificationProvider(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         if (!$this->isRequestedEntityValid($glueRequestTransfer)) {
@@ -102,21 +90,11 @@ class PushNotificationProviderDeleter implements PushNotificationProviderDeleter
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return bool
-     */
     protected function isRequestedEntityValid(GlueRequestTransfer $glueRequestTransfer): bool
     {
         return (bool)$glueRequestTransfer->getResourceOrFail()->getId();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderCollectionDeleteCriteriaTransfer
-     */
     protected function createPushNotificationProviderCollectionDeleteCriteriaTransfer(
         GlueResourceTransfer $glueResourceTransfer
     ): PushNotificationProviderCollectionDeleteCriteriaTransfer {

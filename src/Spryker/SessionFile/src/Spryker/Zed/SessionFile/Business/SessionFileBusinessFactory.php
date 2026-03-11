@@ -18,9 +18,6 @@ use Spryker\Zed\SessionFile\Communication\Handler\SessionUserHandlerFile;
  */
 class SessionFileBusinessFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Shared\SessionFile\Handler\SessionAccountHandlerFileInterface
-     */
     public function createSessionUserFileHandler(): SessionAccountHandlerFileInterface
     {
         return new SessionUserHandlerFile(
@@ -29,9 +26,6 @@ class SessionFileBusinessFactory extends AbstractCommunicationFactory
         );
     }
 
-    /**
-     * @return \Spryker\Shared\SessionFile\Hasher\HasherInterface
-     */
     protected function createFileHasher(): HasherInterface
     {
         return new BcryptHasher();

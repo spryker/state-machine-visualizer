@@ -71,9 +71,6 @@ class ProductConcreteAttributesUniqueCheckStepTest extends Unit
      */
     protected DataImportBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldThrowAnExceptionWhenProductConcreteAttributesAreNotUnique(): void
     {
         // Arrange
@@ -94,9 +91,6 @@ class ProductConcreteAttributesUniqueCheckStepTest extends Unit
         $this->createProductConcreteAttributesUniqueCheckStep()->execute($dataSet);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotThrowAnExceptionWhenProductConcreteAttributesAreUnique(): void
     {
         // Arrange
@@ -112,9 +106,6 @@ class ProductConcreteAttributesUniqueCheckStepTest extends Unit
         $this->createProductConcreteAttributesUniqueCheckStep()->execute($dataSet);
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\ProductConcrete\ProductConcreteAttributesUniqueCheckStep
-     */
     protected function createProductConcreteAttributesUniqueCheckStep(): ProductConcreteAttributesUniqueCheckStep
     {
         /** @var \Pyz\Zed\DataImport\DataImportConfig $dataImportConfig */
@@ -127,17 +118,11 @@ class ProductConcreteAttributesUniqueCheckStepTest extends Unit
         );
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\Model\Product\Repository\ProductRepositoryInterface
-     */
     protected function createProductRepository(): ProductRepositoryInterface
     {
         return new ProductRepository();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Dependency\Service\DataImportToUtilEncodingServiceInterface
-     */
     protected function createUtilEncodingService(): DataImportToUtilEncodingServiceInterface
     {
         return new DataImportToUtilEncodingServiceBridge(

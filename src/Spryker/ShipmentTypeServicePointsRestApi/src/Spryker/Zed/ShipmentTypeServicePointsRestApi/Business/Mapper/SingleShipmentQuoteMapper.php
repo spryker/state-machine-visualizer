@@ -57,11 +57,6 @@ class SingleShipmentQuoteMapper extends AbstractQuoteMapper
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function isMappingRequired(QuoteTransfer $quoteTransfer): bool
     {
         if (!$quoteTransfer->getShipment() || !$quoteTransfer->getShippingAddress()) {

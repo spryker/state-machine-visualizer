@@ -27,9 +27,6 @@ class LocalAdapterBuilder implements AdapterBuilderInterface
      */
     protected $path;
 
-    /**
-     * @param \Generated\Shared\Transfer\FlysystemConfigLocalTransfer $adapterConfig
-     */
     public function __construct(FlysystemConfigLocalTransfer $adapterConfig)
     {
         $this->adapterConfig = $adapterConfig;

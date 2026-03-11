@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CompanyTransfer;
 
 interface CompanySalesConnectorToCompanyFacadeInterface
 {
-    /**
-     * @param int $idCompany
-     *
-     * @return \Generated\Shared\Transfer\CompanyTransfer|null
-     */
     public function findCompanyById(int $idCompany): ?CompanyTransfer;
 }

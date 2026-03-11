@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class SalesOmsRepository extends AbstractRepository implements SalesOmsRepositoryInterface
 {
-    /**
-     * @param string $orderItemReference
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderItemTransfer|null
-     */
     public function findSalesOrderItemByOrderItemReference(string $orderItemReference): ?SalesOrderItemTransfer
     {
         $salesOrderItemEntity = $this->getFactory()

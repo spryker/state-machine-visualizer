@@ -61,9 +61,6 @@ class CartPageProductConfiguratorRequestDataFormExpander implements CartPageProd
      */
     protected const GLOSSARY_KEY_VALIDATION_SOURCE_TYPE_NOT_BLANK_MESSAGE = 'product_configurator_gateway_page.source_type_not_blank';
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfigurationCartWidget\ProductConfigurationCartWidgetConfig $productConfigurationCartWidgetConfig
-     */
     public function __construct(ProductConfigurationCartWidgetConfig $productConfigurationCartWidgetConfig)
     {
         $this->productConfigurationCartWidgetConfig = $productConfigurationCartWidgetConfig;

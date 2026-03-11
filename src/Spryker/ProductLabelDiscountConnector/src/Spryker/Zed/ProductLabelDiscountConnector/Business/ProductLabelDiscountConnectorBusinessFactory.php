@@ -25,25 +25,16 @@ use Spryker\Zed\ProductLabelDiscountConnector\ProductLabelDiscountConnectorDepen
  */
 class ProductLabelDiscountConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Business\Label\LabelProviderInterface
-     */
     public function createLabelProvider(): LabelProviderInterface
     {
         return new LabelProvider($this->getProductLabelFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Business\DecisionRule\ProductLabelDecisionRuleInterface
-     */
     public function createProductLabelDecisionRule(): ProductLabelDecisionRuleInterface
     {
         return new ProductLabelDecisionRule($this->getDiscountFacade(), $this->getProductLabelQueryContainer());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Business\DecisionRule\ProductLabelDecisionRuleInterface
-     */
     public function createProductLabelListDecisionRule(): ProductLabelDecisionRuleInterface
     {
         return new ProductLabelListDecisionRule(
@@ -52,41 +43,26 @@ class ProductLabelDiscountConnectorBusinessFactory extends AbstractBusinessFacto
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Business\Collector\ProductLabelCollectorInterface
-     */
     public function createProductLabelCollector(): ProductLabelCollectorInterface
     {
         return new ProductLabelCollector($this->createProductLabelDecisionRule());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Business\Collector\ProductLabelCollectorInterface
-     */
     public function createProductLabelListCollector(): ProductLabelCollectorInterface
     {
         return new ProductLabelCollector($this->createProductLabelListDecisionRule());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Dependency\Facade\ProductLabelDiscountConnectorToProductLabelFacadeInterface
-     */
     public function getProductLabelFacade(): ProductLabelDiscountConnectorToProductLabelFacadeInterface
     {
         return $this->getProvidedDependency(ProductLabelDiscountConnectorDependencyProvider::FACADE_PRODUCT_LABEL);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Dependency\Facade\ProductLabelDiscountConnectorToDiscountInterface
-     */
     public function getDiscountFacade(): ProductLabelDiscountConnectorToDiscountInterface
     {
         return $this->getProvidedDependency(ProductLabelDiscountConnectorDependencyProvider::FACADE_DISCOUNT);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductLabelDiscountConnector\Dependency\QueryContainer\ProductLabelDiscountConnectorToProductLabelInterface
-     */
     public function getProductLabelQueryContainer(): ProductLabelDiscountConnectorToProductLabelInterface
     {
         return $this->getProvidedDependency(ProductLabelDiscountConnectorDependencyProvider::QUERY_CONTAINER_PRODUCT_LABEL);

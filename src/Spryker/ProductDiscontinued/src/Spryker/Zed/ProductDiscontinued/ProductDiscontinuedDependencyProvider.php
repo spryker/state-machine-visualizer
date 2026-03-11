@@ -41,11 +41,6 @@ class ProductDiscontinuedDependencyProvider extends AbstractBundleDependencyProv
      */
     public const PLUGINS_PRODUCT_DISCONTINUED_PRE_DELETE_CHECK = 'PLUGINS_PRODUCT_DISCONTINUED_PRE_DELETE_CHECK';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -59,11 +54,6 @@ class ProductDiscontinuedDependencyProvider extends AbstractBundleDependencyProv
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT, function (Container $container) {
@@ -73,11 +63,6 @@ class ProductDiscontinuedDependencyProvider extends AbstractBundleDependencyProv
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addPostProductDiscontinuePlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_POST_PRODUCT_DISCONTINUE, function () {
@@ -103,11 +88,6 @@ class ProductDiscontinuedDependencyProvider extends AbstractBundleDependencyProv
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addPostDeleteBulkProductDiscontinuedPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_POST_DELETE_BULK_PRODUCT_DISCONTINUED, function () {
@@ -117,11 +97,6 @@ class ProductDiscontinuedDependencyProvider extends AbstractBundleDependencyProv
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductDiscontinuedPreDeleteCheckPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_PRODUCT_DISCONTINUED_PRE_DELETE_CHECK, function () {

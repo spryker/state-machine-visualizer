@@ -26,10 +26,6 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
      */
     protected $excludedTables;
 
-    /**
-     * @param \Spryker\Zed\IndexGenerator\Business\SchemaFinder\MergedSchemaFinderInterface $finder
-     * @param array $excludedTables
-     */
     public function __construct(MergedSchemaFinderInterface $finder, array $excludedTables)
     {
         $this->finder = $finder;
@@ -53,11 +49,6 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
         return $foreignKeyFileTransferCollection;
     }
 
-    /**
-     * @param \Symfony\Component\Finder\SplFileInfo $fileInfo
-     *
-     * @return \Generated\Shared\Transfer\ForeignKeyFileTransfer|null
-     */
     protected function processEntityDefinitionFile(SplFileInfo $fileInfo): ?ForeignKeyFileTransfer
     {
         $simpleXmlElement = $this->loadSimpleXmlElement($fileInfo);
@@ -94,21 +85,11 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
         return $simpleXmlElement;
     }
 
-    /**
-     * @param \SimpleXMLElement $simpleXmlElement
-     *
-     * @return bool
-     */
     protected function hasNamespaceInSchema(SimpleXMLElement $simpleXmlElement): bool
     {
         return in_array('spryker:schema-01', $simpleXmlElement->getNamespaces(), true);
     }
 
-    /**
-     * @param \SimpleXMLElement $tableXmlElement
-     *
-     * @return bool
-     */
     protected function isTableExcluded(SimpleXMLElement $tableXmlElement): bool
     {
         $tableName = (string)$tableXmlElement['name'];
@@ -119,11 +100,6 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
         return false;
     }
 
-    /**
-     * @param \SimpleXMLElement $tableXmlElement
-     *
-     * @return \Generated\Shared\Transfer\ForeignKeyTableTransfer
-     */
     protected function processTableXmlElement(SimpleXMLElement $tableXmlElement): ForeignKeyTableTransfer
     {
         $foreignKeyTableTransfer = new ForeignKeyTableTransfer();
@@ -145,11 +121,6 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
         return $foreignKeyTableTransfer;
     }
 
-    /**
-     * @param \SimpleXMLElement $tableXmlElement
-     *
-     * @return bool
-     */
     protected function isIndexable(SimpleXMLElement $tableXmlElement): bool
     {
         $hasNamespace = $this->hasNamespaceInSchema($tableXmlElement);
@@ -162,11 +133,6 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
         return !$xPath;
     }
 
-    /**
-     * @param \SimpleXMLElement $tableXmlElement
-     *
-     * @return array
-     */
     protected function getForeignKeyColumnNames(SimpleXMLElement $tableXmlElement): array
     {
         $foreignKeyColumnNames = [];
@@ -187,11 +153,6 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
         return $foreignKeyColumnNames;
     }
 
-    /**
-     * @param \SimpleXMLElement $tableXmlElement
-     *
-     * @return array
-     */
     protected function getIndexedColumnNames(SimpleXMLElement $tableXmlElement): array
     {
         $indexedColumnNames = [];
@@ -230,12 +191,6 @@ class ForeignKeysProvider implements ForeignKeysProviderInterface
         return $xmlElement->xpath($hasNamespace ? '//s:table' : '//table') ?: [];
     }
 
-    /**
-     * @param \SimpleXMLElement $xmlElement
-     * @param \Symfony\Component\Finder\SplFileInfo $fileInfo
-     *
-     * @return \Generated\Shared\Transfer\ForeignKeyFileTransfer
-     */
     protected function createForeignKeyFileTransfer(SimpleXMLElement $xmlElement, SplFileInfo $fileInfo): ForeignKeyFileTransfer
     {
         $foreignKeyFileTransfer = new ForeignKeyFileTransfer();

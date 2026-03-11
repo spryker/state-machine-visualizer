@@ -39,21 +39,11 @@ class OauthClientBusinessTester extends Actor
 {
     use _generated\OauthClientBusinessTesterActions;
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return string
-     */
     public function hashAccessTokenRequestTransfer(AccessTokenRequestTransfer $accessTokenRequestTransfer): string
     {
         return sha1(serialize($accessTokenRequestTransfer->modifiedToArray()));
     }
 
-    /**
-     * @param string $cacheKey
-     *
-     * @return void
-     */
     public function removeCacheEntity(string $cacheKey): void
     {
         SpyOauthClientAccessTokenCacheQuery::create()->filterByCacheKey($cacheKey)->delete();
@@ -72,12 +62,6 @@ class OauthClientBusinessTester extends Actor
         );
     }
 
-    /**
-     * @param string $providerName
-     * @param \Generated\Shared\Transfer\AccessTokenResponseTransfer $expectedAccessTokenResponseTransfer
-     *
-     * @return \Spryker\Zed\OauthClientExtension\Dependency\Plugin\OauthAccessTokenProviderPluginInterface
-     */
     public function mockOauthAccessTokenProviderPlugin(
         string $providerName,
         AccessTokenResponseTransfer $expectedAccessTokenResponseTransfer
@@ -93,11 +77,6 @@ class OauthClientBusinessTester extends Actor
         return $oauthAccessTokenProviderPluginMock;
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\MessageAttributesTransfer
-     */
     public function haveMessageAttributes(array $seedData = []): MessageAttributesTransfer
     {
         return (new MessageAttributesBuilder($seedData))->build();

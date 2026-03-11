@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\CompanyTransfer;
 
 interface CompanyStatusMailerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CompanyTransfer $companyTransfer
-     *
-     * @return void
-     */
     public function sendCompanyStatusEmail(CompanyTransfer $companyTransfer): void;
 }

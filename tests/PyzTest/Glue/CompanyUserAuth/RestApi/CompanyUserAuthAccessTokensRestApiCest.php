@@ -31,11 +31,6 @@ class CompanyUserAuthAccessTokensRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\CompanyUserAuth\CompanyUserAuthRestApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(CompanyUserAuthRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\CompanyUserAuth\RestApi\CompanyUserAuthAccessTokensRestApiFixtures $fixtures */

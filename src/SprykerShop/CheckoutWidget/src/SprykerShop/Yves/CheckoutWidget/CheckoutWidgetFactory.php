@@ -20,9 +20,6 @@ class CheckoutWidgetFactory extends AbstractFactory
         return $this->getProvidedDependency(CheckoutWidgetDependencyProvider::PLUGIN_CHECKOUT_BREADCRUMB);
     }
 
-    /**
-     * @return \SprykerShop\Yves\CheckoutWidget\Dependency\Client\CheckoutWidgetToCheckoutClientInterface
-     */
     public function getCheckoutClient(): CheckoutWidgetToCheckoutClientInterface
     {
         return $this->getProvidedDependency(CheckoutWidgetDependencyProvider::CLIENT_CHECKOUT);

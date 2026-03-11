@@ -32,10 +32,6 @@ class ShoppingListCustomerStoragePublisher implements ShoppingListCustomerStorag
      */
     protected $shoppingListStorageRepository;
 
-    /**
-     * @param \Spryker\Zed\ShoppingListStorage\Persistence\ShoppingListStorageEntityManagerInterface $shoppingListStorageEntityManager
-     * @param \Spryker\Zed\ShoppingListStorage\Persistence\ShoppingListStorageRepositoryInterface $shoppingListStorageRepository
-     */
     public function __construct(
         ShoppingListStorageEntityManagerInterface $shoppingListStorageEntityManager,
         ShoppingListStorageRepositoryInterface $shoppingListStorageRepository

@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace SprykerTest\Client\ProductConfigurationStorage\ProductConfigurationStorageClient;
+namespace SprykerTest\Client\ProductConfigurationPersistentCart\ProductConfigurationPersistentCartClient;
 
 use ArrayObject;
 use Codeception\Test\Unit;
@@ -19,8 +19,8 @@ use Generated\Shared\Transfer\ProductConfigurationInstanceTransfer;
  *
  * @group SprykerTest
  * @group Client
- * @group ProductConfigurationStorage
- * @group ProductConfigurationStorageClient
+ * @group ProductConfigurationPersistentCart
+ * @group ProductConfigurationPersistentCartClient
  * @group ExpandPersistentCartChangeWithProductConfigurationInstanceTest
  * Add your own group annotations below this line
  */
@@ -31,9 +31,6 @@ class ExpandPersistentCartChangeWithProductConfigurationInstanceTest extends Uni
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandsItemWithProductConfigurationInstance(): void
     {
         // Arrange
@@ -67,9 +64,6 @@ class ExpandPersistentCartChangeWithProductConfigurationInstanceTest extends Uni
         );
     }
 
-    /**
-     * @return void
-     */
     public function testIgnoresExpandWithoutItems(): void
     {
         // Arrange
@@ -87,9 +81,6 @@ class ExpandPersistentCartChangeWithProductConfigurationInstanceTest extends Uni
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandsItemWithEmptyInstance(): void
     {
         // Arrange

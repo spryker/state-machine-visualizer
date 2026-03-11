@@ -22,9 +22,6 @@ class SalesOrderAmendmentWidgetToZedRequestClientBridge implements SalesOrderAme
         $this->zedRequestClient = $zedRequestClient;
     }
 
-    /**
-     * @return void
-     */
     public function addResponseMessagesToMessenger(): void
     {
         $this->zedRequestClient->addResponseMessagesToMessenger();

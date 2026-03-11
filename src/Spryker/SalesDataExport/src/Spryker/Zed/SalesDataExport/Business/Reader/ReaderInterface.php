@@ -12,12 +12,5 @@ use Generated\Shared\Transfer\DataExportConfigurationTransfer;
 
 interface ReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function readBatch(DataExportConfigurationTransfer $dataExportConfigurationTransfer, int $offset, int $limit): DataExportBatchTransfer;
 }

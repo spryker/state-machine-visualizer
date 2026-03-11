@@ -80,9 +80,6 @@ class PublishCategoryTreeOnUpdateByDynamicEntityRequestTest extends Unit
             ->publishCategoryTreeOnUpdateByDynamicEntityRequest($dynamicEntityPostEditRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenNotApplicableTableNameIsProvided(): void
     {
         // Arrange

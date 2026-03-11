@@ -23,11 +23,6 @@ class DateScheduleWriterStep implements DataImportStepInterface
         MerchantOpeningHoursDateScheduleDataSetInterface::DATE,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->validateDataSet($dataSet);
@@ -59,11 +54,6 @@ class DateScheduleWriterStep implements DataImportStepInterface
         $dataSet[MerchantOpeningHoursDateScheduleDataSetInterface::FK_DATE_SCHEDULE] = $dateScheduleEntity->getIdDateSchedule();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function validateDataSet(DataSetInterface $dataSet): void
     {
         foreach (static::REQUIRED_DATA_SET_KEYS as $requiredDataSetKey) {
@@ -86,17 +76,11 @@ class DateScheduleWriterStep implements DataImportStepInterface
         }
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursDateScheduleQuery
-     */
     protected function createMerchantOpeningHoursDateSchedulePropelQuery(): SpyMerchantOpeningHoursDateScheduleQuery
     {
         return SpyMerchantOpeningHoursDateScheduleQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\WeekdaySchedule\Persistence\SpyDateSchedule
-     */
     protected function createDateScheduleEntity(): SpyDateSchedule
     {
         return new SpyDateSchedule();

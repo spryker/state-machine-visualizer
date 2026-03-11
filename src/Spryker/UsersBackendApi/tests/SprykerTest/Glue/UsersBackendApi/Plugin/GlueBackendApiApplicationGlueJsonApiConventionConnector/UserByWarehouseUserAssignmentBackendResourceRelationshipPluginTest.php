@@ -51,9 +51,6 @@ class UserByWarehouseUserAssignmentBackendResourceRelationshipPluginTest extends
      */
     protected UsersBackendApiPluginTester $tester;
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsWillAddUsersResourceToWarehouseUserAssignmentsResource(): void
     {
         // Arrange
@@ -89,9 +86,6 @@ class UserByWarehouseUserAssignmentBackendResourceRelationshipPluginTest extends
         $this->assertSame($userTransfer->getLastNameOrFail(), $usersBackendApiAttributesTransfer->getLastName());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsWillNotAddUsersResourceToWarehouseUserAssignmentsResourceWithWrongType(): void
     {
         // Arrange
@@ -113,9 +107,6 @@ class UserByWarehouseUserAssignmentBackendResourceRelationshipPluginTest extends
         $this->assertCount(0, $glueResourceTransfers[0]->getRelationships());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsWillNotAddUsersResourceIfUserIsNotFoundByUuid(): void
     {
         // Arrange

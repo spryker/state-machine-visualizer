@@ -31,11 +31,6 @@ class AvailabilityNotificationsRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\AvailabilityNotifications\AvailabilityNotificationsRestApiTester.php $I
-     *
-     * @return void
-     */
     public function loadFixtures(AvailabilityNotificationsRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\AvailabilityNotifications\RestApi\Fixtures\AvailabilityNotificationsApiFixtures $fixtures */
@@ -44,11 +39,6 @@ class AvailabilityNotificationsRestApiCest
         $this->fixtures = $fixtures;
     }
 
-    /**
-     * @param \PyzTest\Glue\AvailabilityNotifications\AvailabilityNotificationsRestApiTester $I
-     *
-     * @return void
-     */
     public function requestCustomerAvailabilityNotifications(AvailabilityNotificationsRestApiTester $I): void
     {
         // Arrange
@@ -68,11 +58,6 @@ class AvailabilityNotificationsRestApiCest
         $I->seeResponseMatchesOpenApiSchema();
     }
 
-    /**
-     * @param \PyzTest\Glue\AvailabilityNotifications\AvailabilityNotificationsRestApiTester $I
-     *
-     * @return void
-     */
     public function requestCustomerAvailabilityNotificationsForbidden(AvailabilityNotificationsRestApiTester $I): void
     {
         // Arrange

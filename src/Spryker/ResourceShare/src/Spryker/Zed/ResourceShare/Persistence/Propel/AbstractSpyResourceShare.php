@@ -20,9 +20,6 @@ use Orm\Zed\ResourceShare\Persistence\Base\SpyResourceShare as BaseSpyResourceSh
  */
 class AbstractSpyResourceShare extends BaseSpyResourceShare
 {
-    /**
-     * @return void
-     */
     public function setGeneratedUuid(): void
     {
         parent::setGeneratedUuid();

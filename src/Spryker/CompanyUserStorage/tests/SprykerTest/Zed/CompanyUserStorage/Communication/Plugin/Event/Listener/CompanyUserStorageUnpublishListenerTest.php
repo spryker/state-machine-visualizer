@@ -54,9 +54,6 @@ class CompanyUserStorageUnpublishListenerTest extends Unit
      */
     protected $companyUserStorageUnpublishListener;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -69,9 +66,6 @@ class CompanyUserStorageUnpublishListenerTest extends Unit
         $this->companyUserStorageUnpublishListener = new CompanyUserStorageUnpublishListener();
     }
 
-    /**
-     * @return void
-     */
     public function testCompanyUserStorageUnpublishListenerRemoveDataFromStore(): void
     {
         //Arrange

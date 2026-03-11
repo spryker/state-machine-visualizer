@@ -168,11 +168,6 @@ class ResourceAttributeGenerator
         return sprintf("#[ApiResource(\n%s,\n)]", $content);
     }
 
-    /**
-     * @param string $fullyQualifiedClassName
-     *
-     * @return string
-     */
     protected function extractShortClassName(string $fullyQualifiedClassName): string
     {
         $parts = explode('\\', $fullyQualifiedClassName);
@@ -377,11 +372,6 @@ class ResourceAttributeGenerator
         return $linkParameters;
     }
 
-    /**
-     * @param string $fullClassName
-     *
-     * @return string
-     */
     protected function getShortClassName(string $fullClassName): string
     {
         $parts = explode('\\', $fullClassName);

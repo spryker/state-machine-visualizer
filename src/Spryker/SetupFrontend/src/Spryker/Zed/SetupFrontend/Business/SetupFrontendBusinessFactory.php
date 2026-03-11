@@ -154,9 +154,6 @@ class SetupFrontendBusinessFactory extends AbstractBusinessFactory
         return new Builder($this->getConfig()->getZedBuildCommand());
     }
 
-    /**
-     * @return \Spryker\Zed\SetupFrontend\Business\Model\Installer\PathFinder\PathPatternValidatorInterface
-     */
     public function createPathPatternValidator(): PathPatternValidatorInterface
     {
         return new PathPatternValidator();
@@ -172,9 +169,6 @@ class SetupFrontendBusinessFactory extends AbstractBusinessFactory
         return new ProjectInstaller($this->getConfig()->getMerchantPortalInstallCommand());
     }
 
-    /**
-     * @return \Spryker\Zed\SetupFrontend\Business\Model\Builder\BuilderInterface
-     */
     public function createMerchantPortalBuilder(): BuilderInterface
     {
         return new Builder($this->getConfig()->getMerchantPortalBuildCommand());

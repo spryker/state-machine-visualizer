@@ -26,9 +26,6 @@ use Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferSt
 
 class ProductOfferStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Storage\ProductOfferStorageReaderInterface
-     */
     public function createProductOfferStorageReader(): ProductOfferStorageReaderInterface
     {
         return new ProductOfferStorageReader(
@@ -43,25 +40,16 @@ class ProductOfferStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Reader\ProductConcreteDefaultProductOfferReaderInterface
-     */
     public function createProductConcreteDefaultProductOfferReader(): ProductConcreteDefaultProductOfferReaderInterface
     {
         return new ProductConcreteDefaultProductOfferReader($this->getProductOfferReferenceStrategyPlugins());
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Mapper\ProductOfferMapperInterface
-     */
     public function createProductOfferMapper(): ProductOfferMapperInterface
     {
         return new ProductOfferMapper();
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Storage\ProductOfferStorageKeyGeneratorInterface
-     */
     public function createProductOfferStorageKeyGenerator(): ProductOfferStorageKeyGeneratorInterface
     {
         return new ProductOfferStorageKeyGenerator(
@@ -70,9 +58,6 @@ class ProductOfferStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Expander\ProductViewOfferExpanderInterface
-     */
     public function createProductViewOfferExpander(): ProductViewOfferExpanderInterface
     {
         return new ProductViewOfferExpander(
@@ -80,17 +65,11 @@ class ProductOfferStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStorageClientInterface
-     */
     public function getStorageClient(): ProductOfferStorageToStorageClientInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::CLIENT_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Dependency\Service\ProductOfferStorageToSynchronizationServiceInterface
-     */
     public function getSynchronizationService(): ProductOfferStorageToSynchronizationServiceInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::SERVICE_SYNCHRONIZATION);
@@ -122,25 +101,16 @@ class ProductOfferStorageFactory extends AbstractFactory
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::PLUGINS_PRODUCT_OFFER_STORAGE_BULK_EXPANDER);
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStoreClientInterface
-     */
     public function getStoreClient(): ProductOfferStorageToStoreClientInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::CLIENT_STORE);
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorage\Dependency\Service\ProductOfferStorageToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): ProductOfferStorageToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::SERVICE_UTIL_ENCODING);
     }
 
-    /**
-     * @return \Spryker\Client\ProductOfferStorageExtension\Dependency\Plugin\ProductOfferStorageCollectionSorterPluginInterface
-     */
     public function getProductOfferStorageCollectionSorterPlugin(): ProductOfferStorageCollectionSorterPluginInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::PLUGIN_PRODUCT_OFFER_STORAGE_COLLECTION_SORTER);

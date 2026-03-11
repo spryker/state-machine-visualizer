@@ -13,9 +13,6 @@ use SprykerShop\Yves\SalesServicePointWidget\Sanitizer\ItemSanitizerInterface;
 
 class SalesServicePointWidgetFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\SalesServicePointWidget\Sanitizer\ItemSanitizerInterface
-     */
     public function createItemSanitizer(): ItemSanitizerInterface
     {
         return new ItemSanitizer();

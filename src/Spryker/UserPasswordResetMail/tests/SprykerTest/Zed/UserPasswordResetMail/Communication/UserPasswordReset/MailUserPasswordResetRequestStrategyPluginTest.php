@@ -32,9 +32,6 @@ class MailUserPasswordResetRequestStrategyPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testMailUserPasswordResetRequestStrategyPluginCallsMailFacade(): void
     {
         // Arrange
@@ -53,9 +50,6 @@ class MailUserPasswordResetRequestStrategyPluginTest extends Unit
         $mailUserPasswordResetPlugin->handleUserPasswordResetRequest($userPasswordResetRequestTransfer);
     }
 
-    /**
-     * @return \Spryker\Zed\Mail\Business\MailFacadeInterface
-     */
     protected function createMailFacadeMock(): MailFacadeInterface
     {
         /** @var \Spryker\Zed\Mail\Business\MailFacadeInterface $mailFacade */

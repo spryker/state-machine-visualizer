@@ -42,9 +42,6 @@ class ProductRelationFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testCreateProductRelationShouldPersistGivenTransfer(): void
     {
         $productRelationFacade = $this->createProductRelationFacade();
@@ -56,9 +53,6 @@ class ProductRelationFacadeTest extends Unit
         $this->assertNotEmpty($idProductRelation);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateProductRelationShouldUpdateExistingRelation(): void
     {
         $productRelationFacade = $this->createProductRelationFacade();
@@ -80,9 +74,6 @@ class ProductRelationFacadeTest extends Unit
         $this->assertFalse($productRelationTransfer->getIsActive());
     }
 
-    /**
-     * @return void
-     */
     public function testFindProductRelationByIdShouldReturnPersistedRelation(): void
     {
         $productRelationFacade = $this->createProductRelationFacade();
@@ -99,9 +90,6 @@ class ProductRelationFacadeTest extends Unit
         $this->assertNotNull($persistedProductRelationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetProductRelationTypeListShouldReturnPersistedProductRelationTypeList(): void
     {
         $productRelationFacade = $this->createProductRelationFacade();
@@ -117,9 +105,6 @@ class ProductRelationFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteProductRelationShouldDropExistingRelationFromPersistence(): void
     {
         $productRelationFacade = $this->createProductRelationFacade();
@@ -138,12 +123,6 @@ class ProductRelationFacadeTest extends Unit
         $this->assertTrue($isDeleted);
     }
 
-    /**
-     * @param string $categoryName
-     * @param array $productToAssign
-     *
-     * @return \Generated\Shared\Transfer\CategoryTransfer
-     */
     protected function createProductCategory(string $categoryName, array $productToAssign): CategoryTransfer
     {
         $categoryFacade = $this->createCategoryFacade();
@@ -177,11 +156,6 @@ class ProductRelationFacadeTest extends Unit
         return $categoryTransfer;
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return int
-     */
     protected function createProductAbstract(string $sku): int
     {
         $productAbstractEntity = new SpyProductAbstract();
@@ -193,20 +167,11 @@ class ProductRelationFacadeTest extends Unit
         return $productAbstractEntity->getIdProductAbstract();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelation\Business\ProductRelationFacade
-     */
     protected function createProductRelationFacade(): ProductRelationFacade
     {
         return new ProductRelationFacade();
     }
 
-    /**
-     * @param string|null $skuValueForFilter
-     * @param string|null $categoryName
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTransfer
-     */
     protected function createProductRelationTransfer(?string $skuValueForFilter = null, ?string $categoryName = null): ProductRelationTransfer
     {
         $productRelationTransfer = new ProductRelationTransfer();
@@ -235,27 +200,16 @@ class ProductRelationFacadeTest extends Unit
         return $productRelationTransfer;
     }
 
-    /**
-     * @return \Spryker\Zed\ProductCategory\Business\ProductCategoryFacadeInterface
-     */
     protected function createProductFacade(): ProductCategoryFacadeInterface
     {
         return new ProductCategoryFacade();
     }
 
-    /**
-     * @return \Spryker\Zed\Category\Business\CategoryFacadeInterface
-     */
     protected function createCategoryFacade(): CategoryFacadeInterface
     {
         return new CategoryFacade();
     }
 
-    /**
-     * @param string $skuValueForFilter
-     *
-     * @return \Generated\Shared\Transfer\PropelQueryBuilderRuleSetTransfer
-     */
     protected function createProductAbstractSkuRuleTransfer(string $skuValueForFilter): PropelQueryBuilderRuleSetTransfer
     {
         $ruleQuerySetTransfer = new PropelQueryBuilderRuleSetTransfer();
@@ -269,11 +223,6 @@ class ProductRelationFacadeTest extends Unit
         return $ruleQuerySetTransfer;
     }
 
-    /**
-     * @param string $categoryName
-     *
-     * @return \Generated\Shared\Transfer\PropelQueryBuilderRuleSetTransfer
-     */
     protected function createProductCategoryNameRuleTransfer(string $categoryName): PropelQueryBuilderRuleSetTransfer
     {
         $ruleQuerySetTransfer = new PropelQueryBuilderRuleSetTransfer();

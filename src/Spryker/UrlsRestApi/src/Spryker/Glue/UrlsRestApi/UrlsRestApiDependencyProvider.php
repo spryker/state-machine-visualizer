@@ -26,11 +26,6 @@ class UrlsRestApiDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_REST_URL_RESOLVER_ATTRIBUTES_TRANSFER_PROVIDER = 'PLUGINS_REST_URL_RESOLVER_ATTRIBUTES_TRANSFER_PROVIDER';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -40,11 +35,6 @@ class UrlsRestApiDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addUrlStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_URL_STORAGE, function (Container $container) {
@@ -56,11 +46,6 @@ class UrlsRestApiDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addRestUrlResolverAttributesTransferProviderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_REST_URL_RESOLVER_ATTRIBUTES_TRANSFER_PROVIDER, function () {

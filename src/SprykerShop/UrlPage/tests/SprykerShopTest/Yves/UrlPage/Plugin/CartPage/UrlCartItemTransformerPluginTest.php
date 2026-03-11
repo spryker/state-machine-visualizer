@@ -35,9 +35,6 @@ class UrlCartItemTransformerPluginTest extends Unit
      */
     protected UrlPageYvesTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldSanitizeUrlWhenItemHasNotExistingUrl(): void
     {
         // Arrange
@@ -58,9 +55,6 @@ class UrlCartItemTransformerPluginTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testShouldWorkWhenItemHasNoUrl(): void
     {
         // Arrange
@@ -80,9 +74,6 @@ class UrlCartItemTransformerPluginTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testShouldKeepUrlWhenItemHasExistingUrl(): void
     {
         // Arrange

@@ -40,9 +40,6 @@ class UpdateCategoryClosureTableByDynamicEntityRequestTest extends Unit
      */
     protected CategoryDynamicEntityConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testUpdatesCategoryClosureTable(): void
     {
         $initialParentCategoryTransfer = $this->tester->haveCategory();
@@ -84,9 +81,6 @@ class UpdateCategoryClosureTableByDynamicEntityRequestTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenFkParentCategoryNodeIsNotProvided(): void
     {
         // Arrange
@@ -124,9 +118,6 @@ class UpdateCategoryClosureTableByDynamicEntityRequestTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenNotApplicableTableNameIsProvided(): void
     {
         // Arrange

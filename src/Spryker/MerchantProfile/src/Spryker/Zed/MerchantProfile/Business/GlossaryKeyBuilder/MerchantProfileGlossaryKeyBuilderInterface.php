@@ -9,11 +9,5 @@ namespace Spryker\Zed\MerchantProfile\Business\GlossaryKeyBuilder;
 
 interface MerchantProfileGlossaryKeyBuilderInterface
 {
-    /**
-     * @param int $fkMerchant
-     * @param string $merchantProfileGlossaryAttributeName
-     *
-     * @return string
-     */
     public function buildGlossaryKey(int $fkMerchant, string $merchantProfileGlossaryAttributeName): string;
 }

@@ -12,18 +12,10 @@ use Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendm
 
 class CartReorderItemHydrator implements CartReorderItemHydratorInterface
 {
-    /**
-     * @param \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService
-     */
     public function __construct(protected PriceProductSalesOrderAmendmentServiceInterface $priceProductSalesOrderAmendmentService)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderTransfer $cartReorderTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartReorderTransfer
-     */
     public function hydrateOriginalSalesOrderItemPrices(
         CartReorderTransfer $cartReorderTransfer
     ): CartReorderTransfer {

@@ -13,9 +13,6 @@ use Spryker\Glue\MerchantRelationshipProductListsRestApi\Expander\CustomerExpand
 
 class MerchantRelationshipProductListsRestApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\MerchantRelationshipProductListsRestApi\Expander\CustomerExpanderInterface
-     */
     public function createCustomerExpander(): CustomerExpanderInterface
     {
         return new CustomerExpander();

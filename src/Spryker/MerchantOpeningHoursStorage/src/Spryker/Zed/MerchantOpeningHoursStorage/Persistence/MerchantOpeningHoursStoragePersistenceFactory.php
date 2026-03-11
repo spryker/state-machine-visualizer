@@ -22,33 +22,21 @@ use Spryker\Zed\MerchantOpeningHoursStorage\Persistence\Propel\Mapper\MerchantOp
  */
 class MerchantOpeningHoursStoragePersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\MerchantOpeningHoursStorage\Persistence\SpyMerchantOpeningHoursStorageQuery
-     */
     public function getMerchantOpeningHoursStoragePropelQuery(): SpyMerchantOpeningHoursStorageQuery
     {
         return SpyMerchantOpeningHoursStorageQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantOpeningHoursStorage\Persistence\Propel\Mapper\MerchantOpeningHoursMapperInterface
-     */
     public function createMerchantOpeningHoursMapper(): MerchantOpeningHoursMapperInterface
     {
         return new MerchantOpeningHoursMapper();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursWeekdayScheduleQuery
-     */
     public function getMerchantOpeningHoursWeekdaySchedulePropelQuery(): SpyMerchantOpeningHoursWeekdayScheduleQuery
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::PROPEL_QUERY_MERCHANT_OPENING_HOURS_WEEKDAY_SCHEDULE);
     }
 
-    /**
-     * @return \Orm\Zed\MerchantOpeningHours\Persistence\SpyMerchantOpeningHoursDateScheduleQuery
-     */
     public function getMerchantOpeningHoursDateSchedulePropelQuery(): SpyMerchantOpeningHoursDateScheduleQuery
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::PROPEL_QUERY_MERCHANT_OPENING_HOURS_DATE_SCHEDULE);

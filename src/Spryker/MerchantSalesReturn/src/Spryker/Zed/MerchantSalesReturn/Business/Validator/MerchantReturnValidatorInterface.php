@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ReturnResponseTransfer;
 
 interface MerchantReturnValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     public function validate(ReturnCreateRequestTransfer $returnCreateRequestTransfer): ReturnResponseTransfer;
 }

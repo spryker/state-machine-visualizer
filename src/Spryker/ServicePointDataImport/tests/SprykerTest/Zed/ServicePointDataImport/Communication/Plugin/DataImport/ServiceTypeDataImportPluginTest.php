@@ -39,9 +39,6 @@ class ServiceTypeDataImportPluginTest extends Unit
      */
     protected ServicePointDataImportCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -49,9 +46,6 @@ class ServiceTypeDataImportPluginTest extends Unit
         $this->tester->ensureServicePointTablesAreEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         // Arrange
@@ -70,9 +64,6 @@ class ServiceTypeDataImportPluginTest extends Unit
         $this->assertCount(1, $this->tester->getServiceTypeQuery());
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsExpectedType(): void
     {
         // Arrange

@@ -9,8 +9,5 @@ namespace Spryker\Zed\Publisher\Business\Collator;
 
 interface PublisherEventCollatorInterface
 {
-    /**
-     * @return array
-     */
     public function getPublisherEventCollection(): array;
 }

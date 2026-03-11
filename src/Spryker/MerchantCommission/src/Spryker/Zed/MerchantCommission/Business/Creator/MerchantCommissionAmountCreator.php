@@ -27,10 +27,6 @@ class MerchantCommissionAmountCreator implements MerchantCommissionAmountCreator
      */
     protected MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionAmountExpanderInterface $merchantCommissionAmountExpander
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager
-     */
     public function __construct(
         MerchantCommissionAmountExpanderInterface $merchantCommissionAmountExpander,
         MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager
@@ -39,11 +35,6 @@ class MerchantCommissionAmountCreator implements MerchantCommissionAmountCreator
         $this->merchantCommissionEntityManager = $merchantCommissionEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function createMerchantCommissionAmounts(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer {

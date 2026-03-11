@@ -19,11 +19,6 @@ use Spryker\Zed\AclEntity\Persistence\Propel\Provider\AclEntityRuleProvider;
 
 class StaticCacheHelper extends Module
 {
-    /**
-     * @param \Codeception\TestInterface $test
-     *
-     * @return void
-     */
     public function _before(TestInterface $test): void
     {
         parent::_before($test);
@@ -44,12 +39,6 @@ class StaticCacheHelper extends Module
         $cacheProperty->setValue(null);
     }
 
-    /**
-     * @param string $class
-     * @param string $property
-     *
-     * @return \ReflectionProperty
-     */
     protected function getReflectionProperty(string $class, string $property): ReflectionProperty
     {
         $reflection = new ReflectionClass($class);

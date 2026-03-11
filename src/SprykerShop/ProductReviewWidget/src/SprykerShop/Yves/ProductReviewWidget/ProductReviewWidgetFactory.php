@@ -27,25 +27,16 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class ProductReviewWidgetFactory extends SprykerProductReviewFactory
 {
-    /**
-     * @return \SprykerShop\Yves\ProductReviewWidget\Dependency\Client\ProductReviewWidgetToCustomerClientInterface
-     */
     public function getCustomerClient(): ProductReviewWidgetToCustomerClientInterface
     {
         return $this->getProvidedDependency(ProductReviewWidgetDependencyProvider::CLIENT_CUSTOMER);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductReviewWidget\Dependency\Client\ProductReviewWidgetToProductReviewClientInterface
-     */
     public function getProductReviewClient(): ProductReviewWidgetToProductReviewClientInterface
     {
         return $this->getProvidedDependency(ProductReviewWidgetDependencyProvider::CLIENT_PRODUCT_REVIEW);
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductReviewWidget\Dependency\Client\ProductReviewWidgetToProductReviewStorageClientInterface
-     */
     public function getProductReviewStorageClient(): ProductReviewWidgetToProductReviewStorageClientInterface
     {
         return $this->getProvidedDependency(ProductReviewWidgetDependencyProvider::CLIENT_PRODUCT_REVIEW_STORAGE);
@@ -114,9 +105,6 @@ class ProductReviewWidgetFactory extends SprykerProductReviewFactory
         return $this->getProvidedDependency(ProductReviewWidgetDependencyProvider::PLUGIN_APPLICATION);
     }
 
-    /**
-     * @return \Symfony\Component\HttpFoundation\Request
-     */
     public function getApplicationRequest(): Request
     {
         /** @var \Symfony\Component\HttpFoundation\RequestStack $requestStack */
@@ -125,9 +113,6 @@ class ProductReviewWidgetFactory extends SprykerProductReviewFactory
         return $requestStack->getCurrentRequest();
     }
 
-    /**
-     * @return \SprykerShop\Yves\ProductReviewWidget\ProductReviewSearchRequestBuilder\ProductReviewSearchRequestBuilderInterface
-     */
     public function createProductReviewSearchRequestBuilder(): ProductReviewSearchRequestBuilderInterface
     {
         return new ProductReviewSearchRequestBuilder();

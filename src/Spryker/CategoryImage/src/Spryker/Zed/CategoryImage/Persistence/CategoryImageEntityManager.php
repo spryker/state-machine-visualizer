@@ -18,11 +18,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class CategoryImageEntityManager extends AbstractEntityManager implements CategoryImageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CategoryImageSetTransfer $categoryImageSetTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageSetTransfer
-     */
     public function saveCategoryImageSet(CategoryImageSetTransfer $categoryImageSetTransfer): CategoryImageSetTransfer
     {
         $categoryImageSetEntity = $this->getFactory()
@@ -49,12 +44,6 @@ class CategoryImageEntityManager extends AbstractEntityManager implements Catego
         return $categoryImageSetTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryImageTransfer $categoryImageTransfer
-     * @param int $idCategoryImageSet
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageTransfer
-     */
     public function saveCategoryImage(
         CategoryImageTransfer $categoryImageTransfer,
         int $idCategoryImageSet
@@ -81,11 +70,6 @@ class CategoryImageEntityManager extends AbstractEntityManager implements Catego
         return $categoryImageTransfer;
     }
 
-    /**
-     * @param int $idCategoryImageSet
-     *
-     * @return void
-     */
     public function deleteCategoryImageSetById(int $idCategoryImageSet): void
     {
         $categoryImageSetEntity = $this->getFactory()
@@ -102,12 +86,6 @@ class CategoryImageEntityManager extends AbstractEntityManager implements Catego
         }
     }
 
-    /**
-     * @param int $idCategoryImage
-     * @param int $idCategoryImageSet
-     *
-     * @return void
-     */
     public function deleteCategoryImageFromImageSetById(int $idCategoryImage, int $idCategoryImageSet): void
     {
         $categoryImageSetToCategoryImageEntity = $this->getFactory()
@@ -141,11 +119,6 @@ class CategoryImageEntityManager extends AbstractEntityManager implements Catego
         $categoryImageRelationEntity->save();
     }
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImageSetToCategoryImage $categoryImageSetToCategoryImageEntity
-     *
-     * @return void
-     */
     protected function deleteCategoryImageSetToCategoryImageRelation(
         SpyCategoryImageSetToCategoryImage $categoryImageSetToCategoryImageEntity
     ): void {
@@ -156,11 +129,6 @@ class CategoryImageEntityManager extends AbstractEntityManager implements Catego
         $this->deleteOrphanCategoryImage($categoryImage);
     }
 
-    /**
-     * @param \Orm\Zed\CategoryImage\Persistence\SpyCategoryImage $categoryImage
-     *
-     * @return void
-     */
     protected function deleteOrphanCategoryImage(SpyCategoryImage $categoryImage): void
     {
         if ($categoryImage->getSpyCategoryImageSetToCategoryImages()->isEmpty()) {

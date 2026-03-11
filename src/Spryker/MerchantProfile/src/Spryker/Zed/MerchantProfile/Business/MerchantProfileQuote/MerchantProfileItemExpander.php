@@ -19,19 +19,11 @@ class MerchantProfileItemExpander implements MerchantProfileItemExpanderInterfac
      */
     protected MerchantProfileReaderInterface $merchantProfileReader;
 
-    /**
-     * @param \Spryker\Zed\MerchantProfile\Business\MerchantProfile\MerchantProfileReaderInterface $merchantProfileReader
-     */
     public function __construct(MerchantProfileReaderInterface $merchantProfileReader)
     {
         $this->merchantProfileReader = $merchantProfileReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer|\Generated\Shared\Transfer\CalculableObjectTransfer $transfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer|\Generated\Shared\Transfer\CalculableObjectTransfer
-     */
     public function expand(OrderTransfer|CalculableObjectTransfer $transfer): OrderTransfer|CalculableObjectTransfer
     {
         $itemTransfers = $transfer->getItems();

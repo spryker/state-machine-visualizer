@@ -12,17 +12,7 @@ use Generated\Shared\Transfer\ProductListTransfer;
 
 interface ProductListTypeExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return bool
-     */
     public function isApplicable(ProductListTransfer $productListTransfer): bool;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductListResponseTransfer $productListResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function expand(ProductListResponseTransfer $productListResponseTransfer): ProductListResponseTransfer;
 }

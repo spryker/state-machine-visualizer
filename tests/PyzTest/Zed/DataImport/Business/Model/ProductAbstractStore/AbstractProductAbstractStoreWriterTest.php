@@ -51,9 +51,6 @@ abstract class AbstractProductAbstractStoreWriterTest extends AbstractWriterTest
      */
     protected $testSkus = ['testSku-228971244', 'testSku-228971245'];
 
-    /**
-     * @return array
-     */
     protected function createDataSets(): array
     {
         $result = [];
@@ -69,11 +66,6 @@ abstract class AbstractProductAbstractStoreWriterTest extends AbstractWriterTest
         return $result;
     }
 
-    /**
-     * @param array $skus
-     *
-     * @return array
-     */
     protected function queryDataFromDB(array $skus): array
     {
         return SpyProductAbstractStoreQuery::create()
@@ -88,12 +80,6 @@ abstract class AbstractProductAbstractStoreWriterTest extends AbstractWriterTest
             ->toArray();
     }
 
-    /**
-     * @param array $dataSets
-     * @param array $productAbstractStores
-     *
-     * @return void
-     */
     protected function assertImportedData(array $dataSets, array $productAbstractStores): void
     {
         $this->assertCount(count($dataSets), $productAbstractStores);

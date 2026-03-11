@@ -25,10 +25,6 @@ class ImageSetDeleter implements ImageSetDeleterInterface
      */
     protected $categoryImageEntityManager;
 
-    /**
-     * @param \Spryker\Zed\CategoryImage\Persistence\CategoryImageRepositoryInterface $categoryImageRepository
-     * @param \Spryker\Zed\CategoryImage\Persistence\CategoryImageEntityManagerInterface $categoryImageEntityManager
-     */
     public function __construct(
         CategoryImageRepositoryInterface $categoryImageRepository,
         CategoryImageEntityManagerInterface $categoryImageEntityManager
@@ -37,11 +33,6 @@ class ImageSetDeleter implements ImageSetDeleterInterface
         $this->categoryImageEntityManager = $categoryImageEntityManager;
     }
 
-    /**
-     * @param int $idCategory
-     *
-     * @return void
-     */
     public function deleteCategoryImageSetsByIdCategory(int $idCategory): void
     {
         $this->getTransactionHandler()->handleTransaction(function () use ($idCategory) {
@@ -49,11 +40,6 @@ class ImageSetDeleter implements ImageSetDeleterInterface
         });
     }
 
-    /**
-     * @param int $idCategory
-     *
-     * @return void
-     */
     protected function executeDeleteCategoryImageSetsByIdCategoryTransaction(int $idCategory): void
     {
         $categoryImageSets = $this->categoryImageRepository

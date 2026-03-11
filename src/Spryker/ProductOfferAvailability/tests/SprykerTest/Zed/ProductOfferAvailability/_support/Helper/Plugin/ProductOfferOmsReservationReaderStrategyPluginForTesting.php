@@ -18,29 +18,16 @@ class ProductOfferOmsReservationReaderStrategyPluginForTesting
      */
     private int $quantityToReturn;
 
-    /**
-     * @param int $quantityToReturn
-     */
     public function __construct(int $quantityToReturn)
     {
         $this->quantityToReturn = $quantityToReturn;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReservationRequestTransfer $reservationRequestTransfer
-     *
-     * @return bool
-     */
     public function isApplicable(ReservationRequestTransfer $reservationRequestTransfer): bool
     {
         return $reservationRequestTransfer->getProductOfferReference() !== null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReservationRequestTransfer $reservationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReservationResponseTransfer
-     */
     public function getReservationQuantity(ReservationRequestTransfer $reservationRequestTransfer): ReservationResponseTransfer
     {
         return (new ReservationResponseTransfer())->setReservationQuantity(new Decimal($this->quantityToReturn));

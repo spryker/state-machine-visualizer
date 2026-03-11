@@ -25,11 +25,6 @@ class CompanyUserAgentToCompanyUserFacadeBridge implements CompanyUserAgentToCom
         $this->companyUserFacade = $companyUserFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserCriteriaTransfer $companyUserCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
-     */
     public function getCompanyUserCollectionByCriteria(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer
     {
         return $this->companyUserFacade->getCompanyUserCollectionByCriteria($companyUserCriteriaTransfer);

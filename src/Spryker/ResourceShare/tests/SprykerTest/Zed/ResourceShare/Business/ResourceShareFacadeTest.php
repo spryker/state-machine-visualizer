@@ -105,9 +105,6 @@ class ResourceShareFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGenerateResourceShareShouldGenerateResourceWhenResourceTypeAndResourceDataAreUnique(): void
     {
         // Arrange
@@ -123,9 +120,6 @@ class ResourceShareFacadeTest extends Unit
         $this->assertNotNull($resourceShareResponseTransfer->getResourceShare());
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateResourceShareShouldAddErrorMessageWhenResourceTypeIsNotDefined(): void
     {
         // Arrange
@@ -145,9 +139,6 @@ class ResourceShareFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateResourceShareShouldAllowResourceGenerationWithEmptyResourceData(): void
     {
         // Arrange
@@ -164,9 +155,6 @@ class ResourceShareFacadeTest extends Unit
         $this->assertEmpty($resourceShareResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateResourceShareShouldAddErrorMessageWhenCustomerReferenceIsNotDefined(): void
     {
         // Arrange
@@ -186,9 +174,6 @@ class ResourceShareFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateResourceShareShouldAddErrorMessageWhenResourceIsAlreadyShared(): void
     {
         // Arrange
@@ -208,9 +193,6 @@ class ResourceShareFacadeTest extends Unit
         $this->assertEmpty($resourceShareResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateResourceShareWillNotGenerateExpiredResourceShare(): void
     {
         // Arrange
@@ -232,9 +214,6 @@ class ResourceShareFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testGetResourceShareByUuidShouldAddErrorMessageWhenResourceIsNotFound(): void
     {
         // Arrange
@@ -277,9 +256,6 @@ class ResourceShareFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetResourceShareByUuidWillNotRetrieveExpiredResourceShare(): void
     {
         // Arrange
@@ -298,9 +274,6 @@ class ResourceShareFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ResourceShareTransfer
-     */
     protected function createExpiredResourceShare(): ResourceShareTransfer
     {
         $resourceShareTransfer = (new ResourceShareBuilder([
@@ -315,11 +288,6 @@ class ResourceShareFacadeTest extends Unit
         return (new ResourceShareTransfer())->fromArray($resourceShareEntity->toArray(), true);
     }
 
-    /**
-     * @param \Spryker\Zed\ResourceShareExtension\Dependency\Plugin\ResourceShareZedActivatorStrategyPluginInterface $resourceShareActivatorStrategyPlugin
-     *
-     * @return void
-     */
     protected function registerResourceShareActivatorStrategyPlugin(
         ResourceShareZedActivatorStrategyPluginInterface $resourceShareActivatorStrategyPlugin
     ): void {
@@ -328,12 +296,6 @@ class ResourceShareFacadeTest extends Unit
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareResponseTransfer $resourceShareResponseTransfer
-     * @param string $errorMessage
-     *
-     * @return bool
-     */
     protected function hasResourceShareResponseTransferErrorMessage(
         ResourceShareResponseTransfer $resourceShareResponseTransfer,
         string $errorMessage

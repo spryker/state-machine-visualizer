@@ -24,21 +24,12 @@ class SessionEntitySaver implements SessionEntitySaverInterface
      */
     protected SessionEntityFileNameBuilderInterface $sessionEntityFileNameBuilder;
 
-    /**
-     * @param \Spryker\Shared\SessionFile\Hasher\HasherInterface $hasher
-     * @param \Spryker\Shared\SessionFile\Builder\SessionEntityFileNameBuilderInterface $sessionEntityFileNameBuilder
-     */
     public function __construct(HasherInterface $hasher, SessionEntityFileNameBuilderInterface $sessionEntityFileNameBuilder)
     {
         $this->hasher = $hasher;
         $this->sessionEntityFileNameBuilder = $sessionEntityFileNameBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SessionEntityRequestTransfer $sessionEntityRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\SessionEntityResponseTransfer
-     */
     public function save(SessionEntityRequestTransfer $sessionEntityRequestTransfer): SessionEntityResponseTransfer
     {
         $sessionEntitySaveResult = file_put_contents(

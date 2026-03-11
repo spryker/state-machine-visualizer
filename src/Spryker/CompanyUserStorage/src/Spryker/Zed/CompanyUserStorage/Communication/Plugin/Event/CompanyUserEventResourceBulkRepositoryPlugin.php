@@ -77,12 +77,6 @@ class CompanyUserEventResourceBulkRepositoryPlugin extends AbstractPlugin implem
         return SpyCompanyUserTableMap::COL_ID_COMPANY_USER;
     }
 
-    /**
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCriteriaFilterTransfer
-     */
     protected function createCompanyUserCriteriaFilterTransfer(int $offset, int $limit): CompanyUserCriteriaFilterTransfer
     {
         $filterTransfer = (new FilterTransfer())

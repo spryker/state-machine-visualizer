@@ -54,9 +54,6 @@ class StoreApplicationPlugin extends AbstractPlugin implements ApplicationPlugin
         return $container;
     }
 
-    /**
-     * @return string
-     */
     protected function getStoreName(): string
     {
         $request = $this->getFactory()->createRequest();

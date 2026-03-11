@@ -42,9 +42,6 @@ class ProductBundleSynchronizationDataBulkRepositoryPluginTest extends Unit
      */
     protected $facade;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -59,9 +56,6 @@ class ProductBundleSynchronizationDataBulkRepositoryPluginTest extends Unit
         $this->facade = $this->tester->getFacade();
     }
 
-    /**
-     * @return void
-     */
     public function testProductBundleSynchronizationDataBulkRepositoryPlugin(): void
     {
         // Arrange
@@ -84,9 +78,6 @@ class ProductBundleSynchronizationDataBulkRepositoryPluginTest extends Unit
         $this->assertNotEmpty($synchronizationDataTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testProductBundleSynchronizationDataBulkRepositoryPluginWithInvalidIds(): void
     {
         // Act
@@ -101,9 +92,6 @@ class ProductBundleSynchronizationDataBulkRepositoryPluginTest extends Unit
         $this->assertEmpty($synchronizationDataTransfers);
     }
 
-    /**
-     * @return void
-     */
     public function testProductBundleSynchronizationDataBulkRepositoryPluginWithoutIds(): void
     {
         // Arrange

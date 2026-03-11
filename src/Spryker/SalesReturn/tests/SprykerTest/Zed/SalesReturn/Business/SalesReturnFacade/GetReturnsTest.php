@@ -44,9 +44,6 @@ class GetReturnsTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -54,9 +51,6 @@ class GetReturnsTest extends Unit
         $this->tester->configureTestStateMachine([static::DEFAULT_OMS_PROCESS_NAME]);
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnsFromPersistence(): void
     {
         // Arrange
@@ -79,9 +73,6 @@ class GetReturnsTest extends Unit
         $this->assertEquals($firstReturnTransfer, $returnCollectionTransfer->getReturns()->offsetGet(1));
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsEnsureReturnItemsExists(): void
     {
         // Arrange
@@ -110,9 +101,6 @@ class GetReturnsTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsEnsureReturnTotalsExists(): void
     {
         // Arrange
@@ -133,9 +121,6 @@ class GetReturnsTest extends Unit
         $this->assertEquals($returnTransfer->getReturnTotals(), $storedReturnTransfer->getReturnTotals());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnsByCustomerReferenceFilter(): void
     {
         // Arrange
@@ -160,9 +145,6 @@ class GetReturnsTest extends Unit
         $this->assertSame($customerTransfer->getCustomerReference(), $storedReturnTransfer->getCustomerReference());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnsByFakeCustomerReferenceFilter(): void
     {
         // Arrange
@@ -178,9 +160,6 @@ class GetReturnsTest extends Unit
         $this->assertCount(0, $returnCollectionTransfer->getReturns());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnsByReturnReferenceFilter(): void
     {
         // Arrange
@@ -202,9 +181,6 @@ class GetReturnsTest extends Unit
         $this->assertEquals($returnTransfer, $storedReturnTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnByReturnIdsFilter(): void
     {
         // Arrange
@@ -226,9 +202,6 @@ class GetReturnsTest extends Unit
         $this->assertEquals($returnTransfer, $storedReturnTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnsByFakeReturnReferenceFilter(): void
     {
         // Arrange
@@ -244,9 +217,6 @@ class GetReturnsTest extends Unit
         $this->assertCount(0, $returnCollectionTransfer->getReturns());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnsByFilter(): void
     {
         // Arrange
@@ -268,9 +238,6 @@ class GetReturnsTest extends Unit
         $this->assertCount(1, $returnCollectionTransfer->getReturns());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsRetrievesReturnsByAscOrderDirection(): void
     {
         // Arrange
@@ -294,9 +261,6 @@ class GetReturnsTest extends Unit
         $this->assertEquals($secondReturnTransfer, $returnCollectionTransfer->getReturns()->offsetGet(1));
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsEnsurePagination(): void
     {
         // Arrange
@@ -341,9 +305,6 @@ class GetReturnsTest extends Unit
         $this->assertSame(2, $secondPageReturnCollectionTransfer->getPagination()->getPage());
     }
 
-    /**
-     * @return void
-     */
     public function testGetReturnsEnsureThatPaginationNbResultsExists(): void
     {
         // Arrange

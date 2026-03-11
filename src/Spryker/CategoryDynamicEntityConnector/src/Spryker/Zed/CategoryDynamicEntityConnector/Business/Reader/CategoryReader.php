@@ -25,19 +25,11 @@ class CategoryReader implements CategoryReaderInterface
      */
     protected CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade;
 
-    /**
-     * @param \Spryker\Zed\CategoryDynamicEntityConnector\Dependency\Facade\CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade
-     */
     public function __construct(CategoryDynamicEntityConnectorToCategoryFacadeInterface $categoryFacade)
     {
         $this->categoryFacade = $categoryFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CategoryCollectionTransfer
-     */
     public function getCategoryCollectionByDynamicEntityRequest(
         DynamicEntityPostEditRequestTransfer $dynamicEntityPostEditRequestTransfer
     ): CategoryCollectionTransfer {

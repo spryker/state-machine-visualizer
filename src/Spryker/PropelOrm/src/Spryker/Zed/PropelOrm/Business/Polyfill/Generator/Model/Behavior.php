@@ -9,6 +9,8 @@
  * @see https://github.com/propelorm/Propel2
  */
 
+// phpcs:disable Spryker.Namespaces.SprykerNamespace.NamespaceFolderMismatch
+
 namespace Propel\Generator\Model;
 
 use Propel\Generator\Exception\LogicException;
@@ -25,7 +27,6 @@ class Behavior extends MappingModel
     /**
      * @deprecated This class exists for BC reasons only. Use \Propel\Generator\Model\Behavior instead.
      */
-
     use BehaviorTrait;
 
     /**

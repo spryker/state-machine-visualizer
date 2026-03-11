@@ -23,9 +23,6 @@ use Spryker\Client\ShoppingListProductOptionConnector\ShoppingList\ShoppingListI
  */
 class ShoppingListItemProductOptionRequestExpanderPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testItemExpandedWithIdProductOption(): void
     {
         // Prepare
@@ -51,9 +48,6 @@ class ShoppingListItemProductOptionRequestExpanderPluginTest extends Unit
         $this->assertSame($idProductOptions, $params['product-option']);
     }
 
-    /**
-     * @return void
-     */
     public function testItemExpandedWithIdProductOptionFailsWithMalformedParams(): void
     {
         // Prepare

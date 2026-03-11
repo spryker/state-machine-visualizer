@@ -44,11 +44,6 @@ class KeyExistsMerchantCommissionValidatorRule implements MerchantCommissionVali
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionRepositoryInterface $merchantCommissionRepository
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantCommissionDataExtractorInterface $merchantCommissionDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(
         MerchantCommissionRepositoryInterface $merchantCommissionRepository,
         MerchantCommissionDataExtractorInterface $merchantCommissionDataExtractor,

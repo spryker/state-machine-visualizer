@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ProductListTransfer;
 
 interface ProductListDeleteCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductListTransfer $productListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductListResponseTransfer
-     */
     public function isProductListDeletable(ProductListTransfer $productListTransfer): ProductListResponseTransfer;
 }

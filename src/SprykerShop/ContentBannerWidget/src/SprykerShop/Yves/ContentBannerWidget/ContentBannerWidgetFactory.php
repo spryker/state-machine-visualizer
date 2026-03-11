@@ -16,12 +16,6 @@ use Twig\TwigFunction;
 
 class ContentBannerWidgetFactory extends AbstractFactory
 {
-    /**
-     * @param \Twig\Environment $twig
-     * @param string $localeName
-     *
-     * @return \Spryker\Shared\Twig\TwigFunctionProvider
-     */
     public function createContentBannerTwigFunctionProvider(Environment $twig, string $localeName): TwigFunctionProvider
     {
         return new ContentBannerTwigFunctionProvider(
@@ -31,12 +25,6 @@ class ContentBannerWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @param \Twig\Environment $twig
-     * @param string $localeName
-     *
-     * @return \Twig\TwigFunction
-     */
     public function createContentBannerTwigFunction(Environment $twig, string $localeName): TwigFunction
     {
         $functionProvider = $this->createContentBannerTwigFunctionProvider($twig, $localeName);
@@ -48,9 +36,6 @@ class ContentBannerWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\ContentBannerWidget\Dependency\Client\ContentBannerWidgetToContentBannerClientInterface
-     */
     public function getContentBannerClient(): ContentBannerWidgetToContentBannerClientInterface
     {
         return $this->getProvidedDependency(ContentBannerWidgetDependencyProvider::CLIENT_CONTENT_BANNER);

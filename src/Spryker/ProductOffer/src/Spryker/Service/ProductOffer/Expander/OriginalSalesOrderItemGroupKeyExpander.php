@@ -16,12 +16,6 @@ class OriginalSalesOrderItemGroupKeyExpander implements OriginalSalesOrderItemGr
      */
     protected const GROUP_KEY_DELIMITER = '_';
 
-    /**
-     * @param string $groupKey
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return string
-     */
     public function expandGroupKey(string $groupKey, ItemTransfer $itemTransfer): string
     {
         if ($itemTransfer->getProductOfferReference()) {

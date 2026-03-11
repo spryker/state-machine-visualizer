@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ShipmentGroupTransfer;
 
 interface ExpenseExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ExpenseTransfer $expenseTransfer
-     * @param \Generated\Shared\Transfer\ShipmentGroupTransfer $shipmentGroupTransfer
-     *
-     * @return \Generated\Shared\Transfer\ExpenseTransfer
-     */
     public function expandShipmentExpenseWithMerchantReference(
         ExpenseTransfer $expenseTransfer,
         ShipmentGroupTransfer $shipmentGroupTransfer

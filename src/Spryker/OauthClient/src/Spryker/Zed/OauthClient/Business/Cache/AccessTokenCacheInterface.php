@@ -12,19 +12,8 @@ use Generated\Shared\Transfer\AccessTokenResponseTransfer;
 
 interface AccessTokenCacheInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenResponseTransfer
-     */
     public function get(AccessTokenRequestTransfer $accessTokenRequestTransfer): AccessTokenResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer $accessTokenRequestTransfer
-     * @param \Generated\Shared\Transfer\AccessTokenResponseTransfer $accessTokenResponseTransfer
-     *
-     * @return void
-     */
     public function set(
         AccessTokenRequestTransfer $accessTokenRequestTransfer,
         AccessTokenResponseTransfer $accessTokenResponseTransfer

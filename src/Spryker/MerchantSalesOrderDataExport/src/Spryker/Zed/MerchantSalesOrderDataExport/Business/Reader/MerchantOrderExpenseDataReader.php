@@ -18,19 +18,11 @@ class MerchantOrderExpenseDataReader implements DataReaderInterface
      */
     protected $merchantSalesOrderDataExportRepository;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrderDataExport\Persistence\MerchantSalesOrderDataExportRepositoryInterface $merchantSalesOrderDataExportRepository
-     */
     public function __construct(MerchantSalesOrderDataExportRepositoryInterface $merchantSalesOrderDataExportRepository)
     {
         $this->merchantSalesOrderDataExportRepository = $merchantSalesOrderDataExportRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function readBatch(DataExportConfigurationTransfer $dataExportConfigurationTransfer): DataExportBatchTransfer
     {
         return $this->merchantSalesOrderDataExportRepository->getMerchantOrderExpenseData($dataExportConfigurationTransfer);

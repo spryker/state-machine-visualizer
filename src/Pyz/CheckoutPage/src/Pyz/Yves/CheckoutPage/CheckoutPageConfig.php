@@ -31,9 +31,6 @@ class CheckoutPageConfig extends SprykerCheckoutPageConfig
         ];
     }
 
-    /**
-     * @return string|null
-     */
     public function getSuccessStepEscapeRoute(): ?string
     {
         return static::SUCCESS_STEP_ESCAPE_ROUTE;

@@ -23,10 +23,6 @@ class StockAddressProductOfferStockExpanderPluginForTesting implements StockTran
      */
     protected $stockAddressToHydrate;
 
-    /**
-     * @param int $stockId
-     * @param \Generated\Shared\Transfer\StockAddressTransfer $stockAddressToHydrate
-     */
     public function __construct(
         int $stockId,
         StockAddressTransfer $stockAddressToHydrate
@@ -35,11 +31,6 @@ class StockAddressProductOfferStockExpanderPluginForTesting implements StockTran
         $this->stockAddressToHydrate = $stockAddressToHydrate;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockTransfer $stockTransfer
-     *
-     * @return \Generated\Shared\Transfer\StockTransfer
-     */
     public function expand(StockTransfer $stockTransfer): StockTransfer
     {
         if ($stockTransfer->getIdStock() === $this->stockId) {

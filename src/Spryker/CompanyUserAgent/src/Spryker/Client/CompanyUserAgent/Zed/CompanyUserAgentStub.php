@@ -18,19 +18,11 @@ class CompanyUserAgentStub implements CompanyUserAgentStubInterface
      */
     protected $zedRequestClient;
 
-    /**
-     * @param \Spryker\Client\CompanyUserAgent\Dependency\Client\CompanyUserAgentToZedRequestClientInterface $zedRequestClient
-     */
     public function __construct(CompanyUserAgentToZedRequestClientInterface $zedRequestClient)
     {
         $this->zedRequestClient = $zedRequestClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserCriteriaTransfer $companyUserCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
-     */
     public function getCompanyUserCollectionByCriteria(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer
     {
         /** @var \Generated\Shared\Transfer\CompanyUserCollectionTransfer $companyUserCollectionTransfer */

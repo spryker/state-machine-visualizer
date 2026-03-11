@@ -24,10 +24,6 @@ class ProductLabelDecisionRule implements ProductLabelDecisionRuleInterface
      */
     protected $productLabelQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\ProductLabelDiscountConnector\Dependency\Facade\ProductLabelDiscountConnectorToDiscountInterface $discountFacade
-     * @param \Spryker\Zed\ProductLabelDiscountConnector\Dependency\QueryContainer\ProductLabelDiscountConnectorToProductLabelInterface $productLabelQueryContainer
-     */
     public function __construct(
         ProductLabelDiscountConnectorToDiscountInterface $discountFacade,
         ProductLabelDiscountConnectorToProductLabelInterface $productLabelQueryContainer
@@ -36,12 +32,6 @@ class ProductLabelDecisionRule implements ProductLabelDecisionRuleInterface
         $this->productLabelQueryContainer = $productLabelQueryContainer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $currentItemTransfer
-     * @param \Generated\Shared\Transfer\ClauseTransfer $clauseTransfer
-     *
-     * @return bool
-     */
     public function isSatisfiedBy(ItemTransfer $currentItemTransfer, ClauseTransfer $clauseTransfer): bool
     {
         $currentItemTransfer->requireIdProductAbstract();

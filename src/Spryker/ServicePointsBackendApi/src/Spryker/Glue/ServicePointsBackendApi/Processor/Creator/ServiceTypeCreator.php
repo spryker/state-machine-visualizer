@@ -39,12 +39,6 @@ class ServiceTypeCreator implements ServiceTypeCreatorInterface
      */
     protected ErrorResponseBuilderInterface $errorResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServiceTypeMapperInterface $serviceTypeMapper
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServiceTypeResponseBuilderInterface $serviceTypeResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServiceTypeMapperInterface $serviceTypeMapper,
@@ -57,11 +51,6 @@ class ServiceTypeCreator implements ServiceTypeCreatorInterface
         $this->errorResponseBuilder = $errorResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createServiceType(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         /** @var \Generated\Shared\Transfer\ServiceTypesBackendApiAttributesTransfer|null $serviceTypesBackendApiAttributesTransfer */
@@ -96,11 +85,6 @@ class ServiceTypeCreator implements ServiceTypeCreatorInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeTransfer $serviceTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeCollectionRequestTransfer
-     */
     protected function createServiceTypeCollectionRequestTransfer(
         ServiceTypeTransfer $serviceTypeTransfer
     ): ServiceTypeCollectionRequestTransfer {

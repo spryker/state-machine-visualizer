@@ -18,9 +18,6 @@ use Spryker\Service\PriceProductSalesOrderAmendment\PriceResolver\OriginalSalesO
  */
 class PriceProductSalesOrderAmendmentServiceFactory extends AbstractServiceFactory
 {
-    /**
-     * @return \Spryker\Service\PriceProductSalesOrderAmendment\GroupKeyBuilder\OriginalSalesOrderItemPriceGroupKeyBuilderInterface
-     */
     public function createOriginalSalesOrderItemPriceGroupKeyBuilder(): OriginalSalesOrderItemPriceGroupKeyBuilderInterface
     {
         return new OriginalSalesOrderItemPriceGroupKeyBuilder(
@@ -28,9 +25,6 @@ class PriceProductSalesOrderAmendmentServiceFactory extends AbstractServiceFacto
         );
     }
 
-    /**
-     * @return \Spryker\Service\PriceProductSalesOrderAmendment\PriceResolver\OriginalSalesOrderItemPriceResolverInterface
-     */
     public function createOriginalSalesOrderItemPriceResolver(): OriginalSalesOrderItemPriceResolverInterface
     {
         return new OriginalSalesOrderItemPriceResolver($this->getConfig());

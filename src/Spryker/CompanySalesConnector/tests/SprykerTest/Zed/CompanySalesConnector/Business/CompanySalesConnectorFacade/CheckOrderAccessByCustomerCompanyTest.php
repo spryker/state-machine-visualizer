@@ -43,9 +43,6 @@ class CheckOrderAccessByCustomerCompanyTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -60,9 +57,6 @@ class CheckOrderAccessByCustomerCompanyTest extends Unit
         $this->tester->getLocator()->permission()->facade()->syncPermissionPlugins();
     }
 
-    /**
-     * @return void
-     */
     public function testCheckOrderAccessByCustomerCompany(): void
     {
         // Arrange
@@ -80,9 +74,6 @@ class CheckOrderAccessByCustomerCompanyTest extends Unit
         $this->assertTrue($isPermissionGranted);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckOrderAccessByCustomerCompanyWithoutCompanyUuid(): void
     {
         // Arrange
@@ -100,9 +91,6 @@ class CheckOrderAccessByCustomerCompanyTest extends Unit
         $this->assertFalse($isPermissionGranted);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckOrderAccessByCustomerCompanyWithoutCompanyUser(): void
     {
         // Arrange
@@ -120,9 +108,6 @@ class CheckOrderAccessByCustomerCompanyTest extends Unit
         $this->assertFalse($isPermissionGranted);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckOrderAccessByCustomerCompanyWithoutIdCompanyUser(): void
     {
         // Arrange
@@ -140,9 +125,6 @@ class CheckOrderAccessByCustomerCompanyTest extends Unit
         $this->assertFalse($isPermissionGranted);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckOrderAccessByCustomerCompanyWithoutCompany(): void
     {
         // Arrange
@@ -160,9 +142,6 @@ class CheckOrderAccessByCustomerCompanyTest extends Unit
         $this->assertFalse($isPermissionGranted);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckOrderAccessByCustomerCompanyWithDifferentCompanyUuids(): void
     {
         // Arrange

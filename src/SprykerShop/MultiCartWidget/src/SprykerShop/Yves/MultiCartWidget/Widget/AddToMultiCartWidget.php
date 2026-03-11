@@ -31,17 +31,11 @@ class AddToMultiCartWidget extends AbstractWidget
         $this->addWidgets($this->getFactory()->getViewExtendWidgetPlugins());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'AddToMultiCartWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MultiCartWidget/views/add-to-multi-cart/add-to-multi-cart.twig';
@@ -70,11 +64,6 @@ class AddToMultiCartWidget extends AbstractWidget
         return $quoteTransferCollection;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function isQuoteEditable(QuoteTransfer $quoteTransfer): bool
     {
         return $this->getFactory()
@@ -82,9 +71,6 @@ class AddToMultiCartWidget extends AbstractWidget
             ->isQuoteEditable($quoteTransfer);
     }
 
-    /**
-     * @return bool
-     */
     protected function isMultiCartAllowed(): bool
     {
         return $this->getFactory()

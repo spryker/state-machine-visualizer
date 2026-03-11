@@ -47,11 +47,6 @@ class PickingListItemsBackendJsonApiCest
      */
     protected PickingListItemsBackendJsonApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\PickingListsBackend\PickingListsBackendApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(PickingListsBackendApiTester $I): void
     {
         /** @var \PyzTest\Glue\PickingListsBackend\JsonApi\Fixtures\PickingListItemsBackendJsonApiFixtures $fixtures */

@@ -36,12 +36,6 @@ class MerchantCommissionExpander implements MerchantCommissionExpanderInterface
      */
     protected MerchantCommissionGroupDataExtractorInterface $merchantCommissionGroupDataExtractor;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionAmountReaderInterface $merchantCommissionAmountReader
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\MerchantCommissionGroupReaderInterface $merchantCommissionGroupReader
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantCommissionDataExtractorInterface $merchantCommissionDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\MerchantCommissionGroupDataExtractorInterface $merchantCommissionGroupDataExtractor
-     */
     public function __construct(
         MerchantCommissionAmountReaderInterface $merchantCommissionAmountReader,
         MerchantCommissionGroupReaderInterface $merchantCommissionGroupReader,
@@ -54,11 +48,6 @@ class MerchantCommissionExpander implements MerchantCommissionExpanderInterface
         $this->merchantCommissionGroupDataExtractor = $merchantCommissionGroupDataExtractor;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function expandMerchantCommissionCollectionWithMerchantCommissionAmounts(
         MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
     ): MerchantCommissionCollectionTransfer {

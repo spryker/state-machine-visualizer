@@ -61,9 +61,6 @@ class MerchantSalesOrderFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testCreateMerchantOrderCollectionReturnsFilledCollectionTransferWithCorrectData(): void
     {
         //Arrange
@@ -214,9 +211,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertCount(0, $merchantOrderCollectionTransfer->getMerchantOrders());
     }
 
-    /**
-     * @return void
-     */
     public function testFindMerchantOrderItemReturnsTransferWithCorrectCriteria(): void
     {
         //Arrange
@@ -255,9 +249,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderWithMerchantOrderDataReturnsExpandedItemWithExistingMerchantOrder(): void
     {
         //Arrange
@@ -292,9 +283,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertSame($itemTransfer->getMerchantOrderReference(), $merchantOrderTransfer->getMerchantOrderReference());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderWithMerchantOrderDataReturnsNotExpandedItemWithNotExistingMerchantOrder(): void
     {
         //Arrange
@@ -318,9 +306,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertNull($itemTransfer->getMerchantOrderReference());
     }
 
-    /**
-     * @return void
-     */
     public function testFindMerchantOrderItemReturnsNullWithIncorrectCriteria(): void
     {
         //Arrange
@@ -374,9 +359,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertNull($foundMerchantOrderTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantOrderItemReturnsCorrectUpdatedTransfer(): void
     {
         //Arrange
@@ -410,9 +392,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertTrue($merchantOrderItemTransferResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantOrderItemReturnsExceptionWhenMerchantOrderItemNotExists(): void
     {
         //Arrange
@@ -426,9 +405,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertFalse($merchantOrderItemTransferResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExecuteMerchantOrderTotalsPreRecalculatePlugins(): void
     {
         // Assert
@@ -452,9 +428,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->tester->getFacade()->createMerchantOrderCollection($this->createMainOrder());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderWithMerchantReferencess(): void
     {
         // Arrange
@@ -471,9 +444,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertSame($itemTransfer->getMerchantReference(), $orderTransfer->getMerchantReferences()[0]);
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantOrdersCountReturnsCorrectMerchantOrdersCount(): void
     {
         //Arrange
@@ -517,9 +487,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertSame($expectedMerchantOrdersCount, $merchantOrdersCount);
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantOrdersCountReturnsZeroForEmptyMerchantOrders(): void
     {
         //Arrange
@@ -539,9 +506,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertSame($expectedMerchantOrdersCount, $merchantOrdersCount);
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantOrderItemCollectionReturnsCorrectData(): void
     {
         //Arrange
@@ -582,9 +546,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertSame($expectedMerchantOrderItemTransfer->getIdMerchantOrderItem(), $merchantOrderItemTransfer->getIdMerchantOrderItem());
     }
 
-    /**
-     * @return void
-     */
     public function testGetMerchantOrderItemCollectionByOrderItemIdsReturnsCorrectData(): void
     {
         // Arrange
@@ -626,9 +587,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         $this->assertSame($expectedMerchantOrderItemTransfer->getIdMerchantOrderItem(), $merchantOrderItemTransfer->getIdMerchantOrderItem());
     }
 
-    /**
-     * @return array
-     */
     public function getMerchantOrderPositiveScenarioDataProvider(): array
     {
         return [
@@ -699,9 +657,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         ];
     }
 
-    /**
-     * @return array
-     */
     public function getMerchantOrderNegativeScenarioDataProvider(): array
     {
         return [
@@ -735,9 +690,6 @@ class MerchantSalesOrderFacadeTest extends Unit
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function createMainOrder(): OrderTransfer
     {
         $merchantTransfer = $this->tester->haveMerchant();

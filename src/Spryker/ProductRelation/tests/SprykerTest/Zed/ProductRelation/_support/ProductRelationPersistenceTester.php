@@ -30,11 +30,6 @@ class ProductRelationPersistenceTester extends Actor
 {
     use _generated\ProductRelationPersistenceTesterActions;
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationTypeTransfer
-     */
     public function haveProductRelationType(array $seedData = []): ProductRelationTypeTransfer
     {
         $productRelationTypeTransfer = (new ProductRelationTypeBuilder($seedData))->build();
@@ -53,11 +48,6 @@ class ProductRelationPersistenceTester extends Actor
         return $productRelationTypeTransfer->fromArray($productRelationTypeEntity->toArray(), true);
     }
 
-    /**
-     * @param int $idProductRelationType
-     *
-     * @return void
-     */
     protected function removeProductRelationType(int $idProductRelationType): void
     {
         SpyProductRelationTypeQuery::create()

@@ -14,18 +14,8 @@ use Generated\Shared\Transfer\PickingListCriteriaTransfer;
 
 interface PickingListsBackendApiToPickingListFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PickingListCriteriaTransfer $pickingListCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCollectionTransfer
-     */
     public function getPickingListCollection(PickingListCriteriaTransfer $pickingListCriteriaTransfer): PickingListCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListCollectionRequestTransfer $pickingListCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCollectionResponseTransfer
-     */
     public function updatePickingListCollection(
         PickingListCollectionRequestTransfer $pickingListCollectionRequestTransfer
     ): PickingListCollectionResponseTransfer;

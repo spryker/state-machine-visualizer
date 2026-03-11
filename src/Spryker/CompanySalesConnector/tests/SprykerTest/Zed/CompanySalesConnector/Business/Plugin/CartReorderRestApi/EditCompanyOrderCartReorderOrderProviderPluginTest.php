@@ -59,9 +59,6 @@ class EditCompanyOrderCartReorderOrderProviderPluginTest extends Unit
      */
     protected CompanySalesConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -73,9 +70,6 @@ class EditCompanyOrderCartReorderOrderProviderPluginTest extends Unit
         $this->tester->preparePermissionStorageDependency(new PermissionStoragePlugin());
     }
 
-    /**
-     * @return void
-     */
     public function testFindOrderReturnsOrderWhenUserHasPermissionAndOrderBelongsToCompany(): void
     {
         // Arrange
@@ -96,9 +90,6 @@ class EditCompanyOrderCartReorderOrderProviderPluginTest extends Unit
         $this->assertSame($companyUserTransfer->getCompanyOrFail()->getUuid(), $orderTransfer->getCompanyUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testFindOrderReturnsNullWhenIsAmendmentIsNotTrue(): void
     {
         // Arrange
@@ -116,9 +107,6 @@ class EditCompanyOrderCartReorderOrderProviderPluginTest extends Unit
         $this->assertNull($orderTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testFindOrderReturnsNullWhenUserDoesNotHavePermission(): void
     {
         // Arrange
@@ -137,9 +125,6 @@ class EditCompanyOrderCartReorderOrderProviderPluginTest extends Unit
         $this->assertNull($orderTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testFindOrderReturnsNullWhenOrderDoesNotBelongToCompany(): void
     {
         // Arrange
@@ -161,9 +146,6 @@ class EditCompanyOrderCartReorderOrderProviderPluginTest extends Unit
         $this->assertNull($orderTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testFindOrderReturnsNullWhenOrderReferenceIsInvalid(): void
     {
         // Arrange

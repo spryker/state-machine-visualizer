@@ -20,20 +20,11 @@ class OrderInvoiceRenderer implements OrderInvoiceRendererInterface
      */
     protected $twigEnvironment;
 
-    /**
-     * @param \Twig\Environment $twigEnvironment
-     */
     public function __construct(Environment $twigEnvironment)
     {
         $this->twigEnvironment = $twigEnvironment;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return string
-     */
     public function renderOrderInvoice(OrderInvoiceTransfer $orderInvoiceTransfer, OrderTransfer $orderTransfer): string
     {
         $this->setLocaleTransfer($orderTransfer->getLocale());
@@ -44,11 +35,6 @@ class OrderInvoiceRenderer implements OrderInvoiceRendererInterface
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     *
-     * @return void
-     */
     protected function setLocaleTransfer(LocaleTransfer $localeTransfer): void
     {
         /** @var \Spryker\Zed\Glossary\Communication\Plugin\TwigTranslatorPlugin $translator */

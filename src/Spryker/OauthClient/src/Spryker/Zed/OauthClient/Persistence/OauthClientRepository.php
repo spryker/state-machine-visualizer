@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class OauthClientRepository extends AbstractRepository implements OauthClientRepositoryInterface
 {
-    /**
-     * @param string $cacheKey
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenCacheTransfer|null
-     */
     public function findAccessTokenCacheByCacheKey(string $cacheKey): ?AccessTokenCacheTransfer
     {
         $oauthClientAccessTokenCacheEntity = $this->getFactory()

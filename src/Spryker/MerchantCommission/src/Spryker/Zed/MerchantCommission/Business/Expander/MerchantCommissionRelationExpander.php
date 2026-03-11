@@ -27,11 +27,6 @@ class MerchantCommissionRelationExpander implements MerchantCommissionRelationEx
      */
     protected MerchantCommissionMerchantRelationExpanderInterface $merchantCommissionMerchantRelationExpander;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionExpanderInterface $merchantCommissionAmountExpander
-     * @param \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionStoreRelationExpanderInterface $merchantCommissionStoreRelationExpander
-     * @param \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionMerchantRelationExpanderInterface $merchantCommissionMerchantRelationExpander
-     */
     public function __construct(
         MerchantCommissionExpanderInterface $merchantCommissionAmountExpander,
         MerchantCommissionStoreRelationExpanderInterface $merchantCommissionStoreRelationExpander,
@@ -42,12 +37,6 @@ class MerchantCommissionRelationExpander implements MerchantCommissionRelationEx
         $this->merchantCommissionMerchantRelationExpander = $merchantCommissionMerchantRelationExpander;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function expandMerchantCommissionCollection(
         MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer,
         MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
@@ -79,11 +68,6 @@ class MerchantCommissionRelationExpander implements MerchantCommissionRelationEx
         return $merchantCommissionCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
-     *
-     * @return bool
-     */
     protected function isExpandingRequired(MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer): bool
     {
         $merchantCommissionConditionsTransfer = $merchantCommissionCriteriaTransfer->getMerchantCommissionConditions();

@@ -36,9 +36,6 @@ class OrderAmendmentProductOfferCheckoutPreConditionPluginTest extends Unit
      */
     protected ProductOfferCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnTrueForValidProductOffer(): void
     {
         // Arrange
@@ -66,9 +63,6 @@ class OrderAmendmentProductOfferCheckoutPreConditionPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnFalseForInvalidProductOffer(): void
     {
         // Arrange
@@ -96,9 +90,6 @@ class OrderAmendmentProductOfferCheckoutPreConditionPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnFalseForNotApprovedProductOffer(): void
     {
         // Arrange
@@ -126,9 +117,6 @@ class OrderAmendmentProductOfferCheckoutPreConditionPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnTrueForInactiveProductOfferFromOriginalOrder(): void
     {
         // Arrange
@@ -157,9 +145,6 @@ class OrderAmendmentProductOfferCheckoutPreConditionPluginTest extends Unit
         $this->assertTrue($isValid);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckConditionShouldReturnTrueForNotApprovedProductOffersFromOriginalOrder(): void
     {
         // Arrange

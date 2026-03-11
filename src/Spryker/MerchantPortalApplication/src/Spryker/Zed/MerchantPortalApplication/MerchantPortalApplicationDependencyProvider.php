@@ -20,11 +20,6 @@ class MerchantPortalApplicationDependencyProvider extends AbstractBundleDependen
      */
     public const PLUGINS_MERCHANT_PORTAL_APPLICATION = 'PLUGINS_MERCHANT_PORTAL_APPLICATION';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideCommunicationLayerDependencies(Container $container): Container
     {
         parent::provideCommunicationLayerDependencies($container);
@@ -34,11 +29,6 @@ class MerchantPortalApplicationDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantPortalApplicationPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_MERCHANT_PORTAL_APPLICATION, function (Container $container): array {

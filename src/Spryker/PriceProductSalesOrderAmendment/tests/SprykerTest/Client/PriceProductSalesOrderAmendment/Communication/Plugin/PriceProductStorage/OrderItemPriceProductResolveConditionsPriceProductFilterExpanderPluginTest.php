@@ -42,9 +42,6 @@ class OrderItemPriceProductResolveConditionsPriceProductFilterExpanderPluginTest
      */
     protected PriceProductSalesOrderAmendmentCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldExpandPriceProductFilter(): void
     {
         // Arrange

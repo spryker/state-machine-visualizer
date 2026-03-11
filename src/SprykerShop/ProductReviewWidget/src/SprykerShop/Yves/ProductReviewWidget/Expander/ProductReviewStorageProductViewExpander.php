@@ -118,11 +118,6 @@ class ProductReviewStorageProductViewExpander implements ProductReviewStoragePro
         static::$productAbstractReviews[$idProductAbstract] = $productReviewSummaryTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewStorageTransfer $productReviewStorageTransfer
-     *
-     * @return float
-     */
     protected function getAverageRating(ProductReviewStorageTransfer $productReviewStorageTransfer): float
     {
         $averageRating = $productReviewStorageTransfer->getAverageRating();
@@ -134,11 +129,6 @@ class ProductReviewStorageProductViewExpander implements ProductReviewStoragePro
         return (float)$averageRating;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewStorageTransfer $productReviewStorageTransfer
-     *
-     * @return int
-     */
     protected function getReviewCount(ProductReviewStorageTransfer $productReviewStorageTransfer): int
     {
         return (int)$productReviewStorageTransfer->getReviewCount();

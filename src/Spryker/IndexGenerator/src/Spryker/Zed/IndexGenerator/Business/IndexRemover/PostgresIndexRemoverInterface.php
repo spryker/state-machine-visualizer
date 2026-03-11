@@ -9,8 +9,5 @@ namespace Spryker\Zed\IndexGenerator\Business\IndexRemover;
 
 interface PostgresIndexRemoverInterface
 {
-    /**
-     * @return void
-     */
     public function removeIndexes(): void;
 }

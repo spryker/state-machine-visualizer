@@ -15,12 +15,6 @@ use Generated\Shared\Transfer\DataImporterReportTransfer;
 
 interface DataImportMerchantToDataImportFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImporterReportTransfer
-     */
     public function importByAction(
         DataImportConfigurationActionTransfer $dataImportConfigurationActionTransfer,
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null

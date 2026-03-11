@@ -42,12 +42,6 @@ class ServicePointAddressByServicePointRelationshipExpander implements ServicePo
      */
     protected GlueResourceExtractorInterface $glueResourceExtractor;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointAddressMapperInterface $servicePointAddressMapper
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Filter\GlueResourceFilterInterface $glueResourceFilter
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Extractor\GlueResourceExtractorInterface $glueResourceExtractor
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServicePointAddressMapperInterface $servicePointAddressMapper,
@@ -125,12 +119,6 @@ class ServicePointAddressByServicePointRelationshipExpander implements ServicePo
         return $servicePointAddressTransfersIndexedByServicePointUuid;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     * @param \Generated\Shared\Transfer\ServicePointAddressTransfer $servicePointAddressTransfer
-     *
-     * @return void
-     */
     protected function addServicePointAddressesResourceRelationshipToGlueResourceTransfer(
         GlueResourceTransfer $glueResourceTransfer,
         ServicePointAddressTransfer $servicePointAddressTransfer

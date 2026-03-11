@@ -13,9 +13,6 @@ use Spryker\Service\UtilGlob\Glob\GlobInterface;
 
 class UtilGlobServiceFactory extends AbstractServiceFactory
 {
-    /**
-     * @return \Spryker\Service\UtilGlob\Glob\GlobInterface
-     */
     public function createGlob(): GlobInterface
     {
         return new Glob();

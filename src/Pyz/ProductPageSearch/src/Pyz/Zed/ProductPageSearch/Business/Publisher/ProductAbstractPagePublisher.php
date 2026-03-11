@@ -295,9 +295,6 @@ class ProductAbstractPagePublisher extends SprykerProductAbstractPagePublisher
         return $queueSendTransfer;
     }
 
-    /**
-     * @return void
-     */
     public function write(): void
     {
         if (!$this->synchronizedDataCollection) {

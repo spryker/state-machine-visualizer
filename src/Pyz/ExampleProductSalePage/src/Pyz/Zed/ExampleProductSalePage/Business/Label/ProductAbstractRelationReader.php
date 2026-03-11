@@ -27,10 +27,6 @@ class ProductAbstractRelationReader implements ProductAbstractRelationReaderInte
      */
     protected $productSaleConfig;
 
-    /**
-     * @param \Pyz\Zed\ExampleProductSalePage\Persistence\ExampleProductSalePageQueryContainerInterface $productSaleQueryContainer
-     * @param \Pyz\Zed\ExampleProductSalePage\ExampleProductSalePageConfig $productSaleConfig
-     */
     public function __construct(
         ExampleProductSalePageQueryContainerInterface $productSaleQueryContainer,
         ExampleProductSalePageConfig $productSaleConfig,

@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ResourceShareEntityManager extends AbstractEntityManager implements ResourceShareEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareTransfer
-     */
     public function createResourceShare(ResourceShareTransfer $resourceShareTransfer): ResourceShareTransfer
     {
         $resourceShareEntity = $this->getFactory()
@@ -35,11 +30,6 @@ class ResourceShareEntityManager extends AbstractEntityManager implements Resour
         return $resourceShareTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareTransfer $resourceShareTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareTransfer
-     */
     public function buildResourceShare(ResourceShareTransfer $resourceShareTransfer): ResourceShareTransfer
     {
         $resourceShareEntity = $this->getFactory()

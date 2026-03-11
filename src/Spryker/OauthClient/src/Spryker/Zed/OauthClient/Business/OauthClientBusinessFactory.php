@@ -25,9 +25,6 @@ use Spryker\Zed\OauthClient\OauthClientDependencyProvider;
  */
 class OauthClientBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\OauthClient\Business\Provider\OauthAccessTokenProviderInterface
-     */
     public function createOauthAccessTokenProvider(): OauthAccessTokenProviderInterface
     {
         return new OauthAccessTokenProvider(
@@ -38,9 +35,6 @@ class OauthClientBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthClient\Business\Cache\AccessTokenCacheInterface
-     */
     public function createAccessTokenCache(): AccessTokenCacheInterface
     {
         return new AccessTokenDatabaseCache(
@@ -49,9 +43,6 @@ class OauthClientBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OauthClient\Business\Expander\AccessTokenRequestExpanderInterface
-     */
     public function createAccessTokenRequestExpander(): AccessTokenRequestExpanderInterface
     {
         return new AccessTokenRequestExpander($this->getConfig());
@@ -73,9 +64,6 @@ class OauthClientBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(OauthClientDependencyProvider::PLUGINS_ACCESS_TOKEN_REQUEST_EXPANDER);
     }
 
-    /**
-     * @return \Spryker\Zed\OauthClient\Business\Expander\RequestAuthorizationDataExpanderInterface
-     */
     public function createRequestAuthorizationDataExpander(): RequestAuthorizationDataExpanderInterface
     {
         return new RequestAuthorizationDataExpander($this->createOauthAccessTokenProvider(), $this->getConfig());

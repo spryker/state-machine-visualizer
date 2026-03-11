@@ -27,10 +27,6 @@ class ImageSetUpdater implements ImageSetUpdaterInterface
      */
     protected $categoryImageEntityManager;
 
-    /**
-     * @param \Spryker\Zed\CategoryImage\Persistence\CategoryImageRepositoryInterface $categoryImageRepository
-     * @param \Spryker\Zed\CategoryImage\Persistence\CategoryImageEntityManagerInterface $categoryImageEntityManager
-     */
     public function __construct(
         CategoryImageRepositoryInterface $categoryImageRepository,
         CategoryImageEntityManagerInterface $categoryImageEntityManager
@@ -39,11 +35,6 @@ class ImageSetUpdater implements ImageSetUpdaterInterface
         $this->categoryImageEntityManager = $categoryImageEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryTransfer $categoryTransfer
-     *
-     * @return void
-     */
     public function updateCategoryImageSetsForCategory(CategoryTransfer $categoryTransfer): void
     {
         $this->getTransactionHandler()->handleTransaction(function () use ($categoryTransfer) {
@@ -51,11 +42,6 @@ class ImageSetUpdater implements ImageSetUpdaterInterface
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryTransfer $categoryTransfer
-     *
-     * @return void
-     */
     protected function executeUpdateCategoryImageSetsForCategoryTransaction(CategoryTransfer $categoryTransfer): void
     {
         foreach ($categoryTransfer->getImageSets() as $categoryImageSetTransfer) {
@@ -69,11 +55,6 @@ class ImageSetUpdater implements ImageSetUpdaterInterface
         $this->deleteRemovedImages($categoryTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryTransfer $categoryTransfer
-     *
-     * @return void
-     */
     protected function deleteRemovedImageSets(CategoryTransfer $categoryTransfer): void
     {
         $existingCategoryImageSetIds = [];
@@ -95,11 +76,6 @@ class ImageSetUpdater implements ImageSetUpdaterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryTransfer $categoryTransfer
-     *
-     * @return void
-     */
     protected function deleteRemovedImages(CategoryTransfer $categoryTransfer): void
     {
         foreach ($categoryTransfer->getImageSets() as $categoryImageSetTransfer) {
@@ -107,11 +83,6 @@ class ImageSetUpdater implements ImageSetUpdaterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryImageSetTransfer $categoryImageSetTransfer
-     *
-     * @return void
-     */
     protected function cleanupImagesForImageSet(CategoryImageSetTransfer $categoryImageSetTransfer): void
     {
         $existingCategoryImageIds = [];

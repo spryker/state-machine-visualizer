@@ -32,11 +32,6 @@ class MerchantCommissionStoreCreator implements MerchantCommissionStoreCreatorIn
      */
     protected StoreDataExtractorInterface $storeDataExtractor;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\StoreReaderInterface $storeReader
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\StoreDataExtractorInterface $storeDataExtractor
-     */
     public function __construct(
         StoreReaderInterface $storeReader,
         MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager,
@@ -47,11 +42,6 @@ class MerchantCommissionStoreCreator implements MerchantCommissionStoreCreatorIn
         $this->storeDataExtractor = $storeDataExtractor;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function createMerchantCommissionStoreRelations(MerchantCommissionTransfer $merchantCommissionTransfer): MerchantCommissionTransfer
     {
         $storeRelationTransfer = $merchantCommissionTransfer->getStoreRelationOrFail();

@@ -137,9 +137,6 @@ class Case3Test extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -147,9 +144,6 @@ class Case3Test extends Unit
         $this->tester->resetCurrentDiscounts();
     }
 
-    /**
-     * @return void
-     */
     public function testQuoteTotalsWhenFullProductAmountVoucherForProductOneAndPercentageDiscountAppliedToCart(): void
     {
         // Arrange
@@ -168,9 +162,6 @@ class Case3Test extends Unit
         $this->tester->assertQuoteItemsHaveExpectedDiscountAmount($quoteTransfer, static::EXPECTED_ITEM_DISCOUNT_AMOUNT);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function createQuoteTransfer(): QuoteTransfer
     {
         $itemTransferData = [

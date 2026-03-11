@@ -14,12 +14,6 @@ use Propel\Runtime\Collection\Collection;
 
 interface ProductDiscontinuedMapperInterface
 {
-    /**
-     * @param \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinued $productDiscontinuedEntity
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedTransfer
-     */
     public function mapProductDiscontinuedEntityToProductDiscontinuedTransfer(
         SpyProductDiscontinued $productDiscontinuedEntity,
         ProductDiscontinuedTransfer $productDiscontinuedTransfer
@@ -36,12 +30,6 @@ interface ProductDiscontinuedMapperInterface
         ProductDiscontinuedCollectionTransfer $productDiscontinuedCollectionTransfer
     ): ProductDiscontinuedCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     * @param \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinued $productDiscontinuedEntity
-     *
-     * @return \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinued
-     */
     public function mapProductDiscontinuedTransferToProductDiscontinuedEntity(
         ProductDiscontinuedTransfer $productDiscontinuedTransfer,
         SpyProductDiscontinued $productDiscontinuedEntity

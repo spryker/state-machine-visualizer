@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\LocaleTransfer;
 
 interface CategoryImageToLocaleInterface
 {
-    /**
-     * @param int $idLocale
-     *
-     * @return \Generated\Shared\Transfer\LocaleTransfer
-     */
     public function getLocaleById(int $idLocale): LocaleTransfer;
 }

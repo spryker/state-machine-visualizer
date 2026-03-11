@@ -36,9 +36,6 @@ class ResolveOrderAmendmentPriceTest extends Unit
      */
     protected PriceProductSalesOrderAmendmentClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldResolveOrderAmendmentPriceWhenQuoteIsInOrderAmendmentProcess(): void
     {
         // Arrange
@@ -63,9 +60,6 @@ class ResolveOrderAmendmentPriceTest extends Unit
         $this->assertSame($originalSalesOrderItemUnitPrice, $moneyValueTransfer->getNetAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotResolveOrderAmendmentPriceWithoutQuote(): void
     {
         // Arrange
@@ -88,9 +82,6 @@ class ResolveOrderAmendmentPriceTest extends Unit
         $this->assertSame($defaultPrice, $moneyValueTransfer->getNetAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotResolveOrderAmendmentPriceWithoutOrderAmendmentReference(): void
     {
         // Arrange
@@ -117,9 +108,6 @@ class ResolveOrderAmendmentPriceTest extends Unit
         $this->assertSame($defaultPrice, $moneyValueTransfer->getNetAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotResolveOrderAmendmentPriceWithoutPriceProductResolveConditions(): void
     {
         // Arrange
@@ -145,9 +133,6 @@ class ResolveOrderAmendmentPriceTest extends Unit
         $this->assertSame($defaultPrice, $moneyValueTransfer->getNetAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotResolveOrderAmendmentPriceWhenOrderPriceNotFound(): void
     {
         // Arrange

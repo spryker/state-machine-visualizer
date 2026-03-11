@@ -43,9 +43,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
      */
     protected const GLOSSARY_KEY_SHOPPING_LIST_PRODUCT_CONFIGURATION_NOT_FOUND = 'product_configuration_shopping_list.error.configuration_not_found';
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithoutProductConfiguratorRequestData(): void
     {
         // Arrange
@@ -59,9 +56,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
             ->resolveProductConfiguratorAccessTokenRedirect($productConfiguratorRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithoutShoppingListItemUuid(): void
     {
         // Arrange
@@ -76,9 +70,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
             ->resolveProductConfiguratorAccessTokenRedirect($productConfiguratorRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithoutShoppingListItemConfiguration(): void
     {
         // Arrange
@@ -101,9 +92,6 @@ class ProductConfiguratorRedirectResolverTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testResolveProductConfiguratorAccessTokenRedirectWithShoppingListItemConfiguration(): void
     {
         // Arrange

@@ -11,8 +11,5 @@ use League\Flysystem\Filesystem;
 
 interface FilesystemBuilderInterface
 {
-    /**
-     * @return \League\Flysystem\Filesystem
-     */
     public function build(): Filesystem;
 }

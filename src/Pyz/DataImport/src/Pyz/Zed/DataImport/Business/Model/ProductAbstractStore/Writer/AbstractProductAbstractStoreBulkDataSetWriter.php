@@ -48,12 +48,6 @@ abstract class AbstractProductAbstractStoreBulkDataSetWriter implements DataSetW
      */
     protected static $productAbstractStoreCollection = [];
 
-    /**
-     * @param \Pyz\Zed\DataImport\Business\Model\ProductAbstractStore\Writer\Sql\ProductAbstractStoreSqlInterface $productAbstractStoreSql
-     * @param \Pyz\Zed\DataImport\Business\Model\PropelExecutorInterface $propelExecutor
-     * @param \Pyz\Zed\DataImport\Business\Model\DataFormatter\DataImportDataFormatterInterface $dataFormatter
-     * @param \Spryker\Zed\DataImport\DataImportConfig $dataImportConfig
-     */
     public function __construct(
         ProductAbstractStoreSqlInterface $productAbstractStoreSql,
         PropelExecutorInterface $propelExecutor,
@@ -66,11 +60,6 @@ abstract class AbstractProductAbstractStoreBulkDataSetWriter implements DataSetW
         $this->dataImportConfig = $dataImportConfig;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->collectProductAbstractStoreCollection($dataSet);
@@ -82,41 +71,24 @@ abstract class AbstractProductAbstractStoreBulkDataSetWriter implements DataSetW
         $this->writeEntities();
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->writeEntities();
     }
 
-    /**
-     * @return void
-     */
     abstract protected function persistAbstractProductStoreEntities(): void;
 
-    /**
-     * @return void
-     */
     protected function writeEntities(): void
     {
         $this->persistAbstractProductStoreEntities();
         $this->flushMemory();
     }
 
-    /**
-     * @return void
-     */
     protected function flushMemory(): void
     {
         static::$productAbstractStoreCollection = [];
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectProductAbstractStoreCollection(DataSetInterface $dataSet): void
     {
         static::$productAbstractStoreCollection[] = $dataSet[ProductAbstractStoreHydratorStep::DATA_PRODUCT_ABSTRACT_STORE_ENTITY_TRANSFER]->modifiedToArray();

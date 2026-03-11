@@ -18,19 +18,11 @@ class CustomerReader implements CustomerReaderInterface
      */
     protected ShipmentTypeServicePointsRestApiToCustomerFacadeInterface $customerFacade;
 
-    /**
-     * @param \Spryker\Zed\ShipmentTypeServicePointsRestApi\Dependency\Facade\ShipmentTypeServicePointsRestApiToCustomerFacadeInterface $customerFacade
-     */
     public function __construct(ShipmentTypeServicePointsRestApiToCustomerFacadeInterface $customerFacade)
     {
         $this->customerFacade = $customerFacade;
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return \Generated\Shared\Transfer\CustomerTransfer|null
-     */
     public function findCustomerTransferByCustomerReference(string $customerReference): ?CustomerTransfer
     {
         $customerCriteriaTransfer = $this->createCustomerCriteriaTransfer($customerReference);
@@ -38,11 +30,6 @@ class CustomerReader implements CustomerReaderInterface
         return $this->customerFacade->getCustomerByCriteria($customerCriteriaTransfer)->getCustomerTransfer();
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return \Generated\Shared\Transfer\CustomerCriteriaTransfer
-     */
     protected function createCustomerCriteriaTransfer(string $customerReference): CustomerCriteriaTransfer
     {
         return (new CustomerCriteriaTransfer())->setCustomerReference($customerReference);

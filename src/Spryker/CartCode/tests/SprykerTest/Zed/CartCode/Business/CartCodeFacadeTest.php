@@ -40,9 +40,6 @@ class CartCodeFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -53,9 +50,6 @@ class CartCodeFacadeTest extends Unit
         ]);
     }
 
-    /**
-     * @return void
-     */
     public function testAddCartCodeAddsVoucherCodeToUnlockedQuote(): void
     {
         // Arrange
@@ -76,9 +70,6 @@ class CartCodeFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testAddCartCodeAddsGiftCardCodeToUnlockedQuote(): void
     {
         // Arrange
@@ -99,9 +90,6 @@ class CartCodeFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testAddCartCodeWillReturnUnsuccessfulResponseWithFailedCartCodePlugin(): void
     {
         // Arrange
@@ -122,9 +110,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertFalse($cartCodeResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testAddCartCodeShouldExecuteCartCodePostAddPlugins(): void
     {
         // Arrange
@@ -140,9 +125,6 @@ class CartCodeFacadeTest extends Unit
         $this->tester->getFacade()->addCartCode($cartCodeRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testAddCartCodeDoesNotAddVoucherCodeToLockedQuote(): void
     {
         // Arrange
@@ -159,9 +141,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertSame(0, $cartCodeResponseTransfer->getQuote()->getVoucherDiscounts()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveCodeRemovesVoucherDiscountFromCartWithUnlockedQuote(): void
     {
         // Arrange
@@ -178,9 +157,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertSame(0, $cartCodeResponseTransfer->getQuote()->getVoucherDiscounts()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveCodeRemovesGiftCardFromCartWithUnlockedQuote(): void
     {
         // Arrange
@@ -197,9 +173,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertSame(0, $cartCodeResponseTransfer->getQuote()->getGiftCards()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveCodeWillReturnUnsuccessfulResponseWithFailedCartCodePlugin(): void
     {
         // Arrange
@@ -220,9 +193,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertFalse($cartCodeResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveCodeWillNotRemoveDiscountFromCartWithLockedQuote(): void
     {
         // Arrange
@@ -239,9 +209,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertSame(1, $cartCodeResponseTransfer->getQuote()->getVoucherDiscounts()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testClearCartCodesWillRemoveAllDiscountsCodeFromUnlockedQuote(): void
     {
         // Arrange
@@ -256,9 +223,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertSame(0, $cartCodeResponseTransfer->getQuote()->getVoucherDiscounts()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testClearCartCodesRemovesAllGiftCardsCodeFromUnlockedQuote(): void
     {
         // Arrange
@@ -273,9 +237,6 @@ class CartCodeFacadeTest extends Unit
         $this->assertSame(0, $cartCodeResponseTransfer->getQuote()->getGiftCards()->count());
     }
 
-    /**
-     * @return void
-     */
     public function testClearCartCodesWillNotRemoveAllDiscountsCodeFromLockedQuote(): void
     {
         // Arrange

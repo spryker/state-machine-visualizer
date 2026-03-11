@@ -53,9 +53,6 @@ class CalculateMerchantCommissionTest extends Unit
      */
     protected MerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -64,9 +61,6 @@ class CalculateMerchantCommissionTest extends Unit
         $this->tester->addTestCalculatorPluginToDependencies(static::TEST_MERCHANT_COMMISSION_CALCULATED_AMOUNT);
     }
 
-    /**
-     * @return void
-     */
     public function testCalculatesMerchantCommissionForItemsAndOrderWhenMerchantCommissionDoesNotHaveOrderAndItemConditions(): void
     {
         // Arrange
@@ -119,9 +113,6 @@ class CalculateMerchantCommissionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCalculatesMerchantCommissionForItemsAndOrderWhenMerchantCommissionOrderAndItemConditionsAreMet(): void
     {
         // Arrange
@@ -174,9 +165,6 @@ class CalculateMerchantCommissionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCalculatesMerchantCommissionOnlyForMerchantInMerchantAllowList(): void
     {
         $storeTransfer = $this->tester->haveStore();
@@ -220,9 +208,6 @@ class CalculateMerchantCommissionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testAppliesOnlyOneMerchantCommissionPerMerchantCommissionGroupBasedOnPriority(): void
     {
         $storeTransfer = $this->tester->haveStore();
@@ -268,9 +253,6 @@ class CalculateMerchantCommissionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testAppliesMerchantCommissionForEachMerchantCommissionGroup(): void
     {
         $storeTransfer = $this->tester->haveStore();
@@ -313,9 +295,6 @@ class CalculateMerchantCommissionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotCalculateMerchantCommissionWhenMerchantReferenceIsInExcludedConfigList(): void
     {
         $this->tester->mockConfigMethod('getExcludedMerchantsFromCommission', [static::TEST_MERCHANT_REFERENCE]);
@@ -337,9 +316,6 @@ class CalculateMerchantCommissionTest extends Unit
         $this->assertSame(0, $merchantCommissionCalculationResponseTransfer->getTotalsOrFail()->getMerchantCommissionTotal());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotCalculateMerchantCommissionWhenMerchantCommissionOrderConditionIsNotSatisfied(): void
     {
         $storeTransfer = $this->tester->haveStore();
@@ -371,9 +347,6 @@ class CalculateMerchantCommissionTest extends Unit
         $this->assertSame(0, $merchantCommissionCalculationResponseTransfer->getTotalsOrFail()->getMerchantCommissionTotal());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotCalculateMerchantCommissionWhenNoItemFulfillMerchantCommissionItemCondition(): void
     {
         $storeTransfer = $this->tester->haveStore();
@@ -402,9 +375,6 @@ class CalculateMerchantCommissionTest extends Unit
         $this->assertSame(0, $merchantCommissionCalculationResponseTransfer->getTotalsOrFail()->getMerchantCommissionTotal());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotApplyMerchantCommissionWhenMerchantCommissionAmountIsLessOrEqualToZero(): void
     {
         $this->tester->addTestCalculatorPluginToDependencies(0);
@@ -438,9 +408,6 @@ class CalculateMerchantCommissionTest extends Unit
         $this->assertSame(0, $merchantCommissionCalculationResponseTransfer->getTotalsOrFail()->getMerchantCommissionTotal());
     }
 
-    /**
-     * @return void
-     */
     public function testCalculatesMerchantCommissionForItemsAndOrderWhenMerchantCommissionRequestDoNotContainMerchantReference(): void
     {
         // Arrange

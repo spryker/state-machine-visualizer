@@ -13,18 +13,10 @@ use Spryker\Zed\SalesReclamation\Persistence\SalesReclamationEntityManagerInterf
 
 class SalesReclamationItemDeleter implements SalesReclamationItemDeleterInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesReclamation\Persistence\SalesReclamationEntityManagerInterface $salesReclamationEntityManager
-     */
     public function __construct(protected SalesReclamationEntityManagerInterface $salesReclamationEntityManager)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesReclamationItemCollectionDeleteCriteriaTransfer $salesReclamationItemCollectionDeleteCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\SalesReclamationItemCollectionResponseTransfer
-     */
     public function deleteSalesReclamationItemCollection(
         SalesReclamationItemCollectionDeleteCriteriaTransfer $salesReclamationItemCollectionDeleteCriteriaTransfer
     ): SalesReclamationItemCollectionResponseTransfer {

@@ -42,12 +42,6 @@ class ServiceUpdater implements ServiceUpdaterInterface
      */
     protected ServiceResponseBuilderInterface $serviceResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServiceMapperInterface $serviceMapper
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\ResponseBuilder\ServiceResponseBuilderInterface $serviceResponseBuilder
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ErrorResponseBuilderInterface $errorResponseBuilder,
@@ -60,12 +54,6 @@ class ServiceUpdater implements ServiceUpdaterInterface
         $this->serviceResponseBuilder = $serviceResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicesRequestBackendApiAttributesTransfer $servicesRequestBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updateService(
         ServicesRequestBackendApiAttributesTransfer $servicesRequestBackendApiAttributesTransfer,
         GlueRequestTransfer $glueRequestTransfer
@@ -107,12 +95,6 @@ class ServiceUpdater implements ServiceUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\ServicesRequestBackendApiAttributesTransfer $servicesRequestBackendApiAttributesTransfer
-     *
-     * @return bool
-     */
     protected function isRequestBodyValid(
         GlueRequestTransfer $glueRequestTransfer,
         ServicesRequestBackendApiAttributesTransfer $servicesRequestBackendApiAttributesTransfer
@@ -124,11 +106,6 @@ class ServiceUpdater implements ServiceUpdaterInterface
             && $servicesRequestBackendApiAttributesTransfer->modifiedToArray();
     }
 
-    /**
-     * @param string $uuid
-     *
-     * @return \Generated\Shared\Transfer\ServiceTransfer|null
-     */
     protected function findService(string $uuid): ?ServiceTransfer
     {
         $serviceConditionsTransfer = (new ServiceConditionsTransfer())
@@ -143,11 +120,6 @@ class ServiceUpdater implements ServiceUpdaterInterface
         return $serviceTransfers->getIterator()->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTransfer $serviceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceCollectionRequestTransfer
-     */
     protected function createServiceCollectionRequestTransfer(
         ServiceTransfer $serviceTransfer
     ): ServiceCollectionRequestTransfer {

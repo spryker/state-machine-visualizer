@@ -60,9 +60,6 @@ class TouchQueryContainerTest extends Unit
      */
     public const ITEM_ID_6 = 6;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -93,9 +90,6 @@ class TouchQueryContainerTest extends Unit
         $this->assertCount($expectedCount, $touchQuery);
     }
 
-    /**
-     * @return array
-     */
     public function queryTouchEntriesByItemTypeAndItemIdsDataProvider(): array
     {
         return [
@@ -108,9 +102,6 @@ class TouchQueryContainerTest extends Unit
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testQueryTouchEntriesByItemTypeAndItemIdsAllowableToUpdateWithItemEventShouldReturnItemsWithSameEvent(): void
     {
         // Arrange
@@ -132,9 +123,6 @@ class TouchQueryContainerTest extends Unit
         $this->assertCount($expectedCount, $touchQuery);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryTouchEntriesByItemTypeAndItemIdsAllowableToUpdateWithItemEventShouldReturnItemsWithSameEventAndItemsWithOneProvidedTypeAndId(): void
     {
         // Arrange
@@ -157,9 +145,6 @@ class TouchQueryContainerTest extends Unit
         $this->assertCount($expectedCount, $touchQuery);
     }
 
-    /**
-     * @return void
-     */
     public function testQueryTouchEntriesByItemTypeAndItemIdsAllowableToUpdateWithItemEventShouldSkipItemsWithMoreThatOneProvidedTypeAndId(): void
     {
         // Arrange
@@ -183,12 +168,6 @@ class TouchQueryContainerTest extends Unit
         $this->assertCount($expectedCount, $touchQuery);
     }
 
-    /**
-     * @param string $itemEvent
-     * @param int $itemId
-     *
-     * @return \Orm\Zed\Touch\Persistence\SpyTouch
-     */
     protected function createTouchEntity(string $itemEvent, int $itemId): SpyTouch
     {
         $touchEntity = new SpyTouch();

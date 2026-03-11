@@ -31,11 +31,6 @@ class CartUpSellingProductsRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\UpSellingProducts\UpSellingProductsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(UpSellingProductsApiTester $I): void
     {
         /** @var \PyzTest\Glue\UpSellingProducts\RestApi\CartUpSellingProductsRestApiFixtures $fixtures */

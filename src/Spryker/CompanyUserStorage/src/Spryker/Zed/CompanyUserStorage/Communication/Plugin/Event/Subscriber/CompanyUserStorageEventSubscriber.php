@@ -23,11 +23,6 @@ use Spryker\Zed\Kernel\Communication\AbstractPlugin;
  */
 class CompanyUserStorageEventSubscriber extends AbstractPlugin implements EventSubscriberInterface
 {
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return \Spryker\Zed\Event\Dependency\EventCollectionInterface
-     */
     public function getSubscribedEvents(EventCollectionInterface $eventCollection): EventCollectionInterface
     {
         $this->addCompanyUserPublishListener($eventCollection);
@@ -40,61 +35,31 @@ class CompanyUserStorageEventSubscriber extends AbstractPlugin implements EventS
         return $eventCollection;
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addCompanyUserPublishListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(CompanyUserEvents::COMPANY_USER_PUBLISH, new CompanyUserStoragePublishListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addCompanyUserUnpublishListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(CompanyUserEvents::COMPANY_USER_UNPUBLISH, new CompanyUserStorageUnpublishListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addCompanyUserCreateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(CompanyUserEvents::ENTITY_SPY_COMPANY_USER_CREATE, new CompanyUserStoragePublishListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addCompanyUserUpdateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(CompanyUserEvents::ENTITY_SPY_COMPANY_USER_UPDATE, new CompanyUserStoragePublishListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addCompanyUserDeleteListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(CompanyUserEvents::ENTITY_SPY_COMPANY_USER_DELETE, new CompanyUserStorageUnpublishListener(), 0, null, $this->getConfig()->getEventQueueName());
     }
 
-    /**
-     * @param \Spryker\Zed\Event\Dependency\EventCollectionInterface $eventCollection
-     *
-     * @return void
-     */
     protected function addCompanyUpdateListener(EventCollectionInterface $eventCollection): void
     {
         $eventCollection->addListenerQueued(CompanyEvents::ENTITY_SPY_COMPANY_UPDATE, new CompanyUserCompanyStoragePublishListener(), 0, null, $this->getConfig()->getEventQueueName());

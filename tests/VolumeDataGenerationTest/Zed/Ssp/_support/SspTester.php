@@ -63,16 +63,6 @@ class SspTester extends Actor
      */
     public const GENERATION_RESULT_TEXT = 'Generation result is:';
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param \Orm\Zed\Tax\Persistence\SpyTaxSet $taxSetEntity
-     * @param \Orm\Zed\SelfServicePortal\Persistence\SpyProductClass $serviceProductClassEntity
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     * @param \Generated\Shared\Transfer\CurrencyTransfer $currencyTransfer
-     * @param \Orm\Zed\Category\Persistence\SpyCategory $categoryEntity
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function generateService(
         StoreTransfer $storeTransfer,
         SpyTaxSet $taxSetEntity,

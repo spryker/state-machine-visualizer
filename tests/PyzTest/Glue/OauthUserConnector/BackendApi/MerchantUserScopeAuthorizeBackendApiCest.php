@@ -32,11 +32,6 @@ class MerchantUserScopeAuthorizeBackendApiCest
      */
     protected OauthUserConnectorBackendApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\OauthUserConnector\OauthUserConnectorBackendApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(OauthUserConnectorBackendApiTester $I): void
     {
         /** @var \PyzTest\Glue\OauthUserConnector\BackendApi\Fixtures\OauthUserConnectorBackendApiFixtures $fixtures */

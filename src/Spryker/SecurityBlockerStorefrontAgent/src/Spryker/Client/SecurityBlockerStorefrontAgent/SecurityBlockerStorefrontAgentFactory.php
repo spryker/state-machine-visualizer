@@ -16,9 +16,6 @@ use Spryker\Client\SecurityBlockerStorefrontAgent\Expander\AgentConfigurationSet
  */
 class SecurityBlockerStorefrontAgentFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\SecurityBlockerStorefrontAgent\Expander\AgentConfigurationSettingsExpanderInterface
-     */
     public function createAgentConfigurationSettingsExpander(): AgentConfigurationSettingsExpanderInterface
     {
         return new AgentConfigurationSettingsExpander(

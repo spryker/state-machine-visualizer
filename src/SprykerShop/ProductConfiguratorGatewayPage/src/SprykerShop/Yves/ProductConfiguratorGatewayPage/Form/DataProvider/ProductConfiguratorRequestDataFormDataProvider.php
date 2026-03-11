@@ -18,9 +18,6 @@ class ProductConfiguratorRequestDataFormDataProvider
      */
     protected $productConfiguratorGatewayPageConfig;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\ProductConfiguratorGatewayPageConfig $productConfiguratorGatewayPageConfig
-     */
     public function __construct(ProductConfiguratorGatewayPageConfig $productConfiguratorGatewayPageConfig)
     {
         $this->productConfiguratorGatewayPageConfig = $productConfiguratorGatewayPageConfig;

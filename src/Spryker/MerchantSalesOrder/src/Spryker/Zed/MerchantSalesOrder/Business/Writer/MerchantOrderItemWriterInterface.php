@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\MerchantOrderItemTransfer;
 
 interface MerchantOrderItemWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderItemTransfer $merchantOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemResponseTransfer
-     */
     public function update(MerchantOrderItemTransfer $merchantOrderItemTransfer): MerchantOrderItemResponseTransfer;
 }

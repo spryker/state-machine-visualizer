@@ -40,11 +40,6 @@ class NavigationMenuCollector extends AbstractStoragePropelCollector
         'fk_url',
     ];
 
-    /**
-     * @param \Spryker\Service\UtilDataReader\UtilDataReaderServiceInterface $utilDataReaderService
-     * @param \Spryker\Zed\NavigationCollector\Dependency\Facade\NavigationCollectorToNavigationInterface $navigationFacade
-     * @param \Spryker\Shared\KeyBuilder\KeyBuilderInterface $keyBuilder
-     */
     public function __construct(
         UtilDataReaderServiceInterface $utilDataReaderService,
         NavigationCollectorToNavigationInterface $navigationFacade,

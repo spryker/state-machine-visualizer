@@ -9,17 +9,7 @@ namespace Spryker\Zed\SalesOrderAmendmentOms\Business\Validator;
 
 interface OrderValidatorInterface
 {
-    /**
-     * @param string $orderReference
-     *
-     * @return bool
-     */
     public function validateIsOrderAmendable(string $orderReference): bool;
 
-    /**
-     * @param string $orderReference
-     *
-     * @return bool
-     */
     public function validateIsOrderBeingAmended(string $orderReference): bool;
 }

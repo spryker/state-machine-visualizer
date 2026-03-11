@@ -25,27 +25,16 @@ use Spryker\Zed\Kernel\Communication\AbstractPlugin;
  */
 class CombinedProductConcretePropelWriterPlugin extends AbstractPlugin implements DataSetWriterPluginInterface, DataSetWriterPluginApplicableAwareInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->getFacade()->writeCombinedProductConcreteDataSet($dataSet);
     }
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->getFacade()->flushCombinedProductConcreteDataImporter();
     }
 
-    /**
-     * @inheritDoc
-     */
     public function isApplicable(): bool
     {
         return !$this->getConfig()->isBulkEnabled();

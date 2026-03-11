@@ -22,33 +22,21 @@ use Symfony\Component\Validator\Constraint;
  */
 class DummyMarketplacePaymentFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Yves\DummyMarketplacePayment\Expander\DummyMarketplacePaymentExpanderInterface
-     */
     public function createMarketplacePaymentExpander(): DummyMarketplacePaymentExpanderInterface
     {
         return new DummyMarketplacePaymentExpander();
     }
 
-    /**
-     * @return \Spryker\Yves\StepEngine\Dependency\Form\SubFormInterface
-     */
     public function createInvoiceSubForm(): SubFormInterface
     {
         return new InvoiceSubForm();
     }
 
-    /**
-     * @return \Spryker\Yves\StepEngine\Dependency\Form\StepEngineFormDataProviderInterface
-     */
     public function createInvoiceFormDataProvider(): StepEngineFormDataProviderInterface
     {
         return new InvoiceFormDataProvider();
     }
 
-    /**
-     * @return \Symfony\Component\Validator\Constraint
-     */
     public function createDateOfBirthValueConstraint(): Constraint
     {
         return new DateOfBirthValueConstraint();

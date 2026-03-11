@@ -43,9 +43,6 @@ class HomePageBench
      */
     protected $loginHeader;
 
-    /**
-     * @return void
-     */
     public function prepareRequestHelpers(): void
     {
         $this->requestBuilder = RequestBuilderFactory::createRequestBuilder();
@@ -64,9 +61,6 @@ class HomePageBench
         return $this->httpHelper->send($request);
     }
 
-    /**
-     * @return void
-     */
     public function beforeHomePageOpensForLoggedCustomer(): void
     {
         $loginHelper = LoginHelperFactory::createLoginHelper();

@@ -13,24 +13,9 @@ use Generated\Shared\Transfer\MerchantTransfer;
 
 interface MerchantProfileWriterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function create(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function update(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantResponseTransfer
-     */
     public function postUpdateMerchant(MerchantTransfer $merchantTransfer): MerchantResponseTransfer;
 }

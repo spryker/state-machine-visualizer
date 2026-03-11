@@ -18,9 +18,6 @@ use Spryker\Glue\Kernel\AbstractFactory;
  */
 class CompanyUserStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\CompanyUserStorage\Processor\CompanyUser\Provider\CompanyUserStorageProviderInterface
-     */
     public function createStorageCompanyUserProvider(): CompanyUserStorageProviderInterface
     {
         return new CompanyUserStorageProvider(
@@ -29,9 +26,6 @@ class CompanyUserStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\CompanyUserStorage\Processor\CompanyUser\Mapper\CompanyUserStorageMapperInterface
-     */
     public function createCompanyUserMapper(): CompanyUserStorageMapperInterface
     {
         return new CompanyUserStorageMapper();

@@ -16,9 +16,6 @@ use Spryker\Zed\MerchantOmsGui\MerchantOmsGuiDependencyProvider;
  */
 class MerchantOmsGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantOmsGui\Dependency\Facade\MerchantOmsGuiToMerchantOmsFacadeInterface
-     */
     public function getMerchantOmsFacade(): MerchantOmsGuiToMerchantOmsFacadeInterface
     {
         return $this->getProvidedDependency(MerchantOmsGuiDependencyProvider::FACADE_MERCHANT_OMS);

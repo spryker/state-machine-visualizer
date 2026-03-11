@@ -39,9 +39,6 @@ use Spryker\Zed\ProductDiscontinued\ProductDiscontinuedDependencyProvider;
  */
 class ProductDiscontinuedBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinued\ProductDiscontinuedWriterInterface
-     */
     public function createProductDiscontinuedWriter(): ProductDiscontinuedWriterInterface
     {
         return new ProductDiscontinuedWriter(
@@ -53,9 +50,6 @@ class ProductDiscontinuedBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinued\ProductDiscontinuedPluginExecutorInterface
-     */
     public function createProductDiscontinuedPluginExecutor(): ProductDiscontinuedPluginExecutorInterface
     {
         return new ProductDiscontinuedPluginExecutor(
@@ -65,19 +59,11 @@ class ProductDiscontinuedBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinued\ProductDiscontinuedReaderInterface
-     */
     public function createProductDiscontinuedReader(): ProductDiscontinuedReaderInterface
     {
         return new ProductDiscontinuedReader($this->getRepository());
     }
 
-    /**
-     * @param \Psr\Log\LoggerInterface|null $logger
-     *
-     * @return \Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinuedDeactivator\ProductDiscontinuedDeactivatorInterface
-     */
     public function createProductDiscontinuedDeactivator(?LoggerInterface $logger = null): ProductDiscontinuedDeactivatorInterface
     {
         return new ProductDiscontinuedDeactivator(
@@ -89,33 +75,21 @@ class ProductDiscontinuedBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\CartChangePreCheck\CartChangePreCheckInterface
-     */
     public function createCartChangePreCheck(): CartChangePreCheckInterface
     {
         return new CartChangePreCheck($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\ShoppingListCheck\ShoppingListAddItemPreCheckInterface
-     */
     public function createShoppingListAddItemPreCheck(): ShoppingListAddItemPreCheckInterface
     {
         return new ShoppingListAddItemPreCheck($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\WishlistCheck\WishlistAddItemPreCheckInterface
-     */
     public function createWishlistAddItemPreCheck(): WishlistAddItemPreCheckInterface
     {
         return new WishlistAddItemPreCheck($this->getRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinuedNote\ProductDiscontinuedNoteWriterInterface
-     */
     public function createProductDiscontinuedNoteWriter(): ProductDiscontinuedNoteWriterInterface
     {
         return new ProductDiscontinuedNoteWriter(
@@ -123,9 +97,6 @@ class ProductDiscontinuedBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\Checkout\ProductDiscontinuedCheckoutPreConditionCheckerInterface
-     */
     public function createProductDiscontinuedCheckoutPreConditionChecker(): ProductDiscontinuedCheckoutPreConditionCheckerInterface
     {
         return new ProductDiscontinuedCheckoutPreConditionChecker(
@@ -133,17 +104,11 @@ class ProductDiscontinuedBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\Extractor\QuoteOriginalSalesOrderItemExtractorInterface
-     */
     public function createQuoteOriginalSalesOrderItemExtractor(): QuoteOriginalSalesOrderItemExtractorInterface
     {
         return new QuoteOriginalSalesOrderItemExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Dependency\Facade\ProductDiscontinuedToProductFacadeInterface
-     */
     public function getProductFacade(): ProductDiscontinuedToProductFacadeInterface
     {
         return $this->getProvidedDependency(ProductDiscontinuedDependencyProvider::FACADE_PRODUCT);

@@ -37,11 +37,6 @@ class ProductConfigurationRestApiCest
      */
     protected ProductConfigurationsRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\ProductConfigurations\ProductConfigurationsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(ProductConfigurationsApiTester $I): void
     {
         /** @var \PyzTest\Glue\ProductConfigurations\RestApi\Fixtures\ProductConfigurationsRestApiFixtures $fixtures */
@@ -90,11 +85,6 @@ class ProductConfigurationRestApiCest
             ->seeProductConfigurationInstanceEqualToExpectedValue($this->fixtures->getProductConfigurationTransfer());
     }
 
-    /**
-     * @param \PyzTest\Glue\ProductConfigurations\ProductConfigurationsApiTester $I
-     *
-     * @return void
-     */
     public function requestAddConfigurableItemsToCart(ProductConfigurationsApiTester $I): void
     {
         // Arrange
@@ -163,11 +153,6 @@ class ProductConfigurationRestApiCest
         );
     }
 
-    /**
-     * @param \PyzTest\Glue\ProductConfigurations\ProductConfigurationsApiTester $I
-     *
-     * @return void
-     */
     public function requestGetOrderDetails(ProductConfigurationsApiTester $I): void
     {
         //Arrange

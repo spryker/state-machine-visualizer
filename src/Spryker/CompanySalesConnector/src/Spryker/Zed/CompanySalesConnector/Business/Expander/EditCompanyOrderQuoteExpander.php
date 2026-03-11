@@ -16,21 +16,12 @@ use Spryker\Zed\CompanySalesConnector\Dependency\Facade\CompanySalesConnectorToS
 
 class EditCompanyOrderQuoteExpander implements EditCompanyOrderQuoteExpanderInterface
 {
-    /**
-     * @param \Spryker\Zed\CompanySalesConnector\Business\Checker\EditCompanyOrdersPermissionCheckerInterface $editCompanyOrdersPermissionChecker
-     * @param \Spryker\Zed\CompanySalesConnector\Dependency\Facade\CompanySalesConnectorToSalesFacadeInterface $salesFacade
-     */
     public function __construct(
         protected EditCompanyOrdersPermissionCheckerInterface $editCompanyOrdersPermissionChecker,
         protected CompanySalesConnectorToSalesFacadeInterface $salesFacade
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function expandQuoteWithOriginalOrder(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         if ($quoteTransfer->getOriginalOrder()) {
@@ -58,11 +49,6 @@ class EditCompanyOrderQuoteExpander implements EditCompanyOrderQuoteExpanderInte
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer|null
-     */
     protected function findOrder(QuoteTransfer $quoteTransfer): ?OrderTransfer
     {
         $orderFilterTransfer = (new OrderFilterTransfer())

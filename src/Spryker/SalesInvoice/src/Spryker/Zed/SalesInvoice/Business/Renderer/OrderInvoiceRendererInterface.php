@@ -12,11 +12,5 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 interface OrderInvoiceRendererInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return string
-     */
     public function renderOrderInvoice(OrderInvoiceTransfer $orderInvoiceTransfer, OrderTransfer $orderTransfer): string;
 }

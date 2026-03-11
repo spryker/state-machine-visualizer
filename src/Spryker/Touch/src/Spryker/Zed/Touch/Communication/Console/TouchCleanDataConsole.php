@@ -27,9 +27,6 @@ class TouchCleanDataConsole extends Console
      */
     public const COMMAND_DESCRIPTION = 'Cleans obsolete touch entities in the database.';
 
-    /**
-     * @return void
-     */
     protected function configure(): void
     {
         $this->setName(static::COMMAND_NAME);
@@ -38,12 +35,6 @@ class TouchCleanDataConsole extends Console
         parent::configure();
     }
 
-    /**
-     * @param \Symfony\Component\Console\Input\InputInterface $input
-     * @param \Symfony\Component\Console\Output\OutputInterface $output
-     *
-     * @return int
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->writeln('<fg=yellow>----------------------------------------</fg=yellow>');

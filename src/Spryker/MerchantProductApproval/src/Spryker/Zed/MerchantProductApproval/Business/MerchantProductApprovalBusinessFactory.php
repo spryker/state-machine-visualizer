@@ -15,17 +15,11 @@ use Spryker\Zed\MerchantProductApproval\MerchantProductApprovalDependencyProvide
 
 class MerchantProductApprovalBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantProductApproval\Business\Expander\MerchantProductApprovalProductAbstractExpanderInterface
-     */
     public function createMerchantProductApprovalProductAbstractExpander(): MerchantProductApprovalProductAbstractExpanderInterface
     {
         return new MerchantProductApprovalProductAbstractExpander($this->getMerchantProductFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductApproval\Dependency\Facade\MerchantProductApprovalToMerchantProductFacadeInterface
-     */
     public function getMerchantProductFacade(): MerchantProductApprovalToMerchantProductFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProductApprovalDependencyProvider::FACADE_MERCHANT_PRODUCT);

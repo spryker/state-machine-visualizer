@@ -23,33 +23,21 @@ use Spryker\Zed\SalesOms\SalesOmsDependencyProvider;
  */
 class SalesOmsCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesOms\Communication\HeaderValidator\HeaderValidatorInterface
-     */
     public function createHeaderValidator(): HeaderValidatorInterface
     {
         return new HeaderValidator();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOms\Communication\FilePathResolver\FilePathResolverInterface
-     */
     public function createFilePathResolver(): FilePathResolverInterface
     {
         return new FilePathResolver();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOms\Dependency\Facade\SalesOmsToOmsFacadeInterface
-     */
     public function getOmsFacade(): SalesOmsToOmsFacadeInterface
     {
         return $this->getProvidedDependency(SalesOmsDependencyProvider::FACADE_OMS);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesOms\Dependency\Service\SalesOmsToUtilDataReaderServiceInterface
-     */
     public function getUtilDataReaderService(): SalesOmsToUtilDataReaderServiceInterface
     {
         return $this->getProvidedDependency(SalesOmsDependencyProvider::SERVICE_UTIL_DATA_READER);

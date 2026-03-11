@@ -36,12 +36,6 @@ class ShoppingListProductOptionMapper
         return $shoppingListProductOptionCollectionTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\ShoppingListProductOptionConnector\Persistence\SpyShoppingListProductOption $shoppingListProductOptionEntity
-     * @param \Generated\Shared\Transfer\ShoppingListProductOptionTransfer $shoppingListProductOptionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListProductOptionTransfer
-     */
     public function mapShoppingListProductOptionEntityToShoppingListProductOptionTransfer(
         SpyShoppingListProductOption $shoppingListProductOptionEntity,
         ShoppingListProductOptionTransfer $shoppingListProductOptionTransfer

@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductStock\Writer\Sql;
 
 class ProductStockMariaDbSql implements ProductStockSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createStockSQL(): string
     {
         return '
@@ -49,9 +46,6 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
             ON DUPLICATE KEY UPDATE name = records.inputName';
     }
 
-    /**
-     * @return string
-     */
     public function createStockProductSQL(): string
     {
         return '
@@ -114,9 +108,6 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
                 RETURNING id_stock_product';
     }
 
-    /**
-     * @return string
-     */
     public function createAbstractAvailabilitySQL(): string
     {
         return '
@@ -164,9 +155,6 @@ class ProductStockMariaDbSql implements ProductStockSqlInterface
             RETURNING id_availability_abstract';
     }
 
-    /**
-     * @return string
-     */
     public function createAvailabilitySQL(): string
     {
         return '

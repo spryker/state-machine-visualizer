@@ -17,17 +17,11 @@ use Spryker\Client\SalesReturn\Zed\SalesReturnStubInterface;
  */
 class SalesReturnFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\SalesReturn\Zed\SalesReturnStubInterface
-     */
     public function createSalesReturnStub(): SalesReturnStubInterface
     {
         return new SalesReturnStub($this->getZedRequestClient());
     }
 
-    /**
-     * @return \Spryker\Client\SalesReturn\Dependency\Client\SalesReturnToZedRequestClientInterface
-     */
     public function getZedRequestClient(): SalesReturnToZedRequestClientInterface
     {
         return $this->getProvidedDependency(SalesReturnDependencyProvider::CLIENT_ZED_REQUEST);

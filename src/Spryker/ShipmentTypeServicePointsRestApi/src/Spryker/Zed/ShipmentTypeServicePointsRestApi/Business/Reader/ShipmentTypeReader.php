@@ -24,10 +24,6 @@ class ShipmentTypeReader implements ShipmentTypeReaderInterface
      */
     protected ShipmentTypeServicePointsRestApiToShipmentFacadeInterface $shipmentFacade;
 
-    /**
-     * @param \Spryker\Zed\ShipmentTypeServicePointsRestApi\ShipmentTypeServicePointsRestApiConfig $shipmentTypeServicePointsRestApiConfig
-     * @param \Spryker\Zed\ShipmentTypeServicePointsRestApi\Dependency\Facade\ShipmentTypeServicePointsRestApiToShipmentFacadeInterface $shipmentFacade
-     */
     public function __construct(
         ShipmentTypeServicePointsRestApiConfig $shipmentTypeServicePointsRestApiConfig,
         ShipmentTypeServicePointsRestApiToShipmentFacadeInterface $shipmentFacade

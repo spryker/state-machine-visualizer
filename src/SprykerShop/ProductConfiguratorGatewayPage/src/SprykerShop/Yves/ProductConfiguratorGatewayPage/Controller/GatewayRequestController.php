@@ -40,21 +40,11 @@ class GatewayRequestController extends AbstractController
      */
     protected const ABSOLUTE_URL = 0;
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function indexAction(Request $request): RedirectResponse
     {
         return $this->executeIndexAction($request);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeIndexAction(Request $request): RedirectResponse
     {
         $productConfiguratorRequestDataTransfer = $this->validateProductConfiguratorRequestDataForm($request);
@@ -84,11 +74,6 @@ class GatewayRequestController extends AbstractController
         return $this->redirectResponseExternal($refererUrl);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer $productConfiguratorRedirectTransfer
-     *
-     * @return void
-     */
     protected function handleProductConfigurationRedirectErrors(
         ProductConfiguratorRedirectTransfer $productConfiguratorRedirectTransfer
     ): void {

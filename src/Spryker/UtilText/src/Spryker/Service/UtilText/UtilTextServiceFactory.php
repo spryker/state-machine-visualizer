@@ -75,9 +75,6 @@ class UtilTextServiceFactory extends AbstractServiceFactory
         return new Token();
     }
 
-    /**
-     * @return \Spryker\Service\UtilText\Generator\UniqueIdGeneratorInterface
-     */
     public function createUniqueIdGenerator(): UniqueIdGeneratorInterface
     {
         return new UniqueIdGenerator();

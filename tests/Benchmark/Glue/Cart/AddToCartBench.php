@@ -32,9 +32,6 @@ class AddToCartBench
      */
     protected $httpHelper;
 
-    /**
-     * @return void
-     */
     public function prepareRequestHelpers(): void
     {
         $this->requestBuilder = RequestBuilderFactory::createRequestBuilder();

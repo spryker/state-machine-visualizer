@@ -25,10 +25,6 @@ class ProductBundleDiscontinuedWriter implements ProductBundleDiscontinuedWriter
      */
     protected $productDiscontinuedFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Persistence\ProductDiscontinuedProductBundleConnectorRepositoryInterface $productDiscontinuedProductBundleConnectorRepository
-     * @param \Spryker\Zed\ProductDiscontinuedProductBundleConnector\Dependency\Facade\ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeInterface $productDiscontinuedFacade
-     */
     public function __construct(
         ProductDiscontinuedProductBundleConnectorRepositoryInterface $productDiscontinuedProductBundleConnectorRepository,
         ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeInterface $productDiscontinuedFacade
@@ -37,11 +33,6 @@ class ProductBundleDiscontinuedWriter implements ProductBundleDiscontinuedWriter
         $this->productDiscontinuedProductBundleConnectorRepository = $productDiscontinuedProductBundleConnectorRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedTransfer $productDiscontinuedTransfer
-     *
-     * @return void
-     */
     public function discontinueRelatedBundle(ProductDiscontinuedTransfer $productDiscontinuedTransfer): void
     {
         $relatedBundleProductsIds = $this->productDiscontinuedProductBundleConnectorRepository
@@ -54,11 +45,6 @@ class ProductBundleDiscontinuedWriter implements ProductBundleDiscontinuedWriter
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcreteTransfer $productConcreteTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function discontinueProductBundleByBundledProducts(ProductConcreteTransfer $productConcreteTransfer): ProductConcreteTransfer
     {
         $bundledProductConcreteIds = $this->getBundledProductConcreteIds($productConcreteTransfer);
@@ -75,11 +61,6 @@ class ProductBundleDiscontinuedWriter implements ProductBundleDiscontinuedWriter
         return $productConcreteTransfer;
     }
 
-    /**
-     * @param int $idProduct
-     *
-     * @return void
-     */
     protected function discontinueProduct(int $idProduct): void
     {
         $productDiscontinuedRequestTransfer = (new ProductDiscontinueRequestTransfer())

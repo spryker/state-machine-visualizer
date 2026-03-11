@@ -34,11 +34,6 @@ class ProductSetCreator implements ProductSetCreatorInterface
      */
     protected $productSetImageSaver;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\ProductSetDataCreatorInterface $productSetDataCreator
-     * @param \Spryker\Zed\ProductSet\Business\Model\Touch\ProductSetTouchInterface $productSetTouch
-     * @param \Spryker\Zed\ProductSet\Business\Model\Image\ProductSetImageSaverInterface $productSetImageSaver
-     */
     public function __construct(
         ProductSetDataCreatorInterface $productSetDataCreator,
         ProductSetTouchInterface $productSetTouch,

@@ -35,11 +35,6 @@ class WarehouseUserAssignmentResourceFilter implements WarehouseUserAssignmentRe
         return $warehouseUserAssignmentsResourceTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return bool
-     */
     protected function isApplicableWarehouseUserAssignmentsResource(
         GlueResourceTransfer $glueResourceTransfer
     ): bool {

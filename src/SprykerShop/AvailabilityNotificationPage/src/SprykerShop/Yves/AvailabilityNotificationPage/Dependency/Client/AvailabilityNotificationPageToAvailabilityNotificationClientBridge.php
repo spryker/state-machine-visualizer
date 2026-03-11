@@ -25,11 +25,6 @@ class AvailabilityNotificationPageToAvailabilityNotificationClientBridge impleme
         $this->availabilityNotificationClient = $availabilityNotificationClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AvailabilityNotificationSubscriptionTransfer $availabilityNotificationSubscriptionTransfer
-     *
-     * @return \Generated\Shared\Transfer\AvailabilityNotificationSubscriptionResponseTransfer
-     */
     public function unsubscribeBySubscriptionKey(
         AvailabilityNotificationSubscriptionTransfer $availabilityNotificationSubscriptionTransfer
     ): AvailabilityNotificationSubscriptionResponseTransfer {

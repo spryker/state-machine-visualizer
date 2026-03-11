@@ -16,10 +16,6 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class ProductRatingFilterWidget extends AbstractWidget
 {
-    /**
-     * @param \Generated\Shared\Transfer\RangeSearchResultTransfer $rangeSearchResultTransfer
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     */
     public function __construct(RangeSearchResultTransfer $rangeSearchResultTransfer, Request $request)
     {
         $this->addParameter('filter', $rangeSearchResultTransfer)
@@ -27,28 +23,16 @@ class ProductRatingFilterWidget extends AbstractWidget
             ->addParameter('maximumRating', $this->getMaximumRating());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'ProductRatingFilterWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@ProductReviewWidget/views/catalog-rating-filter/catalog-rating-filter.twig';
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RangeSearchResultTransfer $rangeSearchResultTransfer
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return float|null
-     */
     protected function getFilterValue(RangeSearchResultTransfer $rangeSearchResultTransfer, Request $request): ?float
     {
         return $request->query->has($rangeSearchResultTransfer->getConfig()->getParameterName()) ?
@@ -56,9 +40,6 @@ class ProductRatingFilterWidget extends AbstractWidget
             null;
     }
 
-    /**
-     * @return int
-     */
     protected function getMaximumRating(): int
     {
         return $this->getFactory()

@@ -22,12 +22,6 @@ class MerchantProfileHelper extends Module
 {
     use LocatorHelperTrait;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function haveMerchantProfile(MerchantTransfer $merchantTransfer, array $seedData = []): MerchantProfileTransfer
     {
         $merchantProfileTransfer = (new MerchantProfileBuilder($seedData))->build();
@@ -45,11 +39,6 @@ class MerchantProfileHelper extends Module
             ->createMerchantProfile($merchantProfileTransfer);
     }
 
-    /**
-     * @param string $key
-     *
-     * @return bool
-     */
     public function hasGlossaryKey(string $key): bool
     {
         $glossaryFacade = $this->getLocator()->glossary()->facade();
@@ -57,11 +46,6 @@ class MerchantProfileHelper extends Module
         return $glossaryFacade->hasKey($key);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     protected function addMerchantProfileLocalizedGlossaryAttributes(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer
     {
         $localeTransferCollection = $this->getLocaleTransferCollection();
@@ -77,11 +61,6 @@ class MerchantProfileHelper extends Module
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileLocalizedGlossaryAttributesTransfer $merchantProfileLocalizedGlossaryAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileLocalizedGlossaryAttributesTransfer
-     */
     protected function addMerchantProfileGlossaryAttributeValues(
         MerchantProfileLocalizedGlossaryAttributesTransfer $merchantProfileLocalizedGlossaryAttributesTransfer
     ): MerchantProfileLocalizedGlossaryAttributesTransfer {

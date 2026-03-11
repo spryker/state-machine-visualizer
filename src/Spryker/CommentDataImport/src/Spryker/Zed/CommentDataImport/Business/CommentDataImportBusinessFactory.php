@@ -24,9 +24,6 @@ use Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
  */
 class CommentDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getCommentDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig($this->getConfig()->getCommentDataImporterConfiguration());
@@ -43,41 +40,26 @@ class CommentDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCommentWriterStep(): DataImportStepInterface
     {
         return new CommentWriterStep($this->getUtilEncodingService());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createQuoteOwnerKeyToCommentThreadOwnerIdStep(): DataImportStepInterface
     {
         return new QuoteOwnerKeyToCommentThreadOwnerIdStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCustomerReferenceToIdCustomerStep(): DataImportStepInterface
     {
         return new CustomerReferenceToIdCustomerStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createTrimCommentMessageStep(): DataImportStepInterface
     {
         return new TrimCommentMessageStep();
     }
 
-    /**
-     * @return \Spryker\Zed\CommentDataImport\Dependency\Service\CommentDataImportToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): CommentDataImportToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(CommentDataImportDependencyProvider::SERVICE_UTIL_ENCODING);

@@ -27,9 +27,6 @@ class ProductSetDataCreator implements ProductSetDataCreatorInterface
      */
     protected $productSetUrlCreator;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\Url\ProductSetUrlCreatorInterface $productSetUrlCreator
-     */
     public function __construct(ProductSetUrlCreatorInterface $productSetUrlCreator)
     {
         $this->productSetUrlCreator = $productSetUrlCreator;

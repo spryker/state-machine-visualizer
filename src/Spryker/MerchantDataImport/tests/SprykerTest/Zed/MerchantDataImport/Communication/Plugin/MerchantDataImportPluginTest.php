@@ -37,9 +37,6 @@ class MerchantDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportImportsData(): void
     {
         $this->tester->deleteMerchantByReferences([static::MERCHANT_REFERENCE]);
@@ -58,9 +55,6 @@ class MerchantDataImportPluginTest extends Unit
         $this->tester->assertDatabaseTableContainsData([static::MERCHANT_REFERENCE]);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $dataImportPlugin = new MerchantDataImportPlugin();

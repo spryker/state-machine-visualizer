@@ -40,11 +40,6 @@ class CustomerConfirmationCest
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $I): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -61,11 +56,6 @@ class CustomerConfirmationCest
         );
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPostCustomerConfirmationActivatesCustomerProfile(CustomerApiTester $I): void
     {
         $restCustomerConfirmationAttributesTransfer = (new RestCustomerConfirmationAttributesTransfer())
@@ -85,11 +75,6 @@ class CustomerConfirmationCest
         $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPostCustomerConfirmationFailsOnUsedConfirmationCode(CustomerApiTester $I): void
     {
         $confirmationCode = $this->customerTransfer->getRegistrationKey();
@@ -118,11 +103,6 @@ class CustomerConfirmationCest
         $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_MESSAGE_CONFIRMATION_CODE_INVALID);
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPostCustomerConfirmationFailsOnEmptyConfirmationCode(CustomerApiTester $I): void
     {
         $restCustomerConfirmationAttributesTransfer = (new RestCustomerConfirmationAttributesTransfer())

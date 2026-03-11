@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\TotalsTransfer;
 
 class OrderRemunerationTotalExpander implements OrderRemunerationTotalExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function expandOrderTotalsWithRemunerationTotal(OrderTransfer $orderTransfer): OrderTransfer
     {
         if (!$orderTransfer->getTotals()) {
@@ -31,11 +26,6 @@ class OrderRemunerationTotalExpander implements OrderRemunerationTotalExpanderIn
         return $orderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return int
-     */
     protected function calculateItemRemunerationTotal(OrderTransfer $orderTransfer): int
     {
         $remunerationTotal = 0;

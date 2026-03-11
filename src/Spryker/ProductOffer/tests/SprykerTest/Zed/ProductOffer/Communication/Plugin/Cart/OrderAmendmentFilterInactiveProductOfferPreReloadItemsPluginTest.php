@@ -37,9 +37,6 @@ class OrderAmendmentFilterInactiveProductOfferPreReloadItemsPluginTest extends U
      */
     protected ProductOfferCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testPreReloadItemsShouldFilterInactiveProductOfferItems(): void
     {
         // Arrange
@@ -72,9 +69,6 @@ class OrderAmendmentFilterInactiveProductOfferPreReloadItemsPluginTest extends U
         $this->assertCount(1, $quoteTransfer->getItems());
     }
 
-    /**
-     * @return void
-     */
     public function testPreReloadItemsShouldNotFilterInactiveProductOfferItemsFromOriginalOrder(): void
     {
         // Arrange
@@ -119,14 +113,6 @@ class OrderAmendmentFilterInactiveProductOfferPreReloadItemsPluginTest extends U
         $this->assertCount(3, $quoteTransfer->getItems());
     }
 
-    /**
-     * @param int $idProductConcrete
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param bool $isActive
-     * @param string $approvalStatus
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferTransfer
-     */
     protected function haveProductOfferWithStore(
         int $idProductConcrete,
         StoreTransfer $storeTransfer,

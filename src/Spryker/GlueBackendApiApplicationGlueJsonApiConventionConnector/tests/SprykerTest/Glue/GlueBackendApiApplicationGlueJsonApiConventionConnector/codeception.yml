@@ -1,4 +1,4 @@
-namespace: SprykerTest\Zed\GlueBackendApiApplicationGlueJsonApiConventionConnector
+namespace: SprykerTest\Glue\GlueBackendApiApplicationGlueJsonApiConventionConnector
 
 paths:
     tests: .
@@ -12,7 +12,7 @@ coverage:
     whitelist: { include: ['../../../../src/*'] }
 
 suites:
-    Communication:
+    Glue:
         path: /
         actor: GlueBackendApiApplicationGlueJsonApiConventionConnectorTester
         modules:

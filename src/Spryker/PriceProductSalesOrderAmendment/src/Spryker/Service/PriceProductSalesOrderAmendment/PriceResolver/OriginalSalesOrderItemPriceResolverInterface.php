@@ -11,13 +11,6 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 interface OriginalSalesOrderItemPriceResolverInterface
 {
-    /**
-     * @param int $salesOrderItemUnitPrice
-     * @param int $originalSalesOrderItemUnitPrice
-     * @param \Generated\Shared\Transfer\QuoteTransfer|null $quoteTransfer
-     *
-     * @return int
-     */
     public function resolveOriginalSalesOrderItemPrice(
         int $salesOrderItemUnitPrice,
         int $originalSalesOrderItemUnitPrice,

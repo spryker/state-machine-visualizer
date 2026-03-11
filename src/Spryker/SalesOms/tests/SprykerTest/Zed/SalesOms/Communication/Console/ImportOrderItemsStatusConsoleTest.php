@@ -81,9 +81,6 @@ class ImportOrderItemsStatusConsoleTest extends Unit
         $this->assertSame($outputCode, $resultCode);
     }
 
-    /**
-     * @return array
-     */
     public function filenameDataProvider(): array
     {
         return [
@@ -139,9 +136,6 @@ class ImportOrderItemsStatusConsoleTest extends Unit
         return $salesOmsFacadeMock;
     }
 
-    /**
-     * @return void
-     */
     protected function setOmsFacadeDependency(): void
     {
         $omsFacadeMock = $this->createMock(SalesOmsToOmsFacadeInterface::class);

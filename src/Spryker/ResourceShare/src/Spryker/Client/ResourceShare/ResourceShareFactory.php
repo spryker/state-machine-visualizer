@@ -16,17 +16,11 @@ use Spryker\Client\ResourceShare\Zed\ResourceShareStubInterface;
 
 class ResourceShareFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ResourceShare\Zed\ResourceShareStubInterface
-     */
     public function createZedResourceShareStub(): ResourceShareStubInterface
     {
         return new ResourceShareStub($this->getZedRequestClient());
     }
 
-    /**
-     * @return \Spryker\Client\ResourceShare\Activator\ResourceShareActivatorInterface
-     */
     public function createResourceShareActivator(): ResourceShareActivatorInterface
     {
         return new ResourceShareActivator(
@@ -36,9 +30,6 @@ class ResourceShareFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ResourceShare\Dependency\Client\ResourceShareToZedRequestClientInterface
-     */
     public function getZedRequestClient(): ResourceShareToZedRequestClientInterface
     {
         return $this->getProvidedDependency(ResourceShareDependencyProvider::CLIENT_ZED_REQUEST);

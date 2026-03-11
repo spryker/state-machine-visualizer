@@ -35,9 +35,6 @@ class DataImportMerchantFileImportTest extends Unit
      */
     protected DataImportMerchantBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -51,9 +48,6 @@ class DataImportMerchantFileImportTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportProcessesPendingFiles(): void
     {
         // Arrange
@@ -77,9 +71,6 @@ class DataImportMerchantFileImportTest extends Unit
         $this->assertSame('[]', $importResultData['errors']);
     }
 
-    /**
-     * @return void
-     */
     public function testImportSkipsNonPendingFiles(): void
     {
         // Arrange
@@ -95,9 +86,6 @@ class DataImportMerchantFileImportTest extends Unit
         $this->assertSame(SharedDataImportMerchantConfig::STATUS_SUCCESSFUL, $dataImportMerchantFileEntity->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testImportSetsInProgressStatusBeforeProcessing(): void
     {
         // Arrange
@@ -122,9 +110,6 @@ class DataImportMerchantFileImportTest extends Unit
         $this->assertSame(SharedDataImportMerchantConfig::STATUS_SUCCESSFUL, $updatedFileTransfer->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testImportHandlesFailedImport(): void
     {
         // Arrange
@@ -149,9 +134,6 @@ class DataImportMerchantFileImportTest extends Unit
         $this->assertNotNull($importResultData['errors']);
     }
 
-    /**
-     * @return void
-     */
     public function testImportHandlesPartiallySuccessfulImport(): void
     {
         // Arrange
@@ -173,9 +155,6 @@ class DataImportMerchantFileImportTest extends Unit
         $this->assertSame(SharedDataImportMerchantConfig::STATUS_IMPORTED_WITH_ERRORS, $dataImportMerchantFileEntity->getStatus());
     }
 
-    /**
-     * @return void
-     */
     public function testImportHandlesException(): void
     {
         // Arrange
@@ -197,9 +176,6 @@ class DataImportMerchantFileImportTest extends Unit
         $this->assertStringContainsString('Internal error occurred during import processing', $dataImportMerchantFileEntity->getImportResult());
     }
 
-    /**
-     * @return void
-     */
     public function testImportRespectsMaxFileImportsPerProcessingLimit(): void
     {
         // Arrange
@@ -232,9 +208,6 @@ class DataImportMerchantFileImportTest extends Unit
         $this->assertSame(1, $pendingCount);
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToFileSystemServiceInterface
-     */
     protected function createFileSystemServiceMock(): DataImportMerchantToFileSystemServiceInterface
     {
         $fileSystemServiceMock = $this->createMock(DataImportMerchantToFileSystemServiceInterface::class);
@@ -243,9 +216,6 @@ class DataImportMerchantFileImportTest extends Unit
         return $fileSystemServiceMock;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToDataImportFacadeInterface
-     */
     protected function createDataImportFacadeMock(): DataImportMerchantToDataImportFacadeInterface
     {
         $dataImportFacadeMock = $this->createMock(DataImportMerchantToDataImportFacadeInterface::class);
@@ -255,11 +225,6 @@ class DataImportMerchantFileImportTest extends Unit
         return $dataImportFacadeMock;
     }
 
-    /**
-     * @param callable $callback
-     *
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToDataImportFacadeInterface
-     */
     protected function createDataImportFacadeMockWithCallback(callable $callback): DataImportMerchantToDataImportFacadeInterface
     {
         $dataImportFacadeMock = $this->createMock(DataImportMerchantToDataImportFacadeInterface::class);
@@ -269,9 +234,6 @@ class DataImportMerchantFileImportTest extends Unit
         return $dataImportFacadeMock;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImporterReportTransfer
-     */
     protected function createSuccessfulDataImporterReportTransfer(): DataImporterReportTransfer
     {
         return (new DataImporterReportTransfer())
@@ -279,9 +241,6 @@ class DataImportMerchantFileImportTest extends Unit
             ->setImportedDataSetCount(10);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImporterReportTransfer
-     */
     protected function createFailedDataImporterReportTransfer(): DataImporterReportTransfer
     {
         $dataImporterReportMessageTransfer1 = (new DataImporterReportMessageTransfer())
@@ -304,9 +263,6 @@ class DataImportMerchantFileImportTest extends Unit
             ->addDataImporterReport($dataImporterReportTransfer);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImporterReportTransfer
-     */
     protected function createPartiallySuccessfulDataImporterReportTransfer(): DataImporterReportTransfer
     {
         return (new DataImporterReportTransfer())

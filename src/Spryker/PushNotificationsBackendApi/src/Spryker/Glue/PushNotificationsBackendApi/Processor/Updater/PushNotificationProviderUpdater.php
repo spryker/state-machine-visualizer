@@ -45,13 +45,6 @@ class PushNotificationProviderUpdater implements PushNotificationProviderUpdater
      */
     protected PushNotificationProviderReaderInterface $pushNotificationProviderReader;
 
-    /**
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Dependency\Facade\PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\Mapper\PushNotificationProviderMapperInterface $pushNotificationProviderMapper
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\PushNotificationProviderResponseBuilderInterface $pushNotificationProviderResponseBuilder
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\Reader\PushNotificationProviderReaderInterface $pushNotificationProviderReader
-     */
     public function __construct(
         PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade,
         PushNotificationProviderMapperInterface $pushNotificationProviderMapper,
@@ -66,11 +59,6 @@ class PushNotificationProviderUpdater implements PushNotificationProviderUpdater
         $this->pushNotificationProviderReader = $pushNotificationProviderReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function updatePushNotificationProvider(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         if (!$this->isRequestedEntityValid($glueRequestTransfer)) {
@@ -115,11 +103,6 @@ class PushNotificationProviderUpdater implements PushNotificationProviderUpdater
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return bool
-     */
     protected function isRequestedEntityValid(GlueRequestTransfer $glueRequestTransfer): bool
     {
         $glueResourceTransfer = $glueRequestTransfer->getResourceOrFail();
@@ -129,11 +112,6 @@ class PushNotificationProviderUpdater implements PushNotificationProviderUpdater
             && array_filter($glueResourceTransfer->getAttributesOrFail()->modifiedToArray());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderTransfer $pushNotificationProviderTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderCollectionRequestTransfer
-     */
     protected function createPushNotificationProviderCollectionRequestTransfer(
         PushNotificationProviderTransfer $pushNotificationProviderTransfer
     ): PushNotificationProviderCollectionRequestTransfer {

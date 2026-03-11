@@ -17,11 +17,6 @@ use SprykerShop\Yves\ShopCmsSlotExtension\Dependency\Plugin\CmsSlotContentPlugin
  */
 class CmsSlotBlockWidgetCmsSlotContentPlugin extends AbstractPlugin implements CmsSlotContentPluginInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CmsSlotContentResponseTransfer
-     */
     public function getSlotContent(
         CmsSlotContentRequestTransfer $cmsSlotContentRequestTransfer
     ): CmsSlotContentResponseTransfer {

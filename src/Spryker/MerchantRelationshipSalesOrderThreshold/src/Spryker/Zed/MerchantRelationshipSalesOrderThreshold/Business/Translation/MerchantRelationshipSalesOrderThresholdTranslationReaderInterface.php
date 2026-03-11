@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer;
 
 interface MerchantRelationshipSalesOrderThresholdTranslationReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer
-     */
     public function hydrateLocalizedMessages(
         MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
     ): MerchantRelationshipSalesOrderThresholdTransfer;

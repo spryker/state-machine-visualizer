@@ -17,11 +17,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class SalesInvoiceEntityManager extends AbstractEntityManager implements SalesInvoiceEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     public function createOrderInvoice(OrderInvoiceTransfer $orderInvoiceTransfer): OrderInvoiceTransfer
     {
         $orderInvoiceEntity = new SpySalesOrderInvoice();

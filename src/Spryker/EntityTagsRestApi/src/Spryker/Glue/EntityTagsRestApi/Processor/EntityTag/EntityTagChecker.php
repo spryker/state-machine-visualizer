@@ -17,31 +17,16 @@ class EntityTagChecker implements EntityTagCheckerInterface
      */
     protected $entityTagsRestApiConfig;
 
-    /**
-     * @param \Spryker\Glue\EntityTagsRestApi\EntityTagsRestApiConfig $entityTagsRestApiConfig
-     */
     public function __construct(EntityTagsRestApiConfig $entityTagsRestApiConfig)
     {
         $this->entityTagsRestApiConfig = $entityTagsRestApiConfig;
     }
 
-    /**
-     * @param string $httpMethod
-     * @param string $resourceType
-     *
-     * @return bool
-     */
     public function isEntityTagValidationNeeded(string $httpMethod, string $resourceType): bool
     {
         return ($httpMethod === Request::METHOD_PATCH && $this->isEntityTagRequired($resourceType));
     }
 
-    /**
-     * @param string $httpMethod
-     * @param string $resourceType
-     *
-     * @return bool
-     */
     public function isMethodApplicableForAddingEntityTagHeader(string $httpMethod, string $resourceType): bool
     {
         return (
@@ -53,11 +38,6 @@ class EntityTagChecker implements EntityTagCheckerInterface
         );
     }
 
-    /**
-     * @param string $resourceType
-     *
-     * @return bool
-     */
     protected function isEntityTagRequired(string $resourceType): bool
     {
         return in_array($resourceType, $this->entityTagsRestApiConfig->getEntityTagRequiredResources());

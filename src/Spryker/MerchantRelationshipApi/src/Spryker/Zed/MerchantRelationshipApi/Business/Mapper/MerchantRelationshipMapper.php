@@ -43,20 +43,11 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipApi\Dependency\Service\MerchantRelationshipApiToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(MerchantRelationshipApiToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiRequestTransfer $apiRequestTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipCriteriaTransfer $merchantRelationshipCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipCriteriaTransfer
-     */
     public function mapApiRequestTransferToMerchantRelationshipCriteriaTransfer(
         ApiRequestTransfer $apiRequestTransfer,
         MerchantRelationshipCriteriaTransfer $merchantRelationshipCriteriaTransfer
@@ -92,12 +83,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
             ->setPagination($paginationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PaginationTransfer $paginationTransfer
-     * @param \Generated\Shared\Transfer\ApiPaginationTransfer $apiPaginationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiPaginationTransfer
-     */
     public function mapPaginationTransferToApiPaginationTransfer(
         PaginationTransfer $paginationTransfer,
         ApiPaginationTransfer $apiPaginationTransfer
@@ -116,12 +101,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
             ->setItemsPerPage($paginationTransfer->getMaxPerPage());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     public function mapApiDataTransferToMerchantRelationshipTransfer(
         ApiDataTransfer $apiDataTransfer,
         MerchantRelationshipTransfer $merchantRelationshipTransfer
@@ -149,12 +128,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipCollectionTransfer $merchantRelationshipCollectionTransfer
-     * @param \Generated\Shared\Transfer\ApiCollectionTransfer $apiCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ApiCollectionTransfer
-     */
     public function mapMerchantRelationshipCollectionTransferToApiCollectionTransfer(
         MerchantRelationshipCollectionTransfer $merchantRelationshipCollectionTransfer,
         ApiCollectionTransfer $apiCollectionTransfer
@@ -183,12 +156,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $apiCollectionTransfer->setPagination($apiPaginationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipApiTransfer
-     */
     public function mapMerchantRelationshipTransferToMerchantRelationshipApiTransfer(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
@@ -203,12 +170,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipApiTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyBusinessUnitTransfer $companyBusinessUnitTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipBusinessUnitApiTransfer $merchantRelationshipBusinessUnitApiTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipBusinessUnitApiTransfer
-     */
     public function mapCompanyBusinessUnitTransferToMerchantRelationshipBusinessUnitApiTransfer(
         CompanyBusinessUnitTransfer $companyBusinessUnitTransfer,
         MerchantRelationshipBusinessUnitApiTransfer $merchantRelationshipBusinessUnitApiTransfer
@@ -248,12 +209,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $apiValidationErrorTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipApiTransfer
-     */
     protected function mapMerchantRelationshipOwnerCompanyBusinessUnitDataToMerchantRelationshipApiTransfer(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
@@ -274,12 +229,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipApiTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipApiTransfer
-     */
     protected function mapMerchantRelationshipTransferCompanyBusinessUnitCollectionToMerchantRelationshipApiTransfer(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
@@ -300,12 +249,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipApiTransfer->setAssignedBusinessUnits($assignedBusinessUnits);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipApiTransfer
-     */
     protected function mapMerchantRelationshipTransferMerchantDataToMerchantRelationshipApiTransfer(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
@@ -321,12 +264,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipApiTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipApiTransfer
-     */
     protected function mapMerchantRelationshipTransferProductListDataToMerchantRelationshipApiTransfer(
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
         MerchantRelationshipApiTransfer $merchantRelationshipApiTransfer
@@ -343,12 +280,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipApiTransfer->setAssignedProductLists($productListTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     protected function mapApiDataTransferMerchantReferenceDataToMerchantRelationshipTransfer(
         ApiDataTransfer $apiDataTransfer,
         MerchantRelationshipTransfer $merchantRelationshipTransfer
@@ -365,12 +296,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     protected function mapApiDataTransferBusinessUnitOwnerDataToMerchantRelationshipTransfer(
         ApiDataTransfer $apiDataTransfer,
         MerchantRelationshipTransfer $merchantRelationshipTransfer
@@ -395,12 +320,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     protected function mapApiDataTransferAssignedBusinessUnitsDataToMerchantRelationshipTransfer(
         ApiDataTransfer $apiDataTransfer,
         MerchantRelationshipTransfer $merchantRelationshipTransfer
@@ -434,12 +353,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return $merchantRelationshipTransfer->setAssigneeCompanyBusinessUnits($companyBusinessUnitCollectionTransfer);
     }
 
-    /**
-     * @param int $idCompanyBusinessUnit
-     * @param \Generated\Shared\Transfer\CompanyBusinessUnitCollectionTransfer $companyBusinessUnitCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyBusinessUnitTransfer|null
-     */
     protected function findCompanyBusinessUnitTransferInAssigneeCompanyBusinessUnitsCollection(
         int $idCompanyBusinessUnit,
         CompanyBusinessUnitCollectionTransfer $companyBusinessUnitCollectionTransfer
@@ -453,12 +366,6 @@ class MerchantRelationshipMapper implements MerchantRelationshipMapperInterface
         return null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ApiDataTransfer $apiDataTransfer
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     protected function mapApiDataTransferProductListsDataToMerchantRelationshipTransfer(
         ApiDataTransfer $apiDataTransfer,
         MerchantRelationshipTransfer $merchantRelationshipTransfer

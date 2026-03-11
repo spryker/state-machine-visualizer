@@ -22,11 +22,6 @@ class QuoteRequestAgentDeleteController extends QuoteRequestAgentAbstractControl
      */
     protected const GLOSSARY_KEY_QUOTE_REQUEST_SUCCESS_CANCELED = 'quote_request.validation.success.canceled';
 
-    /**
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function cancelAction(string $quoteRequestReference): RedirectResponse
     {
         $quoteRequestResponseTransfer = $this->getFactory()
@@ -42,11 +37,6 @@ class QuoteRequestAgentDeleteController extends QuoteRequestAgentAbstractControl
         return $this->redirectResponseInternal(QuoteRequestAgentPageRouteProviderPlugin::ROUTE_NAME_QUOTE_REQUEST_AGENT);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestResponseTransfer $quoteRequestResponseTransfer
-     *
-     * @return void
-     */
     protected function processResponseMessages(QuoteRequestResponseTransfer $quoteRequestResponseTransfer): void
     {
         if ($quoteRequestResponseTransfer->getIsSuccessful()) {

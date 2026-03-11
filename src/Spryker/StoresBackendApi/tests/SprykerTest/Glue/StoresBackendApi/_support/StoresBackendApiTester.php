@@ -33,17 +33,11 @@ class StoresBackendApiTester extends Actor
 {
     use _generated\StoresBackendApiTesterActions;
 
-    /**
-     * @return \Spryker\Service\Container\ContainerInterface
-     */
     public function createContainer(): ContainerInterface
     {
         return new Container();
     }
 
-    /**
-     * @return \Spryker\Shared\ApplicationExtension\Dependency\Plugin\ApplicationPluginInterface
-     */
     public function createStoreApplicationPlugin(): ApplicationPluginInterface
     {
         return new StoreApplicationPlugin();

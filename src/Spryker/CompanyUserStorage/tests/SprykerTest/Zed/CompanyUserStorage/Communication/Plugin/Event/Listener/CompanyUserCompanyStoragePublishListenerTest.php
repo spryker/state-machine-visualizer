@@ -49,9 +49,6 @@ class CompanyUserCompanyStoragePublishListenerTest extends Unit
      */
     protected $companyUserTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -62,9 +59,6 @@ class CompanyUserCompanyStoragePublishListenerTest extends Unit
         $this->companyUserCompanyStoragePublishListener = new CompanyUserCompanyStoragePublishListener();
     }
 
-    /**
-     * @return void
-     */
     public function testCompanyUserCompanyStoragePublishListenerStoreDataIfCompanyIsActivated(): void
     {
         //Arrange
@@ -87,9 +81,6 @@ class CompanyUserCompanyStoragePublishListenerTest extends Unit
         $this->assertCount($expectedCount, $companyUserStorageEntities);
     }
 
-    /**
-     * @return void
-     */
     public function testCompanyUserCompanyStoragePublishListenerRemoveDataFromStorageIfCompanyIsDeactivated(): void
     {
         //Arrange
@@ -116,9 +107,6 @@ class CompanyUserCompanyStoragePublishListenerTest extends Unit
         $this->assertCount($expectedCount, $companyUserStorageEntities);
     }
 
-    /**
-     * @return void
-     */
     protected function _after(): void
     {
         parent::_after();
@@ -126,9 +114,6 @@ class CompanyUserCompanyStoragePublishListenerTest extends Unit
         $this->cleanUpCompanyUserStorage();
     }
 
-    /**
-     * @return void
-     */
     protected function cleanUpCompanyUserStorage(): void
     {
         $companyUserStorageEntities = $this->companyUserStorageRepository->findCompanyUserStorageEntities([

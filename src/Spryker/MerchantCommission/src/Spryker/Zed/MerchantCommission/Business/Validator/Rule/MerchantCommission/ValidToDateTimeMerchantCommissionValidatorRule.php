@@ -25,9 +25,6 @@ class ValidToDateTimeMerchantCommissionValidatorRule implements MerchantCommissi
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(ErrorAdderInterface $errorAdder)
     {
         $this->errorAdder = $errorAdder;
@@ -60,11 +57,6 @@ class ValidToDateTimeMerchantCommissionValidatorRule implements MerchantCommissi
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param string $datetime
-     *
-     * @return bool
-     */
     protected function isValidDateTime(string $datetime): bool
     {
         try {

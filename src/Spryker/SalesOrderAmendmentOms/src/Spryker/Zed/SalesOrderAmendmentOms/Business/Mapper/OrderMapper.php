@@ -13,12 +13,6 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 class OrderMapper implements OrderMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     public function mapQuoteTransferToOrderTransfer(QuoteTransfer $quoteTransfer, OrderTransfer $orderTransfer): OrderTransfer
     {
         $itemTransfers = $quoteTransfer->getItems();

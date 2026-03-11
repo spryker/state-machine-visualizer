@@ -57,9 +57,6 @@ class VaultFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testStoreStoresString(): void
     {
         //Arrange
@@ -82,9 +79,6 @@ class VaultFacadeTest extends Unit
         $this->assertSame(1, $vaultDepositsCount);
     }
 
-    /**
-     * @return void
-     */
     public function testStoreStoresStringUsingByteStringAsInitVectorShouldStoreString(): void
     {
         //Arrange
@@ -107,9 +101,6 @@ class VaultFacadeTest extends Unit
         $this->assertSame(1, $vaultDepositsCount);
     }
 
-    /**
-     * @return void
-     */
     public function testRetrieveReturnsDecryptedStringIfExist(): void
     {
         //Arrange
@@ -125,9 +116,6 @@ class VaultFacadeTest extends Unit
         $this->assertSame(static::TEST_DATA, $data);
     }
 
-    /**
-     * @return void
-     */
     public function testRetrieveReturnsNullIfNothingFound(): void
     {
         //Arrange
@@ -142,9 +130,6 @@ class VaultFacadeTest extends Unit
         $this->assertNull($data);
     }
 
-    /**
-     * @return void
-     */
     public function testStoreThrowsExceptionIfEncryptionKeyNotPreConfigured(): void
     {
         //Arrange
@@ -159,9 +144,6 @@ class VaultFacadeTest extends Unit
         $vaultFacade->store(static::TEST_DATA_TYPE, static::TEST_DATA_KEY, static::TEST_DATA);
     }
 
-    /**
-     * @return void
-     */
     public function testStoreOverwritesVaultDepositIfExist(): void
     {
         //Arrange

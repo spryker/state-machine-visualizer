@@ -26,9 +26,6 @@ use Spryker\Zed\ProductOfferShipmentTypeAvailability\ProductOfferShipmentTypeAva
 
 class ProductOfferShipmentTypeAvailabilityBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Reader\ProductOfferShipmentTypeAvailabilityReaderInterface
-     */
     public function createProductOfferShipmentTypeAvailabilityReader(): ProductOfferShipmentTypeAvailabilityReaderInterface
     {
         return new ProductOfferShipmentTypeAvailabilityReader(
@@ -40,33 +37,21 @@ class ProductOfferShipmentTypeAvailabilityBusinessFactory extends AbstractBusine
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Filter\SellableItemRequestFilterInterface
-     */
     public function createSellableItemRequestFilter(): SellableItemRequestFilterInterface
     {
         return new SellableItemRequestFilter();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Expander\SellableItemsResponseExpanderInterface
-     */
     public function createSellableItemsResponseExpander(): SellableItemsResponseExpanderInterface
     {
         return new SellableItemsResponseExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Extractor\SellableItemRequestExtractorInterface
-     */
     public function createSellableItemRequestExtractor(): SellableItemRequestExtractorInterface
     {
         return new SellableItemRequestExtractor();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Reader\ProductOfferShipmentTypeReaderInterface
-     */
     public function createProductOfferShipmentTypeReader(): ProductOfferShipmentTypeReaderInterface
     {
         return new ProductOfferShipmentTypeReader(
@@ -74,9 +59,6 @@ class ProductOfferShipmentTypeAvailabilityBusinessFactory extends AbstractBusine
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Business\Reader\ProductOfferReaderInterface
-     */
     public function createProductOfferReader(): ProductOfferReaderInterface
     {
         return new ProductOfferReader(
@@ -84,17 +66,11 @@ class ProductOfferShipmentTypeAvailabilityBusinessFactory extends AbstractBusine
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Dependency\Facade\ProductOfferShipmentTypeAvailabilityToProductOfferShipmentTypeFacadeInterface
-     */
     public function getProductOfferShipmentTypeFacade(): ProductOfferShipmentTypeAvailabilityToProductOfferShipmentTypeFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferShipmentTypeAvailabilityDependencyProvider::FACADE_PRODUCT_OFFER_SHIPMENT_TYPE);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferShipmentTypeAvailability\Dependency\Facade\ProductOfferShipmentTypeAvailabilityToProductOfferFacadeInterface
-     */
     public function getProductOfferFacade(): ProductOfferShipmentTypeAvailabilityToProductOfferFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferShipmentTypeAvailabilityDependencyProvider::FACADE_PRODUCT_OFFER);

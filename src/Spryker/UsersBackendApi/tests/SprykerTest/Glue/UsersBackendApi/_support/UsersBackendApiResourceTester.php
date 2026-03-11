@@ -30,9 +30,6 @@ class UsersBackendApiResourceTester extends Actor
 {
     use _generated\UsersBackendApiResourceTesterActions;
 
-    /**
-     * @return \Spryker\Glue\UsersBackendApi\UsersBackendApiResourceInterface
-     */
     public function getResource(): UsersBackendApiResourceInterface
     {
         return $this->getLocator()->usersBackendApi()->resource();

@@ -27,11 +27,6 @@ class MerchantProfileWriterStep extends PublishAwareStep implements DataImportSt
      */
     protected const GLOSSARY_KEY_PUBLISH_WRITE = 'Glossary.key.publish';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $idMerchant = $dataSet[MerchantProfileDataSetInterface::ID_MERCHANT];
@@ -50,12 +45,6 @@ class MerchantProfileWriterStep extends PublishAwareStep implements DataImportSt
         $this->addPublishEvents(MerchantEvents::MERCHANT_PUBLISH, $merchantProfileEntity->getFkMerchant());
     }
 
-    /**
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile $merchantProfileEntity
-     * @param array $glossaryKeyAttributes
-     *
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile
-     */
     protected function saveGlossaryKeyAttributes(SpyMerchantProfile $merchantProfileEntity, array $glossaryKeyAttributes): SpyMerchantProfile
     {
         foreach ($glossaryKeyAttributes as $idLocale => $attributes) {
@@ -65,13 +54,6 @@ class MerchantProfileWriterStep extends PublishAwareStep implements DataImportSt
         return $merchantProfileEntity;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile $merchantProfileEntity
-     * @param array $attributes
-     * @param int $idLocale
-     *
-     * @return \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile
-     */
     protected function saveGlossaryKeyAttributesForLocale(SpyMerchantProfile $merchantProfileEntity, array $attributes, int $idLocale): SpyMerchantProfile
     {
         $idMerchant = $merchantProfileEntity->getFkMerchant();
@@ -110,12 +92,6 @@ class MerchantProfileWriterStep extends PublishAwareStep implements DataImportSt
         return $merchantProfileEntity;
     }
 
-    /**
-     * @param string $field
-     * @param int $idMerchant
-     *
-     * @return string
-     */
     protected function generateMerchantGlossaryKey(string $field, int $idMerchant): string
     {
         return sprintf('merchant.%s.%s', $field, $idMerchant);

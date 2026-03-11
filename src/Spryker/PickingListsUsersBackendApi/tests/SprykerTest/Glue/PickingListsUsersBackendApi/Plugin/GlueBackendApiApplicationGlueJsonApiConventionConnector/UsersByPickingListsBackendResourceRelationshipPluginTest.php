@@ -48,9 +48,6 @@ class UsersByPickingListsBackendResourceRelationshipPluginTest extends Unit
      */
     protected PickingListsUsersBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddUsersResourceRelationshipToGlueResourceTransfer(): void
     {
         $userTransfer = $this->tester->haveUser();
@@ -90,9 +87,6 @@ class UsersByPickingListsBackendResourceRelationshipPluginTest extends Unit
         $this->assertSame($userTransfer->getUuidOrFail(), $glueResourceTransfer->getId());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldNotAddUsersResourceRelationshipToGlueResourceWithoutUserAssignment(): void
     {
         $userTransfer = $this->tester->haveUser();

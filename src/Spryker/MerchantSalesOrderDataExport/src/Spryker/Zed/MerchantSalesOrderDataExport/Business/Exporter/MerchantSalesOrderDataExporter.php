@@ -79,11 +79,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
      */
     protected $dataReader;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrderDataExport\Dependency\Service\MerchantSalesOrderDataExportToDataExportServiceInterface $dataExportService
-     * @param \Spryker\Zed\MerchantSalesOrderDataExport\MerchantSalesOrderDataExportConfig $merchantSalesOrderDataExportConfig
-     * @param \Spryker\Zed\MerchantSalesOrderDataExport\Business\Reader\DataReaderInterface $dataReader
-     */
     public function __construct(
         MerchantSalesOrderDataExportToDataExportServiceInterface $dataExportService,
         MerchantSalesOrderDataExportConfig $merchantSalesOrderDataExportConfig,
@@ -94,11 +89,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
         $this->dataReader = $dataReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportReportTransfer
-     */
     public function export(DataExportConfigurationTransfer $dataExportConfigurationTransfer): DataExportReportTransfer
     {
         $dataExportConfigurationTransfer = $this->resolveDataExportActionConfigurationTransfer($dataExportConfigurationTransfer);
@@ -129,13 +119,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
         return $this->createDataExportReportTransfer($dataExportResultTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportBatchTransfer $dataExportBatchTransfer
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     * @param \Generated\Shared\Transfer\DataExportResultTransfer $dataExportResultTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportResultTransfer
-     */
     protected function exportBatchData(
         DataExportBatchTransfer $dataExportBatchTransfer,
         DataExportConfigurationTransfer $dataExportConfigurationTransfer,
@@ -227,11 +210,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportResultTransfer $dataExportResultTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportReportTransfer
-     */
     protected function createDataExportReportTransfer(DataExportResultTransfer $dataExportResultTransfer): DataExportReportTransfer
     {
         return (new DataExportReportTransfer())
@@ -239,11 +217,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
             ->addDataExportResult($dataExportResultTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportResultTransfer
-     */
     protected function createDataExportResultTransfer(
         DataExportConfigurationTransfer $dataExportConfigurationTransfer
     ): DataExportResultTransfer {
@@ -252,11 +225,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
             ->setIsSuccessful(false);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationTransfer
-     */
     protected function resolveDataExportActionConfigurationTransfer(
         DataExportConfigurationTransfer $dataExportConfigurationTransfer
     ): DataExportConfigurationTransfer {
@@ -271,12 +239,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
         return $dataExportConfigurationTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportBatchTransfer $dataExportBatchTransfer
-     * @param string|null $dataEntity
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     protected function removeConfigurationFields(DataExportBatchTransfer $dataExportBatchTransfer, ?string $dataEntity): DataExportBatchTransfer
     {
         $data = $dataExportBatchTransfer->getData();
@@ -301,11 +263,6 @@ class MerchantSalesOrderDataExporter implements MerchantSalesOrderDataExporterIn
         return $dataExportBatchTransfer->setData($data)->setFields($fields);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationTransfer
-     */
     protected function extendDataExportConfigurationTransfer(
         DataExportConfigurationTransfer $dataExportConfigurationTransfer
     ): DataExportConfigurationTransfer {

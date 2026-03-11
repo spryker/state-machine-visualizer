@@ -32,10 +32,6 @@ class ShipmentCheckoutPreCheck implements ShipmentCheckoutPreCheckInterface
      */
     protected $shipmentService;
 
-    /**
-     * @param \Spryker\Zed\ShipmentCheckoutConnector\Dependency\Facade\ShipmentCheckoutConnectorToShipmentFacadeInterface $shipmentFacade
-     * @param \Spryker\Zed\ShipmentCheckoutConnector\Dependency\Service\ShipmentCheckoutConnectorToShipmentServiceInterface $shipmentService
-     */
     public function __construct(
         ShipmentCheckoutConnectorToShipmentFacadeInterface $shipmentFacade,
         ShipmentCheckoutConnectorToShipmentServiceInterface $shipmentService
@@ -44,12 +40,6 @@ class ShipmentCheckoutPreCheck implements ShipmentCheckoutPreCheckInterface
         $this->shipmentService = $shipmentService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\CheckoutResponseTransfer $checkoutResponseTransfer
-     *
-     * @return bool
-     */
     public function checkShipment(
         QuoteTransfer $quoteTransfer,
         CheckoutResponseTransfer $checkoutResponseTransfer
@@ -84,11 +74,6 @@ class ShipmentCheckoutPreCheck implements ShipmentCheckoutPreCheckInterface
         return $checkShipmentStatus;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentMethodTransfer|null $shipmentMethodTransfer
-     *
-     * @return \Generated\Shared\Transfer\CheckoutErrorTransfer
-     */
     protected function createCheckoutErrorTransfer(?ShipmentMethodTransfer $shipmentMethodTransfer): CheckoutErrorTransfer
     {
         return (new CheckoutErrorTransfer())

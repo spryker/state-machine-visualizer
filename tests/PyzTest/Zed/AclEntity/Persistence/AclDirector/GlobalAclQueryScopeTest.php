@@ -38,9 +38,6 @@ class GlobalAclQueryScopeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();

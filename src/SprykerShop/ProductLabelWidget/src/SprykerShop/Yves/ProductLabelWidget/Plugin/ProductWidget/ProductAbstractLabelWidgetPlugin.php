@@ -18,11 +18,6 @@ use SprykerShop\Yves\ProductWidget\Dependency\Plugin\ProductLabelWidget\ProductA
  */
 class ProductAbstractLabelWidgetPlugin extends AbstractWidgetPlugin implements ProductAbstractLabelWidgetPluginInterface
 {
-    /**
-     * @param int $idProductAbstract
-     *
-     * @return void
-     */
     public function initialize(int $idProductAbstract): void
     {
         $widget = new ProductAbstractLabelWidget($idProductAbstract);
@@ -30,17 +25,11 @@ class ProductAbstractLabelWidgetPlugin extends AbstractWidgetPlugin implements P
         $this->parameters = $widget->getParameters();
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return static::NAME;
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return ProductAbstractLabelWidget::getTemplate();

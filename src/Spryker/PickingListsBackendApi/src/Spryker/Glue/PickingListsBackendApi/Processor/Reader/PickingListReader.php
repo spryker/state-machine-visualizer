@@ -41,12 +41,6 @@ class PickingListReader implements PickingListReaderInterface
      */
     protected PickingListConditionsExpanderInterface $pickingListConditionsExpander;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Dependency\Facade\PickingListsBackendApiToPickingListFacadeInterface $pickingListFacade
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListMapperInterface $pickingListMapper
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Creator\PickingListResponseCreatorInterface $pickingListResponseCreator
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Expander\PickingListConditionsExpanderInterface $pickingListConditionsExpander
-     */
     public function __construct(
         PickingListsBackendApiToPickingListFacadeInterface $pickingListFacade,
         PickingListMapperInterface $pickingListMapper,
@@ -59,11 +53,6 @@ class PickingListReader implements PickingListReaderInterface
         $this->pickingListConditionsExpander = $pickingListConditionsExpander;
     }
 
-    /**
-     * @param string $pickingListUuid
-     *
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function getPickingListByPickingListUuid(string $pickingListUuid): PickingListTransfer
     {
         $pickingListCriteriaTransfer = (new PickingListCriteriaTransfer())->setPickingListConditions(
@@ -82,11 +71,6 @@ class PickingListReader implements PickingListReaderInterface
         return $pickingListTransferCollection->getIterator()->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getPickingListCollection(
         GlueRequestTransfer $glueRequestTransfer
     ): GlueResponseTransfer {
@@ -110,12 +94,6 @@ class PickingListReader implements PickingListReaderInterface
             ->createPickingListSuccessfulResponse($pickingLists);
     }
 
-    /**
-     * @param string $uuid
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function getPickingList(
         string $uuid,
         GlueRequestTransfer $glueRequestTransfer

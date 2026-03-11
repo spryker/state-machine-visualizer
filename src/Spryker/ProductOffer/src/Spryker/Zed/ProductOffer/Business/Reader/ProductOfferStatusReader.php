@@ -16,9 +16,6 @@ class ProductOfferStatusReader implements ProductOfferStatusReaderInterface
      */
     protected $productOfferConfig;
 
-    /**
-     * @param \Spryker\Zed\ProductOffer\ProductOfferConfig $productOfferConfig
-     */
     public function __construct(ProductOfferConfig $productOfferConfig)
     {
         $this->productOfferConfig = $productOfferConfig;

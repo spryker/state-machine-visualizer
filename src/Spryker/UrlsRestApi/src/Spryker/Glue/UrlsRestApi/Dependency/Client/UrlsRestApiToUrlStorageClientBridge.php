@@ -34,11 +34,6 @@ class UrlsRestApiToUrlStorageClientBridge implements UrlsRestApiToUrlStorageClie
         return $this->urlStorageClient->findUrlStorageTransferByUrl($url);
     }
 
-    /**
-     * @param int $idRedirectUrl
-     *
-     * @return \Generated\Shared\Transfer\UrlRedirectStorageTransfer|null
-     */
     public function findUrlRedirectStorageById(int $idRedirectUrl): ?UrlRedirectStorageTransfer
     {
         return $this->urlStorageClient->findUrlRedirectStorageById($idRedirectUrl);

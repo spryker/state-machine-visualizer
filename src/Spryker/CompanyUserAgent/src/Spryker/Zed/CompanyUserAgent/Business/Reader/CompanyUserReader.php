@@ -18,19 +18,11 @@ class CompanyUserReader implements CompanyUserReaderInterface
      */
     protected $companyUserFacade;
 
-    /**
-     * @param \Spryker\Zed\CompanyUserAgent\Dependency\Facade\CompanyUserAgentToCompanyUserFacadeInterface $companyUserFacade
-     */
     public function __construct(CompanyUserAgentToCompanyUserFacadeInterface $companyUserFacade)
     {
         $this->companyUserFacade = $companyUserFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserCriteriaTransfer $companyUserCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
-     */
     public function getCompanyUserCollectionByCriteria(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer
     {
         return $this->companyUserFacade->getCompanyUserCollectionByCriteria($companyUserCriteriaTransfer);

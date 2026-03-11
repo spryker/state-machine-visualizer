@@ -39,12 +39,6 @@ class PickingListUpdater implements PickingListUpdaterInterface
      */
     protected PickingListResponseCreatorInterface $pickingListResponseCreator;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Reader\PickingListReaderInterface $pickingListReader
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListMapperInterface $pickingListMapper
-     * @param \Spryker\Glue\PickingListsBackendApi\Dependency\Facade\PickingListsBackendApiToPickingListFacadeInterface $pickingListFacade
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Creator\PickingListResponseCreatorInterface $pickingListResponseCreator
-     */
     public function __construct(
         PickingListReaderInterface $pickingListReader,
         PickingListMapperInterface $pickingListMapper,
@@ -57,11 +51,6 @@ class PickingListUpdater implements PickingListUpdaterInterface
         $this->pickingListResponseCreator = $pickingListResponseCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function startPicking(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         $glueResourceTransfer = $glueRequestTransfer->getParentResources()->getIterator()->current() ?? new GlueResourceTransfer();
@@ -78,12 +67,6 @@ class PickingListUpdater implements PickingListUpdaterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PickingListCollectionResponseTransfer $pickingListCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     protected function createPickingListUpdateResponse(
         GlueRequestTransfer $glueRequestTransfer,
         PickingListCollectionResponseTransfer $pickingListCollectionResponseTransfer

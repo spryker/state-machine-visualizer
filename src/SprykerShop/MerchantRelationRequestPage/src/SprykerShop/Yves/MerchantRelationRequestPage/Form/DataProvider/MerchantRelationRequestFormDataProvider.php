@@ -39,12 +39,6 @@ class MerchantRelationRequestFormDataProvider
      */
     protected CompanyUserReaderInterface $companyUserReader;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToCustomerClientInterface $customerClient
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\MerchantSearchReaderInterface $merchantSearchReader
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyBusinessUnitReaderInterface $companyBusinessUnitReader
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Reader\CompanyUserReaderInterface $companyUserReader
-     */
     public function __construct(
         MerchantRelationRequestPageToCustomerClientInterface $customerClient,
         MerchantSearchReaderInterface $merchantSearchReader,
@@ -57,11 +51,6 @@ class MerchantRelationRequestFormDataProvider
         $this->companyUserReader = $companyUserReader;
     }
 
-    /**
-     * @param string $merchantReference
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationRequestTransfer
-     */
     public function getData(string $merchantReference): MerchantRelationRequestTransfer
     {
         $companyUserTransfer = $this->getCurrentCompanyUser();
@@ -100,9 +89,6 @@ class MerchantRelationRequestFormDataProvider
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     protected function getCurrentCompanyUser(): CompanyUserTransfer
     {
         $companyUserTransfer = $this->companyUserReader->getCurrentCompanyUser();

@@ -27,11 +27,6 @@ class PickingListPushNotificationDependencyProvider extends AbstractBundleDepend
      */
     public const FACADE_PUSH_NOTIFICATION = 'FACADE_PUSH_NOTIFICATION';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -41,11 +36,6 @@ class PickingListPushNotificationDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addWarehouseUserFacade(Container $container): Container
     {
         $container->set(static::FACADE_WAREHOUSE_USER, function (Container $container) {
@@ -57,11 +47,6 @@ class PickingListPushNotificationDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addPushNotificationFacade(Container $container): Container
     {
         $container->set(static::FACADE_PUSH_NOTIFICATION, function (Container $container) {

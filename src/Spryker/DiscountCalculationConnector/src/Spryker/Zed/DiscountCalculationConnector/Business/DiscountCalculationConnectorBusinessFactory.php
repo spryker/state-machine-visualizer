@@ -18,9 +18,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class DiscountCalculationConnectorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DiscountCalculationConnector\Business\Calculator\DiscountCalculatorInterface
-     */
     public function createDiscountCalculator(): DiscountCalculatorInterface
     {
         return new DiscountCalculator(
@@ -28,9 +25,6 @@ class DiscountCalculationConnectorBusinessFactory extends AbstractBusinessFactor
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DiscountCalculationConnector\Dependency\Facade\DiscountCalculationToDiscountInterface
-     */
     public function getDiscountFacade(): DiscountCalculationToDiscountInterface
     {
         return $this->getProvidedDependency(DiscountCalculationConnectorDependencyProvider::FACADE_DISCOUNT);

@@ -20,25 +20,16 @@ use Spryker\Zed\ProductDiscontinued\Persistence\Propel\Mapper\ProductDiscontinue
  */
 class ProductDiscontinuedPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Persistence\Propel\Mapper\ProductDiscontinuedMapperInterface
-     */
     public function createProductDiscontinuedMapper(): ProductDiscontinuedMapperInterface
     {
         return new ProductDiscontinuedMapper();
     }
 
-    /**
-     * @return \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinuedQuery
-     */
     public function createProductDiscontinuedQuery(): SpyProductDiscontinuedQuery
     {
         return SpyProductDiscontinuedQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ProductDiscontinued\Persistence\SpyProductDiscontinuedNoteQuery
-     */
     public function createProductDiscontinuedNoteQuery(): SpyProductDiscontinuedNoteQuery
     {
         return SpyProductDiscontinuedNoteQuery::create();

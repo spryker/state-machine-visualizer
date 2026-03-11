@@ -77,12 +77,6 @@ class CustomerApiTester extends ApiEndToEndTester
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCustomersAttributesTransfer $expectedRestCustomersAttributesTransfer
-     * @param array $restCustomersAttributesTransferData
-     *
-     * @return void
-     */
     public function assertRegisteredCustomersAttributes(
         RestCustomersAttributesTransfer $expectedRestCustomersAttributesTransfer,
         array $restCustomersAttributesTransferData,

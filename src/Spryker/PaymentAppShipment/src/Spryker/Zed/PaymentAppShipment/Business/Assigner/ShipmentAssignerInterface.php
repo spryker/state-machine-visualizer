@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ShipmentTransfer;
 
 interface ShipmentAssignerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function assignShipmentToQuoteItems(
         QuoteTransfer $quoteTransfer,
         ShipmentTransfer $shipmentTransfer

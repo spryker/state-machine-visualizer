@@ -62,9 +62,6 @@ class MerchantSalesReturnFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testPreCreateSetsMerchantReferenceSuccessfully(): void
     {
         // Arrange
@@ -96,9 +93,6 @@ class MerchantSalesReturnFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testPreCreateDoesNotSetMerchantReferenceForReturnWithNonMerchantItems(): void
     {
         // Arrange
@@ -125,9 +119,6 @@ class MerchantSalesReturnFacadeTest extends Unit
         $this->assertNull($actualReturnTransfer->getMerchantReference());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateReturnsSuccessfulReturnResponse(): void
     {
         // Arrange
@@ -150,9 +141,6 @@ class MerchantSalesReturnFacadeTest extends Unit
         $this->assertSame(0, $messageTransfers->count());
     }
 
-    /**
-     * @return void
-     */
     public function testValidateReturnFailedWithDifferentMerchantReferences(): void
     {
         // Arrange
@@ -175,9 +163,6 @@ class MerchantSalesReturnFacadeTest extends Unit
         $this->assertSame(1, $messageTransfers->count());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandSetsMerchantSuccessfully(): void
     {
         // Arrange
@@ -208,9 +193,6 @@ class MerchantSalesReturnFacadeTest extends Unit
         $this->assertCount(1, $actualReturnTransfer->getMerchantOrders());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandDoesNotSetMerchantOrdersForNonMerchantReturn(): void
     {
         // Arrange

@@ -20,9 +20,6 @@ use Spryker\Client\MerchantOpeningHoursStorage\Reader\MerchantOpeningHoursStorag
 
 class MerchantOpeningHoursStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\MerchantOpeningHoursStorage\Reader\MerchantOpeningHoursStorageReaderInterface
-     */
     public function createMerchantOpeningHoursStorageReader(): MerchantOpeningHoursStorageReaderInterface
     {
         return new MerchantOpeningHoursStorageReader(
@@ -34,41 +31,26 @@ class MerchantOpeningHoursStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\MerchantOpeningHoursStorage\Reader\Filter\DateScheduleFilterInterface
-     */
     public function createDateScheduleFilter(): DateScheduleFilterInterface
     {
         return new DateScheduleFilter();
     }
 
-    /**
-     * @return \Spryker\Client\MerchantOpeningHoursStorage\Mapper\MerchantOpeningHoursMapperInterface
-     */
     public function createMerchantOpeningHoursMapper(): MerchantOpeningHoursMapperInterface
     {
         return new MerchantOpeningHoursMapper();
     }
 
-    /**
-     * @return \Spryker\Client\MerchantOpeningHoursStorage\Dependency\Client\MerchantOpeningHoursStorageToStorageClientInterface
-     */
     public function getStorageClient(): MerchantOpeningHoursStorageToStorageClientInterface
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::CLIENT_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\MerchantOpeningHoursStorage\Dependency\Service\MerchantOpeningHoursStorageToSynchronizationServiceInterface
-     */
     public function getSynchronizationService(): MerchantOpeningHoursStorageToSynchronizationServiceInterface
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::SERVICE_SYNCHRONIZATION);
     }
 
-    /**
-     * @return \Spryker\Client\MerchantOpeningHoursStorage\Dependency\Service\MerchantOpeningHoursStorageToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): MerchantOpeningHoursStorageToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::SERVICE_UTIL_ENCODING);

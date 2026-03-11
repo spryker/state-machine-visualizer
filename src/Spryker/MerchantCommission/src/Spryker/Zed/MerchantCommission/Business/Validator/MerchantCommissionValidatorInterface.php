@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer;
 
 interface MerchantCommissionValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionResponseTransfer
-     */
     public function validate(
         MerchantCommissionCollectionRequestTransfer $merchantCommissionCollectionRequestTransfer
     ): MerchantCommissionCollectionResponseTransfer;

@@ -25,11 +25,6 @@ class OauthClientDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_ACCESS_TOKEN_REQUEST_EXPANDER = 'PLUGINS_ACCESS_TOKEN_REQUEST_EXPANDER';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = $this->addOauthAccessTokenProviderPlugins($container);
@@ -38,11 +33,6 @@ class OauthClientDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addOauthAccessTokenProviderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_OAUTH_ACCESS_TOKEN_PROVIDER, function () {
@@ -60,11 +50,6 @@ class OauthClientDependencyProvider extends AbstractBundleDependencyProvider
         return [];
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addAccessTokenRequestExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_ACCESS_TOKEN_REQUEST_EXPANDER, function () {

@@ -28,9 +28,6 @@ use Spryker\Zed\ShoppingListDataImport\Business\ShoppingListDataImportStep\Shopp
  */
 class ShoppingListDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getShoppingListDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig($this->getConfig()->getShoppingListDataImporterConfiguration());
@@ -45,9 +42,6 @@ class ShoppingListDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getShoppingListItemDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig($this->getConfig()->getShoppingListItemDataImporterConfiguration());
@@ -63,9 +57,6 @@ class ShoppingListDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getShoppingListCompanyUserDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig($this->getConfig()->getShoppingListCompanyUserDataImporterConfiguration());
@@ -82,9 +73,6 @@ class ShoppingListDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getShoppingListCompanyBusinessUnitDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig($this->getConfig()->getShoppingListCompanyBusinessUnitDataImporterConfiguration());
@@ -101,81 +89,51 @@ class ShoppingListDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShoppingListWriterStep(): DataImportStepInterface
     {
         return new ShoppingListWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShoppingListItemWriterStep(): DataImportStepInterface
     {
         return new ShoppingListItemWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShoppingListCompanyUserWriterStep(): DataImportStepInterface
     {
         return new ShoppingListCompanyUserWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShoppingListCompanyBusinessUnitWriterStep(): DataImportStepInterface
     {
         return new ShoppingListCompanyBusinessUnitWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createBusinessUnitKeyToIdCompanyBusinessUnitStep(): DataImportStepInterface
     {
         return new BusinessUnitKeyToIdCompanyBusinessUnitStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCompanyUserKeyToIdCompanyUserStep(): DataImportStepInterface
     {
         return new CompanyUserKeyToIdCompanyUserStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShoppingListKeyToIdShoppingList(): DataImportStepInterface
     {
         return new ShoppingListKeyToIdShoppingList();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createShoppingListPermissionGroupNameToIdShoppingListPermissionGroupStep(): DataImportStepInterface
     {
         return new ShoppingListPermissionGroupNameToIdShoppingListPermissionGroupStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCustomerReferenceValidationStep(): DataImportStepInterface
     {
         return new CustomerReferenceValidationStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductConcreteSkuValidationStep(): DataImportStepInterface
     {
         return new ProductConcreteSkuValidationStep();

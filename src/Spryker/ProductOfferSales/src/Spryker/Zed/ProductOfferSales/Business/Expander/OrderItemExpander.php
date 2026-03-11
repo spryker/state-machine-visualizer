@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer;
 
 class OrderItemExpander implements OrderItemExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\SpySalesOrderItemEntityTransfer
-     */
     public function expandWithProductOffer(
         SpySalesOrderItemEntityTransfer $salesOrderItemEntityTransfer,
         ItemTransfer $itemTransfer

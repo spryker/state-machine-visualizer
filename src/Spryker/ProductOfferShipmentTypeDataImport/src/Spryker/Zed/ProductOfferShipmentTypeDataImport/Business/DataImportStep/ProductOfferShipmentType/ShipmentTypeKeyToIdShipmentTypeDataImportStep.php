@@ -27,11 +27,6 @@ class ShipmentTypeKeyToIdShipmentTypeDataImportStep implements DataImportStepInt
      */
     protected static array $shipmentTypeIdsIndexedByShipmentTypeKey = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         /** @var string $shipmentTypeKey */
@@ -67,9 +62,6 @@ class ShipmentTypeKeyToIdShipmentTypeDataImportStep implements DataImportStepInt
         return $idShipmentType;
     }
 
-    /**
-     * @return \Orm\Zed\ShipmentType\Persistence\SpyShipmentTypeQuery
-     */
     protected function getShipmentTypeQuery(): SpyShipmentTypeQuery
     {
         return SpyShipmentTypeQuery::create();

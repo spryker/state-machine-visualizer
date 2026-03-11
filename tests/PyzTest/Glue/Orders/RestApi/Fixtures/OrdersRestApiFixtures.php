@@ -61,35 +61,21 @@ class OrdersRestApiFixtures implements FixturesBuilderInterface, FixturesContain
      */
     protected $customerWithOrders;
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerWithoutOrders(): CustomerTransfer
     {
         return $this->customerWithoutOrders;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerWithOrders(): CustomerTransfer
     {
         return $this->customerWithOrders;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     public function geSaveOrderTransfer(): SaveOrderTransfer
     {
         return $this->saveOrderTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(OrdersApiTester $I): FixturesContainerInterface
     {
         $this->customerWithoutOrders = $this->createCustomerTransfer($I, static::TEST_USERNAME, static::TEST_PASSWORD);
@@ -99,11 +85,6 @@ class OrdersRestApiFixtures implements FixturesBuilderInterface, FixturesContain
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     *
-     * @return \Generated\Shared\Transfer\SaveOrderTransfer
-     */
     protected function createOrderTransfer(OrdersApiTester $I): SaveOrderTransfer
     {
         $this->customerWithOrders = $this->createCustomerTransfer($I, static::TEST_USERNAME, static::TEST_PASSWORD);
@@ -112,11 +93,6 @@ class OrdersRestApiFixtures implements FixturesBuilderInterface, FixturesContain
         return $I->haveOrderFromQuote($quote, $this->createStateMachine($I));
     }
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     *
-     * @return string
-     */
     protected function createStateMachine(OrdersApiTester $I): string
     {
         $testStateMachineProcessName = 'DummyPayment01';
@@ -125,13 +101,6 @@ class OrdersRestApiFixtures implements FixturesBuilderInterface, FixturesContain
         return $testStateMachineProcessName;
     }
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     * @param string $name
-     * @param string $password
-     *
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     protected function createCustomerTransfer(OrdersApiTester $I, string $name, string $password): CustomerTransfer
     {
         $customerTransfer = $I->haveCustomer([
@@ -143,22 +112,11 @@ class OrdersRestApiFixtures implements FixturesBuilderInterface, FixturesContain
         return $I->confirmCustomer($customerTransfer);
     }
 
-    /**
-     * @param \PyzTest\Glue\Orders\OrdersApiTester $I
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function createProductTransfer(OrdersApiTester $I): ProductConcreteTransfer
     {
         return $I->haveProduct();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param array $productTransfers
-     *
-     * @return \Spryker\Shared\Kernel\Transfer\AbstractTransfer
-     */
     public function createQuoteTransfer(CustomerTransfer $customerTransfer, array $productTransfers): AbstractTransfer
     {
         return (new QuoteBuilder())

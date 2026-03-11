@@ -29,10 +29,6 @@ class ServicePointByServiceResourceRelationshipReader implements ServicePointByS
      */
     protected ServicePointMapperInterface $servicePointMapper;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Facade\ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade
-     * @param \Spryker\Glue\ServicePointsBackendApi\Processor\Mapper\ServicePointMapperInterface $servicePointMapper
-     */
     public function __construct(
         ServicePointsBackendApiToServicePointFacadeInterface $servicePointFacade,
         ServicePointMapperInterface $servicePointMapper

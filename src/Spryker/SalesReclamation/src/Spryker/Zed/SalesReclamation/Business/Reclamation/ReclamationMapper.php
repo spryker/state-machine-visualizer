@@ -14,12 +14,6 @@ use Generated\Shared\Transfer\ReclamationTransfer;
 
 class ReclamationMapper implements ReclamationMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function mapOrderTransferToReclamationTransfer(
         OrderTransfer $orderTransfer,
         ReclamationTransfer $reclamationTransfer
@@ -58,11 +52,6 @@ class ReclamationMapper implements ReclamationMapperInterface
         return $reclamationItems;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return string
-     */
     protected function getCustomerNameFromOrder(OrderTransfer $orderTransfer): string
     {
         $salutation = $orderTransfer->getSalutation();

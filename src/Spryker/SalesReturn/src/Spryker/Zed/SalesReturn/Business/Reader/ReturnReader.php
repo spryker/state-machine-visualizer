@@ -95,11 +95,6 @@ class ReturnReader implements ReturnReaderInterface
         $this->returnCollectionExpanderPlugins = $returnCollectionExpanderPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     public function getReturn(ReturnFilterTransfer $returnFilterTransfer): ReturnResponseTransfer
     {
         $returnFilterTransfer->requireReturnReference();
@@ -119,11 +114,6 @@ class ReturnReader implements ReturnReaderInterface
             ->setReturn($returnTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     public function getReturnCollection(ReturnFilterTransfer $returnFilterTransfer): ReturnCollectionTransfer
     {
         $returnFilterTransfer = $this->setDefaultFilter($returnFilterTransfer);
@@ -153,11 +143,6 @@ class ReturnReader implements ReturnReaderInterface
             ->getItems();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCollectionTransfer $returnCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     protected function expandReturnCollectionWithReturnItems(ReturnCollectionTransfer $returnCollectionTransfer): ReturnCollectionTransfer
     {
         $returnIds = $this->extractReturnIds($returnCollectionTransfer);
@@ -193,11 +178,6 @@ class ReturnReader implements ReturnReaderInterface
         return $returnIds;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer
-     */
     protected function expandReturnWithOrderItems(ReturnTransfer $returnTransfer): ReturnTransfer
     {
         $salesOrderItemIds = $this->extractSalesOrderItemIds($returnTransfer);
@@ -263,11 +243,6 @@ class ReturnReader implements ReturnReaderInterface
         return $mappedReturnItemTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCollectionTransfer $returnCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     protected function expandReturnCollectionWithReturnTotals(ReturnCollectionTransfer $returnCollectionTransfer): ReturnCollectionTransfer
     {
         foreach ($returnCollectionTransfer->getReturns() as $returnTransfer) {
@@ -279,11 +254,6 @@ class ReturnReader implements ReturnReaderInterface
         return $returnCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCollectionTransfer $returnCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnCollectionTransfer
-     */
     protected function executeReturnExpanderPlugins(ReturnCollectionTransfer $returnCollectionTransfer): ReturnCollectionTransfer
     {
         foreach ($returnCollectionTransfer->getReturns() as $returnTransfer) {
@@ -295,11 +265,6 @@ class ReturnReader implements ReturnReaderInterface
         return $returnCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnFilterTransfer $returnFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnFilterTransfer
-     */
     protected function setDefaultFilter(ReturnFilterTransfer $returnFilterTransfer): ReturnFilterTransfer
     {
         $filterTransfer = $returnFilterTransfer->getFilter() ?? new FilterTransfer();
@@ -317,11 +282,6 @@ class ReturnReader implements ReturnReaderInterface
         return $returnFilterTransfer;
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     protected function createErrorResponse(string $message): ReturnResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())

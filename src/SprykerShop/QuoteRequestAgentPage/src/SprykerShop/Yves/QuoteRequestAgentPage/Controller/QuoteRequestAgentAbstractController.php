@@ -106,11 +106,6 @@ class QuoteRequestAgentAbstractController extends AbstractController
         return $quoteRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteRequestResponseTransfer $quoteRequestResponseTransfer
-     *
-     * @return void
-     */
     protected function handleResponseErrors(QuoteRequestResponseTransfer $quoteRequestResponseTransfer): void
     {
         foreach ($quoteRequestResponseTransfer->getMessages() as $messageTransfer) {

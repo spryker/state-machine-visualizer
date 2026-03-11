@@ -23,10 +23,6 @@ class ReturnReferenceGenerator implements ReturnReferenceGeneratorInterface
      */
     protected $salesReturnConfig;
 
-    /**
-     * @param \Spryker\Zed\SalesReturn\Persistence\SalesReturnRepositoryInterface $salesReturnRepository
-     * @param \Spryker\Zed\SalesReturn\SalesReturnConfig $salesReturnConfig
-     */
     public function __construct(
         SalesReturnRepositoryInterface $salesReturnRepository,
         SalesReturnConfig $salesReturnConfig
@@ -35,11 +31,6 @@ class ReturnReferenceGenerator implements ReturnReferenceGeneratorInterface
         $this->salesReturnConfig = $salesReturnConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return string
-     */
     public function generateReturnReference(ReturnTransfer $returnTransfer): string
     {
         if ($returnTransfer->getCustomerReference()) {
@@ -49,11 +40,6 @@ class ReturnReferenceGenerator implements ReturnReferenceGeneratorInterface
         return $this->getGuestReturnReference($returnTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return string
-     */
     protected function getCustomerReturnReference(ReturnTransfer $returnTransfer): string
     {
         return sprintf(
@@ -63,11 +49,6 @@ class ReturnReferenceGenerator implements ReturnReferenceGeneratorInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return string
-     */
     protected function getGuestReturnReference(ReturnTransfer $returnTransfer): string
     {
         return sprintf(

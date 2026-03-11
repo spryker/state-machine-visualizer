@@ -15,22 +15,12 @@ use Spryker\Zed\SalesOrderAmendmentOms\SalesOrderAmendmentOmsConfig;
 
 class OmsOrderItemStateReader implements OmsOrderItemStateReaderInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToOmsFacadeInterface $omsFacade
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\SalesOrderAmendmentOmsConfig $salesOrderAmendmentOmsConfig
-     */
     public function __construct(
         protected SalesOrderAmendmentOmsToOmsFacadeInterface $omsFacade,
         protected SalesOrderAmendmentOmsConfig $salesOrderAmendmentOmsConfig
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OmsOrderItemStateTransfer
-     */
     public function getInitialItemState(
         QuoteTransfer $quoteTransfer,
         SaveOrderTransfer $saveOrderTransfer

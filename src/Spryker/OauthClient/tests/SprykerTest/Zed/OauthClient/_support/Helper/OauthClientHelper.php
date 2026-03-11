@@ -27,12 +27,6 @@ class OauthClientHelper extends AbstractHelper
     use DataCleanupHelperTrait;
     use DependencyHelperTrait;
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenRequestTransfer|null $accessTokenRequestTransfer
-     * @param \Generated\Shared\Transfer\AccessTokenResponseTransfer|null $accessTokenResponseTransfer
-     *
-     * @return \Orm\Zed\OauthClient\Persistence\SpyOauthClientAccessTokenCache
-     */
     public function haveOauthClientAccessTokenCacheEntity(
         ?AccessTokenRequestTransfer $accessTokenRequestTransfer = null,
         ?AccessTokenResponseTransfer $accessTokenResponseTransfer = null
@@ -62,12 +56,6 @@ class OauthClientHelper extends AbstractHelper
         return $spyOauthClientAccessTokenCacheEntity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AccessTokenResponseTransfer $accessTokenResponseTransfer
-     * @param bool $isApplicable
-     *
-     * @return void
-     */
     public function haveDummyOauthAccessTokenProviderDependency(
         AccessTokenResponseTransfer $accessTokenResponseTransfer,
         bool $isApplicable

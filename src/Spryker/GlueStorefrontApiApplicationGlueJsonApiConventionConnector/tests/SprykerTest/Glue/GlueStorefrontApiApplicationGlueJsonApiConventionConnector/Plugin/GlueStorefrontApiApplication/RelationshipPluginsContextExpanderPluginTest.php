@@ -43,9 +43,6 @@ class RelationshipPluginsContextExpanderPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testRunPluginExpendAndCheckResponseTransfer(): void
     {
         //Arrange
@@ -69,9 +66,6 @@ class RelationshipPluginsContextExpanderPluginTest extends Unit
         $this->assertEquals(static::RESOURCE_TYPE, $relationshipPluginsContextTransfer->getRelationship());
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ApiApplicationSchemaContextTransfer
-     */
     protected function buildApiApplicationSchemaContextTransfer(): ApiApplicationSchemaContextTransfer
     {
         $customRoutesContextTransfer = new ResourceContextTransfer();
@@ -83,9 +77,6 @@ class RelationshipPluginsContextExpanderPluginTest extends Unit
         return $apiApplicationSchemaContextTransfer;
     }
 
-    /**
-     * @return \Spryker\Glue\GlueStorefrontApiApplicationGlueJsonApiConventionConnector\Collection\ResourceRelationshipCollection
-     */
     protected function createResourceRelationshipCollection(): ResourceRelationshipCollection
     {
         $resourceRelationshipCollection = new ResourceRelationshipCollection();

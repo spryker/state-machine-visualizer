@@ -14,18 +14,10 @@ use Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsT
 
 class OrderReader implements OrderReaderInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToSalesFacadeInterface $salesFacade
-     */
     public function __construct(protected SalesOrderAmendmentOmsToSalesFacadeInterface $salesFacade)
     {
     }
 
-    /**
-     * @param string $orderReference
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer|null
-     */
     public function findOrderByOrderReference(string $orderReference): ?OrderTransfer
     {
         $orderConditionsTransfer = (new OrderConditionsTransfer())

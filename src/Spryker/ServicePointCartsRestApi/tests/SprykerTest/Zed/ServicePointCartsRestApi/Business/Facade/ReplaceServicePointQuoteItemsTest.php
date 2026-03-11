@@ -34,9 +34,6 @@ class ReplaceServicePointQuoteItemsTest extends Unit
      */
     protected ServicePointCartsRestApiBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testReplacesSuccessfully(): void
     {
         // Arrange
@@ -51,9 +48,6 @@ class ReplaceServicePointQuoteItemsTest extends Unit
         $this->tester->getFacade()->replaceServicePointQuoteItems($restCheckoutRequestAttributesTransfer, $quoteTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotReplaceWhenShipmentsAreNotDefined(): void
     {
         // Arrange
@@ -67,12 +61,6 @@ class ReplaceServicePointQuoteItemsTest extends Unit
         $this->tester->getFacade()->replaceServicePointQuoteItems($restCheckoutRequestAttributesTransfer, $quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteReplacementResponseTransfer $quoteReplacementResponseTransfer
-     * @param int $callCount
-     *
-     * @return void
-     */
     protected function mockServicePointCartFacade(QuoteReplacementResponseTransfer $quoteReplacementResponseTransfer, int $callCount): void
     {
         $servicePointCartFacadeMock = $this->getMockBuilder(ServicePointCartsRestApiToServicePointCartFacadeInterface::class)

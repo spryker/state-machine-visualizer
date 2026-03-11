@@ -9,10 +9,5 @@ namespace Spryker\Zed\SalesOrderAmendmentOms\Business\Checker;
 
 interface ConditionCheckerInterface
 {
-    /**
-     * @param string $orderReference
-     *
-     * @return bool
-     */
     public function isOrderAmendmentDraftSuccessfullyApplied(string $orderReference): bool;
 }

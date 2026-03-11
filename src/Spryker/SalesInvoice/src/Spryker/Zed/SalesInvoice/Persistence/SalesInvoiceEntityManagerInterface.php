@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\OrderInvoiceTransfer;
 
 interface SalesInvoiceEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     public function createOrderInvoice(OrderInvoiceTransfer $orderInvoiceTransfer): OrderInvoiceTransfer;
 
     /**

@@ -25,10 +25,6 @@ class MerchantShipmentReader implements MerchantShipmentReaderInterface
      */
     protected $shipmentFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantShipment\Persistence\MerchantShipmentRepositoryInterface $merchantShipmentRepository
-     * @param \Spryker\Zed\MerchantShipment\Dependency\Facade\MerchantShipmentToShipmentFacadeInterface $shipmentFacade
-     */
     public function __construct(
         MerchantShipmentRepositoryInterface $merchantShipmentRepository,
         MerchantShipmentToShipmentFacadeInterface $shipmentFacade
@@ -37,11 +33,6 @@ class MerchantShipmentReader implements MerchantShipmentReaderInterface
         $this->shipmentFacade = $shipmentFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantShipmentCriteriaTransfer $merchantShipmentCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShipmentTransfer|null
-     */
     public function findShipment(MerchantShipmentCriteriaTransfer $merchantShipmentCriteriaTransfer): ?ShipmentTransfer
     {
         $shipmentTransfer = $this->merchantShipmentRepository->findShipment($merchantShipmentCriteriaTransfer);
@@ -56,11 +47,6 @@ class MerchantShipmentReader implements MerchantShipmentReaderInterface
         return $shipmentTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShipmentMethodTransfer|null
-     */
     protected function getShipmentMethodTransfer(ShipmentTransfer $shipmentTransfer): ?ShipmentMethodTransfer
     {
         $shipmentMethodTransfer = $shipmentTransfer->getMethod();

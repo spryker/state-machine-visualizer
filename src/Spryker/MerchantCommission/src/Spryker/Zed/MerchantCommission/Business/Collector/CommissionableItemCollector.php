@@ -50,14 +50,6 @@ class CommissionableItemCollector implements CommissionableItemCollectorInterfac
      */
     protected MerchantCommissionAdderInterface $merchantCommissionAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Sorter\MerchantCommissionSorterInterface $merchantCommissionSorter
-     * @param \Spryker\Zed\MerchantCommission\Business\Grouper\MerchantCommissionGrouperInterface $merchantCommissionGrouper
-     * @param \Spryker\Zed\MerchantCommission\MerchantCommissionConfig $merchantCommissionConfig
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToRuleEngineFacadeInterface $ruleEngineFacade
-     * @param \Spryker\Zed\MerchantCommission\Business\Merger\MerchantCommissionMergerInterface $merchantCommissionMerger
-     * @param \Spryker\Zed\MerchantCommission\Business\Adder\MerchantCommissionAdderInterface $merchantCommissionAdder
-     */
     public function __construct(
         MerchantCommissionSorterInterface $merchantCommissionSorter,
         MerchantCommissionGrouperInterface $merchantCommissionGrouper,

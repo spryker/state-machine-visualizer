@@ -25,10 +25,6 @@ class RelatedProductReader implements RelatedProductReaderInterface
      */
     protected $productRelationConfig;
 
-    /**
-     * @param \Spryker\Zed\ProductRelation\Persistence\ProductRelationRepositoryInterface $productRelationRepository
-     * @param \Spryker\Zed\ProductRelation\ProductRelationConfig $productRelationConfig
-     */
     public function __construct(
         ProductRelationRepositoryInterface $productRelationRepository,
         ProductRelationConfig $productRelationConfig
@@ -60,13 +56,6 @@ class RelatedProductReader implements RelatedProductReaderInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     * @param int $limit
-     * @param int $offset
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationCriteriaFilterTransfer
-     */
     protected function createProductRelationCriteriaFilterTransfer(
         ProductRelationTransfer $productRelationTransfer,
         int $limit,

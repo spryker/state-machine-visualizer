@@ -25,11 +25,6 @@ class ShoppingListProductOptionConnectorToProductOptionFacadeBridge implements S
         $this->productOptionFacade = $productOptionFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOptionCriteriaTransfer $productOptionCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOptionCollectionTransfer
-     */
     public function getProductOptionCollectionByProductOptionCriteria(
         ProductOptionCriteriaTransfer $productOptionCriteriaTransfer
     ): ProductOptionCollectionTransfer {

@@ -25,11 +25,6 @@ class ProductOfferStorageToProductOfferFacadeBridge implements ProductOfferStora
         $this->productOfferFacade = $productOfferFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferCriteriaTransfer $productOfferCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCollectionTransfer
-     */
     public function getProductOfferCollection(ProductOfferCriteriaTransfer $productOfferCriteriaTransfer): ProductOfferCollectionTransfer
     {
         return $this->productOfferFacade->getProductOfferCollection($productOfferCriteriaTransfer);

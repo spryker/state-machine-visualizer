@@ -19,12 +19,6 @@ class ExpenseExpander implements ExpenseExpanderInterface
      */
     protected const SHIPMENT_EXPENSE_TYPE = 'SHIPMENT_EXPENSE_TYPE';
 
-    /**
-     * @param \Generated\Shared\Transfer\ExpenseTransfer $expenseTransfer
-     * @param \Generated\Shared\Transfer\ShipmentGroupTransfer $shipmentGroupTransfer
-     *
-     * @return \Generated\Shared\Transfer\ExpenseTransfer
-     */
     public function expandShipmentExpenseWithMerchantReference(
         ExpenseTransfer $expenseTransfer,
         ShipmentGroupTransfer $shipmentGroupTransfer
@@ -38,11 +32,6 @@ class ExpenseExpander implements ExpenseExpanderInterface
         return $expenseTransfer->setMerchantReference($merchantReference);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentGroupTransfer $shipmentGroupTransfer
-     *
-     * @return string|null
-     */
     protected function findExclusiveMerchantReference(ShipmentGroupTransfer $shipmentGroupTransfer): ?string
     {
         $shipmentGroupTransfer->requireItems();

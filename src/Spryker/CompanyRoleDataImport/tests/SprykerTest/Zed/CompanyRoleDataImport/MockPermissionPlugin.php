@@ -17,9 +17,6 @@ class MockPermissionPlugin extends AbstractPlugin implements ExecutablePermissio
      */
     public const KEY = 'MockPermissionPlugin';
 
-    /**
-     * @return string
-     */
     public function getKey(): string
     {
         return static::KEY;

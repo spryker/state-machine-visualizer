@@ -13,11 +13,6 @@ use Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer;
 
 class DateScheduleFilter implements DateScheduleFilterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer $merchantOpeningHoursStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer
-     */
     public function filter(MerchantOpeningHoursStorageTransfer $merchantOpeningHoursStorageTransfer): MerchantOpeningHoursStorageTransfer
     {
         $dateScheduleTransfers = $merchantOpeningHoursStorageTransfer->getDateSchedule();
@@ -33,11 +28,6 @@ class DateScheduleFilter implements DateScheduleFilterInterface
         return $merchantOpeningHoursStorageTransfer;
     }
 
-    /**
-     * @param string $date
-     *
-     * @return bool
-     */
     protected function isDateInTheFuture(string $date): bool
     {
         $result = true;

@@ -11,8 +11,5 @@ use Generated\Shared\Transfer\ShopContextTransfer;
 
 interface ShopContextProviderInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\ShopContextTransfer
-     */
     public function provide(): ShopContextTransfer;
 }

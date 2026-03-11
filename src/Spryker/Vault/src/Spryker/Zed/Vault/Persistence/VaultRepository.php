@@ -15,12 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class VaultRepository extends AbstractRepository implements VaultRepositoryInterface
 {
-    /**
-     * @param string $dataType
-     * @param string $dataKey
-     *
-     * @return \Generated\Shared\Transfer\VaultDepositTransfer|null
-     */
     public function findVaultDepositByDataTypeAndKey(string $dataType, string $dataKey): ?VaultDepositTransfer
     {
         $vaultDepositEntity = $this->getFactory()

@@ -25,11 +25,6 @@ class QuoteRequestAgentPageToCartClientBridge implements QuoteRequestAgentPageTo
         $this->cartClient = $cartClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteResponseTransfer
-     */
     public function validateSpecificQuote(QuoteTransfer $quoteTransfer): QuoteResponseTransfer
     {
         return $this->cartClient->validateSpecificQuote($quoteTransfer);

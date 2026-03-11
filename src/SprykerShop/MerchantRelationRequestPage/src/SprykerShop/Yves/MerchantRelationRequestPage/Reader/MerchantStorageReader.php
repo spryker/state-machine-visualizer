@@ -19,19 +19,11 @@ class MerchantStorageReader implements MerchantStorageReaderInterface
      */
     protected MerchantRelationRequestPageToMerchantStorageClientInterface $merchantStorageClient;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToMerchantStorageClientInterface $merchantStorageClient
-     */
     public function __construct(MerchantRelationRequestPageToMerchantStorageClientInterface $merchantStorageClient)
     {
         $this->merchantStorageClient = $merchantStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationRequestTransfer $merchantRelationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantStorageTransfer|null
-     */
     public function findMerchantByMerchantRelationRequest(
         MerchantRelationRequestTransfer $merchantRelationRequestTransfer
     ): ?MerchantStorageTransfer {

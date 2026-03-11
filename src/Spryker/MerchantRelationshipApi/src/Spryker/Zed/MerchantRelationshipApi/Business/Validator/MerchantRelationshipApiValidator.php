@@ -219,12 +219,6 @@ class MerchantRelationshipApiValidator implements MerchantRelationshipApiValidat
         return $apiValidationErrorTransfers;
     }
 
-    /**
-     * @param string $field
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\ApiValidationErrorTransfer
-     */
     protected function createApiValidationErrorTransfer(string $field, string $message): ApiValidationErrorTransfer
     {
         return (new ApiValidationErrorTransfer())

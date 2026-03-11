@@ -32,11 +32,6 @@ class EntityTagResponseHeaderFormatter implements EntityTagResponseHeaderFormatt
      */
     protected $entityTagClient;
 
-    /**
-     * @param \Spryker\Glue\EntityTagsRestApi\Processor\EntityTag\EntityTagCheckerInterface $entityTagChecker
-     * @param \Spryker\Glue\EntityTagsRestApi\Processor\EntityTag\EntityTagResolverInterface $entityTagResolver
-     * @param \Spryker\Glue\EntityTagsRestApi\Dependency\Client\EntityTagsRestApiToEntityTagClientInterface $entityTagClient
-     */
     public function __construct(
         EntityTagCheckerInterface $entityTagChecker,
         EntityTagResolverInterface $entityTagResolver,
@@ -47,13 +42,6 @@ class EntityTagResponseHeaderFormatter implements EntityTagResponseHeaderFormatt
         $this->entityTagClient = $entityTagClient;
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Response $httpResponse
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface $restResponse
-     * @param \Spryker\Glue\GlueApplication\Rest\Request\Data\RestRequestInterface $restRequest
-     *
-     * @return \Symfony\Component\HttpFoundation\Response
-     */
     public function format(Response $httpResponse, RestResponseInterface $restResponse, RestRequestInterface $restRequest): Response
     {
         if (count($restResponse->getResources()) !== 1) {
@@ -86,12 +74,6 @@ class EntityTagResponseHeaderFormatter implements EntityTagResponseHeaderFormatt
         return $httpResponse;
     }
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceInterface $restResource
-     * @param string $httpMethod
-     *
-     * @return string|null
-     */
     protected function getResourceHash(RestResourceInterface $restResource, string $httpMethod): ?string
     {
         if ($httpMethod === Request::METHOD_GET) {
@@ -105,11 +87,6 @@ class EntityTagResponseHeaderFormatter implements EntityTagResponseHeaderFormatt
         );
     }
 
-    /**
-     * @param string $entityTag
-     *
-     * @return string
-     */
     protected function formatEntityTag(string $entityTag): string
     {
         return sprintf('"%s"', $entityTag);

@@ -43,9 +43,6 @@ class DescriptionLengthMerchantCommissionValidatorRule implements MerchantCommis
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(ErrorAdderInterface $errorAdder)
     {
         $this->errorAdder = $errorAdder;
@@ -81,11 +78,6 @@ class DescriptionLengthMerchantCommissionValidatorRule implements MerchantCommis
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param string $description
-     *
-     * @return bool
-     */
     protected function isDescriptionLengthValid(string $description): bool
     {
         return mb_strlen($description) >= static::DESCRIPTION_MIN_LENGTH

@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\StoreCriteriaTransfer;
 
 interface MerchantCommissionToStoreFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\StoreCriteriaTransfer $storeCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\StoreCollectionTransfer
-     */
     public function getStoreCollection(StoreCriteriaTransfer $storeCriteriaTransfer): StoreCollectionTransfer;
 
     /**

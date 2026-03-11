@@ -32,11 +32,6 @@ class WishlistRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Wishlists\WishlistsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(WishlistsApiTester $I): void
     {
         /** @var \PyzTest\Glue\Wishlists\RestApi\WishlistsRestApiFixtures $fixtures */

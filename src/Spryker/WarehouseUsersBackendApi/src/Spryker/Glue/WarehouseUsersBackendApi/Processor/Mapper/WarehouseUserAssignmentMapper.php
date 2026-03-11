@@ -14,12 +14,6 @@ use Generated\Shared\Transfer\WarehouseUserAssignmentTransfer;
 
 class WarehouseUserAssignmentMapper implements WarehouseUserAssignmentMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer
-     */
     public function mapWarehouseUserAssignmentTransferToWarehouseUserAssignmentsBackendApiAttributesTransfer(
         WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer,
         WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
@@ -35,12 +29,6 @@ class WarehouseUserAssignmentMapper implements WarehouseUserAssignmentMapperInte
         return $warehouseUserAssignmentsBackendApiAttributesTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehouseUserAssignmentTransfer
-     */
     public function mapWarehouseUserAssignmentsBackendApiAttributesTransferToWarehouseUserAssignmentTransfer(
         WarehouseUserAssignmentsBackendApiAttributesTransfer $warehouseUserAssignmentsBackendApiAttributesTransfer,
         WarehouseUserAssignmentTransfer $warehouseUserAssignmentTransfer
@@ -57,12 +45,6 @@ class WarehouseUserAssignmentMapper implements WarehouseUserAssignmentMapperInte
         return $warehouseUserAssignmentTransfer->setWarehouse($stockTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StockTransfer $stockTransfer
-     * @param \Generated\Shared\Transfer\WarehousesBackendApiAttributesTransfer $warehousesBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\WarehousesBackendApiAttributesTransfer
-     */
     protected function mapStockTransferToWarehousesBackendApiAttributesTransfer(
         StockTransfer $stockTransfer,
         WarehousesBackendApiAttributesTransfer $warehousesBackendApiAttributesTransfer
@@ -70,12 +52,6 @@ class WarehouseUserAssignmentMapper implements WarehouseUserAssignmentMapperInte
         return $warehousesBackendApiAttributesTransfer->fromArray($stockTransfer->toArray(), true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WarehousesBackendApiAttributesTransfer $warehousesBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\StockTransfer $stockTransfer
-     *
-     * @return \Generated\Shared\Transfer\StockTransfer
-     */
     protected function mapWarehousesBackendApiAttributesTransferToStockTransfer(
         WarehousesBackendApiAttributesTransfer $warehousesBackendApiAttributesTransfer,
         StockTransfer $stockTransfer

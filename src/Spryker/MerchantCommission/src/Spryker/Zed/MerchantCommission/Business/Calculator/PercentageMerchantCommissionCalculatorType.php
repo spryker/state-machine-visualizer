@@ -33,21 +33,11 @@ class PercentageMerchantCommissionCalculatorType implements MerchantCommissionCa
      */
     protected MerchantCommissionConfig $merchantCommissionConfig;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\MerchantCommissionConfig $merchantCommissionConfig
-     */
     public function __construct(MerchantCommissionConfig $merchantCommissionConfig)
     {
         $this->merchantCommissionConfig = $merchantCommissionConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     *
-     * @return int
-     */
     public function calculateMerchantCommissionAmount(
         MerchantCommissionTransfer $merchantCommissionTransfer,
         MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer,
@@ -74,13 +64,6 @@ class PercentageMerchantCommissionCalculatorType implements MerchantCommissionCa
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer
-     * @param float $merchantCommissionPercent
-     * @param string $priceMode
-     *
-     * @return int
-     */
     protected function calculateMerchantCommissionAmountForPriceMode(
         MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer,
         float $merchantCommissionPercent,
@@ -103,12 +86,6 @@ class PercentageMerchantCommissionCalculatorType implements MerchantCommissionCa
         return 0;
     }
 
-    /**
-     * @param int $itemPrice
-     * @param float $merchantCommissionPercent
-     *
-     * @return int
-     */
     protected function calculate(int $itemPrice, float $merchantCommissionPercent): int
     {
         $calculatedMerchantCommissionAmount = $itemPrice * $merchantCommissionPercent / 100;

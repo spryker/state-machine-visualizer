@@ -17,19 +17,11 @@ class MerchantCommissionAmountTransformer implements MerchantCommissionAmountTra
      */
     protected MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Resolver\MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver
-     */
     public function __construct(MerchantCommissionCalculatorPluginResolverInterface $merchantCommissionCalculatorPluginResolver)
     {
         $this->merchantCommissionCalculatorPluginResolver = $merchantCommissionCalculatorPluginResolver;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer
-     *
-     * @return int
-     */
     public function transformForPersistence(MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer): int
     {
         $merchantCommissionCalculatorPlugin = $this->merchantCommissionCalculatorPluginResolver->getMerchantCommissionCalculatorPlugin(
@@ -41,11 +33,6 @@ class MerchantCommissionAmountTransformer implements MerchantCommissionAmountTra
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer
-     *
-     * @return float
-     */
     public function transformFromPersistence(MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer): float
     {
         $merchantCommissionCalculatorPlugin = $this->merchantCommissionCalculatorPluginResolver->getMerchantCommissionCalculatorPlugin(

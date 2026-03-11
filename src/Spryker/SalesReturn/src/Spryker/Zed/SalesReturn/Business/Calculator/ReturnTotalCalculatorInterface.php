@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ReturnTransfer;
 
 interface ReturnTotalCalculatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTotalsTransfer
-     */
     public function calculateReturnTotals(ReturnTransfer $returnTransfer): ReturnTotalsTransfer;
 }

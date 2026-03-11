@@ -33,9 +33,6 @@ class MerchantProfileFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFindFiltersByIdMerchantProfile(): void
     {
         // Arrange
@@ -52,9 +49,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertCount(1, $merchantProfileTransferCollection->getMerchantProfiles());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateMerchantProfilePersistsToDatabase(): void
     {
         // Arrange
@@ -67,9 +61,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertNotNull($merchantProfileTransfer->getIdMerchantProfile());
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateMerchantProfilePersistsToDatabase(): void
     {
         // Arrange
@@ -95,9 +86,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertNotEmpty($updatedMerchantProfileTransfer->getAddressCollection());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateMerchantProfileSavesMerchantProfileGlossaryKey(): void
     {
         // Arrange
@@ -133,9 +121,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertTrue($hasGlossaryKey);
     }
 
-    /**
-     * @return void
-     */
     public function testFindOneMerchantProfileFiltersByFkMerchant(): void
     {
         // Arrange
@@ -152,9 +137,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertSame($expectedMerchantProfileTransfer->getIdMerchantProfile(), $merchantProfileTransfer->getIdMerchantProfile());
     }
 
-    /**
-     * @return void
-     */
     public function testHydrateOrderTransferWithMerchantsHasMerchantsInfoWhenMerchantsProvided(): void
     {
         // Arrange
@@ -186,9 +168,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertEquals($expectedMerchantProfileTransfer2->getLogoUrl(), $merchants[1]->getImageUrl());
     }
 
-    /**
-     * @return void
-     */
     public function testHydrateOrderTransferWithMerchantsHasNoMerchantsWhenNoMerchantsProvided(): void
     {
         // Arrange
@@ -202,9 +181,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertCount(0, $merchants);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandMerchantCollectionWithMerchantProfileReturnsMerchantCollectionWithRelatedMerchantProfileIfExist(): void
     {
         // Arrange
@@ -246,9 +222,6 @@ class MerchantProfileFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandMerchantCollectionWithMerchantProfileReturnsEmptyMerchantCollectionIfEmptyMerchantCollectionWasPassed(): void
     {
         // Arrange
@@ -262,9 +235,6 @@ class MerchantProfileFacadeTest extends Unit
         $this->assertCount(0, $resultMerchantCollectionTransfer->getMerchants());
     }
 
-    /**
-     * @return void
-     */
     public function testMerchantCollectionWithMerchantProfileThrowsExceptionIfMerchantCollectionMerchantHasNoIdMerchant(): void
     {
         // Arrange

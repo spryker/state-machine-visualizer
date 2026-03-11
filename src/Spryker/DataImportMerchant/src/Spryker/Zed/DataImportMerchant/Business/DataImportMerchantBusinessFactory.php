@@ -42,9 +42,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Creator\DataImportMerchantFileCreatorInterface
-     */
     public function createDataImportMerchantFileCreator(): DataImportMerchantFileCreatorInterface
     {
         return new DataImportMerchantFileCreator(
@@ -57,9 +54,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Importer\DataImportMerchantFileImporterInterface
-     */
     public function createDataImportMerchantFileImporter(): DataImportMerchantFileImporterInterface
     {
         return new DataImportMerchantFileImporter(
@@ -72,9 +66,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Validator\DataImportMerchantFileValidatorInterface
-     */
     public function createDataImportMerchantFileValidator(): DataImportMerchantFileValidatorInterface
     {
         return new DataImportMerchantFileValidator(
@@ -83,17 +74,11 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Filter\DataImportMerchantFileFilterInterface
-     */
     public function createDataImportMerchantFileFilter(): DataImportMerchantFileFilterInterface
     {
         return new DataImportMerchantFileFilter();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Writer\DataImportMerchantFileWriterInterface
-     */
     public function createDataImportMerchantFileWriter(): DataImportMerchantFileWriterInterface
     {
         return new DataImportMerchantFileWriter(
@@ -102,9 +87,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Reader\DataImportMerchantFileReaderInterface
-     */
     public function createDataImportMerchantFileReader(): DataImportMerchantFileReaderInterface
     {
         return new DataImportMerchantFileReader(
@@ -126,9 +108,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Validator\Rule\DataImportMerchantFile\ImporterTypeValidatorRule
-     */
     public function createImporterTypeValidatorRule(): ImporterTypeValidatorRule
     {
         return new ImporterTypeValidatorRule(
@@ -136,9 +115,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Validator\Rule\DataImportMerchantFile\UserExistsValidatorRule
-     */
     public function createUserExistsValidatorRule(): UserExistsValidatorRule
     {
         return new UserExistsValidatorRule(
@@ -146,9 +122,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Validator\Rule\DataImportMerchantFile\MerchantExistsValidatorRule
-     */
     public function createMerchantExistsValidatorRule(): MerchantExistsValidatorRule
     {
         return new MerchantExistsValidatorRule(
@@ -156,9 +129,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Validator\Rule\DataImportMerchantFile\FileContentTypeValidatorRule
-     */
     public function createFileContentTypeValidatorRule(): FileContentTypeValidatorRule
     {
         return new FileContentTypeValidatorRule(
@@ -166,9 +136,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Reader\UserReaderInterface
-     */
     public function createUserReader(): UserReaderInterface
     {
         return new UserReader(
@@ -176,9 +143,6 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Business\Provider\PossibleCsvHeaderProviderInterface
-     */
     public function createPossibleCsvHeaderProvider(): PossibleCsvHeaderProviderInterface
     {
         return new PossibleCsvHeaderProvider(
@@ -187,41 +151,26 @@ class DataImportMerchantBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToFileSystemServiceInterface
-     */
     public function getFileSystemService(): DataImportMerchantToFileSystemServiceInterface
     {
         return $this->getProvidedDependency(DataImportMerchantDependencyProvider::SERVICE_FILE_SYSTEM);
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Service\DataImportMerchantToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): DataImportMerchantToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(DataImportMerchantDependencyProvider::SERVICE_UTIL_ENCODING);
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToUserFacadeInterface
-     */
     public function getUserFacade(): DataImportMerchantToUserFacadeInterface
     {
         return $this->getProvidedDependency(DataImportMerchantDependencyProvider::FACADE_USER);
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToDataImportFacadeInterface
-     */
     public function getDataImportFacade(): DataImportMerchantToDataImportFacadeInterface
     {
         return $this->getProvidedDependency(DataImportMerchantDependencyProvider::FACADE_DATA_IMPORT);
     }
 
-    /**
-     * @return \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToMerchantFacadeInterface
-     */
     public function getMerchantFacade(): DataImportMerchantToMerchantFacadeInterface
     {
         return $this->getProvidedDependency(DataImportMerchantDependencyProvider::FACADE_MERCHANT);

@@ -23,10 +23,6 @@ class PickingListWarehouseResourceRelationshipExpander implements PickingListWar
      */
     protected PickingListResourceFilterInterface $pickingListResourceFilter;
 
-    /**
-     * @param \Spryker\Glue\PickingListsWarehousesBackendApi\Processor\Reader\PickingListWarehouseResourceRelationshipReaderInterface $pickingListWarehouseResourceRelationshipReader
-     * @param \Spryker\Glue\PickingListsWarehousesBackendApi\Processor\Filter\PickingListResourceFilterInterface $pickingListResourceFilter
-     */
     public function __construct(
         PickingListWarehouseResourceRelationshipReaderInterface $pickingListWarehouseResourceRelationshipReader,
         PickingListResourceFilterInterface $pickingListResourceFilter

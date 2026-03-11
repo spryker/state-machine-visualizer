@@ -11,8 +11,5 @@ use Orm\Zed\ProductReview\Persistence\SpyProductReviewQuery;
 
 interface ProductReviewGuiToProductReviewInterface
 {
-    /**
-     * @return \Orm\Zed\ProductReview\Persistence\SpyProductReviewQuery
-     */
     public function queryProductReview(): SpyProductReviewQuery;
 }

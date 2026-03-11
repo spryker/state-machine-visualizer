@@ -22,25 +22,16 @@ use Spryker\Zed\MerchantCommission\MerchantCommissionDependencyProvider;
  */
 class MerchantCommissionCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToMoneyFacadeInterface
-     */
     public function getMoneyFacade(): MerchantCommissionToMoneyFacadeInterface
     {
         return $this->getProvidedDependency(MerchantCommissionDependencyProvider::FACADE_MONEY);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Communication\Specification\SpecificationProviderInterface
-     */
     public function createCollectorSpecificationProvider(): SpecificationProviderInterface
     {
         return new CollectorRuleSpecificationProvider($this->getRuleEngineCollectorPlugins());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommission\Communication\Specification\SpecificationProviderInterface
-     */
     public function createDecisionRuleSpecificationProvider(): SpecificationProviderInterface
     {
         return new DecisionRuleSpecificationProvider($this->getRuleEngineDecisionRulePlugins());

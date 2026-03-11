@@ -15,17 +15,7 @@ use Generated\Shared\Transfer\ReclamationTransfer;
  */
 interface SalesReclamationRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer|null
-     */
     public function findReclamationById(ReclamationTransfer $reclamationTransfer): ?ReclamationTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationItemTransfer $reclamationItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationItemTransfer|null
-     */
     public function findReclamationItemById(ReclamationItemTransfer $reclamationItemTransfer): ?ReclamationItemTransfer;
 }

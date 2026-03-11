@@ -38,9 +38,6 @@ class ExpandCartReorderQuoteWithOrderCustomReferenceTest extends Unit
      */
     protected OrderCustomReferenceBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testSetsQuoteCartNoteWhenOrderCartNoteIsProvided(): void
     {
         // Arrange
@@ -60,9 +57,6 @@ class ExpandCartReorderQuoteWithOrderCustomReferenceTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenOrderCartNoteIsNotProvided(): void
     {
         // Arrange

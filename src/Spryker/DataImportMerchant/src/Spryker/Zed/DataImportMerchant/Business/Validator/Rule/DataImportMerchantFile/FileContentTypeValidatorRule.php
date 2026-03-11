@@ -20,18 +20,10 @@ class FileContentTypeValidatorRule implements DataImportMerchantFileValidatorRul
      */
     protected const GLOSSARY_KEY_VALIDATION_INVALID_FILE_CONTENT_TYPE = 'data_import_merchant.validation.invalid_file_content_type';
 
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\DataImportMerchantConfig $dataImportMerchantConfig
-     */
     public function __construct(protected DataImportMerchantConfig $dataImportMerchantConfig)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function validate(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {
@@ -54,11 +46,6 @@ class FileContentTypeValidatorRule implements DataImportMerchantFileValidatorRul
         return $dataImportMerchantFileCollectionResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return bool
-     */
     protected function isContentTypeValid(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): bool
     {
         $contentType = $dataImportMerchantFileTransfer->getFileInfoOrFail()->getContentTypeOrFail();

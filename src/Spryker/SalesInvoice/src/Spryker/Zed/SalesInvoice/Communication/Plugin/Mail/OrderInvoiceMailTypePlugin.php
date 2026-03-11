@@ -151,11 +151,6 @@ class OrderInvoiceMailTypePlugin extends AbstractPlugin implements MailTypePlugi
         return $this;
     }
 
-    /**
-     * @param \Spryker\Zed\Mail\Business\Model\Mail\Builder\MailBuilderInterface $mailBuilder
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function getOrderTransfer(MailBuilderInterface $mailBuilder): OrderTransfer
     {
         return $mailBuilder->getMailTransfer()

@@ -20,9 +20,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class CompanyUserStorageBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\CompanyUserStorage\Business\Storage\CompanyUserStorageWriterInterface
-     */
     public function createCompanyUserStorageWriter(): CompanyUserStorageWriterInterface
     {
         return new CompanyUserStorageWriter(
@@ -33,9 +30,6 @@ class CompanyUserStorageBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyUserStorage\Dependency\Facade\CompanyUserStorageToCompanyUserFacadeInterface
-     */
     public function getCompanyUserFacade(): CompanyUserStorageToCompanyUserFacadeInterface
     {
         return $this->getProvidedDependency(CompanyUserStorageDependencyProvider::FACADE_COMPANY_USER);

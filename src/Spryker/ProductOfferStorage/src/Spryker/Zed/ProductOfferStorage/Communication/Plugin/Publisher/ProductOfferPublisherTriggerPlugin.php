@@ -85,12 +85,6 @@ class ProductOfferPublisherTriggerPlugin extends AbstractPlugin implements Publi
         return static::COL_ID_PRODUCT_OFFER;
     }
 
-    /**
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferCriteriaTransfer
-     */
     protected function createProductOfferCriteriaTransfer(int $offset, int $limit): ProductOfferCriteriaTransfer
     {
         return (new ProductOfferCriteriaTransfer())

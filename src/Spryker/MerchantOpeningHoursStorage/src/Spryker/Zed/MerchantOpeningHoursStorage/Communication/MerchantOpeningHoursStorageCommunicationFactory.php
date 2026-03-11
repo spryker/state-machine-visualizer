@@ -19,9 +19,6 @@ use Spryker\Zed\MerchantOpeningHoursStorage\MerchantOpeningHoursStorageDependenc
  */
 class MerchantOpeningHoursStorageCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantOpeningHoursStorage\Dependency\Facade\MerchantOpeningHoursStorageToMerchantFacadeInterface
-     */
     public function getMerchantFacade(): MerchantOpeningHoursStorageToMerchantFacadeInterface
     {
         return $this->getProvidedDependency(MerchantOpeningHoursStorageDependencyProvider::FACADE_MERCHANT);

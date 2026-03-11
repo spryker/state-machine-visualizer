@@ -50,11 +50,6 @@ class ProductDetailPageProductConfiguratorRedirectResolver implements ProductDet
      */
     protected ProductConfiguratorRequestMapperInterface $productConfiguratorRequestMapper;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductConfigurationClientInterface $productConfigurationClient
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Dependency\Client\ProductConfiguratorGatewayPageToProductConfigurationStorageClientInterface $productConfigurationStorageClient
-     * @param \SprykerShop\Yves\ProductConfiguratorGatewayPage\Mapper\ProductConfiguratorRequestMapperInterface $productConfiguratorRequestMapper
-     */
     public function __construct(
         ProductConfiguratorGatewayPageToProductConfigurationClientInterface $productConfigurationClient,
         ProductConfiguratorGatewayPageToProductConfigurationStorageClientInterface $productConfigurationStorageClient,
@@ -65,11 +60,6 @@ class ProductDetailPageProductConfiguratorRedirectResolver implements ProductDet
         $this->productConfiguratorRequestMapper = $productConfiguratorRequestMapper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer
-     */
     public function resolveProductConfiguratorAccessTokenRedirect(
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
     ): ProductConfiguratorRedirectTransfer {
@@ -118,11 +108,6 @@ class ProductDetailPageProductConfiguratorRedirectResolver implements ProductDet
             ->addMessage($messageTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestDataTransfer $productConfiguratorRequestDataTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer
-     */
     protected function getProductConfigurationInstanceCollection(
         ProductConfiguratorRequestDataTransfer $productConfiguratorRequestDataTransfer
     ): ProductConfigurationInstanceCollectionTransfer {

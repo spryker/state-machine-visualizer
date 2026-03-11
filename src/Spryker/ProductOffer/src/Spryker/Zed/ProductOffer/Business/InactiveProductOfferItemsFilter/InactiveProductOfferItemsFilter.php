@@ -47,11 +47,6 @@ class InactiveProductOfferItemsFilter implements InactiveProductOfferItemsFilter
      */
     protected $messengerFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOffer\Persistence\ProductOfferRepositoryInterface $productOfferRepository
-     * @param \Spryker\Zed\ProductOffer\Dependency\Facade\ProductOfferToStoreFacadeInterface $storeFacade
-     * @param \Spryker\Zed\ProductOffer\Dependency\Facade\ProductOfferToMessengerFacadeInterface $messengerFacade
-     */
     public function __construct(
         ProductOfferRepositoryInterface $productOfferRepository,
         ProductOfferToStoreFacadeInterface $storeFacade,
@@ -79,11 +74,6 @@ class InactiveProductOfferItemsFilter implements InactiveProductOfferItemsFilter
         return $quoteTransfer->setItems($filteredItemTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartChangeTransfer $cartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartChangeTransfer
-     */
     public function filterOutInactiveCartChangeProductOfferItems(
         CartChangeTransfer $cartChangeTransfer
     ): CartChangeTransfer {

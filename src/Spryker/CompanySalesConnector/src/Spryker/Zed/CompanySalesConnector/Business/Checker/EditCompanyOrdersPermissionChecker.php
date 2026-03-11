@@ -24,18 +24,10 @@ class EditCompanyOrdersPermissionChecker implements EditCompanyOrdersPermissionC
      */
     protected const PERMISSION_KEY = 'EditCompanyOrdersPermissionPlugin';
 
-    /**
-     * @param \Spryker\Zed\CompanySalesConnector\Dependency\Facade\CompanySalesConnectorToCompanyFacadeInterface $companyFacade
-     */
     public function __construct(protected CompanySalesConnectorToCompanyFacadeInterface $companyFacade)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderRequestTransfer $cartReorderRequestTransfer
-     *
-     * @return bool
-     */
     public function isEditCompanyOrderCartReorderAllowed(
         CartReorderRequestTransfer $cartReorderRequestTransfer
     ): bool {
@@ -48,11 +40,6 @@ class EditCompanyOrdersPermissionChecker implements EditCompanyOrdersPermissionC
         return $this->isEditCompanyOrderAllowed($companyUserTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return bool
-     */
     public function isEditCompanyOrderAllowed(CompanyUserTransfer $companyUserTransfer): bool
     {
         if (!$this->hasEditOrderPermission($companyUserTransfer)) {
@@ -64,12 +51,6 @@ class EditCompanyOrdersPermissionChecker implements EditCompanyOrdersPermissionC
         return (bool)$companyUserTransfer->getCompany();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer|null $orderTransfer
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return bool
-     */
     public function isOrderBelongsToCompany(?OrderTransfer $orderTransfer, CompanyUserTransfer $companyUserTransfer): bool
     {
         if (!$orderTransfer || !$orderTransfer->getCompanyUuid()) {
@@ -79,11 +60,6 @@ class EditCompanyOrdersPermissionChecker implements EditCompanyOrdersPermissionC
         return $orderTransfer->getCompanyUuid() === $companyUserTransfer->getCompany()->getUuid();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderRequestTransfer $cartReorderRequestTransfer
-     *
-     * @return bool
-     */
     protected function isValidCompanyUser(CartReorderRequestTransfer $cartReorderRequestTransfer): bool
     {
         $companyUserTransfer = $cartReorderRequestTransfer->getCompanyUserTransfer();
@@ -91,21 +67,11 @@ class EditCompanyOrdersPermissionChecker implements EditCompanyOrdersPermissionC
         return (bool)$companyUserTransfer?->getIdCompanyUser();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return bool
-     */
     protected function hasEditOrderPermission(CompanyUserTransfer $companyUserTransfer): bool
     {
         return $this->can(static::PERMISSION_KEY, $companyUserTransfer->getIdCompanyUserOrFail());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CompanyUserTransfer $companyUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     protected function expandWithCompany(CompanyUserTransfer $companyUserTransfer): CompanyUserTransfer
     {
         if (!$companyUserTransfer->getCompany() && $companyUserTransfer->getFkCompany()) {

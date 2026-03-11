@@ -32,9 +32,6 @@ class CompanyUnitAddressLabelDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportImportsCompanyUnitAddressLabel(): void
     {
         $this->tester->ensureDatabaseTableIsEmpty();
@@ -53,9 +50,6 @@ class CompanyUnitAddressLabelDataImportPluginTest extends Unit
         $this->tester->assertDatabaseTableContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $companyUnitAddressLabelDataImportPlugin = new CompanyUnitAddressLabelDataImportPlugin();

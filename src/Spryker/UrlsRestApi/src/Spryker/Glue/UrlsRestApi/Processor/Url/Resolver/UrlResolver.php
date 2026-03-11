@@ -51,11 +51,6 @@ class UrlResolver implements UrlResolverInterface
         $this->restUrlResolverAttributesTransferProviderPlugins = $restUrlResolverAttributesTransferProviderPlugins;
     }
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\Request\Data\RestRequestInterface $restRequest
-     *
-     * @return \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface
-     */
     public function getUrlResolver(RestRequestInterface $restRequest): RestResponseInterface
     {
         $urlRequestParameter = urldecode((string)$restRequest->getHttpRequest()->query->get(static::URL_REQUEST_PARAMETER));
@@ -78,11 +73,6 @@ class UrlResolver implements UrlResolverInterface
         return $this->urlResponseBuilder->createUrlResolverResourceResponse($restUrlResolverAttributesTransfer);
     }
 
-    /**
-     * @param string $urlRequestParameter
-     *
-     * @return \Generated\Shared\Transfer\UrlStorageTransfer|null
-     */
     protected function getUrlStorageTransfer(string $urlRequestParameter): ?UrlStorageTransfer
     {
         $urlStorageTransfer = $this->urlStorageClient->findUrlStorageTransferByUrl($urlRequestParameter);
@@ -106,11 +96,6 @@ class UrlResolver implements UrlResolverInterface
         return $this->getUrlStorageTransfer($urlRedirectStorageTransfer->getToUrl());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UrlStorageTransfer $urlStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestUrlResolverAttributesTransfer|null
-     */
     protected function provideRestUrlResolverAttributesTransferByUrlStorageTransfer(UrlStorageTransfer $urlStorageTransfer): ?RestUrlResolverAttributesTransfer
     {
         foreach ($this->restUrlResolverAttributesTransferProviderPlugins as $restUrlResolverAttributesTransferProviderPlugin) {

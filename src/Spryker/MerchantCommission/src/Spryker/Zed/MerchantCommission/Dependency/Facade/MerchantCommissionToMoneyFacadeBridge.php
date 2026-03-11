@@ -24,42 +24,21 @@ class MerchantCommissionToMoneyFacadeBridge implements MerchantCommissionToMoney
         $this->moneyFacade = $moneyFacade;
     }
 
-    /**
-     * @param int $amount
-     * @param string|null $isoCode
-     *
-     * @return \Generated\Shared\Transfer\MoneyTransfer
-     */
     public function fromInteger(int $amount, ?string $isoCode = null): MoneyTransfer
     {
         return $this->moneyFacade->fromInteger($amount, $isoCode);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MoneyTransfer $moneyTransfer
-     *
-     * @return string
-     */
     public function formatWithSymbol(MoneyTransfer $moneyTransfer): string
     {
         return $this->moneyFacade->formatWithSymbol($moneyTransfer);
     }
 
-    /**
-     * @param int $value
-     *
-     * @return float
-     */
     public function convertIntegerToDecimal(int $value): float
     {
         return $this->moneyFacade->convertIntegerToDecimal($value);
     }
 
-    /**
-     * @param float $value
-     *
-     * @return int
-     */
     public function convertDecimalToInteger(float $value): int
     {
         return $this->moneyFacade->convertDecimalToInteger($value);

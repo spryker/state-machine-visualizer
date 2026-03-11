@@ -30,12 +30,6 @@ class OrderAmendmentStatusMailNotificationSender implements OrderAmendmentStatus
      */
     protected const MAIL_TYPE_ORDER_AMENDMENT_FAILED = 'notify order amendment failed';
 
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToMailFacadeInterface $mailFacade
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Reader\SalesOrderAmendmentQuoteReaderInterface $salesOrderAmendmentQuoteReader
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacade
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Mapper\OrderMapperInterface $orderMapper
-     */
     public function __construct(
         protected SalesOrderAmendmentOmsToMailFacadeInterface $mailFacade,
         protected SalesOrderAmendmentQuoteReaderInterface $salesOrderAmendmentQuoteReader,
@@ -44,35 +38,16 @@ class OrderAmendmentStatusMailNotificationSender implements OrderAmendmentStatus
     ) {
     }
 
-    /**
-     * @param string $orderReference
-     * @param int $idSalesOrder
-     *
-     * @return void
-     */
     public function notifyOrderAmendmentApplied(string $orderReference, int $idSalesOrder): void
     {
         $this->handleNotification($orderReference, $idSalesOrder, static::MAIL_TYPE_ORDER_AMENDMENT_APPLIED);
     }
 
-    /**
-     * @param string $orderReference
-     * @param int $idSalesOrder
-     *
-     * @return void
-     */
     public function notifyOrderAmendmentFailed(string $orderReference, int $idSalesOrder): void
     {
         $this->handleNotification($orderReference, $idSalesOrder, static::MAIL_TYPE_ORDER_AMENDMENT_FAILED);
     }
 
-    /**
-     * @param string $orderReference
-     * @param int $idSalesOrder
-     * @param string $mailType
-     *
-     * @return void
-     */
     protected function handleNotification(string $orderReference, int $idSalesOrder, string $mailType): void
     {
         $salesOrderAmendmentQuoteTransfer = $this->salesOrderAmendmentQuoteReader

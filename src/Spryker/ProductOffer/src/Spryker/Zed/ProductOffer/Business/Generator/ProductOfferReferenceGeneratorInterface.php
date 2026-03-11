@@ -9,10 +9,5 @@ namespace Spryker\Zed\ProductOffer\Business\Generator;
 
 interface ProductOfferReferenceGeneratorInterface
 {
-    /**
-     * @param int $idProductOffer
-     *
-     * @return string
-     */
     public function generateProductOfferReferenceById(int $idProductOffer): string;
 }

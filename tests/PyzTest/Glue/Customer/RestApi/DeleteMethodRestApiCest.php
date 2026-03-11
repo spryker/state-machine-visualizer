@@ -32,11 +32,6 @@ class DeleteMethodRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $i
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $i): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -96,11 +91,6 @@ class DeleteMethodRestApiCest
         $i->assertSame('', $result, 'Content in 204 response');
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $i
-     *
-     * @return void
-     */
     public function ensureDeleteRequestForbidden(CustomerApiTester $i): void
     {
         $customerTransfer = $i->haveCustomer(

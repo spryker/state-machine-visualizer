@@ -5,7 +5,7 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace SprykerTest\Zed\ProductOfferAvailability\Communication;
+namespace SprykerTest\Zed\ProductOfferAvailability\Communication\Plugin\TaxApp;
 
 use Codeception\Test\Unit;
 use Spryker\DecimalObject\Decimal;
@@ -23,6 +23,8 @@ use SprykerTest\Zed\ProductOfferAvailability\ProductOfferAvailabilityCommunicati
  * @group Zed
  * @group ProductOfferAvailability
  * @group Communication
+ * @group Plugin
+ * @group TaxApp
  * @group ProductOfferAvailabilityQuoteItemsExpanderPluginTest
  * Add your own group annotations below this line
  */
@@ -30,9 +32,6 @@ class ProductOfferAvailabilityQuoteItemsExpanderPluginTest extends Unit
 {
     protected ProductOfferAvailabilityCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testQuoteItemsAreExpandedWithMerchantStockAddressWhenQuoteItemsHaveProductOfferReference(): void
     {
         // Arrange
@@ -215,9 +214,6 @@ class ProductOfferAvailabilityQuoteItemsExpanderPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testQuoteItemMustCatchExceptionAndReturnNoMerchantStockAddressIfAnyProductOfferStocksIsFound(): void
     {
         // Arrange

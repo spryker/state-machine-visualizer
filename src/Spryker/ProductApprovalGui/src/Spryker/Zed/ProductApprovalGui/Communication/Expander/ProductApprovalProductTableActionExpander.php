@@ -92,9 +92,6 @@ class ProductApprovalProductTableActionExpander implements ProductApprovalProduc
      */
     protected $productApprovalStatusReader;
 
-    /**
-     * @param \Spryker\Zed\ProductApprovalGui\Communication\Reader\ProductApprovalStatusReaderInterface $productApprovalStatusReader
-     */
     public function __construct(ProductApprovalStatusReaderInterface $productApprovalStatusReader)
     {
         $this->productApprovalStatusReader = $productApprovalStatusReader;

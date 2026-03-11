@@ -20,19 +20,11 @@ class ProductDiscontinuedReader implements ProductDiscontinuedReaderInterface
      */
     protected $productDiscontinuedRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinued\Persistence\ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository
-     */
     public function __construct(ProductDiscontinuedRepositoryInterface $productDiscontinuedRepository)
     {
         $this->productDiscontinuedRepository = $productDiscontinuedRepository;
     }
 
-    /**
-     * @param int $idProduct
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function findProductDiscontinuedByProductId(int $idProduct): ProductDiscontinuedResponseTransfer
     {
         $productDiscontinuedTransfer = (new ProductDiscontinuedTransfer())
@@ -46,11 +38,6 @@ class ProductDiscontinuedReader implements ProductDiscontinuedReaderInterface
             ->setIsSuccessful((bool)$productDiscontinuedTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCriteriaFilterTransfer $criteriaFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer
-     */
     public function findProductDiscontinuedCollection(
         ProductDiscontinuedCriteriaFilterTransfer $criteriaFilterTransfer
     ): ProductDiscontinuedCollectionTransfer {

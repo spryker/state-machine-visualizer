@@ -42,11 +42,6 @@ class SalesOrderAmendmentWidgetDependencyProvider extends AbstractBundleDependen
      */
     public const CLIENT_QUOTE = 'CLIENT_QUOTE';
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -59,11 +54,6 @@ class SalesOrderAmendmentWidgetDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addCustomerClient(Container $container): Container
     {
         $container->set(static::CLIENT_CUSTOMER, function (Container $container) {
@@ -75,11 +65,6 @@ class SalesOrderAmendmentWidgetDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addZedRequestClient(Container $container): Container
     {
         $container->set(static::CLIENT_ZED_REQUEST, function (Container $container) {
@@ -91,11 +76,6 @@ class SalesOrderAmendmentWidgetDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addCartReorderClient(Container $container): Container
     {
         $container->set(static::CLIENT_CART_REORDER, function (Container $container) {
@@ -107,11 +87,6 @@ class SalesOrderAmendmentWidgetDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addSalesOrderAmendmentClient(Container $container): Container
     {
         $container->set(static::CLIENT_SALES_ORDER_AMENDMENT, function (Container $container) {
@@ -121,11 +96,6 @@ class SalesOrderAmendmentWidgetDependencyProvider extends AbstractBundleDependen
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addQuoteClient(Container $container): Container
     {
         $container->set(static::CLIENT_QUOTE, function (Container $container) {

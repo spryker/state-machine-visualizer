@@ -31,10 +31,6 @@ class PushNotificationSubscriptionWarehouseUserAssignmentValidator implements Pu
      */
     protected PickingListPushNotificationConfig $pickingListPushNotificationConfig;
 
-    /**
-     * @param \Spryker\Zed\PickingListPushNotification\Business\Reader\WarehouseUserAssignmentReaderInterface $warehouseUserAssignmentReader
-     * @param \Spryker\Zed\PickingListPushNotification\PickingListPushNotificationConfig $pickingListPushNotificationConfig
-     */
     public function __construct(
         WarehouseUserAssignmentReaderInterface $warehouseUserAssignmentReader,
         PickingListPushNotificationConfig $pickingListPushNotificationConfig
@@ -43,11 +39,6 @@ class PushNotificationSubscriptionWarehouseUserAssignmentValidator implements Pu
         $this->pickingListPushNotificationConfig = $pickingListPushNotificationConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionCollectionTransfer $pushNotificationSubscriptionCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ErrorCollectionTransfer
-     */
     public function validateSubscriptions(
         PushNotificationSubscriptionCollectionTransfer $pushNotificationSubscriptionCollectionTransfer
     ): ErrorCollectionTransfer {
@@ -79,11 +70,6 @@ class PushNotificationSubscriptionWarehouseUserAssignmentValidator implements Pu
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
-     *
-     * @return bool
-     */
     protected function isApplicable(PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer): bool
     {
         $pushNotificationGroupTransfer = $pushNotificationSubscriptionTransfer->getGroupOrFail();
@@ -109,12 +95,6 @@ class PushNotificationSubscriptionWarehouseUserAssignmentValidator implements Pu
         return isset($warehouseUserAssignmentTransfersGroupedByUserUuidAndWarehouseUuid[$userUuid][$warehouseUuid]);
     }
 
-    /**
-     * @param string $entityIdentifier
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\ErrorTransfer
-     */
     protected function createErrorTransfer(string $entityIdentifier, string $message): ErrorTransfer
     {
         return (new ErrorTransfer())

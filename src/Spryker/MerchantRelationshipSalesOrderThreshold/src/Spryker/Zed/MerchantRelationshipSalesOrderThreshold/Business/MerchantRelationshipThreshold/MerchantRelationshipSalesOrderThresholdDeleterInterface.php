@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionR
 
 interface MerchantRelationshipSalesOrderThresholdDeleterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer $merchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer
-     */
     public function deleteMerchantRelationshipSalesOrderThresholdCollection(
         MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer $merchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer
     ): MerchantRelationshipSalesOrderThresholdCollectionResponseTransfer;

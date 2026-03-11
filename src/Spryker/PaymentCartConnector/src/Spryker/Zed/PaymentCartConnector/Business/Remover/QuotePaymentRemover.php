@@ -34,19 +34,11 @@ class QuotePaymentRemover implements QuotePaymentRemoverInterface
      */
     protected PaymentCartConnectorConfig $config;
 
-    /**
-     * @param \Spryker\Zed\PaymentCartConnector\PaymentCartConnectorConfig $config
-     */
     public function __construct(PaymentCartConnectorConfig $config)
     {
         $this->config = $config;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function removeQuotePayment(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         $excludedPaymentMethodMap = array_combine(
@@ -108,11 +100,6 @@ class QuotePaymentRemover implements QuotePaymentRemoverInterface
         return isset($excludedPaymentMethodKeyMap[$paymentTransfer->getPaymentMethod()]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartChangeTransfer $cartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartChangeTransfer
-     */
     public function removeQuotePaymentOnCartChange(CartChangeTransfer $cartChangeTransfer): CartChangeTransfer
     {
         if (

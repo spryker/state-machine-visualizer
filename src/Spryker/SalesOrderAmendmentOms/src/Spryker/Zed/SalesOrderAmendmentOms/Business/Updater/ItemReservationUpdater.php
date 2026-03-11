@@ -15,11 +15,6 @@ use Spryker\Zed\SalesOrderAmendmentOms\Dependency\Service\SalesOrderAmendmentOms
 
 class ItemReservationUpdater implements ItemReservationUpdaterInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToOmsFacadeInterface $omsFacade
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Reader\SalesOrderAmendmentQuoteReaderInterface $salesOrderAmendmentQuoteReader
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Service\SalesOrderAmendmentOmsToSalesOrderAmendmentServiceInterface $salesOrderAmendmentService
-     */
     public function __construct(
         protected SalesOrderAmendmentOmsToOmsFacadeInterface $omsFacade,
         protected SalesOrderAmendmentQuoteReaderInterface $salesOrderAmendmentQuoteReader,
@@ -27,11 +22,6 @@ class ItemReservationUpdater implements ItemReservationUpdaterInterface
     ) {
     }
 
-    /**
-     * @param string $orderReference
-     *
-     * @return void
-     */
     public function updateDeletedItemsReservations(string $orderReference): void
     {
         $salesOrderAmendmentQuoteTransfer = $this->salesOrderAmendmentQuoteReader

@@ -28,9 +28,6 @@ class ProductReviewSummaryCalculator implements ProductReviewSummaryCalculatorIn
      */
     protected $productReviewClient;
 
-    /**
-     * @param \SprykerShop\Yves\ProductReviewWidget\Dependency\Client\ProductReviewWidgetToProductReviewClientInterface $productReviewClient
-     */
     public function __construct(ProductReviewWidgetToProductReviewClientInterface $productReviewClient)
     {
         $this->productReviewClient = $productReviewClient;

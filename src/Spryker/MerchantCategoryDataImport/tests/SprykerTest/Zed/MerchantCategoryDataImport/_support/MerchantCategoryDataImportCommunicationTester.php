@@ -28,17 +28,11 @@ class MerchantCategoryDataImportCommunicationTester extends Actor
 {
     use _generated\MerchantCategoryDataImportCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureMerchantCategoryTablesIsEmpty(): void
     {
         $this->createMerchantCategoryPropelQuery()->deleteAll();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCategory\Persistence\SpyMerchantCategoryQuery
-     */
     protected function createMerchantCategoryPropelQuery(): SpyMerchantCategoryQuery
     {
         return SpyMerchantCategoryQuery::create();

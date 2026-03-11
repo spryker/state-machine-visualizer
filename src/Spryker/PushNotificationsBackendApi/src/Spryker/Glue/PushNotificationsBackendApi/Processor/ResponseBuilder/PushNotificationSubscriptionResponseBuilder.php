@@ -27,10 +27,6 @@ class PushNotificationSubscriptionResponseBuilder implements PushNotificationSub
      */
     protected PushNotificationSubscriptionMapperInterface $pushNotificationSubscriptionMapper;
 
-    /**
-     * @param \Spryker\Glue\PushNotificationsBackendApi\PushNotificationsBackendApiConfig $pushNotificationsBackendApiConfig
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\Mapper\PushNotificationSubscriptionMapperInterface $pushNotificationSubscriptionMapper
-     */
     public function __construct(
         PushNotificationsBackendApiConfig $pushNotificationsBackendApiConfig,
         PushNotificationSubscriptionMapperInterface $pushNotificationSubscriptionMapper
@@ -58,11 +54,6 @@ class PushNotificationSubscriptionResponseBuilder implements PushNotificationSub
         return $glueResponseTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function createPushNotificationSubscriptionResourceTransfer(
         PushNotificationSubscriptionTransfer $pushNotificationSubscriptionTransfer
     ): GlueResourceTransfer {

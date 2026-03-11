@@ -26,110 +26,50 @@ use Generated\Shared\Transfer\ServiceTypeCriteriaTransfer;
 
 interface ServicePointsBackendApiToServicePointFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointCriteriaTransfer $servicePointCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointCollectionTransfer
-     */
     public function getServicePointCollection(
         ServicePointCriteriaTransfer $servicePointCriteriaTransfer
     ): ServicePointCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointCollectionRequestTransfer $servicePointCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointCollectionResponseTransfer
-     */
     public function createServicePointCollection(
         ServicePointCollectionRequestTransfer $servicePointCollectionRequestTransfer
     ): ServicePointCollectionResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointCollectionRequestTransfer $servicePointCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointCollectionResponseTransfer
-     */
     public function updateServicePointCollection(
         ServicePointCollectionRequestTransfer $servicePointCollectionRequestTransfer
     ): ServicePointCollectionResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressCriteriaTransfer $servicePointAddressCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressCollectionTransfer
-     */
     public function getServicePointAddressCollection(
         ServicePointAddressCriteriaTransfer $servicePointAddressCriteriaTransfer
     ): ServicePointAddressCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressCollectionRequestTransfer $servicePointAddressCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressCollectionResponseTransfer
-     */
     public function createServicePointAddressCollection(
         ServicePointAddressCollectionRequestTransfer $servicePointAddressCollectionRequestTransfer
     ): ServicePointAddressCollectionResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServicePointAddressCollectionRequestTransfer $servicePointAddressCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServicePointAddressCollectionResponseTransfer
-     */
     public function updateServicePointAddressCollection(
         ServicePointAddressCollectionRequestTransfer $servicePointAddressCollectionRequestTransfer
     ): ServicePointAddressCollectionResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeCriteriaTransfer $serviceTypeCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeCollectionTransfer
-     */
     public function getServiceTypeCollection(
         ServiceTypeCriteriaTransfer $serviceTypeCriteriaTransfer
     ): ServiceTypeCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeCollectionRequestTransfer $serviceTypeCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeCollectionResponseTransfer
-     */
     public function createServiceTypeCollection(
         ServiceTypeCollectionRequestTransfer $serviceTypeCollectionRequestTransfer
     ): ServiceTypeCollectionResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeCollectionRequestTransfer $serviceTypeCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeCollectionResponseTransfer
-     */
     public function updateServiceTypeCollection(
         ServiceTypeCollectionRequestTransfer $serviceTypeCollectionRequestTransfer
     ): ServiceTypeCollectionResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceCriteriaTransfer $serviceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceCollectionTransfer
-     */
     public function getServiceCollection(
         ServiceCriteriaTransfer $serviceCriteriaTransfer
     ): ServiceCollectionTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceCollectionRequestTransfer $serviceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceCollectionResponseTransfer
-     */
     public function createServiceCollection(
         ServiceCollectionRequestTransfer $serviceCollectionRequestTransfer
     ): ServiceCollectionResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceCollectionRequestTransfer $serviceCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceCollectionResponseTransfer
-     */
     public function updateServiceCollection(
         ServiceCollectionRequestTransfer $serviceCollectionRequestTransfer
     ): ServiceCollectionResponseTransfer;

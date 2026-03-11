@@ -35,11 +35,6 @@ class MerchantProfileMerchantExpander implements MerchantProfileMerchantExpander
      */
     protected MerchantProfileToLocaleFacadeInterface $localeFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantProfile\Persistence\MerchantProfileRepositoryInterface $merchantProfileRepository
-     * @param \Spryker\Zed\MerchantProfile\Dependency\Facade\MerchantProfileToGlossaryFacadeInterface $glossaryFacade
-     * @param \Spryker\Zed\MerchantProfile\Dependency\Facade\MerchantProfileToLocaleFacadeInterface $localeFacade
-     */
     public function __construct(
         MerchantProfileRepositoryInterface $merchantProfileRepository,
         MerchantProfileToGlossaryFacadeInterface $glossaryFacade,
@@ -50,11 +45,6 @@ class MerchantProfileMerchantExpander implements MerchantProfileMerchantExpander
         $this->localeFacade = $localeFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCollectionTransfer $merchantCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCollectionTransfer
-     */
     public function expand(MerchantCollectionTransfer $merchantCollectionTransfer): MerchantCollectionTransfer
     {
         if ($merchantCollectionTransfer->getMerchants()->count() === 0) {
@@ -85,11 +75,6 @@ class MerchantProfileMerchantExpander implements MerchantProfileMerchantExpander
         return $merchantCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCollectionTransfer $merchantCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileCriteriaTransfer
-     */
     protected function createMerchantProfileCriteriaTransfer(
         MerchantCollectionTransfer $merchantCollectionTransfer
     ): MerchantProfileCriteriaTransfer {
@@ -121,11 +106,6 @@ class MerchantProfileMerchantExpander implements MerchantProfileMerchantExpander
         return $merchantProfileTransfersIndexedByIdMerchant;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileCollectionTransfer $merchantProfileCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileCollectionTransfer
-     */
     protected function expandWithLocalizedGlossaryAttributes(
         MerchantProfileCollectionTransfer $merchantProfileCollectionTransfer
     ): MerchantProfileCollectionTransfer {

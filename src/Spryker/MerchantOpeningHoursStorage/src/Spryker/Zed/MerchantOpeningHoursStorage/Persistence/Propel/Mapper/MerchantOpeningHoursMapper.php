@@ -37,12 +37,6 @@ class MerchantOpeningHoursMapper implements MerchantOpeningHoursMapperInterface
         return $weekdayScheduleTransfers;
     }
 
-    /**
-     * @param \Orm\Zed\WeekdaySchedule\Persistence\SpyWeekdaySchedule $weekdayScheduleEntity
-     * @param \Generated\Shared\Transfer\WeekdayScheduleTransfer $weekdayScheduleTransfer
-     *
-     * @return \Generated\Shared\Transfer\WeekdayScheduleTransfer
-     */
     protected function mapWeekdayScheduleEntityToWeekdayScheduleTransfer(
         SpyWeekdaySchedule $weekdayScheduleEntity,
         WeekdayScheduleTransfer $weekdayScheduleTransfer
@@ -71,12 +65,6 @@ class MerchantOpeningHoursMapper implements MerchantOpeningHoursMapperInterface
         return $dateScheduleTransfers;
     }
 
-    /**
-     * @param \Orm\Zed\WeekdaySchedule\Persistence\SpyDateSchedule $dateScheduleEntity
-     * @param \Generated\Shared\Transfer\DateScheduleTransfer $dateScheduleTransfer
-     *
-     * @return \Generated\Shared\Transfer\DateScheduleTransfer
-     */
     protected function mapDateScheduleEntityToDateScheduleTransfer(
         SpyDateSchedule $dateScheduleEntity,
         DateScheduleTransfer $dateScheduleTransfer

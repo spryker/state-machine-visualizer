@@ -38,12 +38,6 @@ class MerchantCommissionStoreUpdater implements MerchantCommissionStoreUpdaterIn
      */
     protected StoreDataExtractorInterface $storeDataExtractor;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\StoreReaderInterface $storeReader
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionRepositoryInterface $merchantCommissionRepository
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionEntityManagerInterface $merchantCommissionEntityManager
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\StoreDataExtractorInterface $storeDataExtractor
-     */
     public function __construct(
         StoreReaderInterface $storeReader,
         MerchantCommissionRepositoryInterface $merchantCommissionRepository,
@@ -56,11 +50,6 @@ class MerchantCommissionStoreUpdater implements MerchantCommissionStoreUpdaterIn
         $this->storeDataExtractor = $storeDataExtractor;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function updateMerchantCommissionStoreRelations(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer {

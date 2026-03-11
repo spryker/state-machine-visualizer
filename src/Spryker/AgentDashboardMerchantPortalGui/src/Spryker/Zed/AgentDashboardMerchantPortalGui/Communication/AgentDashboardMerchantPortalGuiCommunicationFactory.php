@@ -25,9 +25,6 @@ use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
  */
 class AgentDashboardMerchantPortalGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\AgentDashboardMerchantPortalGui\Communication\GuiTable\ConfigurationProvider\MerchantUserGuiTableConfigurationProviderInterface
-     */
     public function createMerchantUserGuiTableConfigurationProvider(): MerchantUserGuiTableConfigurationProviderInterface
     {
         return new MerchantUserGuiTableConfigurationProvider(
@@ -37,9 +34,6 @@ class AgentDashboardMerchantPortalGuiCommunicationFactory extends AbstractCommun
         );
     }
 
-    /**
-     * @return \Spryker\Shared\GuiTable\DataProvider\GuiTableDataProviderInterface
-     */
     public function createMerchantUserGuiTableDataProvider(): GuiTableDataProviderInterface
     {
         return new MerchantUserGuiTableDataProvider(
@@ -50,41 +44,26 @@ class AgentDashboardMerchantPortalGuiCommunicationFactory extends AbstractCommun
         );
     }
 
-    /**
-     * @return \Spryker\Zed\AgentDashboardMerchantPortalGui\Communication\GuiTable\Mapper\MerchantUserGuiTableMapperInterface
-     */
     public function createMerchantUserGuiTableMapper(): MerchantUserGuiTableMapperInterface
     {
         return new MerchantUserGuiTableMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\AgentDashboardMerchantPortalGui\Dependency\Facade\AgentDashboardMerchantPortalGuiToMerchantUserFacadeInterface
-     */
     public function getMerchantUserFacade(): AgentDashboardMerchantPortalGuiToMerchantUserFacadeInterface
     {
         return $this->getProvidedDependency(AgentDashboardMerchantPortalGuiDependencyProvider::FACADE_MERCHANT_USER);
     }
 
-    /**
-     * @return \Spryker\Zed\AgentDashboardMerchantPortalGui\Dependency\Facade\AgentDashboardMerchantPortalGuiToTranslatorFacadeInterface
-     */
     public function getTranslatorFacade(): AgentDashboardMerchantPortalGuiToTranslatorFacadeInterface
     {
         return $this->getProvidedDependency(AgentDashboardMerchantPortalGuiDependencyProvider::FACADE_TRANSLATOR);
     }
 
-    /**
-     * @return \Spryker\Shared\GuiTable\Http\GuiTableDataRequestExecutorInterface
-     */
     public function getGuiTableHttpDataRequestExecutor(): GuiTableDataRequestExecutorInterface
     {
         return $this->getProvidedDependency(AgentDashboardMerchantPortalGuiDependencyProvider::SERVICE_GUI_TABLE_HTTP_DATA_REQUEST_EXECUTOR);
     }
 
-    /**
-     * @return \Spryker\Shared\GuiTable\GuiTableFactoryInterface
-     */
     public function getGuiTableFactory(): GuiTableFactoryInterface
     {
         return $this->getProvidedDependency(AgentDashboardMerchantPortalGuiDependencyProvider::SERVICE_GUI_TABLE_FACTORY);

@@ -20,11 +20,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class MerchantCommissionEntityManager extends AbstractEntityManager implements MerchantCommissionEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function createMerchantCommission(
         MerchantCommissionTransfer $merchantCommissionTransfer
     ): MerchantCommissionTransfer {
@@ -42,11 +37,6 @@ class MerchantCommissionEntityManager extends AbstractEntityManager implements M
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountTransfer
-     */
     public function createMerchantCommissionAmount(
         MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
     ): MerchantCommissionAmountTransfer {
@@ -96,11 +86,6 @@ class MerchantCommissionEntityManager extends AbstractEntityManager implements M
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionTransfer
-     */
     public function updateMerchantCommission(MerchantCommissionTransfer $merchantCommissionTransfer): MerchantCommissionTransfer
     {
         $merchantCommissionQuery = $this->getFactory()->getMerchantCommissionQuery();
@@ -126,11 +111,6 @@ class MerchantCommissionEntityManager extends AbstractEntityManager implements M
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionAmountTransfer
-     */
     public function updateMerchantCommissionAmount(
         MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
     ): MerchantCommissionAmountTransfer {
@@ -159,11 +139,6 @@ class MerchantCommissionEntityManager extends AbstractEntityManager implements M
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer
-     *
-     * @return void
-     */
     public function deleteMerchantCommissionAmount(MerchantCommissionAmountTransfer $merchantCommissionAmountTransfer): void
     {
         /** @var \Propel\Runtime\Collection\ObjectCollection $merchantCommissionAmountEntity */

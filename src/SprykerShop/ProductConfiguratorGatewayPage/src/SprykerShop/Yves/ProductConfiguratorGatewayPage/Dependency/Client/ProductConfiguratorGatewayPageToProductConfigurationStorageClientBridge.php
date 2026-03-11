@@ -26,11 +26,6 @@ class ProductConfiguratorGatewayPageToProductConfigurationStorageClientBridge im
         $this->productConfigurationStorageClient = $productConfigurationStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceCriteriaTransfer $productConfigurationInstanceCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer
-     */
     public function getProductConfigurationInstanceCollection(
         ProductConfigurationInstanceCriteriaTransfer $productConfigurationInstanceCriteriaTransfer
     ): ProductConfigurationInstanceCollectionTransfer {
@@ -38,12 +33,6 @@ class ProductConfiguratorGatewayPageToProductConfigurationStorageClientBridge im
             ->getProductConfigurationInstanceCollection($productConfigurationInstanceCriteriaTransfer);
     }
 
-    /**
-     * @param string $sku
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer
-     *
-     * @return void
-     */
     public function storeProductConfigurationInstanceBySku(
         string $sku,
         ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer

@@ -43,9 +43,6 @@ class ProductOfferAvailabilityFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testFindProductConcreteAvailabilityReturnsProductOfferAvailabilityAssumingOmsProductReservations(): void
     {
         // Arrange=
@@ -88,9 +85,6 @@ class ProductOfferAvailabilityFacadeTest extends Unit
         $this->assertSame($expectedAvailability, $productConcreteAvailabilityTransfer->getAvailability()->toInt());
     }
 
-    /**
-     * @return void
-     */
     public function testFindProductConcreteAvailabilityReturnsAvailabilityZeroWhenProductOfferHasNoCurrentStore(): void
     {
         // Arrange
@@ -122,9 +116,6 @@ class ProductOfferAvailabilityFacadeTest extends Unit
         $this->assertSame(0, $productConcreteAvailabilityTransfer->getAvailability()->toInt());
     }
 
-    /**
-     * @return void
-     */
     public function testFindProductConcreteAvailabilityReturnsAvailabilityZeroWhenStockHasNoStoreConnection(): void
     {
         // Arrange

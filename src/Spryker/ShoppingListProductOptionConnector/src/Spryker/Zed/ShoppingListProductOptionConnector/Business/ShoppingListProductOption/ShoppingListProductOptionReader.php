@@ -27,10 +27,6 @@ class ShoppingListProductOptionReader implements ShoppingListProductOptionReader
      */
     protected $shoppingListProductOptionRepository;
 
-    /**
-     * @param \Spryker\Zed\ShoppingListProductOptionConnector\Dependency\Facade\ShoppingListProductOptionConnectorToProductOptionFacadeInterface $productOptionFacade
-     * @param \Spryker\Zed\ShoppingListProductOptionConnector\Persistence\ShoppingListProductOptionConnectorRepositoryInterface $shoppingListProductOptionRepository
-     */
     public function __construct(
         ShoppingListProductOptionConnectorToProductOptionFacadeInterface $productOptionFacade,
         ShoppingListProductOptionConnectorRepositoryInterface $shoppingListProductOptionRepository
@@ -53,11 +49,6 @@ class ShoppingListProductOptionReader implements ShoppingListProductOptionReader
         return $this->productOptionFacade->getProductOptionCollectionByProductOptionCriteria($productOptionCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListProductOptionCollectionTransfer
-     */
     public function getShoppingListProductOptionCollectionByShoppingListItemCollection(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListProductOptionCollectionTransfer {

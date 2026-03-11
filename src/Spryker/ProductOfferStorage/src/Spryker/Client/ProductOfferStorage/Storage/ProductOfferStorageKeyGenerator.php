@@ -24,10 +24,6 @@ class ProductOfferStorageKeyGenerator implements ProductOfferStorageKeyGenerator
      */
     protected $storeClient;
 
-    /**
-     * @param \Spryker\Client\ProductOfferStorage\Dependency\Service\ProductOfferStorageToSynchronizationServiceInterface $synchronizationService
-     * @param \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStoreClientInterface $storeClient
-     */
     public function __construct(
         ProductOfferStorageToSynchronizationServiceInterface $synchronizationService,
         ProductOfferStorageToStoreClientInterface $storeClient
@@ -68,12 +64,6 @@ class ProductOfferStorageKeyGenerator implements ProductOfferStorageKeyGenerator
         return $storageKeys;
     }
 
-    /**
-     * @param string $keyName
-     * @param string $resourceName
-     *
-     * @return string
-     */
     public function generateKey(string $keyName, string $resourceName): string
     {
         $synchronizationDataTransfer = new SynchronizationDataTransfer();

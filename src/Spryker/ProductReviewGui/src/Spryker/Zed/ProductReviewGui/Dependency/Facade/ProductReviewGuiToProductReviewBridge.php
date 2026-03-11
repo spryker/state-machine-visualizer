@@ -24,31 +24,16 @@ class ProductReviewGuiToProductReviewBridge implements ProductReviewGuiToProduct
         $this->productReviewFacade = $productReviewFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewTransfer $productReviewTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductReviewTransfer|null
-     */
     public function findProductReview(ProductReviewTransfer $productReviewTransfer): ?ProductReviewTransfer
     {
         return $this->productReviewFacade->findProductReview($productReviewTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewTransfer $productReviewTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductReviewTransfer
-     */
     public function updateProductReviewStatus(ProductReviewTransfer $productReviewTransfer): ProductReviewTransfer
     {
         return $this->productReviewFacade->updateProductReviewStatus($productReviewTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductReviewTransfer $productReviewTransfer
-     *
-     * @return void
-     */
     public function deleteProductReview(ProductReviewTransfer $productReviewTransfer): void
     {
         $this->productReviewFacade->deleteProductReview($productReviewTransfer);

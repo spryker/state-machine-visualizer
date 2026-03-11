@@ -19,11 +19,6 @@ use Spryker\Zed\MerchantProfile\Persistence\Exception\MerchantProfileNotFoundExc
  */
 class MerchantProfileEntityManager extends AbstractEntityManager implements MerchantProfileEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     public function create(MerchantProfileTransfer $merchantProfileTransfer): MerchantProfileTransfer
     {
         $merchantProfileTransfer = $this->saveMerchantProfile($merchantProfileTransfer, new SpyMerchantProfile());
@@ -59,12 +54,6 @@ class MerchantProfileEntityManager extends AbstractEntityManager implements Merc
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileTransfer $merchantProfileTransfer
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfile $merchantProfileEntity
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileTransfer
-     */
     protected function saveMerchantProfile(MerchantProfileTransfer $merchantProfileTransfer, SpyMerchantProfile $merchantProfileEntity): MerchantProfileTransfer
     {
         $merchantProfileEntity = $this->getFactory()
@@ -78,21 +67,11 @@ class MerchantProfileEntityManager extends AbstractEntityManager implements Merc
         return $merchantProfileTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     public function createMerchantProfileAddress(MerchantProfileAddressTransfer $merchantProfileAddressTransfer): MerchantProfileAddressTransfer
     {
         return $this->saveMerchantProfileAddress($merchantProfileAddressTransfer, new SpyMerchantProfileAddress());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     public function updateMerchantProfileAddress(MerchantProfileAddressTransfer $merchantProfileAddressTransfer): MerchantProfileAddressTransfer
     {
         $merchantProfileAddressEntity = $this->getFactory()
@@ -103,12 +82,6 @@ class MerchantProfileEntityManager extends AbstractEntityManager implements Merc
         return $this->saveMerchantProfileAddress($merchantProfileAddressTransfer, $merchantProfileAddressEntity);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantProfileAddressTransfer $merchantProfileAddressTransfer
-     * @param \Orm\Zed\MerchantProfile\Persistence\SpyMerchantProfileAddress $merchantProfileAddressEntity
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileAddressTransfer
-     */
     protected function saveMerchantProfileAddress(
         MerchantProfileAddressTransfer $merchantProfileAddressTransfer,
         SpyMerchantProfileAddress $merchantProfileAddressEntity

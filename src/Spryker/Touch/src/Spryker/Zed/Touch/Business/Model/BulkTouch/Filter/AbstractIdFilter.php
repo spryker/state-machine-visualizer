@@ -17,9 +17,6 @@ abstract class AbstractIdFilter implements FilterInterface
      */
     protected $touchQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\Touch\Persistence\TouchQueryContainerInterface $touchQueryContainer
-     */
     public function __construct(TouchQueryContainerInterface $touchQueryContainer)
     {
         $this->touchQueryContainer = $touchQueryContainer;

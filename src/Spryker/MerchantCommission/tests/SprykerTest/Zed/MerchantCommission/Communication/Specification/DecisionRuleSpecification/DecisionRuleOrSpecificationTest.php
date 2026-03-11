@@ -26,9 +26,6 @@ use Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\Decis
  */
 class DecisionRuleOrSpecificationTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testIsSatisfiedReturnsTrueWhenAtLeastOneNodeReturnsTrue(): void
     {
         // Arrange
@@ -43,9 +40,6 @@ class DecisionRuleOrSpecificationTest extends Unit
         $this->assertTrue($isSatisfied);
     }
 
-    /**
-     * @return void
-     */
     public function testIsSatisfiedReturnsFalseWhenAllOfNodesReturnsFalse(): void
     {
         // Arrange
@@ -60,12 +54,6 @@ class DecisionRuleOrSpecificationTest extends Unit
         $this->assertFalse($isSatisfied);
     }
 
-    /**
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\DecisionRuleSpecificationInterface $leftNode
-     * @param \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\DecisionRuleSpecificationInterface $rightNode
-     *
-     * @return \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\DecisionRuleSpecificationInterface
-     */
     protected function createDecisionOrSpecification(
         DecisionRuleSpecificationInterface $leftNode,
         DecisionRuleSpecificationInterface $rightNode
@@ -73,11 +61,6 @@ class DecisionRuleOrSpecificationTest extends Unit
         return new DecisionRuleOrSpecification($leftNode, $rightNode);
     }
 
-    /**
-     * @param bool $isSatisfiedBy
-     *
-     * @return \Spryker\Zed\RuleEngineExtension\Communication\Dependency\Specification\DecisionRuleSpecificationInterface
-     */
     protected function createDecisionRuleSpecificationMock(bool $isSatisfiedBy): DecisionRuleSpecificationInterface
     {
         $decisionRuleSpecificationMock = $this->getMockBuilder(DecisionRuleSpecificationInterface::class)->getMock();

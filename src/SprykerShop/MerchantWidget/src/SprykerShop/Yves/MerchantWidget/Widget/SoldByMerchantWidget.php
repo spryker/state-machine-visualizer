@@ -28,17 +28,11 @@ class SoldByMerchantWidget extends AbstractWidget
         $this->addMerchantParameter($transfer);
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'SoldByMerchantWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@MerchantWidget/views/sold-by-merchant/sold-by-merchant.twig';

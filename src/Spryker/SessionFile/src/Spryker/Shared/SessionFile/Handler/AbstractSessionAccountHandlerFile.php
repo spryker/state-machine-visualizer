@@ -16,20 +16,11 @@ abstract class AbstractSessionAccountHandlerFile implements SessionAccountHandle
      */
     protected $hasher;
 
-    /**
-     * @param \Spryker\Shared\SessionFile\Hasher\HasherInterface $hasher
-     */
     public function __construct(HasherInterface $hasher)
     {
         $this->hasher = $hasher;
     }
 
-    /**
-     * @param int $idAccount
-     * @param string $idSession
-     *
-     * @return void
-     */
     public function saveSessionAccount(int $idAccount, string $idSession): void
     {
         file_put_contents(
@@ -38,12 +29,6 @@ abstract class AbstractSessionAccountHandlerFile implements SessionAccountHandle
         );
     }
 
-    /**
-     * @param int $idAccount
-     * @param string $idSession
-     *
-     * @return bool
-     */
     public function isSessionAccountValid(int $idAccount, string $idSession): bool
     {
         $fileName = $this->buildFileName($idAccount);
@@ -64,11 +49,6 @@ abstract class AbstractSessionAccountHandlerFile implements SessionAccountHandle
         );
     }
 
-    /**
-     * @param int $idAccount
-     *
-     * @return string
-     */
     protected function buildFileName(int $idAccount): string
     {
         if (!is_dir($this->getActiveSessionFilePath())) {
@@ -84,13 +64,7 @@ abstract class AbstractSessionAccountHandlerFile implements SessionAccountHandle
             );
     }
 
-    /**
-     * @return string
-     */
     abstract protected function getAccountType(): string;
 
-    /**
-     * @return string
-     */
     abstract protected function getActiveSessionFilePath(): string;
 }

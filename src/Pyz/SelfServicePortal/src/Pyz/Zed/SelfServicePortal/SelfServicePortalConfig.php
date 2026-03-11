@@ -14,9 +14,6 @@ use SprykerFeature\Zed\SelfServicePortal\SelfServicePortalConfig as SprykerSelfS
 
 class SelfServicePortalConfig extends SprykerSelfServicePortalConfig
 {
-    /**
-     * @return string
-     */
     public function getDefaultMerchantReference(): string
     {
         return 'MER000001';
@@ -54,17 +51,11 @@ class SelfServicePortalConfig extends SprykerSelfServicePortalConfig
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getInquiryPendingStatus(): string
     {
         return 'pending';
     }
 
-    /**
-     * @return string|null
-     */
     public function getSspAssetSearchSynchronizationPoolName(): ?string
     {
         return SynchronizationConfig::DEFAULT_SYNCHRONIZATION_POOL_NAME;

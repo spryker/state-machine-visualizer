@@ -26,10 +26,6 @@ class SingleShipmentServicePointAddressExpander extends AbstractServicePointAddr
      */
     protected ServicePointReaderInterface $servicePointReader;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Reader\ServicePointReaderInterface $servicePointReader
-     */
     public function __construct(
         ShipmentTypeStorageReaderInterface $shipmentTypeStorageReader,
         ServicePointReaderInterface $servicePointReader
@@ -38,11 +34,6 @@ class SingleShipmentServicePointAddressExpander extends AbstractServicePointAddr
         $this->servicePointReader = $servicePointReader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function expandRestCheckoutRequestAttributesTransfer(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): RestCheckoutRequestAttributesTransfer {

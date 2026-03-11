@@ -17,9 +17,6 @@ class CmsProductSkuParameterMapper implements CmsProductSkuParameterMapperInterf
      */
     protected $cmsProductConnectorQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\CmsContentWidgetProductConnector\Persistence\CmsContentWidgetProductConnectorQueryContainerInterface $cmsProductConnectorQueryContainer
-     */
     public function __construct(CmsContentWidgetProductConnectorQueryContainerInterface $cmsProductConnectorQueryContainer)
     {
         $this->cmsProductConnectorQueryContainer = $cmsProductConnectorQueryContainer;

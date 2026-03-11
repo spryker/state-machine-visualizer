@@ -113,9 +113,6 @@ class CreateReturnTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -127,9 +124,6 @@ class CreateReturnTest extends Unit
         ]);
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturn(): void
     {
         // Arrange
@@ -165,9 +159,6 @@ class CreateReturnTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnWithEmptyReturnReason(): void
     {
         // Arrange
@@ -195,9 +186,6 @@ class CreateReturnTest extends Unit
         $this->assertNull($returnResponseTransfer->getReturn()->getReturnItems()->getIterator()->current()->getReason());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnFromSeveralOrdersFromOneCustomer(): void
     {
         // Arrange
@@ -236,9 +224,6 @@ class CreateReturnTest extends Unit
         $this->assertCount(2, $returnTransfer->getReturnItems());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnFromSeveralOrdersFromDifferentCustomers(): void
     {
         // Arrange
@@ -276,9 +261,6 @@ class CreateReturnTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnFromSeveralOrdersWithDifferentCurrencies(): void
     {
         // Arrange
@@ -323,9 +305,6 @@ class CreateReturnTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnFromGuestOrder(): void
     {
         // Arrange
@@ -353,9 +332,6 @@ class CreateReturnTest extends Unit
         $this->assertNull($returnResponseTransfer->getReturn()->getCustomerReference());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnUsingSalesOrderItemUuidInsteadOfId(): void
     {
         // Arrange
@@ -381,9 +357,6 @@ class CreateReturnTest extends Unit
         $this->assertTrue($returnResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnWithDuplicatedOrderItems(): void
     {
         // Arrange
@@ -414,9 +387,6 @@ class CreateReturnTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnWithoutIdOrUuidOrderItem(): void
     {
         // Arrange
@@ -443,9 +413,6 @@ class CreateReturnTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnWithInvalidStoreName(): void
     {
         // Arrange
@@ -475,9 +442,6 @@ class CreateReturnTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnWithItemsInReturnableStates(): void
     {
         // Arrange
@@ -513,9 +477,6 @@ class CreateReturnTest extends Unit
         $this->assertTrue($returnResponseTransfer->getIsSuccessful());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnCreatesReturnWithItemInNotReturnableState(): void
     {
         // Arrange
@@ -545,9 +506,6 @@ class CreateReturnTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnThrowsExceptionWithoutReturnItems(): void
     {
         // Arrange
@@ -599,9 +557,6 @@ class CreateReturnTest extends Unit
         $this->assertEquals($messageText, $returnResponseTransfer->getMessages()[0]->getValue());
     }
 
-    /**
-     * @return void
-     */
     public function testCreateReturnThrowsExceptionWithoutStore(): void
     {
         // Arrange
@@ -627,9 +582,6 @@ class CreateReturnTest extends Unit
             ->createReturn($returnCreateRequestTransfer);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\SalesReturnConfig
-     */
     protected function getConfig(): SalesReturnConfig
     {
         return new SalesReturnConfig();

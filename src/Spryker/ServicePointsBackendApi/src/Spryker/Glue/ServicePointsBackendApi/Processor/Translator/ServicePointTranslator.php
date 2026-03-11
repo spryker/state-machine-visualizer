@@ -17,9 +17,6 @@ class ServicePointTranslator implements ServicePointTranslatorInterface
      */
     protected ServicePointsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient;
 
-    /**
-     * @param \Spryker\Glue\ServicePointsBackendApi\Dependency\Client\ServicePointsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient
-     */
     public function __construct(
         ServicePointsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient
     ) {

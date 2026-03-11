@@ -18,19 +18,11 @@ class ProductConfiguratorButtonFormDataProvider
      */
     protected ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfigurationShoppingListWidget\ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig
-     */
     public function __construct(ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig)
     {
         $this->productConfigurationShoppingListWidgetConfig = $productConfigurationShoppingListWidgetConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRequestDataTransfer
-     */
     public function getData(ShoppingListItemTransfer $shoppingListItemTransfer): ProductConfiguratorRequestDataTransfer
     {
         return (new ProductConfiguratorRequestDataTransfer())

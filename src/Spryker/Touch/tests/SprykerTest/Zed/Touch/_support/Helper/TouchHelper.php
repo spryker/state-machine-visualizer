@@ -13,9 +13,6 @@ use Orm\Zed\Touch\Persistence\SpyTouchQuery;
 
 class TouchHelper extends Module
 {
-    /**
-     * @return int
-     */
     public function getTouchEntitiesForDeletedItemEventCount(): int
     {
         return SpyTouchQuery::create()

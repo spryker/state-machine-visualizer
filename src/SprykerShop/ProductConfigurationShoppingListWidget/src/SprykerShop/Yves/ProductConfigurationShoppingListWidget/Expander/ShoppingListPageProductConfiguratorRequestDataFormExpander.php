@@ -57,9 +57,6 @@ class ShoppingListPageProductConfiguratorRequestDataFormExpander implements Shop
      */
     protected ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig;
 
-    /**
-     * @param \SprykerShop\Yves\ProductConfigurationShoppingListWidget\ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig
-     */
     public function __construct(ProductConfigurationShoppingListWidgetConfig $productConfigurationShoppingListWidgetConfig)
     {
         $this->productConfigurationShoppingListWidgetConfig = $productConfigurationShoppingListWidgetConfig;

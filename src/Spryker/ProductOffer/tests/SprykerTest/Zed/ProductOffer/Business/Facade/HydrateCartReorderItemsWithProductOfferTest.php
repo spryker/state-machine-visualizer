@@ -38,9 +38,6 @@ class HydrateCartReorderItemsWithProductOfferTest extends Unit
      */
     protected ProductOfferBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldAddReorderItemsWithProductOfferReferenceWhenItemWasNotAddedToReorderItems(): void
     {
         // Arrange
@@ -70,9 +67,6 @@ class HydrateCartReorderItemsWithProductOfferTest extends Unit
         $this->assertSame($orderItemTransfers[1]->getQuantityOrFail(), $reorderItemTransfer->getQuantity());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldAddProductOfferReferenceToReorderItemWhenItemWasPreviouslyAddedToReorderItems(): void
     {
         // Arrange
@@ -105,9 +99,6 @@ class HydrateCartReorderItemsWithProductOfferTest extends Unit
         $this->assertSame(static::TEST_PRODUCT_OFFER_REFERENCE, $reorderItemTransfer->getProductOfferReference());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenNoItemsWithProductOfferReferenceProvided(): void
     {
         // Arrange

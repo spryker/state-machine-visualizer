@@ -18,17 +18,11 @@ use Spryker\Zed\OauthClient\Persistence\Propel\Mapper\OauthClientMapper;
  */
 class OauthClientPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\OauthClient\Persistence\SpyOauthClientAccessTokenCacheQuery
-     */
     public function createSpyOauthClientAccessTokenCacheQuery(): SpyOauthClientAccessTokenCacheQuery
     {
         return SpyOauthClientAccessTokenCacheQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\OauthClient\Persistence\Propel\Mapper\OauthClientMapper
-     */
     public function createOauthClientMapper(): OauthClientMapper
     {
         return new OauthClientMapper();

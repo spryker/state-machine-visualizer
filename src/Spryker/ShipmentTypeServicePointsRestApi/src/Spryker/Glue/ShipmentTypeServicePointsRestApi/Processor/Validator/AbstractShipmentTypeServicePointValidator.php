@@ -42,11 +42,6 @@ abstract class AbstractShipmentTypeServicePointValidator implements ShipmentType
      */
     abstract protected function extractShipmentMethodIds(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): array;
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     public function validate(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): RestErrorCollectionTransfer
     {
         $restErrorCollectionTransfer = new RestErrorCollectionTransfer();
@@ -61,12 +56,6 @@ abstract class AbstractShipmentTypeServicePointValidator implements ShipmentType
         return $restErrorCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestErrorCollectionTransfer $targetRestErrorCollectionTransfer
-     * @param \Generated\Shared\Transfer\RestErrorCollectionTransfer $sourceRestErrorCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     protected function expandRestErrorCollection(
         RestErrorCollectionTransfer $targetRestErrorCollectionTransfer,
         RestErrorCollectionTransfer $sourceRestErrorCollectionTransfer

@@ -26,9 +26,6 @@ use Spryker\Shared\ProductSet\ProductSetConfig;
  */
 class ReorderProductSetTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testUpdateProductSetAbstractProductsPersistChangesToDatabase(): void
     {
         $productSetTransfer1 = $this->tester->generateProductSetTransfer([

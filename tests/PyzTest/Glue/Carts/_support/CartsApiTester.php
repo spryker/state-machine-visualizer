@@ -40,9 +40,6 @@ class CartsApiTester extends ApiEndToEndTester
 {
     use _generated\CartsApiTesterActions;
 
-    /**
-     * @return string
-     */
     public function createGuestCustomerReference(): string
     {
         return uniqid('testReference', true);
@@ -80,12 +77,6 @@ class CartsApiTester extends ApiEndToEndTester
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param string $sku
-     *
-     * @return string|null
-     */
     public function getGroupKeyFromQuote(QuoteTransfer $quoteTransfer, string $sku): ?string
     {
         foreach ($quoteTransfer->getItems() as $itemTransfer) {
@@ -121,13 +112,6 @@ class CartsApiTester extends ApiEndToEndTester
         return $quoteTransferItems;
     }
 
-    /**
-     * @param \PyzTest\Glue\Carts\CartsApiTester $I
-     * @param string $cartUuid
-     * @param array $attributes
-     *
-     * @return string
-     */
     public function createCartResourceEntityTag(
         CartsApiTester $I,
         string $cartUuid,
@@ -140,13 +124,6 @@ class CartsApiTester extends ApiEndToEndTester
         );
     }
 
-    /**
-     * @param int $quantity
-     * @param string $resourceName
-     * @param string $itemSku
-     *
-     * @return void
-     */
     public function seeCartItemQuantityEqualsToQuantityInRequest(
         int $quantity,
         string $resourceName,

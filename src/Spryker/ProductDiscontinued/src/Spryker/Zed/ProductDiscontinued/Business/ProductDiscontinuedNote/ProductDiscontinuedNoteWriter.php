@@ -18,20 +18,12 @@ class ProductDiscontinuedNoteWriter implements ProductDiscontinuedNoteWriterInte
      */
     protected $productDiscontinuedEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinued\Persistence\ProductDiscontinuedEntityManagerInterface $productDiscontinuedEntityManager
-     */
     public function __construct(
         ProductDiscontinuedEntityManagerInterface $productDiscontinuedEntityManager
     ) {
         $this->productDiscontinuedEntityManager = $productDiscontinuedEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedNoteTransfer $discontinuedNoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedNoteResponseTransfer
-     */
     public function saveNote(
         ProductDiscontinuedNoteTransfer $discontinuedNoteTransfer
     ): ProductDiscontinuedNoteResponseTransfer {

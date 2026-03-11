@@ -17,9 +17,6 @@ use Spryker\Zed\ProductOfferPackagingUnit\ProductOfferPackagingUnitDependencyPro
  */
 class ProductOfferPackagingUnitPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Sales\Persistence\SpySalesOrderItemQuery
-     */
     public function getSalesOrderItemPropelQuery(): SpySalesOrderItemQuery
     {
         return $this->getProvidedDependency(ProductOfferPackagingUnitDependencyProvider::PROPEL_QUERY_SALES_ORDER_ITEM);

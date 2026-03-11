@@ -36,9 +36,6 @@ class IdFilterUpdateTest extends Unit
      */
     protected $idFilterUpdate;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -51,9 +48,6 @@ class IdFilterUpdateTest extends Unit
             ->getMock();
     }
 
-    /**
-     * @return void
-     */
     public function testFilter(): void
     {
         $ids = range(1, 200);
@@ -66,9 +60,6 @@ class IdFilterUpdateTest extends Unit
         $this->assertSame($ids, $result);
     }
 
-    /**
-     * @return void
-     */
     public function testFilterChunkedAllInDatabase(): void
     {
         $countAboveChunkSize = 500;
@@ -83,9 +74,6 @@ class IdFilterUpdateTest extends Unit
         $this->assertCount($countAboveChunkSize, $result);
     }
 
-    /**
-     * @return void
-     */
     public function testFilterChunkedNoneInDatabase(): void
     {
         $countAboveChunkSize = 500;

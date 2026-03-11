@@ -22,11 +22,6 @@ use Spryker\Zed\MerchantOpeningHoursDataImport\Business\MerchantOpeningHours\Ste
  */
 class MerchantOpeningHoursDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantOpeningHoursWeekdayScheduleDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -45,11 +40,6 @@ class MerchantOpeningHoursDataImportBusinessFactory extends DataImportBusinessFa
         return $dataImporter;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantOpeningHoursDateScheduleDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -68,41 +58,26 @@ class MerchantOpeningHoursDataImportBusinessFactory extends DataImportBusinessFa
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantReferenceToIdMerchantStep(): DataImportStepInterface
     {
         return new MerchantReferenceToIdMerchantStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createWeekdayScheduleWriterStep(): DataImportStepInterface
     {
         return new WeekdayScheduleWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createDateScheduleWriterStep(): DataImportStepInterface
     {
         return new DateScheduleWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantOpeningHoursWeekdayScheduleWriterStep(): DataImportStepInterface
     {
         return new MerchantOpeningHoursWeekdayScheduleWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantOpeningHoursDateScheduleWriterStep(): DataImportStepInterface
     {
         return new MerchantOpeningHoursDateScheduleWriterStep();

@@ -32,11 +32,6 @@ class ProductConfiguratorResponseProcessor implements ProductConfiguratorRespons
      */
     protected $wishlistClient;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationWishlist\Dependency\Client\ProductConfigurationWishlistToProductConfigurationClientInterface $productConfigurationClient
-     * @param \Spryker\Client\ProductConfigurationWishlist\Validator\ProductConfiguratorResponseValidatorInterface $productConfiguratorResponseValidator
-     * @param \Spryker\Client\ProductConfigurationWishlist\Dependency\Client\ProductConfigurationWishlistToWishlistClientInterface $wishlistClient
-     */
     public function __construct(
         ProductConfigurationWishlistToProductConfigurationClientInterface $productConfigurationClient,
         ProductConfiguratorResponseValidatorInterface $productConfiguratorResponseValidator,
@@ -79,11 +74,6 @@ class ProductConfiguratorResponseProcessor implements ProductConfiguratorRespons
         return $this->updateWishlistItemProductConfiguration($productConfiguratorResponseProcessorResponseTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer
-     */
     protected function updateWishlistItemProductConfiguration(
         ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
     ): ProductConfiguratorResponseProcessorResponseTransfer {
@@ -105,11 +95,6 @@ class ProductConfiguratorResponseProcessor implements ProductConfiguratorRespons
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistItemTransfer
-     */
     protected function createWishlistItemFromResponse(
         ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
     ): WishlistItemTransfer {
@@ -121,12 +106,6 @@ class ProductConfiguratorResponseProcessor implements ProductConfiguratorRespons
             ->setProductConfigurationInstance($productConfiguratorResponseTransfer->getProductConfigurationInstanceOrFail());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemResponseTransfer $wishlistItemResponseTransfer
-     * @param \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorResponseProcessorResponseTransfer
-     */
     protected function addWishlistItemErrorMessages(
         WishlistItemResponseTransfer $wishlistItemResponseTransfer,
         ProductConfiguratorResponseProcessorResponseTransfer $productConfiguratorResponseProcessorResponseTransfer

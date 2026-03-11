@@ -14,17 +14,11 @@ use Spryker\Glue\Kernel\AbstractFactory;
 
 class GlueStorefrontApiApplicationGlueJsonApiConventionConnectorFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\GlueJsonApiConventionExtension\Dependency\Plugin\ResourceRelationshipCollectionInterface
-     */
     public function getResourceProviderPlugins(): ResourceRelationshipCollectionInterface
     {
         return $this->getProvidedDependency(GlueStorefrontApiApplicationGlueJsonApiConventionConnectorDependencyProvider::PLUGINS_RESOURCE_RELATIONSHIP);
     }
 
-    /**
-     * @return \Spryker\Glue\GlueStorefrontApiApplicationGlueJsonApiConventionConnector\Expander\ContextExpanderInterface
-     */
     public function createRelationshipPluginsContextExpander(): ContextExpanderInterface
     {
         return new RelationshipPluginsContextExpander($this->getResourceProviderPlugins());

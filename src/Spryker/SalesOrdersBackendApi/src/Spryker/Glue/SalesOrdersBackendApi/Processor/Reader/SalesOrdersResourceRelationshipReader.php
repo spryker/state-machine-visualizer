@@ -34,9 +34,6 @@ class SalesOrdersResourceRelationshipReader implements SalesOrdersResourceRelati
      */
     protected SalesOrdersResourceReaderInterface $salesOrdersResourceReader;
 
-    /**
-     * @param \Spryker\Glue\SalesOrdersBackendApi\Processor\Reader\SalesOrdersResourceReaderInterface $salesOrdersResourceReader
-     */
     public function __construct(SalesOrdersResourceReaderInterface $salesOrdersResourceReader)
     {
         $this->salesOrdersResourceReader = $salesOrdersResourceReader;

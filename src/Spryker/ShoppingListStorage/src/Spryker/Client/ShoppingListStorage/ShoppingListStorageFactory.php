@@ -18,9 +18,6 @@ use Spryker\Client\ShoppingListStorage\Storage\ShoppingListCustomerStorageInterf
 
 class ShoppingListStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ShoppingListStorage\Storage\ShoppingListCustomerStorageInterface
-     */
     public function createShoppingListCustomerStorage(): ShoppingListCustomerStorageInterface
     {
         return new ShoppingListCustomerStorage(
@@ -29,9 +26,6 @@ class ShoppingListStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListStorage\OutdateChecker\ShoppingListCollectionOutdateCheckerInterface
-     */
     public function createShoppingListCollectionOutdateChecker(): ShoppingListCollectionOutdateCheckerInterface
     {
         return new ShoppingListCollectionOutdateChecker(
@@ -40,25 +34,16 @@ class ShoppingListStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListStorage\Dependency\Client\ShoppingListStorageToStorageClientInterface
-     */
     public function getStorageClient(): ShoppingListStorageToStorageClientInterface
     {
         return $this->getProvidedDependency(ShoppingListStorageDependencyProvider::SHOPPING_LIST_STORAGE_STORAGE_CLIENT);
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListStorage\Dependency\Service\ShoppingListStorageToSynchronizationServiceInterface
-     */
     public function getSynchronizationService(): ShoppingListStorageToSynchronizationServiceInterface
     {
         return $this->getProvidedDependency(ShoppingListStorageDependencyProvider::SHOPPING_LIST_STORAGE_SYNCHRONIZATION_SERVICE);
     }
 
-    /**
-     * @return \Spryker\Client\ShoppingListStorage\Dependency\Client\ShoppingListStorageToCustomerClientInterface
-     */
     public function getCustomerClient(): ShoppingListStorageToCustomerClientInterface
     {
         return $this->getProvidedDependency(ShoppingListStorageDependencyProvider::SHOPPING_LIST_STORAGE_CUSTOMER_CLIENT);

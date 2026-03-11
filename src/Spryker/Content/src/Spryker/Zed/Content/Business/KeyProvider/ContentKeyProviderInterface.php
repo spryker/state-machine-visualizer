@@ -20,10 +20,5 @@ interface ContentKeyProviderInterface
      */
     public function generateContentKey(): string;
 
-    /**
-     * @param int $idContent
-     *
-     * @return string
-     */
     public function getContentKeyByIdContent(int $idContent): string;
 }

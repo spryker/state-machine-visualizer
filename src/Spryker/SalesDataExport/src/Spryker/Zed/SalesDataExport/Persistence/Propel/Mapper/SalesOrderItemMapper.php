@@ -83,11 +83,6 @@ class SalesOrderItemMapper
         return $this->fieldMapping;
     }
 
-    /**
-     * @param array $salesOrderItemRows
-     *
-     * @return array
-     */
     public function mapSalesOrderItemDataByField(array $salesOrderItemRows): array
     {
         $fields = $this->getFields();

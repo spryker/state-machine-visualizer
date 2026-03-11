@@ -30,12 +30,6 @@ class NavigationMapper
         return $navigationTransfers;
     }
 
-    /**
-     * @param \Orm\Zed\Navigation\Persistence\SpyNavigation $navigationEntity
-     * @param \Generated\Shared\Transfer\NavigationTransfer $navigationTransfer
-     *
-     * @return \Generated\Shared\Transfer\NavigationTransfer
-     */
     public function mapNavigationEntityToNavigationTransfer(
         SpyNavigation $navigationEntity,
         NavigationTransfer $navigationTransfer

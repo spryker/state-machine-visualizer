@@ -67,11 +67,6 @@ class QuoteRequestAgentEditItemsController extends QuoteRequestAgentAbstractCont
         return $this->view($response, [], '@QuoteRequestAgentPage/views/quote-request-edit-items-confirm/quote-request-edit-items-confirm.twig');
     }
 
-    /**
-     * @param string $quoteRequestReference
-     *
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function executeIndexAction(string $quoteRequestReference): RedirectResponse
     {
         $quoteTransfer = $this->getFactory()->getQuoteClient()->getQuote();

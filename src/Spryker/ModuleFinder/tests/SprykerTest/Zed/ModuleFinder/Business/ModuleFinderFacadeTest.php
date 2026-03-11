@@ -27,9 +27,6 @@ class ModuleFinderFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGetModulesReturnsProjectAndCoreModules(): void
     {
         $result = $this->tester->getFacade()->getModules();
@@ -37,9 +34,6 @@ class ModuleFinderFacadeTest extends Unit
         $this->assertIsArray($result);
     }
 
-    /**
-     * @return void
-     */
     public function testGetProjectModulesReturnsProjectModules(): void
     {
         $result = $this->tester->getFacade()->getProjectModules();
@@ -47,9 +41,6 @@ class ModuleFinderFacadeTest extends Unit
         $this->assertIsArray($result);
     }
 
-    /**
-     * @return void
-     */
     public function testGetPackagesReturnsListOfPackages(): void
     {
         $result = $this->tester->getFacade()->getPackages();

@@ -28,10 +28,6 @@ class DiscontinueProductFormDataProvider
      */
     protected $localeFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinuedGui\Dependency\Facade\ProductDiscontinuedGuiToProductDiscontinuedFacadeInterface $productDiscontinuedFacade
-     * @param \Spryker\Zed\ProductDiscontinuedGui\Dependency\Facade\ProductDiscontinuedGuiToLocaleFacadeInterface $localeFacade
-     */
     public function __construct(
         ProductDiscontinuedGuiToProductDiscontinuedFacadeInterface $productDiscontinuedFacade,
         ProductDiscontinuedGuiToLocaleFacadeInterface $localeFacade
@@ -40,11 +36,6 @@ class DiscontinueProductFormDataProvider
         $this->localeFacade = $localeFacade;
     }
 
-    /**
-     * @param int $idProductConcrete
-     *
-     * @return array
-     */
     public function getData(int $idProductConcrete): array
     {
         $data = [];
@@ -58,11 +49,6 @@ class DiscontinueProductFormDataProvider
         return $data;
     }
 
-    /**
-     * @param int $idProductConcrete
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedTransfer|null
-     */
     protected function findProductDiscontinuedByProductId(int $idProductConcrete): ?ProductDiscontinuedTransfer
     {
         $productDiscontinuedCriteriaTransfer = (new ProductDiscontinuedCriteriaTransfer())

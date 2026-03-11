@@ -50,9 +50,6 @@ class ProductConcretePageSearchPostgresPagePublisherCte implements ProductPagePu
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

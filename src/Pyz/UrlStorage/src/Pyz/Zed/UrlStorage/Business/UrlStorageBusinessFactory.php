@@ -30,9 +30,6 @@ use Spryker\Zed\UrlStorage\Business\UrlStorageBusinessFactory as SprykerUrlStora
  */
 class UrlStorageBusinessFactory extends SprykerUrlStorageBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\UrlStorage\Business\Storage\UrlStorageWriterInterface
-     */
     public function createUrlStorageWriter(): UrlStorageWriterInterface
     {
         if (!$this->getConfig()->isCteEnabled()) {
@@ -51,9 +48,6 @@ class UrlStorageBusinessFactory extends SprykerUrlStorageBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\UrlStorage\Business\Storage\Cte\UrlStorageCteStrategyResolverInterface
-     */
     public function createUrlStorageCteStrategyResolver(): UrlStorageCteStrategyResolverInterface
     {
         return new UrlStorageCteStrategyResolver($this->createUrlStorageCteCollection(), $this->getPropelFacade());
@@ -70,41 +64,26 @@ class UrlStorageBusinessFactory extends SprykerUrlStorageBusinessFactory
         ];
     }
 
-    /**
-     * @return \Pyz\Zed\UrlStorage\Business\Storage\Cte\UrlStorageCteInterface
-     */
     public function createUrlStoragePostgresCte(): UrlStorageCteInterface
     {
         return new UrlStoragePostgresCte();
     }
 
-    /**
-     * @return \Pyz\Zed\UrlStorage\Business\Storage\Cte\UrlStorageCteInterface
-     */
     public function createUrlStorageMariaDbCte(): UrlStorageCteInterface
     {
         return new UrlStorageMariaDbCte();
     }
 
-    /**
-     * @return \Pyz\Zed\Propel\Business\PropelFacadeInterface
-     */
     public function getPropelFacade(): PropelFacadeInterface
     {
         return $this->getProvidedDependency(UrlStorageDependencyProvider::FACADE_PROPEL);
     }
 
-    /**
-     * @return \Spryker\Service\Synchronization\SynchronizationServiceInterface
-     */
     public function getSynchronizationService(): SynchronizationServiceInterface
     {
         return $this->getProvidedDependency(UrlStorageDependencyProvider::SERVICE_SYNCHRONIZATION);
     }
 
-    /**
-     * @return \Spryker\Client\Queue\QueueClientInterface
-     */
     public function getQueueClient(): QueueClientInterface
     {
         return $this->getProvidedDependency(UrlStorageDependencyProvider::CLIENT_QUEUE);

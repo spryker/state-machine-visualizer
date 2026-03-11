@@ -60,9 +60,6 @@ class ServicePointAddressesByServicePointsBackendResourceRelationshipPluginTest 
      */
     protected ServicePointsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddServicePointAddressesRelationshipToGlueResourceTransfer(): void
     {
         // Arrange
@@ -103,9 +100,6 @@ class ServicePointAddressesByServicePointsBackendResourceRelationshipPluginTest 
         $this->assertSame(static::SERVICE_POINT_ADDRESS_UUID, $glueResourceTransfer->getId());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldNotAddServicePointAddressesRelationshipToGlueResourceTransferWhenServicePointHasNoAddress(): void
     {
         // Arrange
@@ -127,9 +121,6 @@ class ServicePointAddressesByServicePointsBackendResourceRelationshipPluginTest 
         $this->assertCount(0, $glueResourceTransfer->getRelationships());
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldNotAddServicePointAddressesRelationshipToGlueResourceTransferWhenGlueResourceIsWrong(): void
     {
         // Arrange

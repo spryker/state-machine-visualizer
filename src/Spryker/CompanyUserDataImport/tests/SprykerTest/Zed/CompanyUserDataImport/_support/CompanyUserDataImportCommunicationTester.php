@@ -41,41 +41,21 @@ class CompanyUserDataImportCommunicationTester extends Actor
      */
     protected const ERROR_MESSAGE_EXPECTED = 'Expected at least one entry in the database table `%s` but table is empty.';
 
-    /**
-     * @param array $keys
-     *
-     * @return void
-     */
     public function truncateCompanyUsers(array $keys = []): void
     {
         $this->getCompanyUserQuery()->filterByKey_In($keys)->delete();
     }
 
-    /**
-     * @param array $keys
-     *
-     * @return void
-     */
     public function assertCompanyUserTableDoesNotContainsRecords(array $keys = []): void
     {
         $this->assertFalse($this->getCompanyUserQuery()->filterByKey_In($keys)->exists(), sprintf(static::ERROR_MESSAGE_FOUND, SpyCompanyUserTableMap::TABLE_NAME));
     }
 
-    /**
-     * @param array $keys
-     *
-     * @return void
-     */
     public function assertCompanyUserTableContainRecords(array $keys = []): void
     {
         $this->assertTrue($this->getCompanyUserQuery()->filterByKey_In($keys)->exists(), sprintf(static::ERROR_MESSAGE_EXPECTED, SpyCompanyUserTableMap::TABLE_NAME));
     }
 
-    /**
-     * @param array $seed
-     *
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function createCustomerPreservingCustomerReference(array $seed = []): CustomerTransfer
     {
         $customerTransfer = $this->haveCustomer($seed);
@@ -84,17 +64,11 @@ class CompanyUserDataImportCommunicationTester extends Actor
         return $this->getCustomerFacade()->updateCustomer($customerTransfer)->getCustomerTransfer();
     }
 
-    /**
-     * @return \Spryker\Zed\Customer\Business\CustomerFacadeInterface
-     */
     public function getCustomerFacade(): CustomerFacadeInterface
     {
         return $this->getLocator()->customer()->facade();
     }
 
-    /**
-     * @return \Orm\Zed\CompanyUser\Persistence\SpyCompanyUserQuery
-     */
     protected function getCompanyUserQuery(): SpyCompanyUserQuery
     {
         return SpyCompanyUserQuery::create();

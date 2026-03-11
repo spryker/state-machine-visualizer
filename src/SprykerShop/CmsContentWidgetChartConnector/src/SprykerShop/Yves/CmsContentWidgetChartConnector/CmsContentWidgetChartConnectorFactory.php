@@ -15,17 +15,11 @@ use Spryker\Yves\Kernel\Widget\WidgetContainerRegistryInterface;
 
 class CmsContentWidgetChartConnectorFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Yves\Kernel\Widget\WidgetContainerRegistryInterface
-     */
     public function createWidgetContainerRegistry(): WidgetContainerRegistryInterface
     {
         return new WidgetContainerRegistry();
     }
 
-    /**
-     * @return \Spryker\Yves\Kernel\Widget\WidgetContainerInterface
-     */
     public function createCmsChartContentWidgetCollection(): WidgetContainerInterface
     {
         return new WidgetCollection($this->getCmsChartContentWidgetPlugins());

@@ -31,11 +31,6 @@ class StringSanitizer implements StringSanitizerInterface
         $this->config = $config;
     }
 
-    /**
-     * @param string $value
-     *
-     * @return string
-     */
     public function sanitize(string $value): string
     {
         $replacement = $this->config->getStringSanitizerReplacement();

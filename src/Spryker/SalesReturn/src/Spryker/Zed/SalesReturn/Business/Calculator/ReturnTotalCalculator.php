@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ReturnTransfer;
 
 class ReturnTotalCalculator implements ReturnTotalCalculatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTotalsTransfer
-     */
     public function calculateReturnTotals(ReturnTransfer $returnTransfer): ReturnTotalsTransfer
     {
         return (new ReturnTotalsTransfer())
@@ -24,11 +19,6 @@ class ReturnTotalCalculator implements ReturnTotalCalculatorInterface
             ->setRefundTotal($this->calculateItemCanceledTotal($returnTransfer));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return int
-     */
     protected function calculateItemRemunerationTotal(ReturnTransfer $returnTransfer): int
     {
         $remunerationTotal = 0;
@@ -40,11 +30,6 @@ class ReturnTotalCalculator implements ReturnTotalCalculatorInterface
         return $remunerationTotal;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return int
-     */
     protected function calculateItemCanceledTotal(ReturnTransfer $returnTransfer): int
     {
         $canceledTotal = 0;

@@ -22,10 +22,6 @@ class EntityTagResolver implements EntityTagResolverInterface
      */
     protected $entityTagClient;
 
-    /**
-     * @param \Spryker\Glue\EntityTagsRestApi\Processor\EntityTag\EntityTagCheckerInterface $entityTagChecker
-     * @param \Spryker\Glue\EntityTagsRestApi\Dependency\Client\EntityTagsRestApiToEntityTagClientInterface $entityTagClient
-     */
     public function __construct(
         EntityTagCheckerInterface $entityTagChecker,
         EntityTagsRestApiToEntityTagClientInterface $entityTagClient
@@ -34,11 +30,6 @@ class EntityTagResolver implements EntityTagResolverInterface
         $this->entityTagClient = $entityTagClient;
     }
 
-    /**
-     * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResourceInterface $restResource
-     *
-     * @return string|null
-     */
     public function resolve(RestResourceInterface $restResource): ?string
     {
         $entityTag = $this->entityTagClient->read($restResource->getType(), $restResource->getId());

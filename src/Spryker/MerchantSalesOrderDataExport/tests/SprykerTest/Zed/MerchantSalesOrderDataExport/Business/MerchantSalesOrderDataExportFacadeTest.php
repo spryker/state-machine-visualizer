@@ -74,9 +74,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
      */
     protected StoreTransfer $storeTransfer;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -87,9 +84,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         $this->storeTransfer = $this->tester->haveStore([StoreTransfer::NAME => 'DE']);
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderReturnsResultTransferWithCorrectData(): void
     {
         // Arrange
@@ -114,9 +108,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderReturnsTheCorrectQuantityOfResultTransfers(): void
     {
         // Arrange
@@ -139,9 +130,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderCreatesExportFileWithCorrectNameAndFilePath(): void
     {
         // Arrange
@@ -174,9 +162,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         unlink($exportFilePath);
     }
 
-   /**
-    * @return void
-    */
     public function testExportMerchantOrderReturnsUnsuccessfulDataExportReportTransferInCaseOfEmptyData(): void
     {
         // Arrange
@@ -196,9 +181,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderItemReturnsResultTransferWithCorrectData(): void
     {
         // Arrange
@@ -223,9 +205,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderItemReturnsTheCorrectQuantityOfResultTransfers(): void
     {
         // Arrange
@@ -248,9 +227,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderItemCreatesExportFileWithCorrectNameAndFilePath(): void
     {
         // Arrange
@@ -283,9 +259,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         unlink($exportFilePath);
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderItemReturnsUnsuccessfulDataExportReportTransferInCaseOfEmptyData(): void
     {
         // Arrange
@@ -305,9 +278,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderExpenseReturnsResultTransferWithCorrectData(): void
     {
         // Arrange
@@ -332,9 +302,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderExpenseReturnsTheCorrectQuantityOfResultTransfers(): void
     {
         // Arrange
@@ -357,9 +324,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderExpenseCreatesExportFileWithCorrectNameAndFilePath(): void
     {
         // Arrange
@@ -392,9 +356,6 @@ class MerchantSalesOrderDataExportFacadeTest extends Unit
         unlink($exportFilePath);
     }
 
-    /**
-     * @return void
-     */
     public function testExportMerchantOrderExpenseReturnsUnsuccessfulDataExportReportTransferInCaseOfEmptyData(): void
     {
         // Arrange

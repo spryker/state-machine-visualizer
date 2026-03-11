@@ -14,9 +14,6 @@ use Spryker\Client\ProductConfigurationPersistentCart\Expander\ProductConfigurat
 
 class ProductConfigurationPersistentCartFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductConfigurationPersistentCart\Expander\ProductConfigurationInstanceCartChangeExpanderInterface
-     */
     public function createProductConfigurationInstanceCartChangeExpander(): ProductConfigurationInstanceCartChangeExpanderInterface
     {
         return new ProductConfigurationInstanceCartChangeExpander(
@@ -24,9 +21,6 @@ class ProductConfigurationPersistentCartFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationPersistentCart\Dependency\Client\ProductConfigurationPersistentCartToProductConfigurationStorageClientInterface
-     */
     public function getProductConfigurationStorageClient(): ProductConfigurationPersistentCartToProductConfigurationStorageClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationPersistentCartDependencyProvider::CLIENT_PRODUCT_CONFIGURATION_STORAGE);

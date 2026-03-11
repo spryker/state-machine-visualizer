@@ -44,11 +44,6 @@ class CartCodeClearer implements CartCodeClearerInterface
         $this->cartCodePlugins = $cartCodePlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeResponseTransfer
-     */
     public function clearCartCodes(CartCodeRequestTransfer $cartCodeRequestTransfer): CartCodeResponseTransfer
     {
         $quoteTransfer = $cartCodeRequestTransfer->getQuote();
@@ -64,11 +59,6 @@ class CartCodeClearer implements CartCodeClearerInterface
             ->setQuote($recalculatedQuoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function executeCartCodePlugins(CartCodeRequestTransfer $cartCodeRequestTransfer): QuoteTransfer
     {
         $quoteTransfer = $cartCodeRequestTransfer->getQuote();

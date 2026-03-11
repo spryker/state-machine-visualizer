@@ -17,17 +17,11 @@ class ProductRelationAfterImportHook implements DataImporterAfterImportInterface
      */
     protected $productRelationFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductRelationDataImport\Dependency\Facade\ProductRelationDataImportToProductRelationFacadeInterface $productRelationFacade
-     */
     public function __construct(ProductRelationDataImportToProductRelationFacadeInterface $productRelationFacade)
     {
         $this->productRelationFacade = $productRelationFacade;
     }
 
-    /**
-     * @return void
-     */
     public function afterImport(): void
     {
         $this->productRelationFacade->rebuildRelations();

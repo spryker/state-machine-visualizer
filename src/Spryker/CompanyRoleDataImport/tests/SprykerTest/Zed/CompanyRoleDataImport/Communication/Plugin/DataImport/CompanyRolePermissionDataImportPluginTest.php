@@ -27,9 +27,6 @@ use Spryker\Zed\CompanyRoleDataImport\CompanyRoleDataImportConfig;
  */
 class CompanyRolePermissionDataImportPluginTest extends AbstractCompanyRoleDataImportMock
 {
-    /**
-     * @return void
-     */
     public function testImportCompanyRolePermissionData(): void
     {
         $this->tester->truncateCompanyToPermissionRoles();
@@ -50,9 +47,6 @@ class CompanyRolePermissionDataImportPluginTest extends AbstractCompanyRoleDataI
         $this->tester->assertCompanyRoleToPermissionTableHasRecords();
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $this->assertSame(
@@ -61,9 +55,6 @@ class CompanyRolePermissionDataImportPluginTest extends AbstractCompanyRoleDataI
         );
     }
 
-    /**
-     * @return \Spryker\Zed\CompanyRoleDataImport\Communication\Plugin\DataImport\CompanyRolePermissionDataImportPlugin
-     */
     protected function getCompanyRolePermissionDataImportPlugin(): CompanyRolePermissionDataImportPlugin
     {
         return new CompanyRolePermissionDataImportPlugin();

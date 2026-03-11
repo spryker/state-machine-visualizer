@@ -22,9 +22,6 @@ use Spryker\Zed\OrderAmendmentExample\OrderAmendmentExampleDependencyProvider;
  */
 class OrderAmendmentExampleBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\OrderAmendmentExample\Business\Processor\OrderAmendmentCheckoutProcessorInterface
-     */
     public function createOrderAmendmentCheckoutProcessor(): OrderAmendmentCheckoutProcessorInterface
     {
         return new OrderAmendmentCheckoutProcessor(
@@ -35,33 +32,21 @@ class OrderAmendmentExampleBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\OrderAmendmentExample\Business\Reader\SalesOrderAmendmentQuoteReaderInterface
-     */
     public function createSalesOrderAmendmentQuoteReader(): SalesOrderAmendmentQuoteReaderInterface
     {
         return new SalesOrderAmendmentQuoteReader($this->getSalesOrderAmendmentFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToCheckoutFacadeInterface
-     */
     public function getCheckoutFacade(): OrderAmendmentExampleToCheckoutFacadeInterface
     {
         return $this->getProvidedDependency(OrderAmendmentExampleDependencyProvider::FACADE_CHECKOUT);
     }
 
-    /**
-     * @return \Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToSalesOrderAmendmentFacadeInterface
-     */
     public function getSalesOrderAmendmentFacade(): OrderAmendmentExampleToSalesOrderAmendmentFacadeInterface
     {
         return $this->getProvidedDependency(OrderAmendmentExampleDependencyProvider::FACADE_SALES_ORDER_AMENDMENT);
     }
 
-    /**
-     * @return \Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToSalesFacadeInterface
-     */
     public function getSalesFacade(): OrderAmendmentExampleToSalesFacadeInterface
     {
         return $this->getProvidedDependency(OrderAmendmentExampleDependencyProvider::FACADE_SALES);

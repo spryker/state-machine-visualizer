@@ -33,11 +33,6 @@ class ProductConfigurationShoppingListWidgetDependencyProvider extends AbstractB
      */
     public const PLUGINS_SHOPPING_LIST_ITEM_PRODUCT_CONFIGURATION_RENDER_STRATEGY = 'PLUGINS_SHOPPING_LIST_ITEM_PRODUCT_CONFIGURATION_RENDER_STRATEGY';
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -49,11 +44,6 @@ class ProductConfigurationShoppingListWidgetDependencyProvider extends AbstractB
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addProductConfigurationShoppingListClient(Container $container): Container
     {
         $container->set(static::CLIENT_PRODUCT_CONFIGURATION_SHOPPING_LIST, function (Container $container) {
@@ -65,11 +55,6 @@ class ProductConfigurationShoppingListWidgetDependencyProvider extends AbstractB
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addRouter(Container $container): Container
     {
         $container->set(static::SERVICE_ROUTER, function (Container $container) {
@@ -79,11 +64,6 @@ class ProductConfigurationShoppingListWidgetDependencyProvider extends AbstractB
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addShoppingListItemProductConfigurationRenderStrategyPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_SHOPPING_LIST_ITEM_PRODUCT_CONFIGURATION_RENDER_STRATEGY, function () {

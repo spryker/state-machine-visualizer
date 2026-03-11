@@ -47,12 +47,6 @@ class CommentThreadWidget extends AbstractWidget
      */
     protected const PARAMETER_AVAILABLE_COMMENT_TAGS = 'availableCommentTags';
 
-    /**
-     * @param int $ownerId
-     * @param string $ownerType
-     * @param string $returnUrl
-     * @param \Generated\Shared\Transfer\CommentThreadTransfer|null $commentThreadTransfer
-     */
     public function __construct(
         int $ownerId,
         string $ownerType,
@@ -80,65 +74,36 @@ class CommentThreadWidget extends AbstractWidget
         $this->addAvailableCommentTags();
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'CommentThreadWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@CommentWidget/views/comment-thread/comment-thread.twig';
     }
 
-    /**
-     * @param string $returnUrl
-     *
-     * @return void
-     */
     protected function addReturnUrlParameter(string $returnUrl): void
     {
         $this->addParameter(static::PARAMETER_RETURN_URL, $returnUrl);
     }
 
-    /**
-     * @param int $ownerId
-     *
-     * @return void
-     */
     protected function addOwnerIdParameter(int $ownerId): void
     {
         $this->addParameter(static::PARAMETER_OWNER_ID, $ownerId);
     }
 
-    /**
-     * @param string $ownerType
-     *
-     * @return void
-     */
     protected function addOwnerTypeParameter(string $ownerType): void
     {
         $this->addParameter(static::PARAMETER_OWNER_TYPE, $ownerType);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer|null $customerTransfer
-     *
-     * @return void
-     */
     protected function addCustomerParameter(?CustomerTransfer $customerTransfer): void
     {
         $this->addParameter(static::PARAMETER_CUSTOMER, $customerTransfer);
     }
 
-    /**
-     * @return void
-     */
     protected function addAvailableCommentTags(): void
     {
         $this->addParameter(

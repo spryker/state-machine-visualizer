@@ -29,9 +29,6 @@ use Spryker\Shared\PriceProductOfferVolume\PriceProductOfferVolumeConfig;
  */
 class RestProductOfferPricesAttributesMapperPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testMapWillMapCurrentProductPriceTransferToRestProductOfferPricesAttributesTransfer(): void
     {
         // Arrange
@@ -91,9 +88,6 @@ class RestProductOfferPricesAttributesMapperPluginTest extends Unit
         $this->assertEquals(777, $volumePrice2->getGrossAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testMapWillNotMapAnythingWhenPriceDataIsAbsent(): void
     {
         // Arrange
@@ -124,9 +118,6 @@ class RestProductOfferPricesAttributesMapperPluginTest extends Unit
         $this->assertCount(0, $price->getVolumePrices());
     }
 
-    /**
-     * @return void
-     */
     public function testMapWillMapVolumePricesByPriceTypeWhenPriceDataByPriceTypeProvided(): void
     {
         // Arrange

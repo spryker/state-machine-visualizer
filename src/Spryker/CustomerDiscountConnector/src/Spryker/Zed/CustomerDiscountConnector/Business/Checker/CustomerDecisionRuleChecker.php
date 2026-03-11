@@ -14,20 +14,10 @@ use Spryker\Zed\CustomerDiscountConnector\Dependency\Facade\CustomerDiscountConn
 
 class CustomerDecisionRuleChecker implements CustomerDecisionRuleCheckerInterface
 {
-    /**
-     * @param \Spryker\Zed\CustomerDiscountConnector\Dependency\Facade\CustomerDiscountConnectorToDiscountFacadeInterface $discountFacade
-     */
     public function __construct(protected CustomerDiscountConnectorToDiscountFacadeInterface $discountFacade)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\ClauseTransfer $clauseTransfer
-     *
-     * @return bool
-     */
     public function isCustomerReferenceSatisfiedBy(
         QuoteTransfer $quoteTransfer,
         ItemTransfer $itemTransfer,

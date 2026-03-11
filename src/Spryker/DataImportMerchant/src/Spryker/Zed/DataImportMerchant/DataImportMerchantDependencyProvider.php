@@ -65,11 +65,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
      */
     public const PLUGINS_POSSIBLE_CSV_HEADER_EXPANDER = 'PLUGINS_POSSIBLE_CSV_HEADER_EXPANDER';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = parent::providePersistenceLayerDependencies($container);
@@ -78,11 +73,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -99,11 +89,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUtilEncodingService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCODING, function (Container $container) {
@@ -115,11 +100,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addFileSystemService(Container $container): Container
     {
         $container->set(static::SERVICE_FILE_SYSTEM, function (Container $container) {
@@ -131,11 +111,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUserFacade(Container $container): Container
     {
         $container->set(static::FACADE_USER, function (Container $container) {
@@ -147,11 +122,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantFacade(Container $container): Container
     {
         $container->set(static::FACADE_MERCHANT, function (Container $container) {
@@ -163,11 +133,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addDataImportFacade(Container $container): Container
     {
         $container->set(static::FACADE_DATA_IMPORT, function (Container $container) {
@@ -179,11 +144,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addDataImportMerchantFileValidatorPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_DATA_IMPORT_MERCHANT_FILE_VALIDATOR, function () {
@@ -193,11 +153,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addDataImportMerchantFileExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_DATA_IMPORT_MERCHANT_FILE_EXPANDER, function () {
@@ -207,11 +162,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addDataImportMerchantFileRequestExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_DATA_IMPORT_MERCHANT_FILE_REQUEST_EXPANDER, function () {
@@ -221,11 +171,6 @@ class DataImportMerchantDependencyProvider extends AbstractBundleDependencyProvi
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addPossibleCsvHeaderExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_POSSIBLE_CSV_HEADER_EXPANDER, function () {

@@ -36,9 +36,6 @@ class CreatePushNotificationCollectionTest extends Unit
      */
     protected PickingListPushNotificationBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function _setUp(): void
     {
         parent::_setUp();
@@ -47,9 +44,6 @@ class CreatePushNotificationCollectionTest extends Unit
         $this->tester->mockConfigMethod('getPushNotificationProviderName', PickingListPushNotificationBusinessTester::TEST_PROVIDER_NAME);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldCreateOnePushNotificationWhenSinglePickingListCollectionIsGiven(): void
     {
         // Arrange
@@ -64,9 +58,6 @@ class CreatePushNotificationCollectionTest extends Unit
         $this->tester->getFacade()->createPushNotificationCollection($pushNotificationCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldCreateTwoPushNotificationsWhenThreePickingListsWithTwoDifferentWarehousesAreGiven(): void
     {
         // Arrange
@@ -81,9 +72,6 @@ class CreatePushNotificationCollectionTest extends Unit
         $this->tester->getFacade()->createPushNotificationCollection($pushNotificationCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotCreatePushNotificationWhenPickingListWithNoModifiedNotifiableAttributeIsGiven(): void
     {
         // Arrange
@@ -98,9 +86,6 @@ class CreatePushNotificationCollectionTest extends Unit
         $this->tester->getFacade()->createPushNotificationCollection($pushNotificationCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldCreatePushNotificationForNotifiablePickingListsOnlyWhenNotifiableAndNonNotifiablePickingListsAreGiven(): void
     {
         // Arrange

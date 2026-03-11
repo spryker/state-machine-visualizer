@@ -64,9 +64,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
      */
     protected ShipmentTypeServicePointDataImportCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -74,9 +71,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         $this->tester->ensureShipmentTypeServiceTypeTableIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     protected function tearDown(): void
     {
         parent::tearDown();
@@ -84,9 +78,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         $this->tester->cleanUpTestData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportPersistsShipmentTypeServiceTypeRelations(): void
     {
         // Arrange
@@ -113,9 +104,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         $this->assertNotNull($this->tester->findShipmentTypeServiceType($shipmentTypeTransfer3->getIdShipmentType(), $serviceTypeTransfer2->getIdServiceType()));
     }
 
-    /**
-     * @return void
-     */
     public function testImportUpdatesShipmentTypeServiceTypeRelationsWhenDuplicatedShipmentTypeKeyProvided(): void
     {
         // Arrange
@@ -139,9 +127,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         $this->assertNull($this->tester->findShipmentTypeServiceType($shipmentTypeTransfer->getIdShipmentType(), $serviceTypeTransfer1->getIdServiceType()));
     }
 
-    /**
-     * @return void
-     */
     public function testImportReturnsErrorWhenShipmentTypeKeyIsMissing(): void
     {
         $this->tester->haveServiceType([ServiceTypeTransfer::KEY => static::TEST_SERVICE_TYPE_KEY_1]);
@@ -164,9 +149,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportReturnsErrorWhenServiceTypeKeyIsMissing(): void
     {
         $this->tester->haveShipmentType([ShipmentTypeTransfer::KEY => static::TEST_SHIPMENT_TYPE_KEY_1]);
@@ -189,9 +171,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportReturnsErrorWhenShipmentTypeKeyIsInvalid(): void
     {
         $this->tester->haveServiceType([ServiceTypeTransfer::KEY => static::TEST_SERVICE_TYPE_KEY_1]);
@@ -214,9 +193,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testImportReturnsErrorWhenServiceTypeKeyIsInvalid(): void
     {
         $this->tester->haveShipmentType([ShipmentTypeTransfer::KEY => static::TEST_SHIPMENT_TYPE_KEY_1]);
@@ -239,9 +215,6 @@ class ShipmentTypeServiceTypeDataImportPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsCorrectImportTypeName(): void
     {
         // Arrange

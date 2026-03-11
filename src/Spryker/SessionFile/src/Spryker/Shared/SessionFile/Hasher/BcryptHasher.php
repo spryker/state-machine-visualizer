@@ -29,12 +29,6 @@ class BcryptHasher implements HasherInterface
         return $hash;
     }
 
-    /**
-     * @param string $string
-     * @param string $hash
-     *
-     * @return bool
-     */
     public function validate(string $string, string $hash): bool
     {
         return password_verify($string, $hash);

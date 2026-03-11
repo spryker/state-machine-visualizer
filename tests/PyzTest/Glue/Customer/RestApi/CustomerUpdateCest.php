@@ -42,11 +42,6 @@ class CustomerUpdateCest
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $I): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -66,11 +61,6 @@ class CustomerUpdateCest
         $I->amBearerAuthenticated($oauthResponseTransfer->getAccessToken());
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerUpdatesCustomerProfile(CustomerApiTester $I): void
     {
         $firstName = uniqid('name');
@@ -128,11 +118,6 @@ class CustomerUpdateCest
             );
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerFailsToUseAnotherCustomersEmail(CustomerApiTester $I): void
     {
         $firstCustomerTransfer = $I->haveCustomer(
@@ -174,11 +159,6 @@ class CustomerUpdateCest
         $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_MESSAGE_CUSTOMER_ALREADY_EXISTS);
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerFailsToUseAnotherCustomersCustomerReference(CustomerApiTester $I): void
     {
         $firstCustomerTransfer = $I->haveCustomer(
@@ -220,11 +200,6 @@ class CustomerUpdateCest
         $I->seeResponseErrorsHaveDetail(CustomersRestApiConfig::RESPONSE_DETAILS_CUSTOMER_UNAUTHORIZED);
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerFailsWithoutCustomerReference(CustomerApiTester $I): void
     {
         $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
@@ -259,11 +234,6 @@ class CustomerUpdateCest
         $I->seeResponseErrorsHaveDetail('Resource id is not specified.');
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerFailsWhenPasswordsDoNotMatch(CustomerApiTester $I): void
     {
         $restCustomersAttributesTransfer = (new RestCustomersAttributesTransfer())
@@ -346,9 +316,6 @@ class CustomerUpdateCest
         }
     }
 
-    /**
-     * @return array
-     */
     protected function requestPatchCustomerFailsValidationDataProvider(): array
     {
         return [

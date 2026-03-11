@@ -16,12 +16,6 @@ use Orm\Zed\Sales\Persistence\SpySalesShipment;
 
 class MerchantShipmentMapper
 {
-    /**
-     * @param \Orm\Zed\Sales\Persistence\SpySalesShipment $salesShipmentEntity
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShipmentTransfer
-     */
     public function mapShipmentEntityToShipmentTransfer(
         SpySalesShipment $salesShipmentEntity,
         ShipmentTransfer $shipmentTransfer
@@ -41,12 +35,6 @@ class MerchantShipmentMapper
         return $shipmentTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AddressTransfer $addressTransfer
-     * @param \Orm\Zed\Sales\Persistence\SpySalesShipment $salesShipment
-     *
-     * @return \Generated\Shared\Transfer\AddressTransfer
-     */
     public function mapShipmentEntityToShippingAddressTransfer(
         AddressTransfer $addressTransfer,
         SpySalesShipment $salesShipment
@@ -69,11 +57,6 @@ class MerchantShipmentMapper
         return $addressTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AddressTransfer $addressTransfer
-     *
-     * @return bool
-     */
     protected function isAddressEmpty(AddressTransfer $addressTransfer): bool
     {
         foreach ($addressTransfer->toArray() as $addressValue) {

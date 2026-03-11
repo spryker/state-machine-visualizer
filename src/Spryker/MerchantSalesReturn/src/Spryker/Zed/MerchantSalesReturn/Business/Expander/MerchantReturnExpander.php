@@ -19,19 +19,11 @@ class MerchantReturnExpander implements MerchantReturnExpanderInterface
      */
     protected $merchantSalesOrderFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesReturn\Dependency\Facade\MerchantSalesReturnToMerchantSalesOrderFacadeInterface $merchantSalesOrderFacade
-     */
     public function __construct(MerchantSalesReturnToMerchantSalesOrderFacadeInterface $merchantSalesOrderFacade)
     {
         $this->merchantSalesOrderFacade = $merchantSalesOrderFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer
-     */
     public function expand(ReturnTransfer $returnTransfer): ReturnTransfer
     {
         $returnTransfer->setMerchantOrders(
@@ -41,11 +33,6 @@ class MerchantReturnExpander implements MerchantReturnExpanderInterface
         return $returnTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     protected function getMerchantOrderCollection(ReturnTransfer $returnTransfer): MerchantOrderCollectionTransfer
     {
         $orderItemUuids = [];

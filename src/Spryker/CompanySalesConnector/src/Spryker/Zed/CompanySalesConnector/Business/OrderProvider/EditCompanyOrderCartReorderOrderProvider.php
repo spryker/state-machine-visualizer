@@ -17,21 +17,12 @@ use Spryker\Zed\CompanySalesConnector\Dependency\Facade\CompanySalesConnectorToS
 
 class EditCompanyOrderCartReorderOrderProvider implements EditCompanyOrderCartReorderOrderProviderInterface
 {
-    /**
-     * @param \Spryker\Zed\CompanySalesConnector\Business\Checker\EditCompanyOrdersPermissionCheckerInterface $editCompanyOrdersPermissionChecker
-     * @param \Spryker\Zed\CompanySalesConnector\Dependency\Facade\CompanySalesConnectorToSalesFacadeInterface $salesFacade
-     */
     public function __construct(
         protected EditCompanyOrdersPermissionCheckerInterface $editCompanyOrdersPermissionChecker,
         protected CompanySalesConnectorToSalesFacadeInterface $salesFacade
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderRequestTransfer $cartReorderRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer|null
-     */
     public function findOrder(CartReorderRequestTransfer $cartReorderRequestTransfer): ?OrderTransfer
     {
         if (!$cartReorderRequestTransfer->getIsAmendment()) {
@@ -63,11 +54,6 @@ class EditCompanyOrderCartReorderOrderProvider implements EditCompanyOrderCartRe
             ->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderRequestTransfer $cartReorderRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer|null
-     */
     protected function findOrderByOrderReference(CartReorderRequestTransfer $cartReorderRequestTransfer): ?OrderTransfer
     {
         $orderCriteriaTransfer = (new OrderCriteriaTransfer())

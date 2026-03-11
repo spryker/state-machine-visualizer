@@ -32,11 +32,6 @@ class ProductConcretePriceProductVolumesRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\PriceProductVolumes\PriceProductVolumesApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(PriceProductVolumesApiTester $I): void
     {
         /** @var \PyzTest\Glue\Products\RestApi\Fixtures\ProductsRestApiFixtures $fixtures */

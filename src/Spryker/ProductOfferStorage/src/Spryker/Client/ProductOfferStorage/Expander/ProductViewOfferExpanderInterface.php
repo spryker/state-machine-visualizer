@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ProductViewTransfer;
 
 interface ProductViewOfferExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productViewTransfer
-     * @param \Generated\Shared\Transfer\ProductStorageCriteriaTransfer|null $productStorageCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductViewTransfer
-     */
     public function expandProductViewTransfer(
         ProductViewTransfer $productViewTransfer,
         ?ProductStorageCriteriaTransfer $productStorageCriteriaTransfer = null

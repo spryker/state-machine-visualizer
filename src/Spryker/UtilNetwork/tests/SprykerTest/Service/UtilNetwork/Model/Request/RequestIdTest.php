@@ -24,17 +24,11 @@ use Spryker\Service\UtilNetwork\Model\Request\RequestId;
  */
 class RequestIdTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         $this->resetRequestIdHandler();
     }
 
-    /**
-     * @return void
-     */
     public function testGetRequestIdShouldReturnSameRequestId(): void
     {
         $this->assertSame(
@@ -43,9 +37,6 @@ class RequestIdTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetRequestIdShouldReturnGivenRequestId(): void
     {
         $_SERVER[RequestId::REQUEST_ID_HEADER_KEY] = 'requestId';
@@ -56,9 +47,6 @@ class RequestIdTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     protected function resetRequestIdHandler(): void
     {
         $reflectionClass = new ReflectionClass(RequestId::class);

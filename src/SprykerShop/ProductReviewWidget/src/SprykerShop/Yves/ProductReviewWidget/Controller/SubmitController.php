@@ -35,11 +35,6 @@ class SubmitController extends AbstractController
         return $this->view($viewData, [], '@ProductReviewWidget/views/review-create/review-create.twig');
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\Request $request
-     *
-     * @return array
-     */
     protected function executeIndexAction(Request $request): array
     {
         $parentRequest = $this->getParentRequest();

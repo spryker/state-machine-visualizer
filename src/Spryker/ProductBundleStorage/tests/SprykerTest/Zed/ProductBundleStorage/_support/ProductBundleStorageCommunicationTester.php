@@ -29,11 +29,6 @@ class ProductBundleStorageCommunicationTester extends Actor
 {
     use _generated\ProductBundleStorageCommunicationTesterActions;
 
-    /**
-     * @param int $idProductConcrete
-     *
-     * @return \Generated\Shared\Transfer\ProductBundleStorageTransfer|null
-     */
     public function findProductBundleStorageByFkProduct(int $idProductConcrete): ?ProductBundleStorageTransfer
     {
         $productBundleStorageEntity = $this->getProductBundleStorageQuery()->findOneByFkProduct($idProductConcrete);
@@ -45,9 +40,6 @@ class ProductBundleStorageCommunicationTester extends Actor
         return (new ProductBundleStorageTransfer())->fromArray($productBundleStorageEntity->getData());
     }
 
-    /**
-     * @return \Orm\Zed\ProductBundleStorage\Persistence\SpyProductBundleStorageQuery
-     */
     protected function getProductBundleStorageQuery(): SpyProductBundleStorageQuery
     {
         return SpyProductBundleStorageQuery::create();

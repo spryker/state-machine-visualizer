@@ -28,11 +28,6 @@ class ProductSetUrlUpdater implements ProductSetUrlUpdaterInterface
      */
     protected ProductSetUrlCreatorInterface $productSetUrlCreator;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Persistence\ProductSetRepositoryInterface $repository
-     * @param \Spryker\Zed\ProductSet\Dependency\Facade\ProductSetToUrlInterface $urlFacade
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\Url\ProductSetUrlCreatorInterface $productSetUrlCreator
-     */
     public function __construct(
         ProductSetRepositoryInterface $repository,
         ProductSetToUrlInterface $urlFacade,

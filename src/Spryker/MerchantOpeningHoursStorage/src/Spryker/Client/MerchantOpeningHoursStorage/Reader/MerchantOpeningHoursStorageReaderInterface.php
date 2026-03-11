@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer;
 
 interface MerchantOpeningHoursStorageReaderInterface
 {
-    /**
-     * @param int $idMerchant
-     *
-     * @return \Generated\Shared\Transfer\MerchantOpeningHoursStorageTransfer|null
-     */
     public function findMerchantOpeningHoursByIdMerchant(int $idMerchant): ?MerchantOpeningHoursStorageTransfer;
 
     /**

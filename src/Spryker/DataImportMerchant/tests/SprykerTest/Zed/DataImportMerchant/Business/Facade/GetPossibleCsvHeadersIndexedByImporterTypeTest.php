@@ -32,9 +32,6 @@ class GetPossibleCsvHeadersIndexedByImporterTypeTest extends Unit
      */
     protected DataImportMerchantBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldThrowsExceptionWhenRequiredFieldIsMissing(): void
     {
         // Arrange
@@ -47,9 +44,6 @@ class GetPossibleCsvHeadersIndexedByImporterTypeTest extends Unit
         $this->tester->getFacade()->getPossibleCsvHeadersIndexedByImporterType($merchantTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldExecutePossibleCsvHeaderExpanderPluginStack(): void
     {
         // Arrange

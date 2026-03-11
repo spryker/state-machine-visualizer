@@ -74,12 +74,6 @@ class ProductDiscontinuedCheckoutPreConditionChecker implements ProductDiscontin
         return $isPassed;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CheckoutResponseTransfer $checkoutResponseTransfer
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\CheckoutResponseTransfer
-     */
     protected function addDiscontinuedErrorToCheckoutResponse(
         CheckoutResponseTransfer $checkoutResponseTransfer,
         ItemTransfer $itemTransfer

@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ProductConfiguratorRequestTransfer;
 
 interface ProductConfiguratorRequestMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer $configurationInstanceTransfer
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer
-     */
     public function mapProductConfigurationInstanceTransferToProductConfiguratorRequestTransfer(
         ProductConfigurationInstanceTransfer $configurationInstanceTransfer,
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer

@@ -37,9 +37,6 @@ class PickingListItemsByPickingListsBackendResourceRelationshipPluginTest extend
      */
     protected PickingListsBackendApiTester $tester;
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipsShouldAddPickingListItemsRelationshipToGlueResourceTransfer(): void
     {
         // Arrange
@@ -65,9 +62,6 @@ class PickingListItemsByPickingListsBackendResourceRelationshipPluginTest extend
         );
     }
 
-    /**
-     * @return void
-     */
     public function testAddRelationshipShouldAddRelatedPickingListItemsWhenCollectionIsPaginated(): void
     {
         $this->tester->havePickingListWithPickingListItem();

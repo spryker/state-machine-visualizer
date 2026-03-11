@@ -16,12 +16,6 @@ use Spryker\Glue\ServicePointsBackendApi\ServicePointsBackendApiConfig;
 
 class ServiceTypeMapper implements ServiceTypeMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeTransfer $serviceTypeTransfer
-     * @param \Generated\Shared\Transfer\ServiceTypesBackendApiAttributesTransfer $serviceTypesBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypesBackendApiAttributesTransfer
-     */
     public function mapServiceTypeTransferToServiceTypesBackendApiAttributesTransfer(
         ServiceTypeTransfer $serviceTypeTransfer,
         ServiceTypesBackendApiAttributesTransfer $serviceTypesBackendApiAttributesTransfer
@@ -32,12 +26,6 @@ class ServiceTypeMapper implements ServiceTypeMapperInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypesBackendApiAttributesTransfer $serviceTypesBackendApiAttributesTransfer
-     * @param \Generated\Shared\Transfer\ServiceTypeTransfer $serviceTypeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ServiceTypeTransfer
-     */
     public function mapServiceTypesBackendApiAttributesTransferToServiceTypeTransfer(
         ServiceTypesBackendApiAttributesTransfer $serviceTypesBackendApiAttributesTransfer,
         ServiceTypeTransfer $serviceTypeTransfer
@@ -74,12 +62,6 @@ class ServiceTypeMapper implements ServiceTypeMapperInterface
         return $serviceTypeResourceCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ServiceTypeTransfer $serviceTypeTransfer
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function mapServiceTypeTransferToServiceTypeResourceTransfer(
         ServiceTypeTransfer $serviceTypeTransfer,
         GlueResourceTransfer $glueResourceTransfer

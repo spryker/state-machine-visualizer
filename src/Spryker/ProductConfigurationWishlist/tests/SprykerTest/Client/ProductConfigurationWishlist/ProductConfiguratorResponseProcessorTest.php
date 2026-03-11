@@ -51,9 +51,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
      */
     protected const GLOSSARY_KEY_RESPONSE_VALIDATION_ERROR = 'product_configuration.response.validation.error';
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithInvalidProductConfiguratorCheckSum(): void
     {
         // Arrange
@@ -71,9 +68,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         $this->assertEmpty($productConfiguratorResponseProcessorResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithoutMandatoryWishlistItemId(): void
     {
         // Arrange
@@ -98,9 +92,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithoutMandatorySku(): void
     {
         // Arrange
@@ -125,9 +116,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithFakeWishlistItemId(): void
     {
         // Arrange
@@ -150,9 +138,6 @@ class ProductConfiguratorResponseProcessorTest extends Unit
         $this->assertEmpty($productConfiguratorResponseProcessorResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testProcessProductConfiguratorCheckSumResponseWithCorrectWishlistItemId(): void
     {
         // Arrange

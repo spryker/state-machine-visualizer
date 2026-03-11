@@ -19,12 +19,6 @@ use Propel\Runtime\Collection\ObjectCollection;
 
 class MerchantSalesOrderMapper
 {
-    /**
-     * @param \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrder $merchantSalesOrderEntity
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function mapMerchantSalesOrderEntityToMerchantOrderTransfer(
         SpyMerchantSalesOrder $merchantSalesOrderEntity,
         MerchantOrderTransfer $merchantOrderTransfer
@@ -55,11 +49,6 @@ class MerchantSalesOrderMapper
         return $merchantOrderTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrder $merchantSalesOrderEntity
-     *
-     * @return \Generated\Shared\Transfer\TotalsTransfer|null
-     */
     protected function findTotalsTransferInMerchantSalesOrderEntity(
         SpyMerchantSalesOrder $merchantSalesOrderEntity
     ): ?TotalsTransfer {
@@ -84,12 +73,6 @@ class MerchantSalesOrderMapper
         return null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     * @param \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrder $merchantSalesOrderEntity
-     *
-     * @return \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrder
-     */
     public function mapMerchantOrderTransferToMerchantSalesOrderEntity(
         MerchantOrderTransfer $merchantOrderTransfer,
         SpyMerchantSalesOrder $merchantSalesOrderEntity
@@ -111,12 +94,6 @@ class MerchantSalesOrderMapper
         return $merchantSalesOrderEntity;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderItem $merchantSalesOrderItemEntity
-     * @param \Generated\Shared\Transfer\MerchantOrderItemTransfer $merchantOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemTransfer
-     */
     public function mapMerchantSalesOrderItemEntityToMerchantOrderItemTransfer(
         SpyMerchantSalesOrderItem $merchantSalesOrderItemEntity,
         MerchantOrderItemTransfer $merchantOrderItemTransfer
@@ -127,12 +104,6 @@ class MerchantSalesOrderMapper
             ->setIdMerchantOrder($merchantSalesOrderItemEntity->getFkMerchantSalesOrder());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderItemTransfer $merchantOrderItemTransfer
-     * @param \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderItem $merchantSalesOrderItemEntity
-     *
-     * @return \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderItem
-     */
     public function mapMerchantOrderItemTransferToMerchantSalesOrderItemEntity(
         MerchantOrderItemTransfer $merchantOrderItemTransfer,
         SpyMerchantSalesOrderItem $merchantSalesOrderItemEntity
@@ -155,12 +126,6 @@ class MerchantSalesOrderMapper
         return $merchantSalesOrderItemEntity;
     }
 
-    /**
-     * @param \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderTotals $merchantSalesOrderTotalsEntity
-     * @param \Generated\Shared\Transfer\TotalsTransfer $totalsTransfer
-     *
-     * @return \Generated\Shared\Transfer\TotalsTransfer
-     */
     public function mapMerchantSalesOrderTotalsEntityToTotalsTransfer(
         SpyMerchantSalesOrderTotals $merchantSalesOrderTotalsEntity,
         TotalsTransfer $totalsTransfer
@@ -173,13 +138,6 @@ class MerchantSalesOrderMapper
             ->setTaxTotal($taxTotalTransfer);
     }
 
-    /**
-     * @param int $idMerchantOrder
-     * @param \Generated\Shared\Transfer\TotalsTransfer $totalsTransfer
-     * @param \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderTotals $merchantSalesOrderTotalsEntity
-     *
-     * @return \Orm\Zed\MerchantSalesOrder\Persistence\SpyMerchantSalesOrderTotals
-     */
     public function mapTotalsTransferToMerchantSalesOrderTotalsEntity(
         int $idMerchantOrder,
         TotalsTransfer $totalsTransfer,

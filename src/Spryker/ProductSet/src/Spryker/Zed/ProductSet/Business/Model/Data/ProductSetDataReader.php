@@ -20,9 +20,6 @@ class ProductSetDataReader implements ProductSetDataReaderInterface
      */
     protected $productSetUrlReader;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Business\Model\Data\Url\ProductSetUrlReaderInterface $productSetUrlReader
-     */
     public function __construct(ProductSetUrlReaderInterface $productSetUrlReader)
     {
         $this->productSetUrlReader = $productSetUrlReader;

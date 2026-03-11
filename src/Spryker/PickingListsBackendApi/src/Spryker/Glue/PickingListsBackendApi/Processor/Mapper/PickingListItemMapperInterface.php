@@ -14,12 +14,6 @@ use Generated\Shared\Transfer\PickingListItemTransfer;
 
 interface PickingListItemMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     * @param \Generated\Shared\Transfer\PickingListItemTransfer $pickingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListItemTransfer
-     */
     public function mapPickingListItemGlueResourceTransferToPickingListItemTransfer(
         GlueResourceTransfer $glueResourceTransfer,
         PickingListItemTransfer $pickingListItemTransfer
@@ -36,12 +30,6 @@ interface PickingListItemMapperInterface
         GlueRelationshipTransfer $glueRelationshipTransfer
     ): GlueRelationshipTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListItemTransfer $pickingListItemTransfer
-     * @param \Generated\Shared\Transfer\PickingListItemsBackendApiAttributesTransfer $pickingListItemsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListItemsBackendApiAttributesTransfer
-     */
     public function mapPickingListItemTransferToPickingListItemsBackendApiAttributesTransfer(
         PickingListItemTransfer $pickingListItemTransfer,
         PickingListItemsBackendApiAttributesTransfer $pickingListItemsBackendApiAttributesTransfer

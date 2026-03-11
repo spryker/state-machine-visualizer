@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class DataImportMerchantEntityManager extends AbstractEntityManager implements DataImportMerchantEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     public function saveDataImportMerchantFile(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): DataImportMerchantFileTransfer
     {
         $dataImportMerchantFileEntity = $this->getFactory()

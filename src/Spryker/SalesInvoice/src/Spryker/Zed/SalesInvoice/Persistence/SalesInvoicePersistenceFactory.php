@@ -17,9 +17,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
  */
 class SalesInvoicePersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\SalesInvoice\Persistence\SpySalesOrderInvoiceQuery
-     */
     public function getSalesOrderInvoicePropelQuery(): SpySalesOrderInvoiceQuery
     {
         return SpySalesOrderInvoiceQuery::create();

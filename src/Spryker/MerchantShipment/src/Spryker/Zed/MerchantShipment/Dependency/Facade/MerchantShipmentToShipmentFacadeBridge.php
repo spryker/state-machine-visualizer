@@ -24,11 +24,6 @@ class MerchantShipmentToShipmentFacadeBridge implements MerchantShipmentToShipme
         $this->shipmentFacade = $shipmentFacade;
     }
 
-    /**
-     * @param string $shipmentMethodName
-     *
-     * @return \Generated\Shared\Transfer\ShipmentMethodTransfer|null
-     */
     public function findShipmentMethodByName(string $shipmentMethodName): ?ShipmentMethodTransfer
     {
         return $this->shipmentFacade->findShipmentMethodByName($shipmentMethodName);

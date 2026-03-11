@@ -33,9 +33,6 @@ use Spryker\Zed\ProductStorage\Business\Storage\ProductConcreteStorageWriterInte
  */
 class ProductStorageBusinessFactory extends SprykerProductStorageBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductStorage\Business\Storage\ProductAbstractStorageWriterInterface
-     */
     public function createProductAbstractStorageWriter(): ProductAbstractStorageWriterInterface
     {
         if (!$this->getConfig()->isCteEnabled()) {
@@ -57,9 +54,6 @@ class ProductStorageBusinessFactory extends SprykerProductStorageBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\ProductStorage\Business\Storage\Cte\ProductStorageCteStrategyResolverInterface
-     */
     public function createProductAbstractStorageCteStrategyResolver(): ProductStorageCteStrategyResolverInterface
     {
         return new ProductStorageCteStrategyResolver($this->createProductAbstractStorageCteCollection(), $this->getPropelFacade());
@@ -76,25 +70,16 @@ class ProductStorageBusinessFactory extends SprykerProductStorageBusinessFactory
         ];
     }
 
-    /**
-     * @return \Pyz\Zed\ProductStorage\Business\Storage\Cte\ProductStorageCteStrategyInterface
-     */
     public function createProductAbstractStoragePostgresCte(): ProductStorageCteStrategyInterface
     {
         return new ProductAbstractStoragePostgresCte();
     }
 
-    /**
-     * @return \Pyz\Zed\ProductStorage\Business\Storage\Cte\ProductStorageCteStrategyInterface
-     */
     public function createProductAbstractStorageMariaDbCte(): ProductStorageCteStrategyInterface
     {
         return new ProductAbstractStorageMariaDbCte();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductStorage\Business\Storage\ProductConcreteStorageWriterInterface
-     */
     public function createProductConcreteStorageWriter(): ProductConcreteStorageWriterInterface
     {
         if (!$this->getConfig()->isCteEnabled()) {
@@ -113,9 +98,6 @@ class ProductStorageBusinessFactory extends SprykerProductStorageBusinessFactory
         );
     }
 
-    /**
-     * @return \Pyz\Zed\ProductStorage\Business\Storage\Cte\ProductStorageCteStrategyResolverInterface
-     */
     public function createProductConcreteStorageCteStrategyResolver(): ProductStorageCteStrategyResolverInterface
     {
         return new ProductStorageCteStrategyResolver($this->createProductConcreteStorageCteCollection(), $this->getPropelFacade());
@@ -132,41 +114,26 @@ class ProductStorageBusinessFactory extends SprykerProductStorageBusinessFactory
         ];
     }
 
-    /**
-     * @return \Pyz\Zed\ProductStorage\Business\Storage\Cte\ProductStorageCteStrategyInterface
-     */
     public function createProductConcreteStoragePostgresCte(): ProductStorageCteStrategyInterface
     {
         return new ProductConcreteStoragePostgresCte();
     }
 
-    /**
-     * @return \Pyz\Zed\ProductStorage\Business\Storage\Cte\ProductStorageCteStrategyInterface
-     */
     public function createProductConcreteStorageMariaDbCte(): ProductStorageCteStrategyInterface
     {
         return new ProductConcreteStorageMariaDbCte();
     }
 
-    /**
-     * @return \Pyz\Zed\Propel\Business\PropelFacadeInterface
-     */
     public function getPropelFacade(): PropelFacadeInterface
     {
         return $this->getProvidedDependency(ProductStorageDependencyProvider::FACADE_PROPEL);
     }
 
-    /**
-     * @return \Spryker\Service\Synchronization\SynchronizationServiceInterface
-     */
     public function getSynchronizationService(): SynchronizationServiceInterface
     {
         return $this->getProvidedDependency(ProductStorageDependencyProvider::SERVICE_SYNCHRONIZATION);
     }
 
-    /**
-     * @return \Spryker\Client\Queue\QueueClientInterface
-     */
     public function getQueueClient(): QueueClientInterface
     {
         return $this->getProvidedDependency(ProductStorageDependencyProvider::CLIENT_QUEUE);

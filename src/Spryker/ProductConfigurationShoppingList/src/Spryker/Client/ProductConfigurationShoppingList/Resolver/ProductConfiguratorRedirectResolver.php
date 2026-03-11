@@ -39,10 +39,6 @@ class ProductConfiguratorRedirectResolver implements ProductConfiguratorRedirect
      */
     protected ProductConfigurationShoppingListToProductConfigurationClientInterface $productConfigurationClient;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToShoppingListClientInterface $shoppingListClient
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToProductConfigurationClientInterface $productConfigurationClient
-     */
     public function __construct(
         ProductConfigurationShoppingListToShoppingListClientInterface $shoppingListClient,
         ProductConfigurationShoppingListToProductConfigurationClientInterface $productConfigurationClient
@@ -51,11 +47,6 @@ class ProductConfiguratorRedirectResolver implements ProductConfiguratorRedirect
         $this->productConfigurationClient = $productConfigurationClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer
-     */
     public function resolveProductConfiguratorAccessTokenRedirect(
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
     ): ProductConfiguratorRedirectTransfer {
@@ -79,11 +70,6 @@ class ProductConfiguratorRedirectResolver implements ProductConfiguratorRedirect
         return $this->productConfigurationClient->sendProductConfiguratorAccessTokenRequest($productConfiguratorRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestDataTransfer $productConfiguratorRequestDataTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer|null
-     */
     protected function findShoppingListItemProductConfigurationInstance(
         ProductConfiguratorRequestDataTransfer $productConfiguratorRequestDataTransfer
     ): ?ProductConfigurationInstanceTransfer {
@@ -109,11 +95,6 @@ class ProductConfiguratorRedirectResolver implements ProductConfiguratorRedirect
         return $shoppingListItemTransfer->getProductConfigurationInstanceOrFail();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     protected function updateProductConfigurationQuantity(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ShoppingListItemTransfer {
@@ -124,12 +105,6 @@ class ProductConfiguratorRedirectResolver implements ProductConfiguratorRedirect
         return $shoppingListItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer $configurationInstanceTransfer
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRequestTransfer
-     */
     protected function mapProductConfigurationInstanceTransferToProductConfiguratorRequestTransfer(
         ProductConfigurationInstanceTransfer $configurationInstanceTransfer,
         ProductConfiguratorRequestTransfer $productConfiguratorRequestTransfer
@@ -142,13 +117,6 @@ class ProductConfiguratorRedirectResolver implements ProductConfiguratorRedirect
         return $productConfiguratorRequestTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer $productConfiguratorRedirectTransfer
-     * @param string $message
-     * @param array $parameters
-     *
-     * @return \Generated\Shared\Transfer\ProductConfiguratorRedirectTransfer
-     */
     protected function addErrorToProductConfiguratorRedirect(
         ProductConfiguratorRedirectTransfer $productConfiguratorRedirectTransfer,
         string $message,

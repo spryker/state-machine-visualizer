@@ -27,9 +27,6 @@ use Spryker\Zed\ServicePointDataImport\Business\DataImportStep\ServiceType\Servi
  */
 class ServicePointDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getServicePointDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -43,9 +40,6 @@ class ServicePointDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getServicePointStoreDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -63,9 +57,6 @@ class ServicePointDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getServicePointAddressDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -85,73 +76,46 @@ class ServicePointDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServicePointAddressWriteDataImportStep(): DataImportStepInterface
     {
         return new ServicePointAddressWriteDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createRegionIso2CodeToIdRegionStep(): DataImportStepInterface
     {
         return new RegionIso2CodeToIdRegionStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createRegionBelongsToCountryStep(): DataImportStepInterface
     {
         return new RegionBelongsToCountryStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCountryIso2CodeToIdCountryStep(): DataImportStepInterface
     {
         return new CountryIso2CodeToIdCountryStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServicePointWriteDataImportStep(): DataImportStepInterface
     {
         return new ServicePointWriteDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServicePointKeyToIdServicePointStep(): DataImportStepInterface
     {
         return new ServicePointKeyToIdServicePointStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createStoreNameToIdStoreStep(): DataImportStepInterface
     {
         return new StoreNameToIdStoreStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServicePointStoreWriteDataImportStep(): DataImportStepInterface
     {
         return new ServicePointStoreWriteDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getServiceTypeDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -165,17 +129,11 @@ class ServicePointDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServiceTypeWriteDataImportStep(): DataImportStepInterface
     {
         return new ServiceTypeWriteDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getServiceDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -193,17 +151,11 @@ class ServicePointDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServiceWriteDataImportStep(): DataImportStepInterface
     {
         return new ServiceWriteDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createServiceTypeKeyToIdServiceTypeStep(): DataImportStepInterface
     {
         return new ServiceTypeKeyToIdServiceTypeStep();

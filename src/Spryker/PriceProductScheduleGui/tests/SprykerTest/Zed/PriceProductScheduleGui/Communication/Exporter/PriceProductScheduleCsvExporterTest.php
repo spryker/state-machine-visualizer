@@ -51,9 +51,6 @@ class PriceProductScheduleCsvExporterTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testLeanExporterProducesValidCsvWithCorrectColumnPositions(): void
     {
         // Arrange
@@ -79,9 +76,6 @@ class PriceProductScheduleCsvExporterTest extends Unit
         $this->assertSame('400', $dataRow[static::COLUMN_GROSS_PRICE]);
     }
 
-    /**
-     * @return void
-     */
     public function testLeanExporterPlacesAbstractSkuCorrectlyForAbstractProduct(): void
     {
         // Arrange
@@ -98,9 +92,6 @@ class PriceProductScheduleCsvExporterTest extends Unit
         $this->assertEmpty($dataRow[static::COLUMN_CONCRETE_SKU], 'Concrete SKU should be empty for abstract-only schedule');
     }
 
-    /**
-     * @return void
-     */
     public function testLeanExporterPlacesConcreteSkuCorrectlyForConcreteProduct(): void
     {
         // Arrange
@@ -148,9 +139,6 @@ class PriceProductScheduleCsvExporterTest extends Unit
         $this->assertSame('800', $dataRow[static::COLUMN_GROSS_PRICE]);
     }
 
-    /**
-     * @return void
-     */
     public function testLeanExporterReturnsGzipEncodingHeader(): void
     {
         // Arrange
@@ -167,9 +155,6 @@ class PriceProductScheduleCsvExporterTest extends Unit
         $this->assertSame('text/csv; charset=utf-8', $response->headers->get('Content-Type'));
     }
 
-    /**
-     * @return void
-     */
     public function testLeanExporterPaginatesAcrossMultipleChunks(): void
     {
         // Arrange — override chunk size to 2 so pagination kicks in with 5 entries
@@ -232,9 +217,6 @@ class PriceProductScheduleCsvExporterTest extends Unit
         $this->assertSame($expectedNetAmounts, $actualNetAmounts, 'All 5 entries should appear across paginated chunks');
     }
 
-    /**
-     * @return void
-     */
     public function testLeanExporterProducesEmptyCsvForEmptyList(): void
     {
         // Arrange
@@ -305,9 +287,6 @@ class PriceProductScheduleCsvExporterTest extends Unit
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\PriceProductScheduleGui\Communication\PriceProductScheduleGuiCommunicationFactory
-     */
     protected function getFactory(): PriceProductScheduleGuiCommunicationFactory
     {
         return $this->tester->getFactory();

@@ -16,9 +16,6 @@ use Spryker\Zed\MerchantRelationshipProductListsRestApi\Business\Expander\Custom
  */
 class MerchantRelationshipProductListsRestApiBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipProductListsRestApi\Business\Expander\CustomerIdentifierExpanderInterface
-     */
     public function createCustomerIdentifierExpander(): CustomerIdentifierExpanderInterface
     {
         return new CustomerIdentifierExpander();

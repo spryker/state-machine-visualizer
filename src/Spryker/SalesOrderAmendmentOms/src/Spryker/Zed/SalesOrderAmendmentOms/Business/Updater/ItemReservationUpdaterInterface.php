@@ -9,11 +9,6 @@ namespace Spryker\Zed\SalesOrderAmendmentOms\Business\Updater;
 
 interface ItemReservationUpdaterInterface
 {
-    /**
-     * @param string $orderReference
-     *
-     * @return void
-     */
     public function updateDeletedItemsReservations(
         string $orderReference
     ): void;

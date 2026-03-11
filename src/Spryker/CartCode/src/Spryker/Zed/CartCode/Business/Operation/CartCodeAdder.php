@@ -60,11 +60,6 @@ class CartCodeAdder implements CartCodeAdderInterface
         $this->cartCodePostAddPlugins = $cartCodePostAddPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeResponseTransfer
-     */
     public function addCartCode(CartCodeRequestTransfer $cartCodeRequestTransfer): CartCodeResponseTransfer
     {
         $lockedCartCodeResponseTransfer = $this->quoteOperationChecker
@@ -85,11 +80,6 @@ class CartCodeAdder implements CartCodeAdderInterface
         return $this->recalculationResultProcessor->processRecalculationResults($cartCodeRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function executeCartCodePlugins(CartCodeRequestTransfer $cartCodeRequestTransfer): QuoteTransfer
     {
         $quoteTransfer = $cartCodeRequestTransfer->getQuote();
@@ -101,11 +91,6 @@ class CartCodeAdder implements CartCodeAdderInterface
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartCodeRequestTransfer $cartCodeRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartCodeResponseTransfer
-     */
     protected function executeCartCodePostAddPlugins(CartCodeRequestTransfer $cartCodeRequestTransfer): CartCodeResponseTransfer
     {
         $cartCodeResponseTransfer = (new CartCodeResponseTransfer())->setIsSuccessful(true);

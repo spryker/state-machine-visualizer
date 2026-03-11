@@ -23,11 +23,6 @@ class ServicePointStoreWriteDataImportStep extends PublishAwareStep implements D
      */
     protected const SERVICE_POINT_PUBLISH = 'ServicePoint.service_point.publish';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->assertDataSet($dataSet);
@@ -62,9 +57,6 @@ class ServicePointStoreWriteDataImportStep extends PublishAwareStep implements D
         }
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServicePointStoreQuery
-     */
     protected function getServicePointStoreQuery(): SpyServicePointStoreQuery
     {
         return SpyServicePointStoreQuery::create();

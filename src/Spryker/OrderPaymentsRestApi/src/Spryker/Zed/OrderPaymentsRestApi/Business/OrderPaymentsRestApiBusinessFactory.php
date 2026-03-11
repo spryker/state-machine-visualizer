@@ -17,9 +17,6 @@ use Spryker\Zed\OrderPaymentsRestApi\OrderPaymentsRestApiDependencyProvider;
  */
 class OrderPaymentsRestApiBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\OrderPaymentsRestApi\Business\OrderPayment\OrderPaymentUpdaterInterface
-     */
     public function createOrderPaymentUpdater(): OrderPaymentUpdaterInterface
     {
         return new OrderPaymentUpdater($this->getOrderPaymentUpdaterPlugins());

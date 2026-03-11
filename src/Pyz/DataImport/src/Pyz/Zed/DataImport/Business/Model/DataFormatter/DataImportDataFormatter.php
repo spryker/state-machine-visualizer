@@ -18,20 +18,11 @@ class DataImportDataFormatter implements DataImportDataFormatterInterface
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Dependency\Service\DataImportToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(DataImportToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param string $value
-     * @param string $replace
-     *
-     * @return string
-     */
     public function replaceDoubleQuotes(string $value, string $replace = ''): string
     {
         return str_replace('"', $replace, $value);

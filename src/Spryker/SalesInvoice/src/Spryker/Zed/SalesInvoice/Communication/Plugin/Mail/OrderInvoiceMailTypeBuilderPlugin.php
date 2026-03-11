@@ -94,11 +94,6 @@ class OrderInvoiceMailTypeBuilderPlugin extends AbstractPlugin implements MailTy
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MailTransfer $mailTransfer
-     *
-     * @return \Generated\Shared\Transfer\MailTransfer
-     */
     protected function setRecipientBccs(MailTransfer $mailTransfer): MailTransfer
     {
         foreach ($this->getConfig()->getOrderInvoiceBcc() as $recipientTransfer) {

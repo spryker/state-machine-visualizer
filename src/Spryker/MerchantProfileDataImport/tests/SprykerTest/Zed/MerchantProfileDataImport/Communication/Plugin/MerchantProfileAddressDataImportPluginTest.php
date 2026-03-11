@@ -35,9 +35,6 @@ class MerchantProfileAddressDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportAddressesImportsData(): void
     {
         $this->tester->truncateMerchantRelations();
@@ -71,9 +68,6 @@ class MerchantProfileAddressDataImportPluginTest extends Unit
         $this->tester->assertMerchantProfileAddressDatabaseTableContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $dataImportPlugin = new MerchantProfileAddressDataImportPlugin();

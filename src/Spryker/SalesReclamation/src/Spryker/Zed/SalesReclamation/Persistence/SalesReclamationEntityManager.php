@@ -19,11 +19,6 @@ use Spryker\Zed\SalesReclamation\Persistence\Propel\Mapper\SalesReclamationMappe
  */
 class SalesReclamationEntityManager extends AbstractEntityManager implements SalesReclamationEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function saveReclamation(ReclamationTransfer $reclamationTransfer): ReclamationTransfer
     {
         $reclamationTransfer->requireIsOpen();
@@ -56,11 +51,6 @@ class SalesReclamationEntityManager extends AbstractEntityManager implements Sal
         return $reclamationItemsTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationItemTransfer $reclamationItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationItemTransfer
-     */
     public function saveReclamationItem(ReclamationItemTransfer $reclamationItemTransfer): ReclamationItemTransfer
     {
         $reclamationItemTransfer
@@ -89,9 +79,6 @@ class SalesReclamationEntityManager extends AbstractEntityManager implements Sal
             ->delete();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Persistence\Propel\Mapper\SalesReclamationMapperInterface
-     */
     protected function getMapper(): SalesReclamationMapperInterface
     {
         return $this->getFactory()->createSalesReclamationMapper();

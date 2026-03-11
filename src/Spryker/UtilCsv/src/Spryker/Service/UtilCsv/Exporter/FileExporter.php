@@ -14,11 +14,6 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class FileExporter implements FileExporterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CsvFileTransfer $csvFileTransfer
-     *
-     * @return \Symfony\Component\HttpFoundation\StreamedResponse
-     */
     public function exportFile(CsvFileTransfer $csvFileTransfer): StreamedResponse
     {
         $csvFileTransfer->requireFileName();
@@ -120,11 +115,6 @@ class FileExporter implements FileExporterInterface
         fwrite($csvHandle, $compressedChunk);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CsvFileTransfer $csvFileTransfer
-     *
-     * @return \DeflateContext|null
-     */
     protected function createDeflateContext(CsvFileTransfer $csvFileTransfer): ?DeflateContext
     {
         if (!$csvFileTransfer->getIsGzipEnabled()) {
@@ -154,12 +144,6 @@ class FileExporter implements FileExporterInterface
         fwrite($csvHandle, $finalChunk);
     }
 
-    /**
-     * @param \Symfony\Component\HttpFoundation\StreamedResponse $response
-     * @param \Generated\Shared\Transfer\CsvFileTransfer $csvFileTransfer
-     *
-     * @return void
-     */
     protected function configureResponseHeaders(StreamedResponse $response, CsvFileTransfer $csvFileTransfer): void
     {
         $response->setStatusCode(Response::HTTP_OK);

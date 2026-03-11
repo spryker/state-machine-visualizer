@@ -18,19 +18,11 @@ class CustomerDataShipmentTypeServicePointValidatorRule implements ShipmentTypeS
      */
     protected RestErrorMessageCreatorInterface $restErrorMessageCreator;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Creator\RestErrorMessageCreatorInterface $restErrorMessageCreator
-     */
     public function __construct(RestErrorMessageCreatorInterface $restErrorMessageCreator)
     {
         $this->restErrorMessageCreator = $restErrorMessageCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     public function validate(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
     ): RestErrorCollectionTransfer {
@@ -48,11 +40,6 @@ class CustomerDataShipmentTypeServicePointValidatorRule implements ShipmentTypeS
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return bool
-     */
     protected function hasRequiredCustomerData(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): bool
     {
         $restCustomerTransfer = $restCheckoutRequestAttributesTransfer->getCustomerOrFail();

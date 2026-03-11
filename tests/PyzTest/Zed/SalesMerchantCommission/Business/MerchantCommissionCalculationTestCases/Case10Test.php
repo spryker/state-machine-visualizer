@@ -145,9 +145,6 @@ class Case10Test extends Unit
      */
     protected SalesMerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -156,9 +153,6 @@ class Case10Test extends Unit
         $this->tester->configureDefaultTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testGlobalCommissionShouldBeAppliedToAllOrderItems(): void
     {
         // Arrange
@@ -209,12 +203,6 @@ class Case10Test extends Unit
         );
     }
 
-    /**
-     * @param \Orm\Zed\Sales\Persistence\SpySalesOrderItem $salesOrderItemEntity
-     * @param int $expectedMerchantCommissionRefundedAmount
-     *
-     * @return void
-     */
     protected function assertSalesOrderItemMerchantCommissionRefund(
         SpySalesOrderItem $salesOrderItemEntity,
         int $expectedMerchantCommissionRefundedAmount,
@@ -228,11 +216,6 @@ class Case10Test extends Unit
         $this->assertSame($expectedMerchantCommissionRefundedAmount, $salesOrderItemEntity->getMerchantCommissionRefundedAmount());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     protected function createMerchants(StoreTransfer $storeTransfer): void
     {
         $this->tester->haveMerchant([
@@ -247,11 +230,6 @@ class Case10Test extends Unit
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     protected function createMerchantCommission(StoreTransfer $storeTransfer): void
     {
         $merchantCommissionGroupTransfer = $this->tester->haveMerchantCommissionGroup();
@@ -266,11 +244,6 @@ class Case10Test extends Unit
         ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function createOrderWithItems(CustomerTransfer $customerTransfer): OrderTransfer
     {
         $this->tester->haveFullProduct(
@@ -317,12 +290,6 @@ class Case10Test extends Unit
         return $this->tester->createOrderFromQuoteTransfer($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderCancelRequestTransfer
-     */
     protected function createOrderCancelRequestTransfer(OrderTransfer $orderTransfer, CustomerTransfer $customerTransfer): OrderCancelRequestTransfer
     {
         return (new OrderCancelRequestTransfer())

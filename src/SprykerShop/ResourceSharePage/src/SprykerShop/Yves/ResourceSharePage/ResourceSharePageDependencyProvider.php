@@ -43,11 +43,6 @@ class ResourceSharePageDependencyProvider extends AbstractBundleDependencyProvid
      */
     public const PLUGINS_RESOURCE_SHARE_ROUTER_STRATEGY = 'PLUGINS_RESOURCE_SHARE_ROUTER_STRATEGY';
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = $this->addResourceShareClient($container);
@@ -59,11 +54,6 @@ class ResourceSharePageDependencyProvider extends AbstractBundleDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addResourceShareClient(Container $container): Container
     {
         $container->set(static::CLIENT_RESOURCE_SHARE, function (Container $container) {
@@ -81,11 +71,6 @@ class ResourceSharePageDependencyProvider extends AbstractBundleDependencyProvid
         return [];
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addResourceShareRouterStrategyPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_RESOURCE_SHARE_ROUTER_STRATEGY, function () {
@@ -113,11 +98,6 @@ class ResourceSharePageDependencyProvider extends AbstractBundleDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addCustomerClient(Container $container): Container
     {
         $container->set(static::CLIENT_CUSTOMER, function (Container $container) {
@@ -129,11 +109,6 @@ class ResourceSharePageDependencyProvider extends AbstractBundleDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addMessengerClient(Container $container): Container
     {
         $container->set(static::CLIENT_MESSENGER, function (Container $container) {

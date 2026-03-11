@@ -59,9 +59,6 @@ abstract class AbstractProductPriceWriterTest extends AbstractWriterTest
      */
     protected const PRICE_DATA = '[{""quantity"":5,""net_price"":150,""gross_price"":165}]';
 
-    /**
-     * @return array
-     */
     protected function createDataSets(): array
     {
         $result = [];
@@ -103,11 +100,6 @@ abstract class AbstractProductPriceWriterTest extends AbstractWriterTest
         return $result;
     }
 
-    /**
-     * @param array $skus
-     *
-     * @return array
-     */
     protected function queryDataFromDB(array $skus): array
     {
         return SpyPriceProductQuery::create()
@@ -130,12 +122,6 @@ abstract class AbstractProductPriceWriterTest extends AbstractWriterTest
             ->toArray();
     }
 
-    /**
-     * @param array $dataSets
-     * @param array $fetchedResult
-     *
-     * @return void
-     */
     protected function assertImportedData(array $dataSets, array $fetchedResult): void
     {
         $this->assertCount(count($dataSets), $fetchedResult);
@@ -161,17 +147,11 @@ abstract class AbstractProductPriceWriterTest extends AbstractWriterTest
         }
     }
 
-    /**
-     * @return \Orm\Zed\Currency\Persistence\SpyCurrency
-     */
     protected function getCurrency(): SpyCurrency
     {
         return SpyCurrencyQuery::create()->findOne();
     }
 
-    /**
-     * @return array
-     */
     protected function getAbstractProductSkus(): array
     {
         return SpyProductAbstractQuery::create()
@@ -181,9 +161,6 @@ abstract class AbstractProductPriceWriterTest extends AbstractWriterTest
             ->toArray();
     }
 
-    /**
-     * @return string
-     */
     protected function getDefaultStore(): string
     {
         return $this->getStoreFacade()->getAllStores()[0]->getNameOrFail();

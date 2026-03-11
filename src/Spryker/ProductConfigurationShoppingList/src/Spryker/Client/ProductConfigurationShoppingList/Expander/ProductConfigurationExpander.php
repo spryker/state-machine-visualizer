@@ -27,10 +27,6 @@ class ProductConfigurationExpander implements ProductConfigurationExpanderInterf
      */
     protected ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToProductConfigurationStorageClientInterface $productConfigurationStorageClient
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Service\ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         ProductConfigurationShoppingListToProductConfigurationStorageClientInterface $productConfigurationStorageClient,
         ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService
@@ -39,11 +35,6 @@ class ProductConfigurationExpander implements ProductConfigurationExpanderInterf
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListTransfer $shoppingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListTransfer
-     */
     public function expandShoppingListItemsWithProductConfiguration(ShoppingListTransfer $shoppingListTransfer): ShoppingListTransfer
     {
         $productConfigurationInstanceCollectionTransfer = $this->getProductConfigurationInstanceCollection($shoppingListTransfer);
@@ -58,11 +49,6 @@ class ProductConfigurationExpander implements ProductConfigurationExpanderInterf
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListTransfer $shoppingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer
-     */
     protected function getProductConfigurationInstanceCollection(
         ShoppingListTransfer $shoppingListTransfer
     ): ProductConfigurationInstanceCollectionTransfer {
@@ -87,12 +73,6 @@ class ProductConfigurationExpander implements ProductConfigurationExpanderInterf
             ->getProductConfigurationInstanceCollection($productConfigurationInstanceCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListTransfer $shoppingListTransfer
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer $productConfigurationInstanceCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListTransfer
-     */
     protected function expandItemsWithProductConfigurationInstance(
         ShoppingListTransfer $shoppingListTransfer,
         ProductConfigurationInstanceCollectionTransfer $productConfigurationInstanceCollectionTransfer

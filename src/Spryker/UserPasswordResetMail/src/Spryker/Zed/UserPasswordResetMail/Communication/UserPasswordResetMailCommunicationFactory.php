@@ -16,9 +16,6 @@ use Spryker\Zed\UserPasswordResetMail\UserPasswordResetMailDependencyProvider;
  */
 class UserPasswordResetMailCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\UserPasswordResetMail\Dependency\Facade\UserPasswordResetMailToMailFacadeInterface
-     */
     public function getMailFacade(): UserPasswordResetMailToMailFacadeInterface
     {
         return $this->getProvidedDependency(UserPasswordResetMailDependencyProvider::FACADE_MAIL);

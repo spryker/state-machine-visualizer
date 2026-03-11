@@ -63,9 +63,6 @@ class NavigationTreeTest extends Unit
      */
     protected $navigationNodeIdCache = [];
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -77,9 +74,6 @@ class NavigationTreeTest extends Unit
         $this->setUpNavigationTree();
     }
 
-    /**
-     * @return void
-     */
     public function testReadExistingNavigationTreeFromDatabaseReturnsCorrectHierarchy(): void
     {
         $navigationTransfer = new NavigationTransfer();
@@ -120,9 +114,6 @@ class NavigationTreeTest extends Unit
         $this->assertSame('Node 3.1.1', $node3_1->getChildren()[0]->getNavigationNode()->getNavigationNodeLocalizedAttributes()[0]->getTitle(), 'Node 3.1.1/1 should have expected title.');
     }
 
-    /**
-     * @return void
-     */
     public function testReadExistingNavigationTreeWithoutLocaleConstraintReturnsAllLocalizedAttributes(): void
     {
         $navigationTransfer = new NavigationTransfer();
@@ -133,9 +124,6 @@ class NavigationTreeTest extends Unit
         $this->assertCount(2, $actualTreeTransfer->getNodes()[0]->getNavigationNode()->getNavigationNodeLocalizedAttributes(), 'Nodes should have expected number of localized attributes returned.');
     }
 
-    /**
-     * @return void
-     */
     public function testReadExistingNavigationTreeWithLocaleConstraintReturnsExpectedLocalizedAttributes(): void
     {
         $navigationTransfer = new NavigationTransfer();
@@ -149,9 +137,6 @@ class NavigationTreeTest extends Unit
         $this->assertCount(1, $actualTreeTransfer->getNodes()[0]->getNavigationNode()->getNavigationNodeLocalizedAttributes(), 'Nodes should have expected number of localized attributes returned.');
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateNavigationTreeHierarchyPersistsToDatabase(): void
     {
         $navigationTransfer = new NavigationTransfer();
@@ -237,9 +222,6 @@ class NavigationTreeTest extends Unit
         $this->assertCount(1, $node3->getChildren()[0]->getChildren(), 'Node 3.1.1/1 should contain expected number of nodes.');
     }
 
-    /**
-     * @return void
-     */
     protected function setUpNavigationTree(): void
     {
         $navigationEntity = $this->createNavigationEntity('test-navigation-1', 'Test navigation 1', true);
@@ -257,11 +239,6 @@ class NavigationTreeTest extends Unit
         $this->createNavigationNodeEntity($navigationEntity, null, 'Node 3.1.1', '/node/3/1/1', $navigationNodeEntity3_1);
     }
 
-    /**
-     * @param string $localeName
-     *
-     * @return int
-     */
     protected function createLocale(string $localeName): int
     {
         $localeEntity = new SpyLocale();
@@ -272,13 +249,6 @@ class NavigationTreeTest extends Unit
         return $localeEntity->getIdLocale();
     }
 
-    /**
-     * @param string $key
-     * @param string $name
-     * @param bool $isActive
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigation
-     */
     protected function createNavigationEntity(string $key, string $name, bool $isActive): SpyNavigation
     {
         $navigationEntity = new SpyNavigation();
@@ -291,15 +261,6 @@ class NavigationTreeTest extends Unit
         return $navigationEntity;
     }
 
-    /**
-     * @param \Orm\Zed\Navigation\Persistence\SpyNavigation $navigationEntity
-     * @param int|null $position
-     * @param string $title
-     * @param string $externalUrl
-     * @param \Orm\Zed\Navigation\Persistence\SpyNavigationNode|null $parentNavigationNodeEntity
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigationNode
-     */
     protected function createNavigationNodeEntity(
         SpyNavigation $navigationEntity,
         ?int $position,

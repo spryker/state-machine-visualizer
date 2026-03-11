@@ -26,10 +26,6 @@ class MerchantCommissionReader implements MerchantCommissionReaderInterface
      */
     protected MerchantCommissionRelationExpanderInterface $merchantCommissionExpander;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Persistence\MerchantCommissionRepositoryInterface $merchantCommissionRepository
-     * @param \Spryker\Zed\MerchantCommission\Business\Expander\MerchantCommissionRelationExpanderInterface $merchantCommissionExpander
-     */
     public function __construct(
         MerchantCommissionRepositoryInterface $merchantCommissionRepository,
         MerchantCommissionRelationExpanderInterface $merchantCommissionExpander
@@ -38,11 +34,6 @@ class MerchantCommissionReader implements MerchantCommissionReaderInterface
         $this->merchantCommissionExpander = $merchantCommissionExpander;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function getMerchantCommissionCollection(
         MerchantCommissionCriteriaTransfer $merchantCommissionCriteriaTransfer
     ): MerchantCommissionCollectionTransfer {
@@ -60,11 +51,6 @@ class MerchantCommissionReader implements MerchantCommissionReaderInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function getActiveMerchantCommissionCollectionForStore(StoreTransfer $storeTransfer): MerchantCommissionCollectionTransfer
     {
         $merchantCommissionConditionsTransfer = (new MerchantCommissionConditionsTransfer())

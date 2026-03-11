@@ -12,9 +12,6 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class ContentToValidationAdapter implements ContentToValidationAdapterInterface
 {
-    /**
-     * @return \Symfony\Component\Validator\Validator\ValidatorInterface
-     */
     public function createValidator(): ValidatorInterface
     {
         return Validation::createValidator();

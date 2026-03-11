@@ -24,10 +24,6 @@ class SalesOrdersResourceReader implements SalesOrdersResourceReaderInterface
      */
     protected SalesOrdersResourceMapperInterface $salesOrdersResourceMapper;
 
-    /**
-     * @param \Spryker\Glue\SalesOrdersBackendApi\Dependency\Facade\SalesOrdersBackendApiToSalesFacadeInterface $salesFacade
-     * @param \Spryker\Glue\SalesOrdersBackendApi\Processor\Mapper\SalesOrdersResourceMapperInterface $salesOrdersResourceMapper
-     */
     public function __construct(
         SalesOrdersBackendApiToSalesFacadeInterface $salesFacade,
         SalesOrdersResourceMapperInterface $salesOrdersResourceMapper
@@ -36,11 +32,6 @@ class SalesOrdersResourceReader implements SalesOrdersResourceReaderInterface
         $this->salesOrdersResourceMapper = $salesOrdersResourceMapper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderListTransfer $orderListTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderResourceCollectionTransfer
-     */
     public function getOrderResourceCollection(OrderListTransfer $orderListTransfer): OrderResourceCollectionTransfer
     {
         $orderListTransfer = $this->salesFacade->searchOrders($orderListTransfer);

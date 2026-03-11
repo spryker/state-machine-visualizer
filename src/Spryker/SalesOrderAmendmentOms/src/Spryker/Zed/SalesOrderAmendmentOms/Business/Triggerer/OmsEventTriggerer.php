@@ -15,11 +15,6 @@ use Spryker\Zed\SalesOrderAmendmentOms\SalesOrderAmendmentOmsConfig;
 
 class OmsEventTriggerer implements OmsEventTriggererInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Reader\OrderReaderInterface $orderReader
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\SalesOrderAmendmentOmsConfig $salesOrderAmendmentOmsConfig
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToOmsFacadeInterface $omsFacade
-     */
     public function __construct(
         protected OrderReaderInterface $orderReader,
         protected SalesOrderAmendmentOmsConfig $salesOrderAmendmentOmsConfig,

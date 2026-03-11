@@ -30,9 +30,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
      */
     protected ShipmentTypeServicePointsRestApiTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -40,9 +37,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
         $this->tester->mockGetApplicableShipmentTypeKeysForShippingAddressConfigMethod();
     }
 
-    /**
-     * @return void
-     */
     public function testIsApplicableReturnsTrueWhenApplicableShipmentMethodGivenInMultiShipmentRequest(): void
     {
         // Arrange
@@ -62,9 +56,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
         $this->assertTrue($isApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testIsApplicableReturnsTrueWhenApplicableAndNonApplicableShipmentMethodsGivenInMultiShipmentRequest(): void
     {
         // Arrange
@@ -88,9 +79,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
         $this->assertTrue($isApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testIsApplicableReturnsFalseWhenNonApplicableShipmentMethodGivenInMultiShipmentRequest(): void
     {
         // Arrange
@@ -110,9 +98,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
         $this->assertFalse($isApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testIsApplicableReturnsFalseWhenApplicableShipmentMethodGivenInSingleShipmentRequest(): void
     {
         // Arrange
@@ -132,9 +117,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
         $this->assertFalse($isApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testIsApplicableReturnsFalseWhenNonApplicableShipmentMethodGivenInSingleShipmentRequest(): void
     {
         // Arrange
@@ -154,9 +136,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
         $this->assertFalse($isApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testValidateReturnsBadRequestWhenShippingAddressNotProvidedForNonApplicableItems(): void
     {
         // Arrange
@@ -193,9 +172,6 @@ class MultiShipmentTypeServicePointShippingAddressValidationStrategyPluginTest e
         );
     }
 
-    /**
-     * @return void
-     */
     public function testValidateReturnsCorrectResponseWhenShippingAddressProvidedForNonApplicableItems(): void
     {
         // Arrange

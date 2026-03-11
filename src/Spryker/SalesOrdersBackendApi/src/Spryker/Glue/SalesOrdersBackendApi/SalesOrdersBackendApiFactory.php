@@ -25,9 +25,6 @@ use Spryker\Glue\SalesOrdersBackendApi\Processor\Reader\SalesOrdersResourceRelat
  */
 class SalesOrdersBackendApiFactory extends AbstractBackendApiFactory
 {
-    /**
-     * @return \Spryker\Glue\SalesOrdersBackendApi\Processor\Expander\PickingListsSalesOrdersBackendResourceRelationshipExpanderInterface
-     */
     public function createPickingListsSalesOrdersBackendResourceRelationshipExpander(): PickingListsSalesOrdersBackendResourceRelationshipExpanderInterface
     {
         return new PickingListsSalesOrdersBackendResourceRelationshipExpander(
@@ -36,17 +33,11 @@ class SalesOrdersBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\SalesOrdersBackendApi\Processor\Reader\SalesOrdersResourceRelationshipReaderInterface
-     */
     public function createSalesOrdersResourceRelationshipReader(): SalesOrdersResourceRelationshipReaderInterface
     {
         return new SalesOrdersResourceRelationshipReader($this->createSalesOrdersResourceReader());
     }
 
-    /**
-     * @return \Spryker\Glue\SalesOrdersBackendApi\Processor\Reader\SalesOrdersResourceReaderInterface
-     */
     public function createSalesOrdersResourceReader(): SalesOrdersResourceReaderInterface
     {
         return new SalesOrdersResourceReader(
@@ -55,17 +46,11 @@ class SalesOrdersBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\SalesOrdersBackendApi\Processor\Filter\PickingListItemResourceFilterInterface
-     */
     public function createPickingListItemResourceFilter(): PickingListItemResourceFilterInterface
     {
         return new PickingListItemResourceFilter();
     }
 
-    /**
-     * @return \Spryker\Glue\SalesOrdersBackendApi\Processor\Mapper\SalesOrdersResourceMapperInterface
-     */
     public function createSalesOrdersResourceMapper(): SalesOrdersResourceMapperInterface
     {
         return new SalesOrdersResourceMapper(
@@ -73,9 +58,6 @@ class SalesOrdersBackendApiFactory extends AbstractBackendApiFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\SalesOrdersBackendApi\Dependency\Facade\SalesOrdersBackendApiToSalesFacadeInterface
-     */
     public function getSalesFacade(): SalesOrdersBackendApiToSalesFacadeInterface
     {
         return $this->getProvidedDependency(SalesOrdersBackendApiDependencyProvider::FACADE_SALES);

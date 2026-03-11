@@ -22,10 +22,6 @@ class UserByWarehouseUserAssignmentResourceRelationshipExpander implements UserB
      */
     protected UserResourceRelationshipReaderInterface $userResourceRelationshipReader;
 
-    /**
-     * @param \Spryker\Glue\UsersBackendApi\Processor\Filter\WarehouseUserAssignmentResourceFilterInterface $warehouseUserAssignmentResourceFilter
-     * @param \Spryker\Glue\UsersBackendApi\Processor\Reader\UserResourceRelationshipReaderInterface $userResourceRelationshipReader
-     */
     public function __construct(
         WarehouseUserAssignmentResourceFilterInterface $warehouseUserAssignmentResourceFilter,
         UserResourceRelationshipReaderInterface $userResourceRelationshipReader

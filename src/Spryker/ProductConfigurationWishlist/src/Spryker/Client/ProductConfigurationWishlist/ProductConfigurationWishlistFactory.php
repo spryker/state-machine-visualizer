@@ -29,9 +29,6 @@ use Spryker\Client\ProductConfigurationWishlist\Validator\ProductConfiguratorRes
 
 class ProductConfigurationWishlistFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Expander\WishlistItemExpanderInterface
-     */
     public function createWishlistItemExpander(): WishlistItemExpanderInterface
     {
         return new WishlistItemExpander(
@@ -40,9 +37,6 @@ class ProductConfigurationWishlistFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Resolver\ProductConfiguratorRedirectResolverInterface
-     */
     public function createProductConfiguratorRedirectResolver(): ProductConfiguratorRedirectResolverInterface
     {
         return new ProductConfiguratorRedirectResolver(
@@ -51,9 +45,6 @@ class ProductConfigurationWishlistFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Validator\ProductConfiguratorResponseValidatorInterface
-     */
     public function createProductConfiguratorResponseValidator(): ProductConfiguratorResponseValidatorInterface
     {
         return new ProductConfiguratorResponseValidator(
@@ -61,9 +52,6 @@ class ProductConfigurationWishlistFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Processor\ProductConfiguratorResponseProcessorInterface
-     */
     public function createProductConfiguratorResponseProcessor(): ProductConfiguratorResponseProcessorInterface
     {
         return new ProductConfiguratorResponseProcessor(
@@ -73,9 +61,6 @@ class ProductConfigurationWishlistFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Expander\ProductConfigurationWishlistMoveToCartExpanderInterface
-     */
     public function createProductConfigurationWishlistMoveToCartExpander(): ProductConfigurationWishlistMoveToCartExpanderInterface
     {
         return new ProductConfigurationWishlistMoveToCartExpander(
@@ -83,9 +68,6 @@ class ProductConfigurationWishlistFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Expander\ProductConfigurationWishlistExpanderInterface
-     */
     public function createProductConfigurationWishlistExpander(): ProductConfigurationWishlistExpanderInterface
     {
         return new ProductConfigurationWishlistExpander(
@@ -93,41 +75,26 @@ class ProductConfigurationWishlistFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Expander\ProductConfigurationPriceExpanderInterface
-     */
     public function createProductConfigurationPriceExpander(): ProductConfigurationPriceExpanderInterface
     {
         return new ProductConfigurationPriceExpander();
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Dependency\Client\ProductConfigurationWishlistToProductConfigurationStorageClientInterface
-     */
     public function getProductConfigurationStorageClient(): ProductConfigurationWishlistToProductConfigurationStorageClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationWishlistDependencyProvider::CLIENT_PRODUCT_CONFIGURATION_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Dependency\Client\ProductConfigurationWishlistToWishlistClientInterface
-     */
     public function getWishlistClient(): ProductConfigurationWishlistToWishlistClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationWishlistDependencyProvider::CLIENT_WISHLIST);
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Dependency\Client\ProductConfigurationWishlistToProductConfigurationClientInterface
-     */
     public function getProductConfigurationClient(): ProductConfigurationWishlistToProductConfigurationClientInterface
     {
         return $this->getProvidedDependency(ProductConfigurationWishlistDependencyProvider::CLIENT_PRODUCT_CONFIGURATION);
     }
 
-    /**
-     * @return \Spryker\Client\ProductConfigurationWishlist\Dependency\Service\ProductConfigurationWishlistToProductConfigurationServiceInterface
-     */
     public function getProductConfigurationService(): ProductConfigurationWishlistToProductConfigurationServiceInterface
     {
         return $this->getProvidedDependency(ProductConfigurationWishlistDependencyProvider::SERVICE_PRODUCT_CONFIGURATION);

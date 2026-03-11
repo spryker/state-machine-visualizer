@@ -24,11 +24,6 @@ class CommentOperation implements CommentOperationInterface
         $this->commentThreadAfterOperationStrategyPlugins = $commentThreadAfterOperationStrategyPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CommentThreadTransfer $commentThreadTransfer
-     *
-     * @return void
-     */
     public function executeCommentThreadAfterOperationPlugins(CommentThreadTransfer $commentThreadTransfer): void
     {
         foreach ($this->commentThreadAfterOperationStrategyPlugins as $commentThreadAfterOperationPlugin) {

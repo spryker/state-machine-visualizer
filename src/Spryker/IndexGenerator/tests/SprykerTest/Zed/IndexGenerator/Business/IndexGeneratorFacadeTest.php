@@ -31,9 +31,6 @@ class IndexGeneratorFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testGeneratesSchemaFileWithIndexWhenIndexIsMissing(): void
     {
         $propelFacadeBridge = $this->mockPropelFacadeBridge('SchemaWithMissingIndex');
@@ -45,9 +42,6 @@ class IndexGeneratorFacadeTest extends Unit
         $this->tester->assertSchemaHasIndex();
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotGenerateSchemaFileWhenIndexIsDefined(): void
     {
         $propelFacadeBridge = $this->mockPropelFacadeBridge('SchemaWithIndex');
@@ -59,9 +53,6 @@ class IndexGeneratorFacadeTest extends Unit
         $this->assertFileDoesNotExist($this->tester->getPathToGeneratedSchema());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotGenerateSchemaFileWhenTableNotIndexable(): void
     {
         $propelFacadeBridge = $this->mockPropelFacadeBridge('SchemaWithArchivableBehavior');
@@ -73,9 +64,6 @@ class IndexGeneratorFacadeTest extends Unit
         $this->assertFileDoesNotExist($this->tester->getPathToGeneratedSchema());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotGenerateSchemaFileWhenTableIsExcluded(): void
     {
         $propelFacadeBridge = $this->mockPropelFacadeBridge('SchemaWithMissingIndex');

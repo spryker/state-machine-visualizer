@@ -27,21 +27,11 @@ class ProductDynamicEntityConnectorToProductFacadeBridge implements ProductDynam
         $this->productFacade = $productFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductUrlTransfer
-     */
     public function updateProductUrl(ProductAbstractTransfer $productAbstractTransfer): ProductUrlTransfer
     {
         return $this->productFacade->updateProductUrl($productAbstractTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductAbstractCriteriaTransfer $productAbstractCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductAbstractCollectionTransfer
-     */
     public function getProductAbstractCollection(ProductAbstractCriteriaTransfer $productAbstractCriteriaTransfer): ProductAbstractCollectionTransfer
     {
         return $this->productFacade->getProductAbstractCollection($productAbstractCriteriaTransfer);

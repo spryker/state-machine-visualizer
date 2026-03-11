@@ -37,9 +37,6 @@ class MerchantStoreDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportImportsMerchantStoreData(): void
     {
         // Arrange

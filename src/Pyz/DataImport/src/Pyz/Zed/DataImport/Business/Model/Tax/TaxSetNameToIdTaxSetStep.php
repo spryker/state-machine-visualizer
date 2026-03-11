@@ -41,10 +41,6 @@ class TaxSetNameToIdTaxSetStep implements DataImportStepInterface
      */
     protected $resolved = [];
 
-    /**
-     * @param string $source
-     * @param string $target
-     */
     public function __construct(string $source = self::KEY_SOURCE, string $target = self::KEY_TARGET)
     {
         $this->source = $source;
@@ -77,11 +73,6 @@ class TaxSetNameToIdTaxSetStep implements DataImportStepInterface
         $dataSet[$this->target] = $this->resolved[$taxSetName];
     }
 
-    /**
-     * @param string $taxSetName
-     *
-     * @return int
-     */
     protected function resolveIdStock(string $taxSetName): int
     {
         $taxSetEntity = SpyTaxSetQuery::create()

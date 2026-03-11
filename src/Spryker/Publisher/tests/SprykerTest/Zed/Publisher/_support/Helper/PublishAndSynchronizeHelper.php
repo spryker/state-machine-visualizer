@@ -32,22 +32,12 @@ class PublishAndSynchronizeHelper extends AbstractHelper
     use BusinessHelperTrait;
     use StaticVariablesHelper;
 
-    /**
-     * @param \Codeception\TestInterface $test
-     *
-     * @return void
-     */
     public function _before(TestInterface $test): void
     {
         $this->cleanupStaticCache(PublisherEventCollator::class, 'eventCollectionBuffer');
         $this->validateHelpersAreEnabled();
     }
 
-    /**
-     * @param \Codeception\TestInterface $test
-     *
-     * @return void
-     */
     public function _after(TestInterface $test): void
     {
         $this->resetStaticCaches();
@@ -108,11 +98,6 @@ class PublishAndSynchronizeHelper extends AbstractHelper
         $this->getQueueHelper()->assertMessagesConsumedFromEventQueue($expectedPublishQueueName);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\EventTriggerResponseTransfer $eventTriggerResponseTransfer
-     *
-     * @return void
-     */
     protected function addDebugInformation(EventTriggerResponseTransfer $eventTriggerResponseTransfer): void
     {
         codecept_debug($this->format(sprintf('EventBehavior table exists: ', $eventTriggerResponseTransfer->getEventBehaviorTableExistsOrFail() ? '<fg=green>true</>' : '<fg=red>false</>')));
@@ -151,9 +136,6 @@ class PublishAndSynchronizeHelper extends AbstractHelper
         $this->getQueueHelper()->assertMessagesConsumedFromEventQueue($expectedPublishQueueName);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\EventTriggerResponseTransfer
-     */
     protected function triggerRuntimeEvents(): EventTriggerResponseTransfer
     {
         $eventTriggerResponseTransfer = $this->getEventBehaviorHelper()->triggerRuntimeEvents();
@@ -183,9 +165,6 @@ class PublishAndSynchronizeHelper extends AbstractHelper
         )));
     }
 
-    /**
-     * @return \Spryker\Zed\Event\Business\EventFacadeInterface
-     */
     protected function getEventFacade(): EventFacadeInterface
     {
         // Set the in-memory queue to be used for further processing

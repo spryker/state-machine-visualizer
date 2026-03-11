@@ -67,11 +67,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         $this->merchantFacade = $merchantFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer|null
-     */
     public function findMerchantOrder(MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer): ?MerchantOrderTransfer
     {
         $merchantOrderTransfer = $this->merchantSalesOrderRepository->findMerchantOrder($merchantOrderCriteriaTransfer);
@@ -97,12 +92,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $this->executeMerchantOrderExpanderPlugins($merchantOrderTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function filterMerchantOrderExpenses(OrderTransfer $orderTransfer, MerchantOrderTransfer $merchantOrderTransfer): OrderTransfer
     {
         $expenseTransfers = new ArrayObject();
@@ -118,11 +107,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $orderTransfer->setExpenses($expenseTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     protected function executeMerchantOrderExpanderPlugins(MerchantOrderTransfer $merchantOrderTransfer): MerchantOrderTransfer
     {
         foreach ($this->merchantOrderExpanderPlugins as $merchantOrderExpanderPlugin) {
@@ -132,11 +116,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $merchantOrderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     protected function executeSalesOrderFilterPlugins(MerchantOrderTransfer $merchantOrderTransfer): MerchantOrderTransfer
     {
         foreach ($this->merchantOrderFilterPlugins as $merchantOrderFilterPlugin) {
@@ -146,12 +125,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $merchantOrderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     protected function addSalesOrder(
         MerchantOrderTransfer $merchantOrderTransfer,
         MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
@@ -191,12 +164,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $merchantOrderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function filterMerchantOrderItems(OrderTransfer $orderTransfer, MerchantOrderTransfer $merchantOrderTransfer): OrderTransfer
     {
         $orderItemTransfers = new ArrayObject();
@@ -210,11 +177,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $orderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     public function getMerchantOrderCollection(
         MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
     ): MerchantOrderCollectionTransfer {
@@ -235,12 +197,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $merchantOrderCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     protected function expandMerchantOrdersWithSalesOrder(
         MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer,
         MerchantOrderCriteriaTransfer $merchantOrderCriteriaTransfer
@@ -255,11 +211,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $merchantOrderCollectionTransfer->setMerchantOrders($merchantOrderTransfersWithOrders);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     protected function addMerchantToMerchantOrders(
         MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer
     ): MerchantOrderCollectionTransfer {
@@ -292,12 +243,6 @@ class MerchantSalesOrderReader implements MerchantSalesOrderReaderInterface
         return $this->merchantFacade->get($merchantCriteriaTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCollectionTransfer $merchantCollectionTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderCollectionTransfer
-     */
     public function mapMerchantCollectionToMerchantOrderTransfers(
         MerchantCollectionTransfer $merchantCollectionTransfer,
         MerchantOrderCollectionTransfer $merchantOrderCollectionTransfer

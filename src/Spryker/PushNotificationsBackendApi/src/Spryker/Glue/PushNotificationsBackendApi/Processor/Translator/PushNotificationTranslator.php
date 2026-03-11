@@ -17,9 +17,6 @@ class PushNotificationTranslator implements PushNotificationTranslatorInterface
      */
     protected PushNotificationsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient;
 
-    /**
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Dependency\Client\PushNotificationsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient
-     */
     public function __construct(
         PushNotificationsBackendApiToGlossaryStorageClientInterface $glossaryStorageClient
     ) {

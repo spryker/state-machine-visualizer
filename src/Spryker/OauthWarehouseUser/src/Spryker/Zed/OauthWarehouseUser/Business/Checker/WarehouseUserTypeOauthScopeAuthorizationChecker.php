@@ -42,19 +42,11 @@ class WarehouseUserTypeOauthScopeAuthorizationChecker implements WarehouseUserTy
      */
     protected OauthWarehouseUserConfig $oauthWarehouseUserConfig;
 
-    /**
-     * @param \Spryker\Zed\OauthWarehouseUser\OauthWarehouseUserConfig $oauthWarehouseUserConfig
-     */
     public function __construct(OauthWarehouseUserConfig $oauthWarehouseUserConfig)
     {
         $this->oauthWarehouseUserConfig = $oauthWarehouseUserConfig;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AuthorizationRequestTransfer $authorizationRequestTransfer
-     *
-     * @return bool
-     */
     public function authorize(AuthorizationRequestTransfer $authorizationRequestTransfer): bool
     {
         $requestData = $authorizationRequestTransfer->getEntityOrFail()->getData();
@@ -71,12 +63,6 @@ class WarehouseUserTypeOauthScopeAuthorizationChecker implements WarehouseUserTy
         return $this->isPathAllowed($requestData[static::PATH], $requestData[static::METHOD]);
     }
 
-    /**
-     * @param string $path
-     * @param string $method
-     *
-     * @return bool
-     */
     protected function isPathAllowed(string $path, string $method): bool
     {
         $allowedPaths = $this->oauthWarehouseUserConfig->getAllowedForWarehouseUserPaths();

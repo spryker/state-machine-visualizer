@@ -18,9 +18,6 @@ class ProductCategoryFilterTransferGenerator implements ProductCategoryFilterTra
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\ProductCategoryFilter\Dependency\Service\ProductCategoryFilterToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(ProductCategoryFilterToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;

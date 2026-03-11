@@ -14,10 +14,5 @@ use Generated\Shared\Transfer\AccessTokenCacheTransfer;
  */
 interface OauthClientRepositoryInterface
 {
-    /**
-     * @param string $cacheKey
-     *
-     * @return \Generated\Shared\Transfer\AccessTokenCacheTransfer|null
-     */
     public function findAccessTokenCacheByCacheKey(string $cacheKey): ?AccessTokenCacheTransfer;
 }

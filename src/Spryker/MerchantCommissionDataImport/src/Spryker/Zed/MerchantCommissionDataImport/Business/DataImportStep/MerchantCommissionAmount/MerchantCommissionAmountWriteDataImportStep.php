@@ -14,11 +14,6 @@ use Spryker\Zed\MerchantCommissionDataImport\Business\DataSet\MerchantCommission
 
 class MerchantCommissionAmountWriteDataImportStep implements DataImportStepInterface
 {
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $merchantCommissionAmountEntity = $this->getMerchantCommissionAmountQuery()
@@ -32,9 +27,6 @@ class MerchantCommissionAmountWriteDataImportStep implements DataImportStepInter
             ->save();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionAmountQuery
-     */
     protected function getMerchantCommissionAmountQuery(): SpyMerchantCommissionAmountQuery
     {
         return SpyMerchantCommissionAmountQuery::create();

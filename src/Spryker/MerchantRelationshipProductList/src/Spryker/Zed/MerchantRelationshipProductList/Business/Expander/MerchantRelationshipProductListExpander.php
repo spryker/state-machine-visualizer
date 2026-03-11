@@ -18,19 +18,11 @@ class MerchantRelationshipProductListExpander implements MerchantRelationshipPro
      */
     protected $merchantRelationshipProductListRepository;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Persistence\MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository
-     */
     public function __construct(MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository)
     {
         $this->merchantRelationshipProductListRepository = $merchantRelationshipProductListRepository;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     public function expandMerchantRelationship(MerchantRelationshipTransfer $merchantRelationshipTransfer): MerchantRelationshipTransfer
     {
         $productListCollectionTransfer = $this->merchantRelationshipProductListRepository->findProductListCollectionByIdMerchantRelationship(

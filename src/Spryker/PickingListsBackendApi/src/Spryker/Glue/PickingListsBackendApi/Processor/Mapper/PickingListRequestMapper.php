@@ -76,12 +76,6 @@ class PickingListRequestMapper implements PickingListRequestMapperInterface
         return $glueResourceTransferCollection;
     }
 
-    /**
-     * @param \stdClass $pickingListItem
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function mapPickingListItemToGlueResourceTransfer(
         stdClass $pickingListItem,
         GlueResourceTransfer $glueResourceTransfer
@@ -97,12 +91,6 @@ class PickingListRequestMapper implements PickingListRequestMapperInterface
         return $glueResourceTransfer;
     }
 
-    /**
-     * @param \stdClass $pickingListItem
-     * @param \Generated\Shared\Transfer\PickingListItemsBackendApiAttributesTransfer $pickingListItemsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListItemsBackendApiAttributesTransfer
-     */
     protected function mapPickingListItemToPickingListItemsBackendApiAttributesTransfer(
         stdClass $pickingListItem,
         PickingListItemsBackendApiAttributesTransfer $pickingListItemsBackendApiAttributesTransfer

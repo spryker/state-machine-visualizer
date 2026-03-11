@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\SalesOrderItemTransfer;
 
 interface SalesOmsRepositoryInterface
 {
-    /**
-     * @param string $orderItemReference
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderItemTransfer|null
-     */
     public function findSalesOrderItemByOrderItemReference(string $orderItemReference): ?SalesOrderItemTransfer;
 }

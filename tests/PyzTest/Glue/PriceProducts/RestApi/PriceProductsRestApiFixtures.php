@@ -40,27 +40,16 @@ class PriceProductsRestApiFixtures implements FixturesBuilderInterface, Fixtures
      */
     protected $priceProductTransfer;
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransfer(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     public function getPriceProductTransfer(): PriceProductTransfer
     {
         return $this->priceProductTransfer;
     }
 
-    /**
-     * @param \PyzTest\Glue\PriceProducts\PriceProductsApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(PriceProductsApiTester $I): FixturesContainerInterface
     {
         $this->createProductConcrete($I);
@@ -69,21 +58,11 @@ class PriceProductsRestApiFixtures implements FixturesBuilderInterface, Fixtures
         return $this;
     }
 
-    /**
-     * @param \PyzTest\Glue\PriceProducts\PriceProductsApiTester $I
-     *
-     * @return void
-     */
     protected function createProductConcrete(PriceProductsApiTester $I): void
     {
         $this->productConcreteTransfer = $I->haveFullProduct();
     }
 
-    /**
-     * @param \PyzTest\Glue\PriceProducts\PriceProductsApiTester $I
-     *
-     * @return void
-     */
     protected function createPriceProduct(PriceProductsApiTester $I): void
     {
         $priceTypeTransfer = $I->havePriceType([PriceTypeTransfer::NAME => 'DEFAULT']);

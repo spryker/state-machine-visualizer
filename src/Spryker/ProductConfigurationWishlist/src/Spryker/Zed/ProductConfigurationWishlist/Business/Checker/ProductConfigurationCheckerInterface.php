@@ -13,20 +13,10 @@ use Generated\Shared\Transfer\WishlistPreUpdateItemCheckResponseTransfer;
 
 interface ProductConfigurationCheckerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistPreAddItemCheckResponseTransfer
-     */
     public function checkWishlistItemProductConfiguration(
         WishlistItemTransfer $wishlistItemTransfer
     ): WishlistPreAddItemCheckResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\WishlistItemTransfer $wishlistItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\WishlistPreUpdateItemCheckResponseTransfer
-     */
     public function checkUpdateWishlistItemProductConfiguration(
         WishlistItemTransfer $wishlistItemTransfer
     ): WishlistPreUpdateItemCheckResponseTransfer;

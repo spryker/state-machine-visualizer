@@ -22,13 +22,6 @@ class PublisherToEventBehaviorFacadeBridge implements PublisherToEventBehaviorFa
         $this->eventBehaviorFacade = $eventBehaviorFacade;
     }
 
-    /**
-     * @param array $resources
-     * @param array $ids
-     * @param array $resourcePublisherPlugins
-     *
-     * @return void
-     */
     public function executeResolvedPluginsBySources(array $resources, array $ids = [], array $resourcePublisherPlugins = []): void
     {
         $this->eventBehaviorFacade->executeResolvedPluginsBySources($resources, $ids, $resourcePublisherPlugins);

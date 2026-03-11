@@ -27,10 +27,6 @@ class PickingListConditionsExpander implements PickingListConditionsExpanderInte
      */
     protected WarehouseUserAssignmentExtractorInterface $warehouseUserAssignmentExtractor;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Reader\WarehouseUserAssignmentReader $warehouseUserAssignmentReader
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Extractor\WarehouseUserAssignmentExtractorInterface $warehouseUserAssignmentExtractor
-     */
     public function __construct(
         WarehouseUserAssignmentReader $warehouseUserAssignmentReader,
         WarehouseUserAssignmentExtractorInterface $warehouseUserAssignmentExtractor
@@ -39,12 +35,6 @@ class PickingListConditionsExpander implements PickingListConditionsExpanderInte
         $this->warehouseUserAssignmentExtractor = $warehouseUserAssignmentExtractor;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListConditionsTransfer $pickingListConditionsTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListConditionsTransfer
-     */
     public function expandWithPickingListRequestData(
         PickingListConditionsTransfer $pickingListConditionsTransfer,
         GlueRequestTransfer $glueRequestTransfer
@@ -60,12 +50,6 @@ class PickingListConditionsExpander implements PickingListConditionsExpanderInte
         return $pickingListConditionsTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListConditionsTransfer $pickingListConditionsTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListConditionsTransfer
-     */
     public function expandWithPickingListCollectionRequestData(
         PickingListConditionsTransfer $pickingListConditionsTransfer,
         GlueRequestTransfer $glueRequestTransfer
@@ -75,12 +59,6 @@ class PickingListConditionsExpander implements PickingListConditionsExpanderInte
         return $this->expandWithPickingListRequestData($pickingListConditionsTransfer, $glueRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListConditionsTransfer $pickingListConditionsTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListConditionsTransfer
-     */
     protected function expandWithFilters(
         PickingListConditionsTransfer $pickingListConditionsTransfer,
         GlueRequestTransfer $glueRequestTransfer
@@ -105,12 +83,6 @@ class PickingListConditionsExpander implements PickingListConditionsExpanderInte
         return $pickingListConditionsTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListConditionsTransfer $pickingListConditionsTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestUserTransfer $glueRequestUserTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListConditionsTransfer
-     */
     protected function expandWithUserData(
         PickingListConditionsTransfer $pickingListConditionsTransfer,
         GlueRequestUserTransfer $glueRequestUserTransfer

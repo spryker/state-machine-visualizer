@@ -29,9 +29,6 @@ class UtilSanitizeServiceTester extends Actor
 {
     use _generated\UtilSanitizeServiceTesterActions;
 
-    /**
-     * @return array
-     */
     public function getArrayToFilter(): array
     {
         return [
@@ -56,11 +53,6 @@ class UtilSanitizeServiceTester extends Actor
         ];
     }
 
-    /**
-     * @param array $array
-     *
-     * @return array
-     */
     public function getArrayFilterRecursiveExpectedArray(array $array): array
     {
         return [
@@ -78,11 +70,6 @@ class UtilSanitizeServiceTester extends Actor
         ];
     }
 
-    /**
-     * @param array $array
-     *
-     * @return array
-     */
     public function getFilterOutBlankValuesRecursivelyExpectedArray(array $array): array
     {
         return [

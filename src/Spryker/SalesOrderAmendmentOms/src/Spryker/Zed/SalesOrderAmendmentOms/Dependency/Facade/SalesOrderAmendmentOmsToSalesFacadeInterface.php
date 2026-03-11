@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\OrderCriteriaTransfer;
 
 interface SalesOrderAmendmentOmsToSalesFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\OrderCriteriaTransfer $orderCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderCollectionTransfer
-     */
     public function getOrderCollection(OrderCriteriaTransfer $orderCriteriaTransfer): OrderCollectionTransfer;
 }

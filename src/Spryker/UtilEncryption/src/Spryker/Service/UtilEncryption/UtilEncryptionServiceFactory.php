@@ -21,9 +21,6 @@ use Spryker\Service\UtilEncryption\Encryptor\OpenSslEncryptorInterface;
  */
 class UtilEncryptionServiceFactory extends AbstractServiceFactory
 {
-    /**
-     * @return \Spryker\Service\UtilEncryption\Encryptor\OpenSslEncryptorInterface
-     */
     public function createOpenSslEncryptor(): OpenSslEncryptorInterface
     {
         return new OpenSslEncryptor(
@@ -31,9 +28,6 @@ class UtilEncryptionServiceFactory extends AbstractServiceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Service\UtilEncryption\Decryptor\OpenSslDecryptorInterface
-     */
     public function createOpenSslDecryptor(): OpenSslDecryptorInterface
     {
         return new OpenSslDecryptor(
@@ -41,9 +35,6 @@ class UtilEncryptionServiceFactory extends AbstractServiceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Service\UtilEncryption\EncryptInitVector\OpenSslEncryptInitVectorGeneratorInterface
-     */
     public function createOpenSslEncryptInitVectorGenerator(): OpenSslEncryptInitVectorGeneratorInterface
     {
         return new OpenSslEncryptInitVectorGenerator(
@@ -52,9 +43,6 @@ class UtilEncryptionServiceFactory extends AbstractServiceFactory
         );
     }
 
-    /**
-     * @return \Spryker\Service\UtilEncryption\Dependency\Service\UtilEncryptionToUtilTextServiceInterface
-     */
     public function getUtilTextService(): UtilEncryptionToUtilTextServiceInterface
     {
         return $this->getProvidedDependency(UtilEncryptionDependencyProvider::SERVICE_UTIL_TEXT);

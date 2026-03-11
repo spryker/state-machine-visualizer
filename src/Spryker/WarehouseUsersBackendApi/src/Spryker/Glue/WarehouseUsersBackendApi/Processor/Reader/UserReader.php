@@ -19,19 +19,11 @@ class UserReader implements UserReaderInterface
      */
     protected WarehouseUsersBackendApiToUserFacadeInterface $userFacade;
 
-    /**
-     * @param \Spryker\Glue\WarehouseUsersBackendApi\Dependency\Facade\WarehouseUsersBackendApiToUserFacadeInterface $userFacade
-     */
     public function __construct(WarehouseUsersBackendApiToUserFacadeInterface $userFacade)
     {
         $this->userFacade = $userFacade;
     }
 
-    /**
-     * @param int $idUser
-     *
-     * @return \Generated\Shared\Transfer\UserTransfer|null
-     */
     public function findUserTransferById(int $idUser): ?UserTransfer
     {
         $userConditionsTransfer = (new UserConditionsTransfer())->addIdUser($idUser);

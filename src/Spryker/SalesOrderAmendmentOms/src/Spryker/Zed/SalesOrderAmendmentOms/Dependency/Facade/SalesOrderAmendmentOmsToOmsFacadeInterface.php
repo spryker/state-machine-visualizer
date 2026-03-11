@@ -22,25 +22,9 @@ interface SalesOrderAmendmentOmsToOmsFacadeInterface
      */
     public function triggerEventForOrderItems(string $eventId, array $orderItemIds, array $data = []): ?array;
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param string $flag
-     *
-     * @return bool
-     */
     public function areOrderItemsSatisfiedByFlag(OrderTransfer $orderTransfer, string $flag): bool;
 
-    /**
-     * @param string $stateName
-     *
-     * @return \Generated\Shared\Transfer\OmsOrderItemStateTransfer
-     */
     public function getOmsOrderItemState(string $stateName): OmsOrderItemStateTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ReservationRequestTransfer $reservationRequestTransfer
-     *
-     * @return void
-     */
     public function updateReservation(ReservationRequestTransfer $reservationRequestTransfer): void;
 }

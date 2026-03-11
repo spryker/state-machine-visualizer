@@ -26,10 +26,6 @@ class ServicePointReader implements ServicePointReaderInterface
      */
     protected ShipmentTypeServicePointsRestApiToStoreClientInterface $storeClient;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToServicePointStorageClientInterface $servicePointStorageClient
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Dependency\Client\ShipmentTypeServicePointsRestApiToStoreClientInterface $storeClient
-     */
     public function __construct(
         ShipmentTypeServicePointsRestApiToServicePointStorageClientInterface $servicePointStorageClient,
         ShipmentTypeServicePointsRestApiToStoreClientInterface $storeClient

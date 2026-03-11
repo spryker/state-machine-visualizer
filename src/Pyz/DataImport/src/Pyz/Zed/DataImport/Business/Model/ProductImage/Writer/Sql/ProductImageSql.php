@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductImage\Writer\Sql;
 
 class ProductImageSql implements ProductImageSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createProductImageSetSQL(): string
     {
         return "WITH records AS (
@@ -57,9 +54,6 @@ class ProductImageSql implements ProductImageSqlInterface
  ";
     }
 
-    /**
-     * @return string
-     */
     public function createOrUpdateProductImageSQL(): string
     {
         return "WITH 
@@ -113,9 +107,6 @@ class ProductImageSql implements ProductImageSqlInterface
     FROM updated";
     }
 
-    /**
-     * @return string
-     */
     public function createProductImageSetRelationSQL(): string
     {
         return "WITH
@@ -170,9 +161,6 @@ class ProductImageSql implements ProductImageSqlInterface
     SELECT 1;";
     }
 
-    /**
-     * @return string
-     */
     public function findProductImageSetsByProductImageIds(): string
     {
         return "WITH 

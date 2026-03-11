@@ -32,9 +32,6 @@ class CatalogSearchBench
      */
     protected $httpHelper;
 
-    /**
-     * @return void
-     */
     public function prepareRequestBuilder(): void
     {
         $this->requestBuilder = RequestBuilderFactory::createRequestBuilder();

@@ -30,9 +30,6 @@ class SetOrderItemIsReturnableByItemStateTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemIsReturnableByItemState(): void
     {
         // Arrange
@@ -55,9 +52,6 @@ class SetOrderItemIsReturnableByItemStateTest extends Unit
         $this->assertTrue($sanitizedItemTransfers[3]->getIsReturnable());
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemIsReturnableByItemStateThrowsExceptionWithoutItemState(): void
     {
         // Assert
@@ -69,9 +63,6 @@ class SetOrderItemIsReturnableByItemStateTest extends Unit
             ->setOrderItemIsReturnableByItemState([new ItemTransfer()]);
     }
 
-    /**
-     * @return void
-     */
     public function testSetOrderItemIsReturnableByItemStateThrowsExceptionWithoutItemStateName(): void
     {
         // Assert
@@ -83,11 +74,6 @@ class SetOrderItemIsReturnableByItemStateTest extends Unit
             ->setOrderItemIsReturnableByItemState([(new ItemTransfer())->setState(new ItemStateTransfer())]);
     }
 
-    /**
-     * @param string|null $stateName
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     protected function buildItemTransferByState(?string $stateName = null): ItemTransfer
     {
         return (new ItemTransfer())

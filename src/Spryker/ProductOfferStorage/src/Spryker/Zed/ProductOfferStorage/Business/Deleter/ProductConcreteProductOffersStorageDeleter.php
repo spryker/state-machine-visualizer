@@ -29,10 +29,6 @@ class ProductConcreteProductOffersStorageDeleter implements ProductConcreteProdu
      */
     protected $productOfferStorageEntityManager;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferStorage\Dependency\Facade\ProductOfferStorageToEventBehaviorFacadeInterface $eventBehaviorFacade
-     * @param \Spryker\Zed\ProductOfferStorage\Persistence\ProductOfferStorageEntityManagerInterface $productOfferStorageEntityManager
-     */
     public function __construct(
         ProductOfferStorageToEventBehaviorFacadeInterface $eventBehaviorFacade,
         ProductOfferStorageEntityManagerInterface $productOfferStorageEntityManager

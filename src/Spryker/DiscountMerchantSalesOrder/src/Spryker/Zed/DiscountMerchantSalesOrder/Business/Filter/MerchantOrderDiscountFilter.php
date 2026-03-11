@@ -14,11 +14,6 @@ use Generated\Shared\Transfer\OrderTransfer;
 
 class MerchantOrderDiscountFilter implements MerchantOrderDiscountFilterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderTransfer
-     */
     public function filterMerchantDiscounts(MerchantOrderTransfer $merchantOrderTransfer): MerchantOrderTransfer
     {
         $orderTransfer = $merchantOrderTransfer->getOrder();

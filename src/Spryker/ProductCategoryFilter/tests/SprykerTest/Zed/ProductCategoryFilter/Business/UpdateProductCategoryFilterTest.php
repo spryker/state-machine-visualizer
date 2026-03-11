@@ -26,9 +26,6 @@ use Spryker\Shared\ProductCategoryFilter\ProductCategoryFilterConfig;
  */
 class UpdateProductCategoryFilterTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testUpdateProductCategoryFilterChangesDataInDatabase(): void
     {
         // Arrange

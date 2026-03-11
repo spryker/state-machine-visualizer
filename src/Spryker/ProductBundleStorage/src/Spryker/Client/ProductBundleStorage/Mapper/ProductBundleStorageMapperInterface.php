@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ProductViewTransfer;
 
 interface ProductBundleStorageMapperInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductViewTransfer $productConcreteViewTransfer
-     * @param \Generated\Shared\Transfer\ProductForProductBundleStorageTransfer $productForProductBundleStorageTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductForProductBundleStorageTransfer
-     */
     public function mapProductViewTransferToProductForProductBundleStorageTransfer(
         ProductViewTransfer $productConcreteViewTransfer,
         ProductForProductBundleStorageTransfer $productForProductBundleStorageTransfer

@@ -54,9 +54,6 @@ class CombinedProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTe
      */
     public const DATA_IMPORTER_TYPE_IMAGE_CONCRETE = 'combined-product-image-concrete';
 
-    /**
-     * @return void
-     */
     public function testProductAbstractWriter(): void
     {
         $this->markTestSkippedOnDatabaseConstraintsMismatch();
@@ -75,9 +72,6 @@ class CombinedProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTe
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return void
-     */
     public function testProductConcreteWriter(): void
     {
         $this->markTestSkippedOnDatabaseConstraintsMismatch();
@@ -96,9 +90,6 @@ class CombinedProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTe
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return void
-     */
     public function testProductImageAbstractWriter(): void
     {
         $this->markTestSkippedOnDatabaseConstraintsMismatch();
@@ -117,9 +108,6 @@ class CombinedProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTe
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return void
-     */
     public function testProductImageConcreteWriter(): void
     {
         $this->markTestSkippedOnDatabaseConstraintsMismatch();
@@ -138,9 +126,6 @@ class CombinedProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTe
         $this->assertSame(1, $dataImporterReportTransfer->getImportedDataSetCount());
     }
 
-    /**
-     * @return array
-     */
     public function getDataImportWriterPlugins(): array
     {
         return [
@@ -148,11 +133,6 @@ class CombinedProductImageBulkPdoWriterPluginTest extends AbstractWriterPluginTe
         ];
     }
 
-    /**
-     * @param string $dataEntity
-     *
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     public function getDataImportConfigurationActionTransfer(string $dataEntity = ''): DataImportConfigurationActionTransfer
     {
         return (new DataImportConfigurationActionTransfer())

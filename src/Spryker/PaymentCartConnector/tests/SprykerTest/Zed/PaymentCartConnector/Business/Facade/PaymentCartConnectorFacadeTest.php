@@ -33,9 +33,6 @@ class PaymentCartConnectorFacadeTest extends Unit
      */
     protected PaymentCartConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testRemoveQuotePaymentRemovesPayment(): void
     {
         // Arrange
@@ -50,9 +47,6 @@ class PaymentCartConnectorFacadeTest extends Unit
         $this->assertNull($quoteTransfer->getPayment());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveQuotePaymentKeepsExcludedPayment(): void
     {
         // Arrange
@@ -71,9 +65,6 @@ class PaymentCartConnectorFacadeTest extends Unit
         $this->assertSame($excludedPaymentMethod, $quoteTransfer->getPayment()->getPaymentMethod());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveQuotePaymentRemovesPayments(): void
     {
         // Arrange
@@ -89,9 +80,6 @@ class PaymentCartConnectorFacadeTest extends Unit
         $this->assertCount(0, $quoteTransfer->getPayments());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveQuotePaymentKeepsExcludedPayments(): void
     {
         // Arrange
@@ -154,9 +142,6 @@ class PaymentCartConnectorFacadeTest extends Unit
         $this->assertCount(0, $cartChangeTransfer->getQuote()->getPayments());
     }
 
-    /**
-     * @return void
-     */
     public function testRemoveQuotePaymentOnCartChangeDoesNotRemovePaymentWhenOperationIsEmpty(): void
     {
         // Arrange

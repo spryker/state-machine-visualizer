@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductBundleStorageTransfer;
 
 interface ProductBundleStorageEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductBundleStorageTransfer $productBundleStorageTransfer
-     *
-     * @return void
-     */
     public function saveProductBundleStorage(ProductBundleStorageTransfer $productBundleStorageTransfer): void;
 
     /**

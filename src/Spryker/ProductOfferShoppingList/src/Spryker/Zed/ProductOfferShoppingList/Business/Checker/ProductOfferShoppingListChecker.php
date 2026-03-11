@@ -64,10 +64,6 @@ class ProductOfferShoppingListChecker implements ProductOfferShoppingListChecker
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferShoppingList\Dependency\Facade\ProductOfferShoppingListToProductOfferFacadeInterface $productOfferFacade
-     * @param \Spryker\Zed\ProductOfferShoppingList\Dependency\Facade\ProductOfferShoppingListToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         ProductOfferShoppingListToProductOfferFacadeInterface $productOfferFacade,
         ProductOfferShoppingListToStoreFacadeInterface $storeFacade
@@ -76,11 +72,6 @@ class ProductOfferShoppingListChecker implements ProductOfferShoppingListChecker
         $this->storeFacade = $storeFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListPreAddItemCheckResponseTransfer
-     */
     public function checkProductOfferShoppingListItem(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ShoppingListPreAddItemCheckResponseTransfer {
@@ -148,13 +139,6 @@ class ProductOfferShoppingListChecker implements ProductOfferShoppingListChecker
         return $shoppingListPreAddItemCheckResponseTransfer;
     }
 
-    /**
-     * @param string $message
-     * @param string $translationSku
-     * @param string $translationProductOfferReference
-     *
-     * @return \Generated\Shared\Transfer\MessageTransfer
-     */
     protected function createMessage(
         string $message,
         string $translationSku,
@@ -168,11 +152,6 @@ class ProductOfferShoppingListChecker implements ProductOfferShoppingListChecker
             ]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferTransfer $productOfferTransfer
-     *
-     * @return bool
-     */
     protected function isProductOfferBelongsToCurrentStore(ProductOfferTransfer $productOfferTransfer): bool
     {
         $currentStoreTransfer = $this->storeFacade->getCurrentStore();

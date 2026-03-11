@@ -38,9 +38,6 @@ class CreateCategoryClosureTableByDynamicEntityRequestTest extends Unit
      */
     protected CategoryDynamicEntityConnectorBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCreatesCategoryClosureTableEntity(): void
     {
         // Arrange
@@ -62,9 +59,6 @@ class CreateCategoryClosureTableByDynamicEntityRequestTest extends Unit
         $this->assertNotNull($this->tester->findCategoryClosureTableEntity($categoryNodeTransfer->getIdCategoryNodeOrFail()));
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenNotApplicableTableNameIsProvided(): void
     {
         // Arrange

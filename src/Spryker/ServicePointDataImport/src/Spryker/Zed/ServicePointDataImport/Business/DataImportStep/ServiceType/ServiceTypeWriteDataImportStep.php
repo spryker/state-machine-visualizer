@@ -23,11 +23,6 @@ class ServiceTypeWriteDataImportStep extends PublishAwareStep implements DataImp
      */
     protected const SERVICE_TYPE_PUBLISH = 'ServiceType.service_type.publish';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->assertDataSet($dataSet);
@@ -61,9 +56,6 @@ class ServiceTypeWriteDataImportStep extends PublishAwareStep implements DataImp
         }
     }
 
-    /**
-     * @return \Orm\Zed\ServicePoint\Persistence\SpyServiceTypeQuery
-     */
     protected function getServiceTypeQuery(): SpyServiceTypeQuery
     {
         return SpyServiceTypeQuery::create();

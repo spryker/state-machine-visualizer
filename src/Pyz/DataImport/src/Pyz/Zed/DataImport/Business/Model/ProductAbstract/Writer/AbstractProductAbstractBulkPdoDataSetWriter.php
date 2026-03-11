@@ -86,12 +86,6 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
      */
     protected $dataImportConfig;
 
-    /**
-     * @param \Pyz\Zed\DataImport\Business\Model\ProductAbstract\Writer\Sql\ProductAbstractSqlInterface $productAbstractSql
-     * @param \Pyz\Zed\DataImport\Business\Model\PropelExecutorInterface $propelExecutor
-     * @param \Pyz\Zed\DataImport\Business\Model\DataFormatter\DataImportDataFormatterInterface $dataFormatter
-     * @param \Spryker\Zed\DataImport\DataImportConfig $dataImportConfig
-     */
     public function __construct(
         ProductAbstractSqlInterface $productAbstractSql,
         PropelExecutorInterface $propelExecutor,
@@ -104,11 +98,6 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
         $this->dataImportConfig = $dataImportConfig;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         if ($this->isSkuAlreadyCollected($dataSet)) {
@@ -127,21 +116,11 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
         $this->flush();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function prepareProductAbstractionCollection(DataSetInterface $dataSet): void
     {
         static::$productAbstractCollection[$dataSet[ProductAbstractHydratorStep::DATA_PRODUCT_ABSTRACT_TRANSFER]->getSku()] = $dataSet[ProductAbstractHydratorStep::DATA_PRODUCT_ABSTRACT_TRANSFER]->modifiedToArray();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function prepareProductAbstractLocalizedAttributesCollection(DataSetInterface $dataSet): void
     {
         foreach ($dataSet[ProductAbstractHydratorStep::DATA_PRODUCT_ABSTRACT_LOCALIZED_TRANSFER] as $productAbstractLocalizedTransfer) {
@@ -153,11 +132,6 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function prepareProductCategoryCollection(DataSetInterface $dataSet): void
     {
         foreach ($dataSet[ProductAbstractHydratorStep::DATA_PRODUCT_CATEGORY_TRANSFER] as $productCategoryTransfer) {
@@ -167,11 +141,6 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function prepareProductUrlCollection(DataSetInterface $dataSet): void
     {
         foreach ($dataSet[ProductAbstractHydratorStep::DATA_PRODUCT_URL_TRANSFER] as $productUrlTransfer) {
@@ -181,11 +150,6 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isSkuAlreadyCollected(DataSetInterface $dataSet): bool
     {
         $dataSetSku = $dataSet[ProductAbstractHydratorStep::DATA_PRODUCT_ABSTRACT_TRANSFER]->getSku();
@@ -193,14 +157,8 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
         return isset(static::$productAbstractCollection[$dataSetSku]);
     }
 
-    /**
-     * @return void
-     */
     abstract protected function persistAbstractProductEntities(): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistAbstractProductLocalizedAttributesEntities(): void;
 
     /**
@@ -210,14 +168,8 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
      */
     abstract protected function persistAbstractProductCategoryEntities(): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistAbstractProductUrlEntities(): void;
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->persistAbstractProductEntities();
@@ -233,9 +185,6 @@ abstract class AbstractProductAbstractBulkPdoDataSetWriter implements DataSetWri
         $this->flushMemory();
     }
 
-    /**
-     * @return void
-     */
     protected function flushMemory(): void
     {
         static::$productAbstractCollection = [];

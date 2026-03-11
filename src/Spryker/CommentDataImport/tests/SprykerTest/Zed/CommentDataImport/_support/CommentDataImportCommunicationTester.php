@@ -33,9 +33,6 @@ class CommentDataImportCommunicationTester extends Actor
 {
     use _generated\CommentDataImportCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function ensureCommentTablesIsEmpty(): void
     {
         $this->ensureDatabaseTableIsEmpty($this->getCommentToCommentTagQuery());
@@ -44,11 +41,6 @@ class CommentDataImportCommunicationTester extends Actor
         $this->ensureDatabaseTableIsEmpty($this->getCommentThreadQuery());
     }
 
-    /**
-     * @param array $seeds
-     *
-     * @return \Generated\Shared\Transfer\CustomerResponseTransfer
-     */
     public function createCustomer(array $seeds = []): CustomerResponseTransfer
     {
         $customerTransfer = $this->haveCustomer()
@@ -57,11 +49,6 @@ class CommentDataImportCommunicationTester extends Actor
         return $this->getLocator()->customer()->facade()->updateCustomer($customerTransfer);
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return void
-     */
     public function ensureCustomerWithReferenceDoesNotExist(string $reference): void
     {
         $customerFacade = $this->getLocator()->customer()->facade();
@@ -72,17 +59,11 @@ class CommentDataImportCommunicationTester extends Actor
         }
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentQuery
-     */
     protected function getCommentQuery(): SpyCommentQuery
     {
         return SpyCommentQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentThreadQuery
-     */
     protected function getCommentThreadQuery(): SpyCommentThreadQuery
     {
         return SpyCommentThreadQuery::create();
@@ -96,9 +77,6 @@ class CommentDataImportCommunicationTester extends Actor
         return SpyCommentTagQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Comment\Persistence\SpyCommentToCommentTagQuery
-     */
     protected function getCommentToCommentTagQuery(): SpyCommentToCommentTagQuery
     {
         return SpyCommentToCommentTagQuery::create();

@@ -18,21 +18,12 @@ class OauthCustomerValidationMapper implements OauthCustomerValidationMapperInte
      */
     protected OauthCustomerValidationToUtilEncodingServiceInterface $utilEncodingService;
 
-    /**
-     * @param \Spryker\Client\OauthCustomerValidation\Dependency\Service\OauthCustomerValidationToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         OauthCustomerValidationToUtilEncodingServiceInterface $utilEncodingService
     ) {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer
-     * @param \Generated\Shared\Transfer\CustomerIdentifierTransfer $customerIdentifierTransfer
-     *
-     * @return \Generated\Shared\Transfer\CustomerIdentifierTransfer
-     */
     public function mapOauthAccessTokenDataTransferToCustomerIdentifierTransfer(
         OauthAccessTokenDataTransfer $oauthAccessTokenDataTransfer,
         CustomerIdentifierTransfer $customerIdentifierTransfer

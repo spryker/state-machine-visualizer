@@ -9,8 +9,5 @@ namespace SprykerShop\Yves\QuoteRequestAgentPage\Dependency\Client;
 
 interface QuoteRequestAgentPageToLocaleClientInterface
 {
-    /**
-     * @return string
-     */
     public function getCurrentLocale(): string;
 }

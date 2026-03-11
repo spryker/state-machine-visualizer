@@ -11,9 +11,6 @@ use Spryker\Zed\SalesInvoice\SalesInvoiceConfig;
 
 class SalesInvoiceConfigMock extends SalesInvoiceConfig
 {
-    /**
-     * @return string
-     */
     public function getOrderInvoiceTemplatePath(): string
     {
         return '';

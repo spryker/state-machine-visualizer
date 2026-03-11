@@ -30,9 +30,6 @@ class ProductOfferSalesFacadeTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandOrderItemWithProductOfferReturnsUpdatedTransferWithCorrectData(): void
     {
         // Arrange
@@ -51,9 +48,6 @@ class ProductOfferSalesFacadeTest extends Unit
         $this->assertSame($newSalesOrderItemEntityTransfer->getProductOfferReference(), $productOfferReference);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandOrderItemWithProductOfferDoesNothingWithIncorrectData(): void
     {
         // Arrange

@@ -12,31 +12,11 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 interface OrderAmendmentProcessorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\CartReorderTransfer $cartReorderTransfer
-     *
-     * @return void
-     */
     public function startOrderAmendment(CartReorderTransfer $cartReorderTransfer): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function cancelOrderAmendment(QuoteTransfer $quoteTransfer): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function finishOrderAmendment(QuoteTransfer $quoteTransfer): void;
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     public function startOrderAmendmentDraft(QuoteTransfer $quoteTransfer): void;
 }

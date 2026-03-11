@@ -43,9 +43,6 @@ class KeyLengthMerchantCommissionValidatorRule implements MerchantCommissionVali
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(ErrorAdderInterface $errorAdder)
     {
         $this->errorAdder = $errorAdder;
@@ -78,11 +75,6 @@ class KeyLengthMerchantCommissionValidatorRule implements MerchantCommissionVali
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param string $key
-     *
-     * @return bool
-     */
     protected function isKeyLengthValid(string $key): bool
     {
         return mb_strlen($key) >= static::KEY_MIN_LENGTH

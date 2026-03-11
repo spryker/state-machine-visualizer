@@ -58,16 +58,6 @@ class UrlStorageWriter extends SprykerUrlStorageWriter
      */
     protected $urlStorageCte;
 
-    /**
-     * @param \Spryker\Zed\UrlStorage\Dependency\Service\UrlStorageToUtilSanitizeServiceInterface $utilSanitize
-     * @param \Spryker\Zed\UrlStorage\Persistence\UrlStorageRepositoryInterface $urlStorageRepository
-     * @param \Spryker\Zed\UrlStorage\Persistence\UrlStorageEntityManagerInterface $urlStorageEntityManager
-     * @param bool $isSendingToQueue
-     * @param \Spryker\Service\Synchronization\SynchronizationServiceInterface $synchronizationService
-     * @param \Spryker\Client\Queue\QueueClientInterface $queueClient
-     * @param \Pyz\Zed\UrlStorage\Business\Storage\Cte\UrlStorageCteInterface $urlStorageCte
-     * @param \Spryker\Zed\UrlStorage\Dependency\Facade\UrlStorageToStoreFacadeInterface $storeFacade
-     */
     public function __construct(
         UrlStorageToUtilSanitizeServiceInterface $utilSanitize,
         UrlStorageRepositoryInterface $urlStorageRepository,
@@ -114,12 +104,6 @@ class UrlStorageWriter extends SprykerUrlStorageWriter
         $this->queueClient->sendMessages('sync.storage.url', $this->synchronizedMessageCollection);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\UrlStorageTransfer $urlStorageTransfer
-     * @param \Orm\Zed\UrlStorage\Persistence\SpyUrlStorage|null $urlStorageEntity
-     *
-     * @return void
-     */
     protected function storeDataSet(UrlStorageTransfer $urlStorageTransfer, ?SpyUrlStorage $urlStorageEntity = null): void // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         $resource = $this->findResourceArguments($urlStorageTransfer->toArray());
@@ -221,9 +205,6 @@ class UrlStorageWriter extends SprykerUrlStorageWriter
         return $queueSendTransfer;
     }
 
-    /**
-     * @return void
-     */
     public function write(): void
     {
         if (!$this->synchronizedDataCollection) {
@@ -235,9 +216,6 @@ class UrlStorageWriter extends SprykerUrlStorageWriter
         $stmt->execute($this->getParams());
     }
 
-    /**
-     * @return string
-     */
     protected function getSql(): string
     {
         return $this->urlStorageCte->getSql();

@@ -32,9 +32,6 @@ use Spryker\Glue\ProductPackagingUnitsBackendApi\Plugin\PickingListsBackendApi\P
  */
 class ProductPackagingUnitPickingListItemsBackendApiAttributesMapperPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testMapPickingListItemTransfersToPickingListItemsBackendApiAttributesTransfersShouldMapAmountSalesUnitData(): void
     {
         // Arrange

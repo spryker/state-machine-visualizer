@@ -36,9 +36,6 @@ class OrderAmendmentProductOfferCartPreCheckPluginTest extends Unit
      */
     protected ProductOfferCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckShouldReturnSuccessWithValidProductOffers(): void
     {
         // Arrange
@@ -61,9 +58,6 @@ class OrderAmendmentProductOfferCartPreCheckPluginTest extends Unit
         $this->assertEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShouldReturnFailedResponseWithErrorsForInvalidProductOffers(): void
     {
         // Arrange
@@ -89,9 +83,6 @@ class OrderAmendmentProductOfferCartPreCheckPluginTest extends Unit
         $this->assertNotEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShouldReturnFailedResponseForItemsWithoutProductOffers(): void
     {
         // Arrange
@@ -115,9 +106,6 @@ class OrderAmendmentProductOfferCartPreCheckPluginTest extends Unit
         $this->assertNotEmpty($cartPreCheckResponseTransfer->getMessages());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShouldReturnSuccessResponseForInvalidProductOffersFromOriginalOrder(): void
     {
         // Arrange

@@ -39,11 +39,6 @@ class ShipmentTypeServicePointsRestApiDependencyProvider extends AbstractBundleD
      */
     public const CLIENT_SERVICE_POINT_STORAGE = 'CLIENT_SERVICE_POINT_STORAGE';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -56,11 +51,6 @@ class ShipmentTypeServicePointsRestApiDependencyProvider extends AbstractBundleD
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addServicePointsRestApiResource(Container $container): Container
     {
         $container->set(static::RESOURCE_SERVICE_POINTS_REST_API, function (Container $container) {
@@ -72,11 +62,6 @@ class ShipmentTypeServicePointsRestApiDependencyProvider extends AbstractBundleD
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addStoreClient(Container $container): Container
     {
         $container->set(static::CLIENT_STORE, function (Container $container) {
@@ -88,11 +73,6 @@ class ShipmentTypeServicePointsRestApiDependencyProvider extends AbstractBundleD
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addShipmentTypeStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_SHIPMENT_TYPE_STORAGE, function (Container $container) {
@@ -104,11 +84,6 @@ class ShipmentTypeServicePointsRestApiDependencyProvider extends AbstractBundleD
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addServicePointStorageClient(Container $container): Container
     {
         $container->set(static::CLIENT_SERVICE_POINT_STORAGE, function (Container $container) {

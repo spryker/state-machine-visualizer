@@ -45,11 +45,6 @@ class MerchantOrderTotalsCreator implements MerchantOrderTotalsCreatorInterface
         $this->merchantOrderTotalsPreRecalculatePlugins = $merchantOrderTotalsPreRecalculatePlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\TotalsTransfer
-     */
     public function createMerchantOrderTotals(
         MerchantOrderTransfer $merchantOrderTransfer
     ): TotalsTransfer {
@@ -61,11 +56,6 @@ class MerchantOrderTotalsCreator implements MerchantOrderTotalsCreatorInterface
             ->createMerchantOrderTotals($idMerchantOrder, $totalsTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\TotalsTransfer
-     */
     protected function calculateTotals(
         MerchantOrderTransfer $merchantOrderTransfer
     ): TotalsTransfer {
@@ -96,12 +86,6 @@ class MerchantOrderTotalsCreator implements MerchantOrderTotalsCreatorInterface
         return $totals;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $calculationOrderTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function expandOrderWithMerchantOrderItems(
         OrderTransfer $calculationOrderTransfer,
         MerchantOrderTransfer $merchantOrderTransfer
@@ -116,12 +100,6 @@ class MerchantOrderTotalsCreator implements MerchantOrderTotalsCreatorInterface
         return $calculationOrderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderTransfer
-     */
     protected function executeMerchantOrderTotalsPreRecalculatePlugins(
         OrderTransfer $orderTransfer,
         MerchantOrderTransfer $merchantOrderTransfer

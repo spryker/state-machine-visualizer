@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ProductRelationTransfer;
 
 interface ProductRelationUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductRelationTransfer $productRelationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     public function updateProductRelation(ProductRelationTransfer $productRelationTransfer): ProductRelationResponseTransfer;
 }

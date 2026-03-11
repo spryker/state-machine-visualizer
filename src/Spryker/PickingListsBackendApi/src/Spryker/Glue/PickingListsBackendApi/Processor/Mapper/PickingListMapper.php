@@ -40,11 +40,6 @@ class PickingListMapper implements PickingListMapperInterface
      */
     protected PickingListItemGrouperInterface $pickingListItemGrouper;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListItemMapperInterface $pickingListItemMapper
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\UserMapperInterface $userMapper
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Grouper\PickingListItemGrouperInterface $pickingListItemGrouper
-     */
     public function __construct(
         PickingListItemMapperInterface $pickingListItemMapper,
         UserMapperInterface $userMapper,
@@ -55,12 +50,6 @@ class PickingListMapper implements PickingListMapperInterface
         $this->pickingListItemGrouper = $pickingListItemGrouper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListTransfer
-     */
     public function mapGlueRequestTransferToPickingListTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         PickingListTransfer $pickingListTransfer
@@ -70,12 +59,6 @@ class PickingListMapper implements PickingListMapperInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     * @param \Generated\Shared\Transfer\PickingListsBackendApiAttributesTransfer $pickingListsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListsBackendApiAttributesTransfer
-     */
     public function mapPickingListTransferToPickingListsBackendApiAttributesTransfer(
         PickingListTransfer $pickingListTransfer,
         PickingListsBackendApiAttributesTransfer $pickingListsBackendApiAttributesTransfer
@@ -118,12 +101,6 @@ class PickingListMapper implements PickingListMapperInterface
         return $pickingListTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PickingListCriteriaTransfer $pickingListCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListCriteriaTransfer
-     */
     public function mapGlueRequestTransferToPickingListCriteriaTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         PickingListCriteriaTransfer $pickingListCriteriaTransfer
@@ -136,12 +113,6 @@ class PickingListMapper implements PickingListMapperInterface
         return $pickingListCriteriaTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     * @param \Generated\Shared\Transfer\PickingListConditionsTransfer $pickingListConditionsTransfer
-     *
-     * @return \Generated\Shared\Transfer\PickingListConditionsTransfer
-     */
     public function mapGlueRequestTransferToPickingListConditionsTransfer(
         GlueRequestTransfer $glueRequestTransfer,
         PickingListConditionsTransfer $pickingListConditionsTransfer

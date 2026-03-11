@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\PushNotificationCollectionResponseTransfer;
 
 interface PickingListPushNotificationToPushNotificationFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationCollectionRequestTransfer $pushNotificationCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationCollectionResponseTransfer
-     */
     public function createPushNotificationCollection(
         PushNotificationCollectionRequestTransfer $pushNotificationCollectionRequestTransfer
     ): PushNotificationCollectionResponseTransfer;

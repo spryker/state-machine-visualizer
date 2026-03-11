@@ -33,11 +33,6 @@ class ProductDiscontinuedProductBundleConnectorDependencyProvider extends Abstra
      */
     public const PROPEL_QUERY_PRODUCT_DISCONTINUED = 'PROPEL_QUERY_PRODUCT_DISCONTINUED';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -47,11 +42,6 @@ class ProductDiscontinuedProductBundleConnectorDependencyProvider extends Abstra
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = parent::providePersistenceLayerDependencies($container);
@@ -60,11 +50,6 @@ class ProductDiscontinuedProductBundleConnectorDependencyProvider extends Abstra
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductDiscontinuedFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT_DISCONTINUED, function (Container $container) {
@@ -76,11 +61,6 @@ class ProductDiscontinuedProductBundleConnectorDependencyProvider extends Abstra
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductBundleFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT_BUNDLE, function (Container $container) {
@@ -92,11 +72,6 @@ class ProductDiscontinuedProductBundleConnectorDependencyProvider extends Abstra
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductDiscontinuedQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_PRODUCT_DISCONTINUED, $container->factory(function () {

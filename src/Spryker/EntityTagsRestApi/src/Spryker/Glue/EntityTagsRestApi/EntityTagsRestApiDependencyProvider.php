@@ -21,11 +21,6 @@ class EntityTagsRestApiDependencyProvider extends AbstractBundleDependencyProvid
      */
     public const CLIENT_ENTITY_TAG = 'CLIENT_ENTITY_TAG';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     public function provideDependencies(Container $container): Container
     {
         $container = parent::provideDependencies($container);
@@ -34,11 +29,6 @@ class EntityTagsRestApiDependencyProvider extends AbstractBundleDependencyProvid
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Container
-     */
     protected function addEntityTagClient(Container $container): Container
     {
         $container->set(static::CLIENT_ENTITY_TAG, function (Container $container) {

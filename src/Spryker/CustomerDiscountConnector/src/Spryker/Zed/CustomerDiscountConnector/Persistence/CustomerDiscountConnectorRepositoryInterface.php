@@ -9,11 +9,5 @@ namespace Spryker\Zed\CustomerDiscountConnector\Persistence;
 
 interface CustomerDiscountConnectorRepositoryInterface
 {
-    /**
-     * @param int $idCustomer
-     * @param int $idDiscount
-     *
-     * @return int
-     */
     public function countCustomerDiscountUsages(int $idCustomer, int $idDiscount): int;
 }

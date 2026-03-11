@@ -36,11 +36,6 @@ class ProductOfferAvailabilityProvider implements ProductOfferAvailabilityProvid
      */
     protected ProductOfferAvailabilityToProductOfferFacadeInterface $productOfferFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToOmsFacadeInterface $omsFacade
-     * @param \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToProductOfferStockFacadeInterface $productOfferStockFacade
-     * @param \Spryker\Zed\ProductOfferAvailability\Dependency\Facade\ProductOfferAvailabilityToProductOfferFacadeInterface $productOfferFacade
-     */
     public function __construct(
         ProductOfferAvailabilityToOmsFacadeInterface $omsFacade,
         ProductOfferAvailabilityToProductOfferStockFacadeInterface $productOfferStockFacade,
@@ -51,11 +46,6 @@ class ProductOfferAvailabilityProvider implements ProductOfferAvailabilityProvid
         $this->productOfferFacade = $productOfferFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteAvailabilityTransfer|null
-     */
     public function findProductConcreteAvailability(
         ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer
     ): ?ProductConcreteAvailabilityTransfer {
@@ -88,12 +78,6 @@ class ProductOfferAvailabilityProvider implements ProductOfferAvailabilityProvid
             ->setIsNeverOutOfStock($productOfferStockResultTransfer->getIsNeverOutOfStock());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStockResultTransfer $productOfferStockResultTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer
-     *
-     * @return \Spryker\DecimalObject\Decimal
-     */
     protected function calculateAvailabilityForRequest(
         ProductOfferStockResultTransfer $productOfferStockResultTransfer,
         ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer
@@ -120,11 +104,6 @@ class ProductOfferAvailabilityProvider implements ProductOfferAvailabilityProvid
         return $availableQuantity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer
-     *
-     * @return bool
-     */
     protected function hasProductOfferForStore(ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer): bool
     {
         $productOfferConditionsTransfer = (new ProductOfferConditionsTransfer())
@@ -138,11 +117,6 @@ class ProductOfferAvailabilityProvider implements ProductOfferAvailabilityProvid
         return $productOfferCollectionTransfer->getProductOffers()->count() > 0;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStockResultTransfer|null
-     */
     protected function findProductOfferStockResultTransfer(
         ProductOfferAvailabilityRequestTransfer $productOfferAvailabilityRequestTransfer
     ): ?ProductOfferStockResultTransfer {

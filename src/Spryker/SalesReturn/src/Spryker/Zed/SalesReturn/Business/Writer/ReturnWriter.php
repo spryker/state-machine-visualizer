@@ -92,11 +92,6 @@ class ReturnWriter implements ReturnWriterInterface
         $this->returnPreCreatePlugins = $returnPreCreatePlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     public function createReturn(ReturnCreateRequestTransfer $returnCreateRequestTransfer): ReturnResponseTransfer
     {
         $this->assertReturnRequirements($returnCreateRequestTransfer);
@@ -149,11 +144,6 @@ class ReturnWriter implements ReturnWriterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer
-     */
     protected function createReturnTransfer(ReturnCreateRequestTransfer $returnCreateRequestTransfer): ReturnTransfer
     {
         $returnTransfer = (new ReturnTransfer())
@@ -186,11 +176,6 @@ class ReturnWriter implements ReturnWriterInterface
         return $returnTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return void
-     */
     protected function assertReturnRequirements(ReturnCreateRequestTransfer $returnCreateRequestTransfer): void
     {
         $returnCreateRequestTransfer
@@ -198,11 +183,6 @@ class ReturnWriter implements ReturnWriterInterface
             ->requireStore();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return bool
-     */
     protected function checkReturnItemRequirements(ReturnCreateRequestTransfer $returnCreateRequestTransfer): bool
     {
         foreach ($returnCreateRequestTransfer->getReturnItems() as $returnItemTransfer) {
@@ -217,11 +197,6 @@ class ReturnWriter implements ReturnWriterInterface
         return true;
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\ReturnResponseTransfer
-     */
     protected function createErrorReturnResponse(string $message): ReturnResponseTransfer
     {
         $messageTransfer = (new MessageTransfer())
@@ -296,12 +271,6 @@ class ReturnWriter implements ReturnWriterInterface
         return $this->returnReader->getOrderItems($orderItemFilterTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     * @param \Generated\Shared\Transfer\OrderItemFilterTransfer $orderItemFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderItemFilterTransfer
-     */
     protected function mapReturnCreateRequestTransferToOrderItemFilterTransfer(
         ReturnCreateRequestTransfer $returnCreateRequestTransfer,
         OrderItemFilterTransfer $orderItemFilterTransfer
@@ -327,11 +296,6 @@ class ReturnWriter implements ReturnWriterInterface
         return $orderItemFilterTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnCreateRequestTransfer $returnCreateRequestTransfer
-     *
-     * @return string|null
-     */
     protected function extractCustomerReference(ReturnCreateRequestTransfer $returnCreateRequestTransfer): ?string
     {
         if (!$returnCreateRequestTransfer->getCustomer()) {
@@ -341,11 +305,6 @@ class ReturnWriter implements ReturnWriterInterface
         return $returnCreateRequestTransfer->getCustomer()->getCustomerReference();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReturnTransfer $returnTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReturnTransfer
-     */
     protected function executeReturnPreCreatePlugins(ReturnTransfer $returnTransfer): ReturnTransfer
     {
         foreach ($this->returnPreCreatePlugins as $returnPreCreatePlugin) {

@@ -44,9 +44,6 @@ abstract class AbstractCompanyRoleWriterStep
         return $this->idCompanyRoleListCache[$companyRoleKey];
     }
 
-    /**
-     * @return \Orm\Zed\CompanyRole\Persistence\SpyCompanyRoleQuery
-     */
     protected function getCompanyRoleQuery(): SpyCompanyRoleQuery
     {
         return SpyCompanyRoleQuery::create();

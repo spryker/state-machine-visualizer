@@ -46,9 +46,6 @@ class CompanyUnitAddressLabelDataImportConfig extends DataImportConfig
         return $this->buildImporterConfiguration($moduleDataImportDirectory . 'company_unit_address_label_relation.csv', static::IMPORT_TYPE_COMPANY_UNIT_ADDRESS_LABEL_RELATION);
     }
 
-    /**
-     * @return string
-     */
     protected function getModuleRoot(): string
     {
         $moduleRoot = realpath(

@@ -25,12 +25,6 @@ class CmsSlotBlockWidgetToCmsSlotBlockClientBridge implements CmsSlotBlockWidget
         $this->cmsSlotBlockClient = $cmsSlotBlockClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsSlotBlockTransfer $cmsSlotBlockTransfer
-     * @param \Generated\Shared\Transfer\CmsSlotParamsTransfer $cmsSlotParamsTransfer
-     *
-     * @return bool
-     */
     public function isCmsBlockVisibleInSlot(
         CmsSlotBlockTransfer $cmsSlotBlockTransfer,
         CmsSlotParamsTransfer $cmsSlotParamsTransfer

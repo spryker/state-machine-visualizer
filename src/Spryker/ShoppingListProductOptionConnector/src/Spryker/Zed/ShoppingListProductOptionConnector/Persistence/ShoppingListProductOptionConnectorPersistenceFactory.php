@@ -19,25 +19,16 @@ use Spryker\Zed\ShoppingListProductOptionConnector\Persistence\Propel\Mapper\Sho
  */
 class ShoppingListProductOptionConnectorPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\ShoppingListProductOptionConnector\Persistence\SpyShoppingListProductOptionQuery
-     */
     public function createSpyShoppingListProductOptionQuery(): SpyShoppingListProductOptionQuery
     {
         return SpyShoppingListProductOptionQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\ShoppingListProductOptionConnector\Persistence\SpyShoppingListProductOption
-     */
     public function createSpyShoppingListProductOption(): SpyShoppingListProductOption
     {
         return new SpyShoppingListProductOption();
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListProductOptionConnector\Persistence\Propel\Mapper\ShoppingListProductOptionMapper
-     */
     public function createShoppingListProductOptionMapper(): ShoppingListProductOptionMapper
     {
         return new ShoppingListProductOptionMapper();

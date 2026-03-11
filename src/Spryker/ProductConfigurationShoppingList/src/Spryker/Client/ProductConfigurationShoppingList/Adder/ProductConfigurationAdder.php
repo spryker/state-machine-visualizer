@@ -21,20 +21,12 @@ class ProductConfigurationAdder implements ProductConfigurationAdderInterface
      */
     protected ProductConfigurationShoppingListToProductConfigurationStorageClientInterface $productConfigurationStorageClient;
 
-    /**
-     * @param \Spryker\Client\ProductConfigurationShoppingList\Dependency\Client\ProductConfigurationShoppingListToProductConfigurationStorageClientInterface $productConfigurationStorageClient
-     */
     public function __construct(
         ProductConfigurationShoppingListToProductConfigurationStorageClientInterface $productConfigurationStorageClient
     ) {
         $this->productConfigurationStorageClient = $productConfigurationStorageClient;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     public function addProductConfigurationToShoppingListItem(ShoppingListItemTransfer $shoppingListItemTransfer): ShoppingListItemTransfer
     {
         $productConfigurationInstanceTransfer = $this->findProductConfigurationInstance($shoppingListItemTransfer);
@@ -42,11 +34,6 @@ class ProductConfigurationAdder implements ProductConfigurationAdderInterface
         return $shoppingListItemTransfer->setProductConfigurationInstance($productConfigurationInstanceTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer|null
-     */
     protected function findProductConfigurationInstance(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ?ProductConfigurationInstanceTransfer {
@@ -61,11 +48,6 @@ class ProductConfigurationAdder implements ProductConfigurationAdderInterface
             ->current();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceCollectionTransfer
-     */
     protected function getProductConfigurationInstanceCollection(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ProductConfigurationInstanceCollectionTransfer {

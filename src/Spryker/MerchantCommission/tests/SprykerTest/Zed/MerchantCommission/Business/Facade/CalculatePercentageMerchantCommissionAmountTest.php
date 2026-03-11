@@ -117,9 +117,6 @@ class CalculatePercentageMerchantCommissionAmountTest extends Unit
         $this->assertSame($expectedAmount, $calculatedAmount);
     }
 
-    /**
-     * @return void
-     */
     public function testThrowsExceptionWhenPriceModeForeStoreIsNotConfigured(): void
     {
         // Arrange

@@ -46,9 +46,6 @@ class CmsSlotBlockWidgetCmsSlotContentPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testCmsSlotBlockWidgetTwigPluginReturnsExpectedStringOnValidData(): void
     {
         // Arrange
@@ -102,11 +99,6 @@ class CmsSlotBlockWidgetCmsSlotContentPluginTest extends Unit
         return $cmsSlotBlockWidgetCmsSlotContentPluginMock;
     }
 
-    /**
-     * @param callable $twigFunctionCallable
-     *
-     * @return void
-     */
     protected function setCmsSlotBlockWidgetDataProviderMock(callable $twigFunctionCallable): void
     {
         $cmsSlotBlockWidgetDataProviderMock = $this
@@ -159,9 +151,6 @@ class CmsSlotBlockWidgetCmsSlotContentPluginTest extends Unit
         return $cmsSlotBlockClientMock;
     }
 
-    /**
-     * @return void
-     */
     protected function setCmsSlotBlockClientDependency(): void
     {
         $this->tester->setDependency(
@@ -170,11 +159,6 @@ class CmsSlotBlockWidgetCmsSlotContentPluginTest extends Unit
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CmsSlotBlockCollectionTransfer|null $cmsSlotBlockCollectionTransfer
-     *
-     * @return void
-     */
     protected function setCmsSlotBlockStorageClientDependency(?CmsSlotBlockCollectionTransfer $cmsSlotBlockCollectionTransfer): void
     {
         $this->tester->setDependency(

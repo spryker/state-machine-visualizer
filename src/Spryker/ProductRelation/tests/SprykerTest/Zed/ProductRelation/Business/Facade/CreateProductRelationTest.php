@@ -51,18 +51,12 @@ class CreateProductRelationTest extends Unit
      */
     protected $productRelationFacade;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
         $this->productRelationFacade = $this->tester->getFacade();
     }
 
-    /**
-     * @return void
-     */
     public function testCreateProductRelationShouldCreateProductRelationWithStoreRelation(): void
     {
         // Arrange

@@ -27,10 +27,6 @@ class PickingListRelationshipExpander implements PickingListRelationshipExpander
      */
     protected PickingListItemMapperInterface $pickingListItemsMapper;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Reader\PickingListReaderInterface $pickingListReader
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListItemMapperInterface $pickingListItemsMapper
-     */
     public function __construct(
         PickingListReaderInterface $pickingListReader,
         PickingListItemMapperInterface $pickingListItemsMapper
@@ -101,11 +97,6 @@ class PickingListRelationshipExpander implements PickingListRelationshipExpander
         return $pickingListUuids;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResourceTransfer $glueResourceTransfer
-     *
-     * @return bool
-     */
     protected function isApplicablePickingListResource(
         GlueResourceTransfer $glueResourceTransfer
     ): bool {

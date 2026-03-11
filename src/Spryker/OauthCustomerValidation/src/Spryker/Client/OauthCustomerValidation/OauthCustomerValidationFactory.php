@@ -18,9 +18,6 @@ use Spryker\Client\OauthCustomerValidation\Validator\InvalidatedCustomerAccessTo
 
 class OauthCustomerValidationFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\OauthCustomerValidation\Validator\InvalidatedCustomerAccessTokenValidatorInterface
-     */
     public function createInvalidatedCustomerAccessTokenValidator(): InvalidatedCustomerAccessTokenValidatorInterface
     {
         return new InvalidatedCustomerAccessTokenValidator(
@@ -30,9 +27,6 @@ class OauthCustomerValidationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\OauthCustomerValidation\Mapper\OauthCustomerValidationMapperInterface
-     */
     public function createOauthCustomerValidationMapper(): OauthCustomerValidationMapperInterface
     {
         return new OauthCustomerValidationMapper(
@@ -40,25 +34,16 @@ class OauthCustomerValidationFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\OauthCustomerValidation\Dependency\Client\OauthCustomerValidationToCustomerStorageClientInterface
-     */
     public function getCustomerStorageClient(): OauthCustomerValidationToCustomerStorageClientInterface
     {
         return $this->getProvidedDependency(OauthCustomerValidationDependencyProvider::CLIENT_CUSTOMER_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\OauthCustomerValidation\Dependency\Service\OauthCustomerValidationToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): OauthCustomerValidationToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(OauthCustomerValidationDependencyProvider::SERVICE_UTIL_ENCODING);
     }
 
-    /**
-     * @return \Spryker\Client\OauthCustomerValidation\Dependency\Service\OauthCustomerValidationToOauthServiceInterface
-     */
     public function getOauthService(): OauthCustomerValidationToOauthServiceInterface
     {
         return $this->getProvidedDependency(OauthCustomerValidationDependencyProvider::SERVICE_OAUTH);

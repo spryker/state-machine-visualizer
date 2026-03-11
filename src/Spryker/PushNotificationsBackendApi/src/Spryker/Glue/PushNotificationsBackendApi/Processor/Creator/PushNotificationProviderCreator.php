@@ -40,12 +40,6 @@ class PushNotificationProviderCreator implements PushNotificationProviderCreator
      */
     protected ErrorResponseBuilderInterface $errorResponseBuilder;
 
-    /**
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Dependency\Facade\PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\Mapper\PushNotificationProviderMapperInterface $pushNotificationProviderMapper
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\PushNotificationProviderResponseBuilderInterface $pushNotificationProviderResponseBuilder
-     * @param \Spryker\Glue\PushNotificationsBackendApi\Processor\ResponseBuilder\ErrorResponseBuilderInterface $errorResponseBuilder
-     */
     public function __construct(
         PushNotificationsBackendApiToPushNotificationFacadeInterface $pushNotificationFacade,
         PushNotificationProviderMapperInterface $pushNotificationProviderMapper,
@@ -58,11 +52,6 @@ class PushNotificationProviderCreator implements PushNotificationProviderCreator
         $this->errorResponseBuilder = $errorResponseBuilder;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createPushNotificationProvider(GlueRequestTransfer $glueRequestTransfer): GlueResponseTransfer
     {
         /** @var \Generated\Shared\Transfer\PushNotificationProvidersBackendApiAttributesTransfer|null $pushNotificationProvidersBackendApiAttributesTransfer */
@@ -91,12 +80,6 @@ class PushNotificationProviderCreator implements PushNotificationProviderCreator
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderCollectionResponseTransfer $pushNotificationProviderCollectionResponseTransfer
-     * @param \Generated\Shared\Transfer\GlueRequestTransfer $glueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     protected function createGlueResponseTransfer(
         PushNotificationProviderCollectionResponseTransfer $pushNotificationProviderCollectionResponseTransfer,
         GlueRequestTransfer $glueRequestTransfer
@@ -115,11 +98,6 @@ class PushNotificationProviderCreator implements PushNotificationProviderCreator
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PushNotificationProviderTransfer $pushNotificationProviderTransfer
-     *
-     * @return \Generated\Shared\Transfer\PushNotificationProviderCollectionRequestTransfer
-     */
     protected function createPushNotificationProviderCollectionRequestTransfer(
         PushNotificationProviderTransfer $pushNotificationProviderTransfer
     ): PushNotificationProviderCollectionRequestTransfer {

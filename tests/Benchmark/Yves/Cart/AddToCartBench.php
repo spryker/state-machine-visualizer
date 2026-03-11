@@ -48,9 +48,6 @@ class AddToCartBench
      */
     protected $httpHelper;
 
-    /**
-     * @return void
-     */
     public function beforeAddingOneItemToCart(): void
     {
         $this->requestBuilder = RequestBuilderFactory::createRequestBuilder();

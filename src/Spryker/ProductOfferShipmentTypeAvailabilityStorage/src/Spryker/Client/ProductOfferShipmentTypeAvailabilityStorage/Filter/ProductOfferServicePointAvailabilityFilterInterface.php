@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransf
 
 interface ProductOfferServicePointAvailabilityFilterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     public function filterProductOfferServicePointAvailabilityCollection(
         ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer,
         ProductOfferServicePointAvailabilityCollectionTransfer $productOfferServicePointAvailabilityCollectionTransfer

@@ -20,9 +20,6 @@ class NavigationNodeReader implements NavigationNodeReaderInterface
      */
     protected $navigationQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\Navigation\Persistence\NavigationQueryContainerInterface $navigationQueryContainer
-     */
     public function __construct(NavigationQueryContainerInterface $navigationQueryContainer)
     {
         $this->navigationQueryContainer = $navigationQueryContainer;

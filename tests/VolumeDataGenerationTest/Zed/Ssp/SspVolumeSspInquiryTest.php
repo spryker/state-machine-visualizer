@@ -60,9 +60,6 @@ class SspVolumeSspInquiryTest extends Unit
      */
     protected SspTester $tester;
 
-    /**
-     * @return void
-     */
     protected function _before(): void
     {
         $this->storeTransfer = (new StoreTransfer())->setName('DE')->setIdStore(
@@ -70,9 +67,6 @@ class SspVolumeSspInquiryTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGenerateGeneralInquiries(): void
     {
         $existingGeneralInquiryCount = SpySspInquiryQuery::create()->filterByType('general')->count();

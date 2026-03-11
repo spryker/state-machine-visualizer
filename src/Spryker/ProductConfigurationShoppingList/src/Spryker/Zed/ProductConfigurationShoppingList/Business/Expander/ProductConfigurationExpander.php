@@ -20,19 +20,11 @@ class ProductConfigurationExpander implements ProductConfigurationExpanderInterf
      */
     protected ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\ProductConfigurationShoppingList\Dependency\Service\ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(ProductConfigurationShoppingListToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemCollectionTransfer
-     */
     public function expandShoppingListItemsWithProductConfiguration(
         ShoppingListItemCollectionTransfer $shoppingListItemCollectionTransfer
     ): ShoppingListItemCollectionTransfer {
@@ -47,11 +39,6 @@ class ProductConfigurationExpander implements ProductConfigurationExpanderInterf
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListItemTransfer
-     */
     protected function expandShoppingListItemWithProductConfiguration(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ShoppingListItemTransfer {

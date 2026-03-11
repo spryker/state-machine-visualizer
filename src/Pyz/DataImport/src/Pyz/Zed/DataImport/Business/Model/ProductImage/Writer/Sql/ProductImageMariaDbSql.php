@@ -11,9 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\ProductImage\Writer\Sql;
 
 class ProductImageMariaDbSql implements ProductImageSqlInterface
 {
-    /**
-     * @return string
-     */
     public function createProductImageSetSQL(): string
     {
         return 'INSERT INTO spy_product_image_set (
@@ -79,9 +76,6 @@ class ProductImageMariaDbSql implements ProductImageSqlInterface
             updated_at = NOW()';
     }
 
-    /**
-     * @return string
-     */
     public function createOrUpdateProductImageSQL(): string
     {
         return '
@@ -136,9 +130,6 @@ class ProductImageMariaDbSql implements ProductImageSqlInterface
         RETURNING id_product_image';
     }
 
-    /**
-     * @return string
-     */
     public function createProductImageSetRelationSQL(): string
     {
         return 'INSERT INTO spy_product_image_set_to_product_image (
@@ -203,9 +194,6 @@ class ProductImageMariaDbSql implements ProductImageSqlInterface
 ';
     }
 
-    /**
-     * @return string
-     */
     public function findProductImageSetsByProductImageIds(): string
     {
         return 'WITH RECURSIVE

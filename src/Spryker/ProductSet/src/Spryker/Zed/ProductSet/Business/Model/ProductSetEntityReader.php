@@ -18,9 +18,6 @@ class ProductSetEntityReader implements ProductSetEntityReaderInterface
      */
     protected $productSetQueryContainer;
 
-    /**
-     * @param \Spryker\Zed\ProductSet\Persistence\ProductSetQueryContainerInterface $productSetQueryContainer
-     */
     public function __construct(ProductSetQueryContainerInterface $productSetQueryContainer)
     {
         $this->productSetQueryContainer = $productSetQueryContainer;

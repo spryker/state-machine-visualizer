@@ -24,17 +24,11 @@ class CteSupportChecker implements CteSupportCheckerInterface
      */
     protected $propelConfig;
 
-    /**
-     * @param \Pyz\Zed\Propel\PropelConfig $propelConfig
-     */
     public function __construct(PropelConfig $propelConfig)
     {
         $this->propelConfig = $propelConfig;
     }
 
-    /**
-     * @return bool
-     */
     public function checkCteSupport(): bool
     {
         $engine = $this->propelConfig->getCurrentDatabaseEngine();
@@ -50,9 +44,6 @@ class CteSupportChecker implements CteSupportCheckerInterface
         return false;
     }
 
-    /**
-     * @return bool
-     */
     protected function checkMariaDbCteSupport(): bool
     {
         $engineVersion = $this->getEngineVersion();
@@ -66,9 +57,6 @@ class CteSupportChecker implements CteSupportCheckerInterface
         return version_compare(static::MARIA_DB_CTE_MINIMUM_VERSION, $versionString) < 1;
     }
 
-    /**
-     * @return string
-     */
     protected function getEngineVersion(): string
     {
         $stmt = Propel::getConnection()->prepare('SELECT VERSION() AS `version`', []);

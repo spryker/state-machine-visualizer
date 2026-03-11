@@ -14,11 +14,6 @@ class UtilTextHelper extends Module
 {
     use LocatorHelperTrait;
 
-    /**
-     * @param int $length
-     *
-     * @return string
-     */
     public function generateRandomString(int $length): string
     {
         return $this->getLocator()->utilText()->service()->generateRandomString($length);

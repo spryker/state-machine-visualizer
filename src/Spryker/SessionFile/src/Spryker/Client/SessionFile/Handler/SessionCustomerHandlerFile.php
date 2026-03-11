@@ -18,27 +18,17 @@ class SessionCustomerHandlerFile extends AbstractSessionAccountHandlerFile
      */
     protected $sessionFileConfig;
 
-    /**
-     * @param \Spryker\Shared\SessionFile\Hasher\HasherInterface $hasher
-     * @param \Spryker\Client\SessionFile\SessionFileConfig $sessionFileConfig
-     */
     public function __construct(HasherInterface $hasher, SessionFileConfig $sessionFileConfig)
     {
         parent::__construct($hasher);
         $this->sessionFileConfig = $sessionFileConfig;
     }
 
-    /**
-     * @return string
-     */
     protected function getAccountType(): string
     {
         return 'customer';
     }
 
-    /**
-     * @return string
-     */
     protected function getActiveSessionFilePath(): string
     {
         return $this->sessionFileConfig->getActiveSessionFilePath();

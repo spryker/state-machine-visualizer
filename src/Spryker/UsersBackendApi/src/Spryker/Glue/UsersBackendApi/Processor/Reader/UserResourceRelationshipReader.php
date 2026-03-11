@@ -19,9 +19,6 @@ class UserResourceRelationshipReader implements UserResourceRelationshipReaderIn
      */
     protected UserResourceReaderInterface $userResourceReader;
 
-    /**
-     * @param \Spryker\Glue\UsersBackendApi\Processor\Reader\UserResourceReaderInterface $userResourceReader
-     */
     public function __construct(UserResourceReaderInterface $userResourceReader)
     {
         $this->userResourceReader = $userResourceReader;

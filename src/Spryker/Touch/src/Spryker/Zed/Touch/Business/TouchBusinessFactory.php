@@ -111,9 +111,6 @@ class TouchBusinessFactory extends AbstractBusinessFactory
         return new IdFilterUpdate($this->getQueryContainer());
     }
 
-    /**
-     * @return \Spryker\Zed\Touch\Business\Writer\TouchWriterInterface
-     */
     public function createTouchWriter(): TouchWriterInterface
     {
         return new TouchWriter(

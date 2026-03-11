@@ -26,9 +26,6 @@ class QuoteRequestAgentSaveController extends QuoteRequestAgentAbstractControlle
      */
     protected const GLOSSARY_KEY_QUOTE_REQUEST_UPDATED = 'quote_request_page.quote_request.updated';
 
-    /**
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     public function saveAction(): RedirectResponse
     {
         $quoteTransfer = $this->getFactory()->getQuoteClient()->getQuote();
@@ -72,9 +69,6 @@ class QuoteRequestAgentSaveController extends QuoteRequestAgentAbstractControlle
         ]);
     }
 
-    /**
-     * @return void
-     */
     protected function reloadQuoteForCustomer(): void
     {
         $customerTransfer = $this->getFactory()->getCustomerClient()->getCustomer();

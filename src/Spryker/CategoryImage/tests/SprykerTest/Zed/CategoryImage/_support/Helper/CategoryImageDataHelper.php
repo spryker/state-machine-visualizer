@@ -32,12 +32,6 @@ class CategoryImageDataHelper extends Module
      */
     public const NAMESPACE_ROOT = '\\';
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryTransfer $categoryTransfer
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\CategoryImageSetTransfer
-     */
     public function haveCategoryImageSetForCategory(CategoryTransfer $categoryTransfer, array $seedData = []): CategoryImageSetTransfer
     {
         $seedData = $seedData + [
@@ -108,19 +102,11 @@ class CategoryImageDataHelper extends Module
         return $categoryImageSetTransfer;
     }
 
-    /**
-     * @return \Spryker\Zed\CategoryImage\Business\CategoryImageFacadeInterface
-     */
     protected function getCategoryImageFacade(): CategoryImageFacadeInterface
     {
         return $this->getLocatorHelper()->getLocator()->categoryImage()->facade();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CategoryImageSetTransfer $categoryImageSetTransfer
-     *
-     * @return void
-     */
     protected function cleanupCategoryImageSet(CategoryImageSetTransfer $categoryImageSetTransfer): void
     {
         $idCategoryImageCollection = [];

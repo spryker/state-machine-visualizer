@@ -45,11 +45,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
      */
     protected const TEST_GLOSSARY_KEY = 'test_glossary_key';
 
-    /**
-     * @param string $key
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     public function createTestMerchantRelationship(string $key): MerchantRelationshipTransfer
     {
         $idMerchant = $this->haveMerchant()->getIdMerchant();
@@ -64,16 +59,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param string $salesOrderThresholdTypeKey
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     * @param \Generated\Shared\Transfer\CurrencyTransfer $currencyTransfer
-     * @param int $thresholdValue
-     * @param int|null $fee
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer
-     */
     public function createTestMerchantRelationshipSalesOrderThresholdTransfer(
         string $salesOrderThresholdTypeKey,
         MerchantRelationshipTransfer $merchantRelationshipTransfer,
@@ -97,11 +82,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer
-     */
     public function createTestMerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer(
         MerchantRelationshipTransfer $merchantRelationshipTransfer
     ): MerchantRelationshipSalesOrderThresholdCollectionDeleteCriteriaTransfer {
@@ -110,20 +90,12 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
             ->addMerchantRelationshipId($merchantRelationshipTransfer->getIdMerchantRelationship());
     }
 
-    /**
-     * @param string $salesOrderThresholdTypeKey
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderThresholdTypeTransfer
-     */
     protected function createTestSalesOrderThresholdTypeTransfer(string $salesOrderThresholdTypeKey): SalesOrderThresholdTypeTransfer
     {
         return (new SalesOrderThresholdTypeTransfer())
             ->setKey($salesOrderThresholdTypeKey);
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function createTestQuoteTransfer(): QuoteTransfer
     {
         return (new QuoteTransfer())
@@ -131,9 +103,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
             ->setCurrency($this->createTestCurrencyTransfer());
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\StoreTransfer
-     */
     public function createTestStoreTransfer(): StoreTransfer
     {
         return (new StoreTransfer())
@@ -141,9 +110,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
             ->setName('DE');
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CurrencyTransfer
-     */
     public function createTestCurrencyTransfer(): CurrencyTransfer
     {
         return (new CurrencyTransfer())
@@ -151,11 +117,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
             ->setCode('EUR');
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return int
-     */
     public function countMerchantRelationshipSalesOrderThresholds(MerchantRelationshipTransfer $merchantRelationshipTransfer): int
     {
         return $this->getMerchantRelationshipSalesOrderThresholdQuery()
@@ -163,11 +124,6 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
             ->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlossaryKeyTransfer|null
-     */
     public function findGlossaryKey(MerchantRelationshipSalesOrderThresholdTransfer $merchantRelationshipSalesOrderThresholdTransfer): ?GlossaryKeyTransfer
     {
         $glossaryKeyEntity = $this->getGlossaryKeyQuery()->findOneByKey(
@@ -181,17 +137,11 @@ class MerchantRelationshipSalesOrderThresholdBusinessTester extends Actor
         return (new GlossaryKeyTransfer())->fromArray($glossaryKeyEntity->toArray(), true);
     }
 
-    /**
-     * @return \Orm\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\SpyMerchantRelationshipSalesOrderThresholdQuery
-     */
     protected function getMerchantRelationshipSalesOrderThresholdQuery(): SpyMerchantRelationshipSalesOrderThresholdQuery
     {
         return SpyMerchantRelationshipSalesOrderThresholdQuery::create();
     }
 
-    /**
-     * @return \Orm\Zed\Glossary\Persistence\SpyGlossaryKeyQuery
-     */
     protected function getGlossaryKeyQuery(): SpyGlossaryKeyQuery
     {
         return SpyGlossaryKeyQuery::create();

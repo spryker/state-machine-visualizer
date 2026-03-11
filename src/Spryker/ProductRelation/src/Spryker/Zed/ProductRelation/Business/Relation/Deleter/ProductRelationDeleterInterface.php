@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ProductRelationResponseTransfer;
 
 interface ProductRelationDeleterInterface
 {
-    /**
-     * @param int $idProductRelation
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationResponseTransfer
-     */
     public function deleteProductRelation(int $idProductRelation): ProductRelationResponseTransfer;
 }

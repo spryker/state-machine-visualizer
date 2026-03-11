@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\UpdateOrderPaymentResponseTransfer;
 
 interface OrderPaymentUpdaterInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\UpdateOrderPaymentRequestTransfer $updateOrderPaymentRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\UpdateOrderPaymentResponseTransfer
-     */
     public function updateOrderPayment(
         UpdateOrderPaymentRequestTransfer $updateOrderPaymentRequestTransfer
     ): UpdateOrderPaymentResponseTransfer;

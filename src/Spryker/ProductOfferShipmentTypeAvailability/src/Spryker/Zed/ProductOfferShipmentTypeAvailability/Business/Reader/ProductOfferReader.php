@@ -19,9 +19,6 @@ class ProductOfferReader implements ProductOfferReaderInterface
      */
     protected ProductOfferShipmentTypeAvailabilityToProductOfferFacadeInterface $productOfferFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferShipmentTypeAvailability\Dependency\Facade\ProductOfferShipmentTypeAvailabilityToProductOfferFacadeInterface $productOfferFacade
-     */
     public function __construct(ProductOfferShipmentTypeAvailabilityToProductOfferFacadeInterface $productOfferFacade)
     {
         $this->productOfferFacade = $productOfferFacade;

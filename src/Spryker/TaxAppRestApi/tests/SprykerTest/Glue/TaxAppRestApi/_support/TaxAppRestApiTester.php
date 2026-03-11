@@ -33,11 +33,6 @@ class TaxAppRestApiTester extends Actor
 {
     use _generated\TaxAppRestApiTesterActions;
 
-    /**
-     * @param array $seed
-     *
-     * @return \Generated\Shared\Transfer\RestTaxAppValidationAttributesTransfer
-     */
     public function createRestTaxAppValidationAttributesTransfer(array $seed = []): RestTaxAppValidationAttributesTransfer
     {
         return (new RestTaxAppValidationAttributesBuilder())->seed($seed)->build();

@@ -22,19 +22,11 @@ class ProductConfigurationChecker implements ProductConfigurationCheckerInterfac
      */
     protected ProductConfigurationShoppingListToProductConfigurationFacadeInterface $productConfigurationFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductConfigurationShoppingList\Dependency\Facade\ProductConfigurationShoppingListToProductConfigurationFacadeInterface $productConfigurationFacade
-     */
     public function __construct(ProductConfigurationShoppingListToProductConfigurationFacadeInterface $productConfigurationFacade)
     {
         $this->productConfigurationFacade = $productConfigurationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListPreAddItemCheckResponseTransfer
-     */
     public function checkShoppingListItemProductConfiguration(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ShoppingListPreAddItemCheckResponseTransfer {
@@ -48,11 +40,6 @@ class ProductConfigurationChecker implements ProductConfigurationCheckerInterfac
             ->setIsSuccess($this->hasProductConfiguration($shoppingListItemTransfer));
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return bool
-     */
     protected function hasProductConfiguration(ShoppingListItemTransfer $shoppingListItemTransfer): bool
     {
         return (bool)$this->getProductConfigurationCollection($shoppingListItemTransfer)
@@ -60,11 +47,6 @@ class ProductConfigurationChecker implements ProductConfigurationCheckerInterfac
             ->count();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListItemTransfer $shoppingListItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationCollectionTransfer
-     */
     protected function getProductConfigurationCollection(
         ShoppingListItemTransfer $shoppingListItemTransfer
     ): ProductConfigurationCollectionTransfer {

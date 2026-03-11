@@ -28,10 +28,6 @@ class NavigationNodeCreator implements NavigationNodeCreatorInterface
      */
     protected $navigationNodeTouch;
 
-    /**
-     * @param \Spryker\Zed\Navigation\Persistence\NavigationQueryContainerInterface $navigationQueryContainer
-     * @param \Spryker\Zed\Navigation\Business\Node\NavigationNodeTouchInterface $navigationNodeTouch
-     */
     public function __construct(NavigationQueryContainerInterface $navigationQueryContainer, NavigationNodeTouchInterface $navigationNodeTouch)
     {
         $this->navigationQueryContainer = $navigationQueryContainer;

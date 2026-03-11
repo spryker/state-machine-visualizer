@@ -32,9 +32,6 @@ class FileExporterGzipTest extends Unit
      */
     protected const SKUS = ['sku1', 'sku2', 'sku3'];
 
-    /**
-     * @return void
-     */
     public function testExportWithGzipEnabledSetsContentEncodingHeader(): void
     {
         // Arrange
@@ -51,9 +48,6 @@ class FileExporterGzipTest extends Unit
         $this->assertSame('gzip', $streamedResponse->headers->get('Content-Encoding'));
     }
 
-    /**
-     * @return void
-     */
     public function testExportWithGzipDisabledDoesNotSetContentEncodingHeader(): void
     {
         // Arrange
@@ -70,9 +64,6 @@ class FileExporterGzipTest extends Unit
         $this->assertNull($streamedResponse->headers->get('Content-Encoding'));
     }
 
-    /**
-     * @return void
-     */
     public function testExportWithGzipEnabledProducesValidGzipOutput(): void
     {
         // Arrange
@@ -98,9 +89,6 @@ class FileExporterGzipTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testExportWithGzipProducesSmallerOutputThanPlain(): void
     {
         // Arrange
@@ -134,9 +122,6 @@ class FileExporterGzipTest extends Unit
         $this->assertGreaterThan(strlen($gzipContent), strlen($plainContent));
     }
 
-    /**
-     * @return void
-     */
     public function testExportWithoutGzipFlagDoesNotCompressOutput(): void
     {
         // Arrange
@@ -181,9 +166,6 @@ class FileExporterGzipTest extends Unit
         }
     }
 
-    /**
-     * @return \Spryker\Service\UtilCsv\Exporter\FileExporterInterface
-     */
     protected function createFileExporter(): FileExporterInterface
     {
         return new FileExporter();

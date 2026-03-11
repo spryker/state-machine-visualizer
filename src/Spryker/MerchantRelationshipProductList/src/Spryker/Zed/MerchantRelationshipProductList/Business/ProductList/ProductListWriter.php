@@ -30,11 +30,6 @@ class ProductListWriter implements ProductListWriterInterface
      */
     protected $productListFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Persistence\MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Persistence\MerchantRelationshipProductListEntityManagerInterface $merchantRelationshipProductListEntityManager
-     * @param \Spryker\Zed\MerchantRelationshipProductList\Dependency\Facade\MerchantRelationshipProductListToProductListFacadeInterface $productListFacade
-     */
     public function __construct(
         MerchantRelationshipProductListRepositoryInterface $merchantRelationshipProductListRepository,
         MerchantRelationshipProductListEntityManagerInterface $merchantRelationshipProductListEntityManager,
@@ -45,11 +40,6 @@ class ProductListWriter implements ProductListWriterInterface
         $this->productListFacade = $productListFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return void
-     */
     public function deleteProductListsByMerchantRelationship(
         MerchantRelationshipTransfer $merchantRelationshipTransfer
     ): void {
@@ -63,11 +53,6 @@ class ProductListWriter implements ProductListWriterInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantRelationshipTransfer
-     */
     public function updateProductListMerchantRelationshipAssignments(MerchantRelationshipTransfer $merchantRelationshipTransfer): MerchantRelationshipTransfer
     {
         $productListCollectionTransfer = $this->merchantRelationshipProductListRepository
@@ -88,11 +73,6 @@ class ProductListWriter implements ProductListWriterInterface
         return $merchantRelationshipTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantRelationshipTransfer $merchantRelationshipTransfer
-     *
-     * @return void
-     */
     public function clearMerchantRelationshipFromProductLists(
         MerchantRelationshipTransfer $merchantRelationshipTransfer
     ): void {

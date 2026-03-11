@@ -16,11 +16,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class VaultEntityManager extends AbstractEntityManager implements VaultEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\VaultDepositTransfer $vaultDepositTransfer
-     *
-     * @return bool
-     */
     public function createVaultDeposit(VaultDepositTransfer $vaultDepositTransfer): bool
     {
         $vaultDepositEntity = $this->getFactory()
@@ -33,11 +28,6 @@ class VaultEntityManager extends AbstractEntityManager implements VaultEntityMan
         return (bool)$vaultDepositEntity->save();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\VaultDepositTransfer $vaultDepositTransfer
-     *
-     * @return void
-     */
     public function updateVaultDeposit(VaultDepositTransfer $vaultDepositTransfer): void
     {
         $vaultDepositEntity = $this->getFactory()

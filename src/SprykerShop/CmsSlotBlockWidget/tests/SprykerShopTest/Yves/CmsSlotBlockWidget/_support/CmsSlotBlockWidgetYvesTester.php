@@ -30,11 +30,6 @@ class CmsSlotBlockWidgetYvesTester extends Actor
 {
     use _generated\CmsSlotBlockWidgetYvesTesterActions;
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\CmsSlotContentRequestTransfer
-     */
     public function getCmsSlotContentRequestTransfer(array $seedData = []): CmsSlotContentRequestTransfer
     {
         $defaultData = [

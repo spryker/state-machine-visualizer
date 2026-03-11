@@ -33,19 +33,11 @@ class SessionFileSharedTester extends Actor
      */
     protected const ACTIVE_SESSION_FILE_PATH = __DIR__ . '/../../../../_output';
 
-    /**
-     * @return string
-     */
     public function getActiveSessionFilePath(): string
     {
         return static::ACTIVE_SESSION_FILE_PATH;
     }
 
-    /**
-     * @param string $filePath
-     *
-     * @return void
-     */
     public function clearSessionIfExists(string $filePath): void
     {
         if (file_exists($filePath)) {
@@ -53,11 +45,6 @@ class SessionFileSharedTester extends Actor
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SessionEntityRequestTransfer $sessionEntityRequestTransfer
-     *
-     * @return string
-     */
     public function getSessionFilePath(SessionEntityRequestTransfer $sessionEntityRequestTransfer): string
     {
         return static::ACTIVE_SESSION_FILE_PATH .

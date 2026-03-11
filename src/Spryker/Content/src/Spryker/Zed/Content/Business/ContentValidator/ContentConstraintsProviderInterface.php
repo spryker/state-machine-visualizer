@@ -9,8 +9,5 @@ namespace Spryker\Zed\Content\Business\ContentValidator;
 
 interface ContentConstraintsProviderInterface
 {
-    /**
-     * @return array
-     */
     public function getConstraintsMap(): array;
 }

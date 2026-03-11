@@ -22,19 +22,11 @@ class SingleShippingAddressValidator implements ShippingAddressValidatorInterfac
      */
     protected RestErrorMessageCreatorInterface $restErrorMessageCreator;
 
-    /**
-     * @param \Spryker\Glue\ShipmentTypeServicePointsRestApi\Processor\Creator\RestErrorMessageCreatorInterface $restErrorMessageCreator
-     */
     public function __construct(RestErrorMessageCreatorInterface $restErrorMessageCreator)
     {
         $this->restErrorMessageCreator = $restErrorMessageCreator;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestErrorCollectionTransfer
-     */
     public function validate(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): RestErrorCollectionTransfer
     {
         $restErrorCollectionTransfer = new RestErrorCollectionTransfer();

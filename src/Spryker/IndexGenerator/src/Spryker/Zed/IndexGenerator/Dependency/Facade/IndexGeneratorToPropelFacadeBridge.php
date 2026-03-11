@@ -22,9 +22,6 @@ class IndexGeneratorToPropelFacadeBridge implements IndexGeneratorToPropelFacade
         $this->propelFacade = $propelFacade;
     }
 
-    /**
-     * @return string
-     */
     public function getSchemaDirectory(): string
     {
         return $this->propelFacade->getSchemaDirectory();

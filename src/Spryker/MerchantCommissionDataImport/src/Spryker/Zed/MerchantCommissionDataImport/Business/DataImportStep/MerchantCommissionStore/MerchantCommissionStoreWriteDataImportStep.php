@@ -20,19 +20,11 @@ class MerchantCommissionStoreWriteDataImportStep implements DataImportStepInterf
      */
     protected DataSetValidatorInterface $dataSetValidator;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommissionDataImport\Business\Validator\DataSetValidatorInterface $dataSetValidator
-     */
     public function __construct(DataSetValidatorInterface $dataSetValidator)
     {
         $this->dataSetValidator = $dataSetValidator;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->dataSetValidator->assertNoEmptyColumns($dataSet);
@@ -44,9 +36,6 @@ class MerchantCommissionStoreWriteDataImportStep implements DataImportStepInterf
         $merchantCommissionStoreEntity->save();
     }
 
-    /**
-     * @return \Orm\Zed\MerchantCommission\Persistence\SpyMerchantCommissionStoreQuery
-     */
     protected function getMerchantCommissionStoreQuery(): SpyMerchantCommissionStoreQuery
     {
         return SpyMerchantCommissionStoreQuery::create();

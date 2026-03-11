@@ -27,11 +27,6 @@ class PickingListsUsersBackendApiDependencyProvider extends AbstractBundleDepend
      */
     public const RESOURCE_USERS_BACKEND_API = 'RESOURCE_USERS_BACKEND_API';
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     public function provideBackendDependencies(Container $container): Container
     {
         $container = parent::provideBackendDependencies($container);
@@ -42,11 +37,6 @@ class PickingListsUsersBackendApiDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addPickingListFacade(Container $container): Container
     {
         $container->set(static::FACADE_PICKING_LIST, function (Container $container) {
@@ -58,11 +48,6 @@ class PickingListsUsersBackendApiDependencyProvider extends AbstractBundleDepend
         return $container;
     }
 
-    /**
-     * @param \Spryker\Glue\Kernel\Backend\Container $container
-     *
-     * @return \Spryker\Glue\Kernel\Backend\Container
-     */
     protected function addUsersBackendApiResource(Container $container): Container
     {
         $container->set(static::RESOURCE_USERS_BACKEND_API, function (Container $container) {

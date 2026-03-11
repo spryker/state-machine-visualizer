@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransf
 
 interface ProductOfferServicePointAvailabilityReaderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityCollectionTransfer
-     */
     public function getProductOfferServicePointAvailabilities(
         ProductOfferServicePointAvailabilityCriteriaTransfer $productOfferServicePointAvailabilityCriteriaTransfer
     ): ProductOfferServicePointAvailabilityCollectionTransfer;

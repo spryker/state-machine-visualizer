@@ -13,20 +13,11 @@ use Spryker\Zed\SalesQuoteRequestConnector\Persistence\SalesQuoteRequestConnecto
 
 class SalesQuoteRequestWriter implements SalesQuoteRequestWriterInterface
 {
-    /**
-     * @param \Spryker\Zed\SalesQuoteRequestConnector\Persistence\SalesQuoteRequestConnectorEntityManagerInterface $salesQuoteRequestConnectorEntityManager
-     */
     public function __construct(
         protected SalesQuoteRequestConnectorEntityManagerInterface $salesQuoteRequestConnectorEntityManager
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\SaveOrderTransfer $saveOrderTransfer
-     *
-     * @return void
-     */
     public function saveOrderQuoteRequestVersionReference(
         QuoteTransfer $quoteTransfer,
         SaveOrderTransfer $saveOrderTransfer

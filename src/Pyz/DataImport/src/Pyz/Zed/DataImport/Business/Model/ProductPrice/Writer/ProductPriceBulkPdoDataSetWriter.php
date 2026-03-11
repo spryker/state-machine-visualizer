@@ -16,9 +16,6 @@ use Spryker\Zed\Propel\PropelConfig;
 
 class ProductPriceBulkPdoDataSetWriter extends AbstractProductPriceBulkDataSetWriter implements DataSetWriterInterface, ApplicableDatabaseEngineAwareInterface
 {
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_PGSQL;
@@ -154,13 +151,6 @@ class ProductPriceBulkPdoDataSetWriter extends AbstractProductPriceBulkDataSetWr
         }
     }
 
-    /**
-     * @param string $productIdKey
-     * @param string $productTable
-     * @param string $productFkKey
-     *
-     * @return void
-     */
     protected function persistPriceProductEntities(
         string $productIdKey,
         string $productTable,
@@ -281,9 +271,6 @@ class ProductPriceBulkPdoDataSetWriter extends AbstractProductPriceBulkDataSetWr
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistPriceProductDefault(): void
     {
         $priceProductStoreIds = $this->dataFormatter->formatPostgresArray(

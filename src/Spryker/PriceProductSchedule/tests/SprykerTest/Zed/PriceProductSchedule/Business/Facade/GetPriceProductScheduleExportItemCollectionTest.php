@@ -41,9 +41,6 @@ class GetPriceProductScheduleExportItemCollectionTest extends Unit
      */
     protected $priceProductScheduleFacade;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -51,9 +48,6 @@ class GetPriceProductScheduleExportItemCollectionTest extends Unit
         $this->priceProductScheduleFacade = $this->tester->getFacade();
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsExportItemsForGivenScheduleList(): void
     {
         // Arrange
@@ -108,9 +102,6 @@ class GetPriceProductScheduleExportItemCollectionTest extends Unit
         $this->assertNull($exportItems[0]->getConcreteSku(), 'Abstract-only schedule should have null concreteSku');
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsConcreteSkuWhenScheduledForConcreteProduct(): void
     {
         // Arrange
@@ -161,9 +152,6 @@ class GetPriceProductScheduleExportItemCollectionTest extends Unit
         $this->assertSame(600, $exportItems[0]->getGrossAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsEmptyCollectionForEmptyScheduleList(): void
     {
         // Arrange
@@ -182,9 +170,6 @@ class GetPriceProductScheduleExportItemCollectionTest extends Unit
         $this->assertCount(0, $collectionTransfer->getPriceProductScheduleExportItems());
     }
 
-    /**
-     * @return void
-     */
     public function testPaginatesResultsUsingLastProcessedId(): void
     {
         // Arrange
@@ -252,9 +237,6 @@ class GetPriceProductScheduleExportItemCollectionTest extends Unit
         $this->assertGreaterThan($lastIdFromFirstPage, $secondPageItems[0]->getIdPriceProductSchedule());
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNotReturnItemsFromOtherScheduleLists(): void
     {
         // Arrange

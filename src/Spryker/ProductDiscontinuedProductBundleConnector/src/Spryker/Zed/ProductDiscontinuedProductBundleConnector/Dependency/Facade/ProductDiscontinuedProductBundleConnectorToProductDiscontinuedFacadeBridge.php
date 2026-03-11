@@ -25,11 +25,6 @@ class ProductDiscontinuedProductBundleConnectorToProductDiscontinuedFacadeBridge
         $this->productDiscontinuedFacade = $productDiscontinuedFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function markProductAsDiscontinued(ProductDiscontinueRequestTransfer $productDiscontinueRequestTransfer): ProductDiscontinuedResponseTransfer
     {
         return $this->productDiscontinuedFacade->markProductAsDiscontinued($productDiscontinueRequestTransfer);

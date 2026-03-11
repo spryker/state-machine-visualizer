@@ -25,11 +25,6 @@ class OrderAmendmentExampleToCheckoutFacadeBridge implements OrderAmendmentExamp
         $this->checkoutFacade = $checkoutFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CheckoutResponseTransfer
-     */
     public function placeOrder(QuoteTransfer $quoteTransfer): CheckoutResponseTransfer
     {
         return $this->checkoutFacade->placeOrder($quoteTransfer);

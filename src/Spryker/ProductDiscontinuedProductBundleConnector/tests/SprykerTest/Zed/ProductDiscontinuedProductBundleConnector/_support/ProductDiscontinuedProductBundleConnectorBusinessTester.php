@@ -29,9 +29,6 @@ class ProductDiscontinuedProductBundleConnectorBusinessTester extends Actor
 {
     use _generated\ProductDiscontinuedProductBundleConnectorBusinessTesterActions;
 
-    /**
-     * @return \Spryker\Zed\ProductDiscontinued\Business\ProductDiscontinuedFacadeInterface
-     */
     public function getProductDiscontinued(): ProductDiscontinuedFacadeInterface
     {
         return $this->getLocator()->productDiscontinued()->facade();

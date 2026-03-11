@@ -96,12 +96,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
      */
     protected $dataImportConfig;
 
-    /**
-     * @param \Pyz\Zed\DataImport\Business\Model\ProductPrice\Writer\Sql\ProductPriceSqlInterface $productPriceSql
-     * @param \Pyz\Zed\DataImport\Business\Model\PropelExecutorInterface $propelExecutor
-     * @param \Pyz\Zed\DataImport\Business\Model\DataFormatter\DataImportDataFormatterInterface $dataFormatter
-     * @param \Spryker\Zed\DataImport\DataImportConfig $dataImportConfig
-     */
     public function __construct(
         ProductPriceSqlInterface $productPriceSql,
         PropelExecutorInterface $propelExecutor,
@@ -114,11 +108,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         $this->dataImportConfig = $dataImportConfig;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function write(DataSetInterface $dataSet): void
     {
         $this->collectProductPriceCollection($dataSet);
@@ -133,11 +122,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         $this->flush();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function collectProductPriceCollection(DataSetInterface $dataSet): void
     {
         $productPriceItem = $dataSet[ProductPriceHydratorStep::PRICE_PRODUCT_TRANSFER]->modifiedToArray();
@@ -159,17 +143,11 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         );
     }
 
-    /**
-     * @return void
-     */
     protected function persistProductAbstractPriceTypeCollection(): void
     {
         $this->persistProductPriceTypeCollection(static::$priceProductAbstractCollection);
     }
 
-    /**
-     * @return void
-     */
     protected function persistProductConcretePriceTypeCollection(): void
     {
         $this->persistProductPriceTypeCollection(static::$priceProductConcreteCollection);
@@ -182,17 +160,11 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
      */
     abstract protected function persistProductPriceTypeCollection(array $priceProductCollection): void;
 
-    /**
-     * @return void
-     */
     protected function prepareProductAbstractPriceTypeIdsCollection(): void
     {
         $this->prepareProductPriceTypeIdsCollection(static::$priceProductAbstractCollection);
     }
 
-    /**
-     * @return void
-     */
     protected function prepareProductConcretePriceTypeIdsCollection(): void
     {
         $this->prepareProductPriceTypeIdsCollection(static::$priceProductConcreteCollection);
@@ -205,17 +177,11 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
      */
     abstract protected function prepareProductPriceTypeIdsCollection(array $priceProductConcreteCollection): void;
 
-    /**
-     * @return void
-     */
     protected function prepareProductAbstractStoreIdsCollection(): void
     {
         $this->prepareProductStoreIdsCollection(static::$priceProductAbstractCollection);
     }
 
-    /**
-     * @return void
-     */
     protected function prepareProductConcreteStoreIdsCollection(): void
     {
         $this->prepareProductStoreIdsCollection(static::$priceProductConcreteCollection);
@@ -228,17 +194,11 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
      */
     abstract protected function prepareProductStoreIdsCollection(array $priceProductCollection): void;
 
-    /**
-     * @return void
-     */
     protected function prepareProductAbstractCurrencyIdsCollection(): void
     {
         $this->prepareProductCurrencyIdsCollection(static::$priceProductAbstractCollection);
     }
 
-    /**
-     * @return void
-     */
     protected function prepareProductConcreteCurrencyIdsCollection(): void
     {
         $this->prepareProductCurrencyIdsCollection(static::$priceProductConcreteCollection);
@@ -251,9 +211,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
      */
     abstract protected function prepareProductCurrencyIdsCollection(array $priceProductCollection): void;
 
-    /**
-     * @return void
-     */
     protected function prepareProductAbstractIdsCollection(): void
     {
         $this->prepareProductIdsCollection(
@@ -263,9 +220,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         );
     }
 
-    /**
-     * @return void
-     */
     protected function prepareProductConcreteIdsCollection(): void
     {
         $this->prepareProductIdsCollection(
@@ -288,9 +242,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         string $productKey,
     ): void;
 
-    /**
-     * @return void
-     */
     protected function persistPriceProductAbstractEntities(): void
     {
         $this->persistPriceProductEntities(
@@ -300,9 +251,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         );
     }
 
-    /**
-     * @return void
-     */
     protected function persistPriceProductConcreteEntities(): void
     {
         $this->persistPriceProductEntities(
@@ -312,22 +260,12 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         );
     }
 
-    /**
-     * @param string $productIdKey
-     * @param string $productTable
-     * @param string $productFkKey
-     *
-     * @return void
-     */
     abstract protected function persistPriceProductEntities(
         string $productIdKey,
         string $productTable,
         string $productFkKey,
     ): void;
 
-    /**
-     * @return void
-     */
     protected function addPriceProductAbstractEvents(): void
     {
         $result = $this->addPriceProductEvents(
@@ -342,9 +280,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         }
     }
 
-    /**
-     * @return void
-     */
     protected function addPriceProductConcreteEvents(): void
     {
         $result = $this->addPriceProductEvents(
@@ -366,9 +301,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
      */
     abstract protected function addPriceProductEvents(string $productIdKey, string $productFkKey): array;
 
-    /**
-     * @return void
-     */
     protected function persistPriceProductAbstractStoreEntities(): void
     {
         $this->persistPriceProductStoreEntities(
@@ -381,9 +313,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         static::$priceProductAbstractCollection = [];
     }
 
-    /**
-     * @return void
-     */
     protected function persistPriceProductConcreteStoreEntities(): void
     {
         $this->persistPriceProductStoreEntities(
@@ -411,14 +340,8 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         string $productFkKey,
     ): void;
 
-    /**
-     * @return void
-     */
     abstract protected function persistPriceProductDefault(): void;
 
-    /**
-     * @return void
-     */
     public function flush(): void
     {
         $this->flushPriceProductAbstract();
@@ -427,9 +350,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         DataImporterPublisher::triggerEvents();
     }
 
-    /**
-     * @return void
-     */
     protected function flushPriceProductAbstract(): void
     {
         if (!static::$priceProductAbstractCollection) {
@@ -449,9 +369,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         $this->flushMemory();
     }
 
-    /**
-     * @return void
-     */
     protected function flushPriceProductConcrete(): void
     {
         if (!static::$priceProductConcreteCollection) {
@@ -471,9 +388,6 @@ abstract class AbstractProductPriceBulkDataSetWriter implements DataSetWriterInt
         $this->flushMemory();
     }
 
-    /**
-     * @return void
-     */
     protected function flushMemory(): void
     {
         static::$productCurrencyIdsCollection = [];

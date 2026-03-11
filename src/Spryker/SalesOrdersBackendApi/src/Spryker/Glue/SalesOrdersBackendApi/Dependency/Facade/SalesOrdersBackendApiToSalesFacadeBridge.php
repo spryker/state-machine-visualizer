@@ -24,11 +24,6 @@ class SalesOrdersBackendApiToSalesFacadeBridge implements SalesOrdersBackendApiT
         $this->salesFacade = $salesFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderListTransfer $orderListTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderListTransfer
-     */
     public function searchOrders(OrderListTransfer $orderListTransfer): OrderListTransfer
     {
         return $this->salesFacade->searchOrders($orderListTransfer);

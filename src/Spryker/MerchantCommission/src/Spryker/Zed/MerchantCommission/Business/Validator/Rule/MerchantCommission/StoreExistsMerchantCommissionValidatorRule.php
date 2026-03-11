@@ -41,11 +41,6 @@ class StoreExistsMerchantCommissionValidatorRule implements MerchantCommissionVa
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Reader\StoreReaderInterface $storeReader
-     * @param \Spryker\Zed\MerchantCommission\Business\Extractor\StoreDataExtractorInterface $storeDataExtractor
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(
         StoreReaderInterface $storeReader,
         StoreDataExtractorInterface $storeDataExtractor,

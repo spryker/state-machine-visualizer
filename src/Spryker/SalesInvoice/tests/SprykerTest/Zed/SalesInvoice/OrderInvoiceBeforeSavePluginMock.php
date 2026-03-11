@@ -18,12 +18,6 @@ class OrderInvoiceBeforeSavePluginMock implements OrderInvoiceBeforeSavePluginIn
      */
     public const FAKE_REFERENCE_FOR_PLUGIN_CHECK = 'FAKE_REFERENCE_FOR_PLUGIN_CHECK';
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderInvoiceTransfer $orderInvoiceTransfer
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderInvoiceTransfer
-     */
     public function execute(OrderInvoiceTransfer $orderInvoiceTransfer, OrderTransfer $orderTransfer): OrderInvoiceTransfer
     {
         return $orderInvoiceTransfer->setReference(static::FAKE_REFERENCE_FOR_PLUGIN_CHECK);

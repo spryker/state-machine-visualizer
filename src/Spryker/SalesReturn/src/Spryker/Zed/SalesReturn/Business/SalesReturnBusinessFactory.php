@@ -39,9 +39,6 @@ use Spryker\Zed\SalesReturn\SalesReturnDependencyProvider;
  */
 class SalesReturnBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Setter\ItemRemunerationAmountSetterInterface
-     */
     public function createItemRemunerationAmountSetter(): ItemRemunerationAmountSetterInterface
     {
         return new ItemRemunerationAmountSetter(
@@ -50,9 +47,6 @@ class SalesReturnBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Writer\ReturnWriterInterface
-     */
     public function createReturnWriter(): ReturnWriterInterface
     {
         return new ReturnWriter(
@@ -65,9 +59,6 @@ class SalesReturnBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Validator\ReturnValidatorInterface
-     */
     public function createReturnValidator(): ReturnValidatorInterface
     {
         return new ReturnValidator(
@@ -77,9 +68,6 @@ class SalesReturnBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Reader\ReturnReaderInterface
-     */
     public function createReturnReader(): ReturnReaderInterface
     {
         return new ReturnReader(
@@ -91,9 +79,6 @@ class SalesReturnBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Triggerer\OmsEventTriggererInterface
-     */
     public function createOmsEventTriggerer(): OmsEventTriggererInterface
     {
         return new OmsEventTriggerer(
@@ -102,25 +87,16 @@ class SalesReturnBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Calculator\ReturnTotalCalculatorInterface
-     */
     public function createReturnTotalCalculator(): ReturnTotalCalculatorInterface
     {
         return new ReturnTotalCalculator();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Expander\OrderRemunerationTotalExpanderInterface
-     */
     public function createOrderRemunerationTotalExpander(): OrderRemunerationTotalExpanderInterface
     {
         return new OrderRemunerationTotalExpander();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Generator\ReturnReferenceGeneratorInterface
-     */
     public function createReturnReferenceGenerator(): ReturnReferenceGeneratorInterface
     {
         return new ReturnReferenceGenerator(
@@ -129,9 +105,6 @@ class SalesReturnBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Business\Setter\IsReturnableSetterInterface
-     */
     public function createIsReturnableSetter(): IsReturnableSetterInterface
     {
         return new IsReturnableSetter(
@@ -140,33 +113,21 @@ class SalesReturnBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Dependency\Facade\SalesReturnToSalesFacadeInterface
-     */
     public function getSalesFacade(): SalesReturnToSalesFacadeInterface
     {
         return $this->getProvidedDependency(SalesReturnDependencyProvider::FACADE_SALES);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Dependency\Facade\SalesReturnToStoreFacadeInterface
-     */
     public function getStoreFacade(): SalesReturnToStoreFacadeInterface
     {
         return $this->getProvidedDependency(SalesReturnDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Dependency\Facade\SalesReturnToOmsFacadeInterface
-     */
     public function getOmsFacade(): SalesReturnToOmsFacadeInterface
     {
         return $this->getProvidedDependency(SalesReturnDependencyProvider::FACADE_OMS);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReturn\Dependency\Service\SalesReturnToUtilDateTimeServiceInterface
-     */
     public function getUtilDateTimeService(): SalesReturnToUtilDateTimeServiceInterface
     {
         return $this->getProvidedDependency(SalesReturnDependencyProvider::SERVICE_UTIL_DATE_TIME);

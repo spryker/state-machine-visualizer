@@ -43,9 +43,6 @@ class NameLengthMerchantCommissionValidatorRule implements MerchantCommissionVal
      */
     protected ErrorAdderInterface $errorAdder;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Business\Validator\Util\ErrorAdderInterface $errorAdder
-     */
     public function __construct(ErrorAdderInterface $errorAdder)
     {
         $this->errorAdder = $errorAdder;
@@ -78,11 +75,6 @@ class NameLengthMerchantCommissionValidatorRule implements MerchantCommissionVal
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param string $name
-     *
-     * @return bool
-     */
     protected function isNameLengthValid(string $name): bool
     {
         return mb_strlen($name) >= static::NAME_MIN_LENGTH

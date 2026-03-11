@@ -12,30 +12,9 @@ use Generated\Shared\Transfer\DataExportConfigurationTransfer;
 
 interface SalesDataExportRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function getOrderData(DataExportConfigurationTransfer $dataExportConfigurationTransfer, int $offset, int $limit): DataExportBatchTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function getOrderItemData(DataExportConfigurationTransfer $dataExportConfigurationTransfer, int $offset, int $limit): DataExportBatchTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     * @param int $offset
-     * @param int $limit
-     *
-     * @return \Generated\Shared\Transfer\DataExportBatchTransfer
-     */
     public function getOrderExpenseData(DataExportConfigurationTransfer $dataExportConfigurationTransfer, int $offset, int $limit): DataExportBatchTransfer;
 }

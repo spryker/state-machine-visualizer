@@ -67,11 +67,6 @@ class ServicePointsBackendApiTester extends Actor
         return $this->haveServicePoint($servicePointTransfer->toArray());
     }
 
-    /**
-     * @param string|null $uuid
-     *
-     * @return string
-     */
     public function buildServicePointUrl(?string $uuid = null): string
     {
         if ($uuid) {
@@ -83,11 +78,6 @@ class ServicePointsBackendApiTester extends Actor
         return $this->buildBackendApiUrl(static::RESOURCE_SERVICE_POINTS);
     }
 
-    /**
-     * @param string $uri
-     *
-     * @return string
-     */
     protected function buildBackendApiUrl(string $uri): string
     {
         $url = sprintf(

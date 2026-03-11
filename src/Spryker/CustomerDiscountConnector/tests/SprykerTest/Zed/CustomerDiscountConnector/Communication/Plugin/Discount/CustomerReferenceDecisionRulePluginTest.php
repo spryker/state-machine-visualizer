@@ -45,9 +45,6 @@ class CustomerReferenceDecisionRulePluginTest extends Unit
      */
     protected CustomerDiscountConnectorCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testReturnsTrueWhenCustomerReferenceMatchesTheClause(): void
     {
         // Act
@@ -62,9 +59,6 @@ class CustomerReferenceDecisionRulePluginTest extends Unit
         $this->assertTrue($isCustomerReferenceSatisfiedBy);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsFalseWhenCustomerReferenceDoesNotMatchTheClause(): void
     {
         // Act
@@ -79,9 +73,6 @@ class CustomerReferenceDecisionRulePluginTest extends Unit
         $this->assertFalse($isCustomerReferenceSatisfiedBy);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsFalseWhenCustomerIsNotSetToQuote(): void
     {
         // Act
@@ -96,9 +87,6 @@ class CustomerReferenceDecisionRulePluginTest extends Unit
         $this->assertFalse($isCustomerReferenceSatisfiedBy);
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsFalseWhenCustomerReferenceIsNotSetToQuote(): void
     {
         // Act

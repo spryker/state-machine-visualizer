@@ -37,9 +37,6 @@ class CategoryImageFacadeTest extends Unit
      */
     public const MAX_CATEGORY_IMAGE_SET_COUNT = 5;
 
-    /**
-     * @return void
-     */
     public function testFindCategoryImagesSetCollectionByCategoryId(): void
     {
         // Assign
@@ -64,9 +61,6 @@ class CategoryImageFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testCreateCategoryWithOneImageSet(): void
     {
         // Assign
@@ -89,9 +83,6 @@ class CategoryImageFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testUpdateCategoryImageSetCollection(): void
     {
         // Assign
@@ -116,9 +107,6 @@ class CategoryImageFacadeTest extends Unit
         $this->assertEquals($categoryImage->getExternalUrlLarge(), $dbCategoryImageSet->getCategoryImages()[0]->getExternalUrlLarge());
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteRandomImageSetForCategory(): void
     {
         // Assign
@@ -152,9 +140,6 @@ class CategoryImageFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteImageSetsByCategoryId(): void
     {
         // Assign
@@ -173,9 +158,6 @@ class CategoryImageFacadeTest extends Unit
         $this->assertEmpty($dbCategoryImageSetCollection);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandCategoryWithImageSets(): void
     {
         // Assign
@@ -199,9 +181,6 @@ class CategoryImageFacadeTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testGetCategoryImageSetsByIdCategorySortsImagesBySortOrderAsc(): void
     {
         // Assign
@@ -222,9 +201,6 @@ class CategoryImageFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testGetCategoryImageSetsByIdCategorySortsImagesByIdCategoryImageSetToCategoryImageAsc(): void
     {
         // Assign
@@ -262,11 +238,6 @@ class CategoryImageFacadeTest extends Unit
         return $categoryImageTransferCollection;
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\LocaleTransfer
-     */
     protected function haveLocale(array $seedData = []): LocaleTransfer
     {
         return $this->tester->haveLocale($seedData);

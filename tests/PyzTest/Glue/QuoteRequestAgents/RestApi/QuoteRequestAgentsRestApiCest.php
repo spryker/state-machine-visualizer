@@ -40,11 +40,6 @@ class QuoteRequestAgentsRestApiCest
      */
     protected QuoteRequestAgentsRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(QuoteRequestAgentsApiTester $I): void
     {
         /** @var \PyzTest\Glue\QuoteRequestAgents\RestApi\Fixtures\QuoteRequestAgentsRestApiFixtures $fixtures */
@@ -241,12 +236,6 @@ class QuoteRequestAgentsRestApiCest
         $I->assertTrue($I->grabDataFromResponseByJsonPath('$.data.attributes.isLocked')[0]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductConcreteTransfer $productConcreteTransfer
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return string
-     */
     protected function createRequestReadyForAgentReviewAndReturnRequestUuid(
         ProductConcreteTransfer $productConcreteTransfer,
         QuoteRequestAgentsApiTester $I,
@@ -262,12 +251,6 @@ class QuoteRequestAgentsRestApiCest
         return $quoteRequestUuid;
     }
 
-    /**
-     * @param string $cartName
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return string
-     */
     protected function createNewCartAndReturnCartUuid(string $cartName, QuoteRequestAgentsApiTester $I): string
     {
         $I->sendPOST('/carts', [
@@ -285,14 +268,6 @@ class QuoteRequestAgentsRestApiCest
         return $I->grabDataFromResponseByJsonPath('$.data.id')[0];
     }
 
-    /**
-     * @param string $cartUuid
-     * @param string $sku
-     * @param int $quantity
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function addProductToCart(string $cartUuid, string $sku, int $quantity, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendPOST('/carts/' . $cartUuid . '/items', [
@@ -306,12 +281,6 @@ class QuoteRequestAgentsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $cartUuid
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return string
-     */
     protected function createQuoteRequestAndReturnRequestUuid(string $cartUuid, QuoteRequestAgentsApiTester $I): string
     {
         $I->sendPOST('/quote-requests', [
@@ -344,12 +313,6 @@ class QuoteRequestAgentsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function cancelAgentQuoteRequest(string $quoteRequestUuid, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendPost('/agent-quote-requests/' . $quoteRequestUuid . '/agent-quote-request-cancel', [
@@ -360,12 +323,6 @@ class QuoteRequestAgentsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function sendQuoteRequestToAgent(string $quoteRequestUuid, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendPost('/quote-requests/' . $quoteRequestUuid . '/quote-request-send-to-user', [
@@ -376,12 +333,6 @@ class QuoteRequestAgentsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function sendAgentQuoteRequestToCustomer(string $quoteRequestUuid, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendPost('/agent-quote-requests/' . $quoteRequestUuid . '/agent-quote-request-send-to-customer', [
@@ -392,12 +343,6 @@ class QuoteRequestAgentsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function convertQuoteRequestToQuote(string $quoteRequestUuid, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendPost('/quote-requests/' . $quoteRequestUuid . '/quote-request-convert-to-quote', [
@@ -408,12 +353,6 @@ class QuoteRequestAgentsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function reviseAgentQuoteRequest(string $quoteRequestUuid, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendPost('/agent-quote-requests/' . $quoteRequestUuid . '/agent-quote-request-revise', [
@@ -424,23 +363,11 @@ class QuoteRequestAgentsRestApiCest
         ]);
     }
 
-    /**
-     * @param string $quoteRequestUuid
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function getAgentQuoteRequest(string $quoteRequestUuid, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendGet('/agent-quote-requests/' . $quoteRequestUuid);
     }
 
-    /**
-     * @param string $query
-     * @param \PyzTest\Glue\QuoteRequestAgents\QuoteRequestAgentsApiTester $I
-     *
-     * @return void
-     */
     protected function getAgentQuoteRequests(string $query, QuoteRequestAgentsApiTester $I): void
     {
         $I->sendGet('/agent-quote-requests?' . $query);

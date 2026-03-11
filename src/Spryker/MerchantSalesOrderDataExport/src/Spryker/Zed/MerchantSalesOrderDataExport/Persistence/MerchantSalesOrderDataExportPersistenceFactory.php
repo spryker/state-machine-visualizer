@@ -25,33 +25,21 @@ use Spryker\Zed\MerchantSalesOrderDataExport\Persistence\Propel\Mapper\MerchantS
  */
 class MerchantSalesOrderDataExportPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Persistence\Propel\Mapper\MerchantSalesOrderMapper
-     */
     public function createMerchantSalesOrderMapper(): MerchantSalesOrderMapper
     {
         return new MerchantSalesOrderMapper($this->createMerchantSalesOrderCommentMapper());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Persistence\Propel\Mapper\MerchantSalesOrderItemMapper
-     */
     public function createMerchantSalesOrderItemMapper(): MerchantSalesOrderItemMapper
     {
         return new MerchantSalesOrderItemMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Persistence\Propel\Mapper\MerchantSalesOrderCommentMapper
-     */
     public function createMerchantSalesOrderCommentMapper(): MerchantSalesOrderCommentMapper
     {
         return new MerchantSalesOrderCommentMapper($this->getUtilEncodingService());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Persistence\Propel\Mapper\MerchantSalesExpenseMapper
-     */
     public function createMerchantSalesExpenseMapper(): MerchantSalesExpenseMapper
     {
         return new MerchantSalesExpenseMapper();
@@ -89,9 +77,6 @@ class MerchantSalesOrderDataExportPersistenceFactory extends AbstractPersistence
         return $this->getProvidedDependency(MerchantSalesOrderDataExportDependencyProvider::PROPEL_QUERY_SALES_ORDER_COMMENT);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantSalesOrderDataExport\Dependency\Service\MerchantSalesOrderDataExportToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): MerchantSalesOrderDataExportToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(MerchantSalesOrderDataExportDependencyProvider::SERVICE_UTIL_ENCODING);

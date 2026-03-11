@@ -36,11 +36,6 @@ class PickingListResponseCreator implements PickingListResponseCreatorInterface
      */
     protected GlossaryReaderInterface $glossaryReader;
 
-    /**
-     * @param \Spryker\Glue\PickingListsBackendApi\PickingListsBackendApiConfig $pickingListBackendApiConfig
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Mapper\PickingListMapperInterface $pickingListMapper
-     * @param \Spryker\Glue\PickingListsBackendApi\Processor\Reader\GlossaryReaderInterface $glossaryReader
-     */
     public function __construct(
         PickingListsBackendApiConfig $pickingListBackendApiConfig,
         PickingListMapperInterface $pickingListMapper,
@@ -100,12 +95,6 @@ class PickingListResponseCreator implements PickingListResponseCreatorInterface
             );
     }
 
-    /**
-     * @param string $message
-     * @param string|null $localeName
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     public function createPickingListSingleErrorResponse(
         string $message,
         ?string $localeName
@@ -129,11 +118,6 @@ class PickingListResponseCreator implements PickingListResponseCreatorInterface
             ->fromArray($restError, true);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PickingListTransfer $pickingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResourceTransfer
-     */
     protected function createPickingListResourceTransfer(
         PickingListTransfer $pickingListTransfer
     ): GlueResourceTransfer {
@@ -149,11 +133,6 @@ class PickingListResponseCreator implements PickingListResponseCreatorInterface
             ->setAttributes($pickingListsBackendApiAttributesTransfer);
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\GlueErrorTransfer
-     */
     protected function createUnknownGlueErrorTransfer(string $message): GlueErrorTransfer
     {
         return (new GlueErrorTransfer())
@@ -162,21 +141,11 @@ class PickingListResponseCreator implements PickingListResponseCreatorInterface
             ->setCode('');
     }
 
-    /**
-     * @param string $message
-     *
-     * @return \Generated\Shared\Transfer\ErrorTransfer
-     */
     protected function createErrorTransfer(string $message): ErrorTransfer
     {
         return (new ErrorTransfer())->setMessage($message);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\GlueResponseTransfer $glueResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\GlueResponseTransfer
-     */
     protected function setGlueResponseHttpStatus(GlueResponseTransfer $glueResponseTransfer): GlueResponseTransfer
     {
         /** @var \ArrayObject<array-key, \Generated\Shared\Transfer\GlueErrorTransfer> $errorTransferCollection */

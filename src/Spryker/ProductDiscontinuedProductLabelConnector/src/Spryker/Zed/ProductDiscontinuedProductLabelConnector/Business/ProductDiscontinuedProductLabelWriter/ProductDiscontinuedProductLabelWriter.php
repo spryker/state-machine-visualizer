@@ -40,12 +40,6 @@ class ProductDiscontinuedProductLabelWriter implements ProductDiscontinuedProduc
      */
     protected static $productLabelCache;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductInterface $productFacade
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface $productLabelFacade
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade\ProductDiscontinuedProductLabelConnectorToProductDiscontinuedFacadeInterface $productDiscontinuedFacade
-     * @param \Spryker\Zed\ProductDiscontinuedProductLabelConnector\ProductDiscontinuedProductLabelConnectorConfig $config
-     */
     public function __construct(
         ProductDiscontinuedProductLabelConnectorToProductInterface $productFacade,
         ProductDiscontinuedProductLabelConnectorToProductLabelFacadeInterface $productLabelFacade,
@@ -58,11 +52,6 @@ class ProductDiscontinuedProductLabelWriter implements ProductDiscontinuedProduc
         $this->config = $config;
     }
 
-    /**
-     * @param int $idProduct
-     *
-     * @return void
-     */
     public function updateAbstractProductWithDiscontinuedLabel(int $idProduct): void
     {
         $productLabelTransfer = $this->findProductDiscontinuedProductLabel();
@@ -85,9 +74,6 @@ class ProductDiscontinuedProductLabelWriter implements ProductDiscontinuedProduc
         }
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductLabelTransfer|null
-     */
     protected function findProductDiscontinuedProductLabel(): ?ProductLabelTransfer
     {
         if (!static::$productLabelCache) {
@@ -99,11 +85,6 @@ class ProductDiscontinuedProductLabelWriter implements ProductDiscontinuedProduc
         return static::$productLabelCache;
     }
 
-    /**
-     * @param int $idProduct
-     *
-     * @return void
-     */
     public function removeProductAbstractRelationsForLabel(int $idProduct): void
     {
         $productLabelTransfer = $this->findProductDiscontinuedProductLabel();

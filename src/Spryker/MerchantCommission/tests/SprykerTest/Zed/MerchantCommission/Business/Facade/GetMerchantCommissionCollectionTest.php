@@ -58,9 +58,6 @@ class GetMerchantCommissionCollectionTest extends Unit
      */
     protected MerchantCommissionBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -68,9 +65,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         $this->tester->ensureMerchantCommissionDatabaseIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollection(): void
     {
         // Arrange
@@ -89,9 +83,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionExpandedWithStoreRelations(): void
     {
         // Arrange
@@ -129,9 +120,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         $this->assertTrue($this->tester->storeRelationTransferHasStore($storeRelationTransfer, $storeAtTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionExpandedWithMerchantRelations(): void
     {
         // Arrange
@@ -169,9 +157,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         $this->assertTrue($this->tester->merchantCollectionHasMerchant($merchantTransfers, $merchant2Transfer));
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionExpandedWithMerchantCommissionAmounts(): void
     {
         // Arrange
@@ -222,9 +207,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         ));
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByIdMerchantCommission(): void
     {
         // Arrange
@@ -251,9 +233,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByUuid(): void
     {
         // Arrange
@@ -280,9 +259,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByKey(): void
     {
         // Arrange
@@ -309,9 +285,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByIsActiveStatus(): void
     {
         // Arrange
@@ -340,9 +313,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByStoreNames(): void
     {
         // Arrange
@@ -376,9 +346,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByMerchantIds(): void
     {
         // Arrange
@@ -412,9 +379,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByMerchantCommissionGroupName(): void
     {
         // Arrange
@@ -452,9 +416,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByStoreNamesWithoutDuplicates(): void
     {
         // Arrange
@@ -486,9 +447,6 @@ class GetMerchantCommissionCollectionTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsMerchantCommissionCollectionFilteredByValidityDate(): void
     {
         // Arrange

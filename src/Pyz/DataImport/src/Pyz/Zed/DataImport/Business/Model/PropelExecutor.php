@@ -36,9 +36,6 @@ class PropelExecutor implements PropelExecutorInterface
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    /**
-     * @return \Propel\Runtime\Connection\ConnectionInterface
-     */
     protected function getConnection(): ConnectionInterface
     {
         return Propel::getConnection();

@@ -40,9 +40,6 @@ class PriceProductAbstractStorageMariaDbCte implements PriceProductStorageCteInt
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

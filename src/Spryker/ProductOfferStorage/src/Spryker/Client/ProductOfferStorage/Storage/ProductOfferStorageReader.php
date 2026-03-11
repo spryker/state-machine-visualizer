@@ -35,11 +35,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
     ) {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer
-     */
     public function getProductOfferStoragesBySkus(
         ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
     ): ProductOfferStorageCollectionTransfer {
@@ -73,11 +68,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         return $this->expandProductOffersWithDefaultProductOffer($productOfferStorageCollectionTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
-     *
-     * @return string|null
-     */
     public function findDefaultProductOfferReference(ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer): ?string
     {
         $productOfferStorageCollectionTransfer = $this->getProductOfferStoragesBySkus(
@@ -94,11 +84,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         return $productOfferStorageTransfers[0] ? $productOfferStorageTransfers[0]->getProductOfferReference() : null;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
-     *
-     * @return string|null
-     */
     public function findProductOfferReference(ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer): ?string
     {
         $productOfferStorageCollectionTransfer = $this->getProductOfferStoragesBySkus(
@@ -130,11 +115,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         return null;
     }
 
-    /**
-     * @param string $productOfferReference
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStorageTransfer|null
-     */
     public function findProductOfferStorageByReference(string $productOfferReference): ?ProductOfferStorageTransfer
     {
         $productOfferStorageTransfers = $this->getProductOfferStoragesByReferences([$productOfferReference]);
@@ -225,12 +205,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         return $productOfferStorageTransfers;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer
-     */
     protected function executeProductOfferStorageFilterPlugins(
         ProductOfferStorageCriteriaTransfer $productOfferStorageCriteriaTransfer,
         ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
@@ -245,11 +219,6 @@ class ProductOfferStorageReader implements ProductOfferStorageReaderInterface
         return $productOfferStorageCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferStorageCollectionTransfer
-     */
     protected function expandProductOffersWithDefaultProductOffer(
         ProductOfferStorageCollectionTransfer $productOfferStorageCollectionTransfer
     ): ProductOfferStorageCollectionTransfer {

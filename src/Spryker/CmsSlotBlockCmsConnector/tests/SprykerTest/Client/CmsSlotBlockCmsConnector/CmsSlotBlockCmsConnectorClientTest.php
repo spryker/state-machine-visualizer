@@ -36,9 +36,6 @@ class CmsSlotBlockCmsConnectorClientTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testIsSlotBlockConditionApplicableReturnsTrueWithCorrectData(): void
     {
         // Arrange
@@ -55,9 +52,6 @@ class CmsSlotBlockCmsConnectorClientTest extends Unit
         $this->assertTrue($isSlotBlockConditionApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testIsSlotBlockConditionApplicableReturnsFalseWithIncorrectData(): void
     {
         // Arrange
@@ -74,9 +68,6 @@ class CmsSlotBlockCmsConnectorClientTest extends Unit
         $this->assertFalse($isSlotBlockConditionApplicable);
     }
 
-    /**
-     * @return void
-     */
     public function testIsCmsBlockVisibleInSlotReturnsTrueWithAllKeyProvided(): void
     {
         // Arrange
@@ -97,9 +88,6 @@ class CmsSlotBlockCmsConnectorClientTest extends Unit
         $this->assertTrue($isCmsBlockVisibleInSlot);
     }
 
-    /**
-     * @return void
-     */
     public function testIsCmsBlockVisibleInSlotReturnsTrueWithCorrectData(): void
     {
         // Arrange
@@ -120,9 +108,6 @@ class CmsSlotBlockCmsConnectorClientTest extends Unit
         $this->assertTrue($isCmsBlockVisibleInSlot);
     }
 
-    /**
-     * @return void
-     */
     public function testIsCmsBlockVisibleInSlotReturnsFalseWithIncorrectData(): void
     {
         // Arrange
@@ -143,9 +128,6 @@ class CmsSlotBlockCmsConnectorClientTest extends Unit
         $this->assertFalse($isCmsBlockVisibleInSlot);
     }
 
-    /**
-     * @return \Spryker\Client\CmsSlotBlockCmsConnector\CmsSlotBlockCmsConnectorClientInterface
-     */
     public function getCmsSlotBlockCmsConnectorClient(): CmsSlotBlockCmsConnectorClientInterface
     {
         return $this->tester
@@ -154,11 +136,6 @@ class CmsSlotBlockCmsConnectorClientTest extends Unit
             ->client();
     }
 
-    /**
-     * @param array $seedData
-     *
-     * @return \Generated\Shared\Transfer\CmsSlotParamsTransfer
-     */
     public function haveCmsSlotParams(array $seedData = []): CmsSlotParamsTransfer
     {
         return (new CmsSlotParamsBuilder($seedData))->build();

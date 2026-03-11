@@ -7,8 +7,8 @@
 
 namespace Spryker\Service\PriceProductSalesOrderAmendment;
 
-use Spryker\Service\Container\Container;
 use Spryker\Service\Kernel\AbstractBundleDependencyProvider;
+use Spryker\Service\Kernel\Container;
 
 /**
  * @method \Spryker\Service\PriceProductSalesOrderAmendment\PriceProductSalesOrderAmendmentConfig getConfig()
@@ -20,11 +20,6 @@ class PriceProductSalesOrderAmendmentDependencyProvider extends AbstractBundleDe
      */
     public const PLUGINS_ORIGINAL_SALES_ORDER_ITEM_PRICE_GROUP_KEY_EXPANDER = 'PLUGINS_ORIGINAL_SALES_ORDER_ITEM_PRICE_GROUP_KEY_EXPANDER';
 
-    /**
-     * @param \Spryker\Service\Container\Container $container
-     *
-     * @return \Spryker\Service\Container\Container
-     */
     public function provideServiceDependencies(Container $container): Container
     {
         $container = $this->addOriginalSalesOrderItemPriceGroupKeyExpanderPlugins($container);
@@ -32,11 +27,6 @@ class PriceProductSalesOrderAmendmentDependencyProvider extends AbstractBundleDe
         return $container;
     }
 
-    /**
-     * @param \Spryker\Service\Container\Container $container
-     *
-     * @return \Spryker\Service\Container\Container
-     */
     protected function addOriginalSalesOrderItemPriceGroupKeyExpanderPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_ORIGINAL_SALES_ORDER_ITEM_PRICE_GROUP_KEY_EXPANDER, function () {

@@ -12,10 +12,5 @@ use Generated\Shared\Transfer\ContentTypeContextTransfer;
 
 interface ContentFileListTermExecutorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ContentTypeContextTransfer $contentTypeContextTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentFileListTypeTransfer
-     */
     public function execute(ContentTypeContextTransfer $contentTypeContextTransfer): ContentFileListTypeTransfer;
 }

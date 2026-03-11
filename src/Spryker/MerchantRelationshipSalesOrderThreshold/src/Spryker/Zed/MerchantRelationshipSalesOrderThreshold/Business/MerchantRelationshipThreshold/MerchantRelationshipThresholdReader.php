@@ -26,10 +26,6 @@ class MerchantRelationshipThresholdReader implements MerchantRelationshipThresho
      */
     protected $translationReader;
 
-    /**
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\MerchantRelationshipSalesOrderThresholdRepositoryInterface $merchantRelationshipSalesOrderThresholdRepository
-     * @param \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\Translation\MerchantRelationshipSalesOrderThresholdTranslationReaderInterface $translationReader
-     */
     public function __construct(
         MerchantRelationshipSalesOrderThresholdRepositoryInterface $merchantRelationshipSalesOrderThresholdRepository,
         MerchantRelationshipSalesOrderThresholdTranslationReaderInterface $translationReader
@@ -70,11 +66,6 @@ class MerchantRelationshipThresholdReader implements MerchantRelationshipThresho
         return $this->getSalesOrderThresholdTransfers($merchantRelationshipSalesOrderThresholdTransfers, $itemMerchantRelationshipSubTotals);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return void
-     */
     protected function assertRequiredAttributes(QuoteTransfer $quoteTransfer): void
     {
         $quoteTransfer
@@ -122,11 +113,6 @@ class MerchantRelationshipThresholdReader implements MerchantRelationshipThresho
         return [];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     protected function haveCustomerMerchantRelationships(QuoteTransfer $quoteTransfer): bool
     {
         return $quoteTransfer->getCustomer() &&
@@ -157,11 +143,6 @@ class MerchantRelationshipThresholdReader implements MerchantRelationshipThresho
         return $itemMerchantRelationshipSubTotals;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return bool
-     */
     protected function isMerchantRelationshipItem(ItemTransfer $itemTransfer): bool
     {
         return $itemTransfer->getPriceProduct() &&

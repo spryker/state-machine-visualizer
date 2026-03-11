@@ -42,11 +42,6 @@ class CustomerPasswordCest
      */
     protected $customerTransfer;
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function _before(CustomerApiTester $I): void
     {
         /** @var \PyzTest\Glue\Customer\RestApi\CustomerRestApiFixtures $fixtures */
@@ -66,11 +61,6 @@ class CustomerPasswordCest
         $I->amBearerAuthenticated($oauthResponseTransfer->getAccessToken());
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerPasswordUpdatesCustomerPassword(CustomerApiTester $I): void
     {
         $restCustomerPasswordAttributesTransfer = (new RestCustomerPasswordAttributesTransfer())
@@ -99,11 +89,6 @@ class CustomerPasswordCest
         $I->seeResponseCodeIs(HttpCode::NO_CONTENT);
     }
 
-    /**
-     * @param \PyzTest\Glue\Customer\CustomerApiTester $I
-     *
-     * @return void
-     */
     public function requestPatchCustomerPasswordFailsToUseAnotherCustomerReference(CustomerApiTester $I): void
     {
         $firstCustomerTransfer = $I->haveCustomer(
@@ -185,9 +170,6 @@ class CustomerPasswordCest
         }
     }
 
-    /**
-     * @return array
-     */
     protected function requestPatchCustomerPasswordFailsValidationDataProvider(): array
     {
         return [

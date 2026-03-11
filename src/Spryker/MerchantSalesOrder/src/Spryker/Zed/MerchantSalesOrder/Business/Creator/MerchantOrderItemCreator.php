@@ -19,20 +19,11 @@ class MerchantOrderItemCreator implements MerchantOrderItemCreatorInterface
      */
     protected $merchantSalesOrderEntityManager;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrder\Persistence\MerchantSalesOrderEntityManagerInterface $merchantSalesOrderEntityManager
-     */
     public function __construct(MerchantSalesOrderEntityManagerInterface $merchantSalesOrderEntityManager)
     {
         $this->merchantSalesOrderEntityManager = $merchantSalesOrderEntityManager;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\MerchantOrderTransfer $merchantOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantOrderItemTransfer
-     */
     public function createMerchantOrderItem(
         ItemTransfer $itemTransfer,
         MerchantOrderTransfer $merchantOrderTransfer

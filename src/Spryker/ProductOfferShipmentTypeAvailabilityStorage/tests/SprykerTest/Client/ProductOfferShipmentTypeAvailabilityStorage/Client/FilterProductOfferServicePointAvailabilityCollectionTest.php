@@ -58,9 +58,6 @@ class FilterProductOfferServicePointAvailabilityCollectionTest extends Unit
      */
     protected ProductOfferShipmentTypeAvailabilityStorageClientTester $tester;
 
-    /**
-     * @return void
-     */
     public function testFilterReturnsDataWithCorrectShipmentTypeUuid(): void
     {
         // Arrange
@@ -92,9 +89,6 @@ class FilterProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->assertCount(1, $productOfferServicePointAvailabilityCollectionTransfer->getProductOfferServicePointAvailabilityResponseItems());
     }
 
-    /**
-     * @return void
-     */
     public function testFilterDoesNotReturnDataWithIncorrectShipmentTypeUuid(): void
     {
         // Arrange
@@ -128,9 +122,6 @@ class FilterProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->assertCount(0, $productOfferServicePointAvailabilityCollectionTransfer->getProductOfferServicePointAvailabilityResponseItems());
     }
 
-    /**
-     * @return void
-     */
     public function testFilterReturnsDataWithDeliveryShipmentTypeAndProductHasShipmentTypes(): void
     {
         // Arrange
@@ -163,9 +154,6 @@ class FilterProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->assertCount(1, $productOfferServicePointAvailabilityCollectionTransfer->getProductOfferServicePointAvailabilityResponseItems());
     }
 
-    /**
-     * @return void
-     */
     public function testFilterReturnsDataWithDeliveryShipmentTypeAndProductHasNoShipmentTypes(): void
     {
         // Arrange
@@ -197,9 +185,6 @@ class FilterProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->assertCount(1, $productOfferServicePointAvailabilityCollectionTransfer->getProductOfferServicePointAvailabilityResponseItems());
     }
 
-    /**
-     * @return void
-     */
     public function testFilterReturnsDataWithEmptyShipmentTypeUuid(): void
     {
         // Arrange
@@ -224,11 +209,6 @@ class FilterProductOfferServicePointAvailabilityCollectionTest extends Unit
         $this->assertCount(1, $productOfferServicePointAvailabilityCollectionTransfer->getProductOfferServicePointAvailabilityResponseItems());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentTypeStorageCollectionTransfer $shipmentTypeStorageCollectionTransfer
-     *
-     * @return void
-     */
     protected function mockShipmentTypeStorageClient(ShipmentTypeStorageCollectionTransfer $shipmentTypeStorageCollectionTransfer): void
     {
         $shipmentTypeStorageClient = $this->createMock(ProductOfferShipmentTypeAvailabilityStorageToShipmentTypeStorageClientBridge::class);

@@ -21,9 +21,6 @@ use Spryker\Client\ProductBundleStorage\Reader\ProductBundleStorageReaderInterfa
 
 class ProductBundleStorageFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ProductBundleStorage\Reader\ProductBundleStorageReaderInterface
-     */
     public function createProductBundleStorageReader(): ProductBundleStorageReaderInterface
     {
         return new ProductBundleStorageReader(
@@ -33,9 +30,6 @@ class ProductBundleStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductBundleStorage\Expander\ProductViewProductBundleExpanderInterface
-     */
     public function createProductViewProductBundleExpander(): ProductViewProductBundleExpanderInterface
     {
         return new ProductViewProductBundleExpander(
@@ -45,41 +39,26 @@ class ProductBundleStorageFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\ProductBundleStorage\Mapper\ProductBundleStorageMapperInterface
-     */
     public function createProductBundleStorageMapper(): ProductBundleStorageMapperInterface
     {
         return new ProductBundleStorageMapper();
     }
 
-    /**
-     * @return \Spryker\Client\ProductBundleStorage\Dependency\Client\ProductBundleStorageToStorageClientInterface
-     */
     public function getStorageClient(): ProductBundleStorageToStorageClientInterface
     {
         return $this->getProvidedDependency(ProductBundleStorageDependencyProvider::CLIENT_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\ProductBundleStorage\Dependency\Service\ProductBundleStorageToSynchronizationServiceInterface
-     */
     public function getSynchronizationService(): ProductBundleStorageToSynchronizationServiceInterface
     {
         return $this->getProvidedDependency(ProductBundleStorageDependencyProvider::SERVICE_SYNCHRONIZATION);
     }
 
-    /**
-     * @return \Spryker\Client\ProductBundleStorage\Dependency\Service\ProductBundleStorageToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): ProductBundleStorageToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(ProductBundleStorageDependencyProvider::SERVICE_UTIL_ENCODING);
     }
 
-    /**
-     * @return \Spryker\Client\ProductBundleStorage\Dependency\Client\ProductBundleStorageToProductStorageClientInterface
-     */
     public function getProductStorageClient(): ProductBundleStorageToProductStorageClientInterface
     {
         return $this->getProvidedDependency(ProductBundleStorageDependencyProvider::CLIENT_PRODUCT_STORAGE);

@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer;
 
 interface DataImportMerchantFileValidatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function validate(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer;

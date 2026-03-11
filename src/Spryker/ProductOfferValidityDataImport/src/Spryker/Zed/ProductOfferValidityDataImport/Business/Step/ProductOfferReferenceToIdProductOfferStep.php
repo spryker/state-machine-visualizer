@@ -24,9 +24,6 @@ class ProductOfferReferenceToIdProductOfferStep implements DataImportStepInterfa
      */
     protected $productOfferFacade;
 
-    /**
-     * @param \Spryker\Zed\ProductOfferValidityDataImport\Dependency\Facade\ProductOfferValidityDataImportToProductOfferFacadeInterface $productOfferFacade
-     */
     public function __construct(ProductOfferValidityDataImportToProductOfferFacadeInterface $productOfferFacade)
     {
         $this->productOfferFacade = $productOfferFacade;

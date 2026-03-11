@@ -71,97 +71,61 @@ class ProductRelationDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createStoreValidatorStep(): DataImportStepInterface
     {
         return new StoreValidatorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterAfterImportInterface
-     */
     public function createProductRelationAfterImportHook(): DataImporterAfterImportInterface
     {
         return new ProductRelationAfterImportHook($this->getProductRelationFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductAndRelationTypeAndStoreValidatorStep(): DataImportStepInterface
     {
         return new ProductAndRelationTypeAndStoreValidatorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductRelationTypeWriterStep(): DataImportStepInterface
     {
         return new ProductRelationTypeWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductRelationWriterStep(): DataImportStepInterface
     {
         return new ProductRelationWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createQuerySetValidatorStep(): DataImportStepInterface
     {
         return new QuerySetValidatorStep($this->getUtilEncodingService());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createSkuToIdProductAbstractStep(): DataImportStepInterface
     {
         return new SkuToIdProductAbstractStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductRelationKeyToIdProductRelationStep(): DataImportStepInterface
     {
         return new ProductRelationKeyToIdProductRelationStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createStoreNameToIdStoreStep(): DataImportStepInterface
     {
         return new StoreNameToIdStoreStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductRelationStoreWriterStep(): DataImportStepInterface
     {
         return new ProductRelationStoreWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelationDataImport\Dependency\Facade\ProductRelationDataImportToProductRelationFacadeInterface
-     */
     public function getProductRelationFacade(): ProductRelationDataImportToProductRelationFacadeInterface
     {
         return $this->getProvidedDependency(ProductRelationDataImportDependencyProvider::FACADE_PRODUCT_RELATION);
     }
 
-    /**
-     * @return \Spryker\Zed\ProductRelationDataImport\Dependency\Service\ProductRelationDataImportToUtilEncodingServiceInterface
-     */
     public function getUtilEncodingService(): ProductRelationDataImportToUtilEncodingServiceInterface
     {
         return $this->getProvidedDependency(ProductRelationDataImportDependencyProvider::SERVICE_UTIL_ENCODING);

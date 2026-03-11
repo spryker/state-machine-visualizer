@@ -9,10 +9,5 @@ namespace Spryker\Zed\CategoryImage\Business\ImageSet;
 
 interface ImageSetDeleterInterface
 {
-    /**
-     * @param int $idCategory
-     *
-     * @return void
-     */
     public function deleteCategoryImageSetsByIdCategory(int $idCategory): void;
 }

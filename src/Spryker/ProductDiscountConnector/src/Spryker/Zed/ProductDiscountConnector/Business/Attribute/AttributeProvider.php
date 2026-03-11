@@ -16,9 +16,6 @@ class AttributeProvider implements AttributeProviderInterface
      */
     protected $queryContainer;
 
-    /**
-     * @param \Spryker\Zed\ProductDiscountConnector\Persistence\ProductDiscountConnectorQueryContainerInterface $queryContainer
-     */
     public function __construct(ProductDiscountConnectorQueryContainerInterface $queryContainer)
     {
         $this->queryContainer = $queryContainer;

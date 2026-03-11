@@ -24,18 +24,10 @@ class SalesOrderAmendmentValidator implements SalesOrderAmendmentValidatorInterf
      */
     protected const GLOSSARY_KEY_PARAMETER_ORDER_REFERENCE = '%order_reference%';
 
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Business\Reader\OrderReaderInterface $orderReader
-     */
     public function __construct(protected OrderReaderInterface $orderReader)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderAmendmentTransfer $salesOrderAmendmentTransfer
-     *
-     * @return \Generated\Shared\Transfer\ErrorCollectionTransfer
-     */
     public function validate(SalesOrderAmendmentTransfer $salesOrderAmendmentTransfer): ErrorCollectionTransfer
     {
         $errorCollectionTransfer = $this->validateOriginalOrderReference(
@@ -46,12 +38,6 @@ class SalesOrderAmendmentValidator implements SalesOrderAmendmentValidatorInterf
         return $this->validateAmendedOrderReference($salesOrderAmendmentTransfer, $errorCollectionTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderAmendmentTransfer $salesOrderAmendmentTransfer
-     * @param \Generated\Shared\Transfer\ErrorCollectionTransfer $errorCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ErrorCollectionTransfer
-     */
     protected function validateAmendedOrderReference(
         SalesOrderAmendmentTransfer $salesOrderAmendmentTransfer,
         ErrorCollectionTransfer $errorCollectionTransfer
@@ -68,12 +54,6 @@ class SalesOrderAmendmentValidator implements SalesOrderAmendmentValidatorInterf
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderAmendmentTransfer $salesOrderAmendmentTransfer
-     * @param \Generated\Shared\Transfer\ErrorCollectionTransfer $errorCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\ErrorCollectionTransfer
-     */
     protected function validateOriginalOrderReference(
         SalesOrderAmendmentTransfer $salesOrderAmendmentTransfer,
         ErrorCollectionTransfer $errorCollectionTransfer
@@ -90,11 +70,6 @@ class SalesOrderAmendmentValidator implements SalesOrderAmendmentValidatorInterf
         return $errorCollectionTransfer;
     }
 
-    /**
-     * @param string $orderReference
-     *
-     * @return bool
-     */
     protected function orderExists(string $orderReference): bool
     {
         return $this->orderReader->findOrderByOrderReference($orderReference) !== null;

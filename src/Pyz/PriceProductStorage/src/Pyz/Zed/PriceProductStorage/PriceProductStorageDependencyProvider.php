@@ -29,11 +29,6 @@ class PriceProductStorageDependencyProvider extends SprykerPriceProductStorageDe
      */
     public const CLIENT_QUEUE = 'CLIENT_QUEUE';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -44,11 +39,6 @@ class PriceProductStorageDependencyProvider extends SprykerPriceProductStorageDe
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addPropelFacade(Container $container): Container
     {
         $container->set(static::FACADE_PROPEL, function (Container $container) {
@@ -58,11 +48,6 @@ class PriceProductStorageDependencyProvider extends SprykerPriceProductStorageDe
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addSynchronizationService(Container $container): Container
     {
         $container->set(static::SERVICE_SYNCHRONIZATION, function (Container $container) {
@@ -72,11 +57,6 @@ class PriceProductStorageDependencyProvider extends SprykerPriceProductStorageDe
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addQueueClient(Container $container): Container
     {
         $container->set(static::CLIENT_QUEUE, function (Container $container) {

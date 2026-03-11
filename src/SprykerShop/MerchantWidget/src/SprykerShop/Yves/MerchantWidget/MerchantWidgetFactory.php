@@ -14,17 +14,11 @@ use SprykerShop\Yves\MerchantWidget\Reader\MerchantReaderInterface;
 
 class MerchantWidgetFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\MerchantWidget\Dependency\Client\MerchantWidgetToMerchantStorageClientInterface
-     */
     public function getMerchantStorageClient(): MerchantWidgetToMerchantStorageClientInterface
     {
         return $this->getProvidedDependency(MerchantWidgetDependencyProvider::CLIENT_MERCHANT_STORAGE);
     }
 
-    /**
-     * @return \SprykerShop\Yves\MerchantWidget\Reader\MerchantReaderInterface
-     */
     public function createMerchantReader(): MerchantReaderInterface
     {
         return new MerchantReader($this->getMerchantStorageClient());

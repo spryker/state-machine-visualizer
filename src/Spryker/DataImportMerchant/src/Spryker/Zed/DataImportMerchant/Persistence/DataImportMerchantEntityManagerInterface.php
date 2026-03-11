@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\DataImportMerchantFileTransfer;
 
 interface DataImportMerchantEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileTransfer $dataImportMerchantFileTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileTransfer
-     */
     public function saveDataImportMerchantFile(DataImportMerchantFileTransfer $dataImportMerchantFileTransfer): DataImportMerchantFileTransfer;
 }

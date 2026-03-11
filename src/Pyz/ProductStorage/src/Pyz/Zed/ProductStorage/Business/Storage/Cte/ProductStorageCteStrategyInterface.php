@@ -18,9 +18,6 @@ interface ProductStorageCteStrategyInterface
      */
     public function buildParams(array $data): array;
 
-    /**
-     * @return string
-     */
     public function getSql(): string;
 
     /**

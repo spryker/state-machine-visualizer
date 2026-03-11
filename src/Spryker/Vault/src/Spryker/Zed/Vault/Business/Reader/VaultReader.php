@@ -35,12 +35,6 @@ class VaultReader implements VaultReaderInterface
      */
     protected $initialVectorConverter;
 
-    /**
-     * @param \Spryker\Zed\Vault\VaultConfig $vaultConfig
-     * @param \Spryker\Zed\Vault\Dependency\Service\VaultToUtilEncryptionServiceInterface $utilEncryptionService
-     * @param \Spryker\Zed\Vault\Persistence\VaultRepositoryInterface $vaultRepository
-     * @param \Spryker\Zed\Vault\Business\Converter\InitialVectorConverterInterface $initialVectorConverter
-     */
     public function __construct(
         VaultConfig $vaultConfig,
         VaultToUtilEncryptionServiceInterface $utilEncryptionService,
@@ -53,12 +47,6 @@ class VaultReader implements VaultReaderInterface
         $this->initialVectorConverter = $initialVectorConverter;
     }
 
-    /**
-     * @param string $dataType
-     * @param string $dataKey
-     *
-     * @return string|null
-     */
     public function retrieve(string $dataType, string $dataKey): ?string
     {
         $vaultDepositTransfer = $this->vaultRepository->findVaultDepositByDataTypeAndKey($dataType, $dataKey);
@@ -74,11 +62,6 @@ class VaultReader implements VaultReaderInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\VaultDepositTransfer $vaultDepositTransfer
-     *
-     * @return string
-     */
     protected function getInitializingVector(VaultDepositTransfer $vaultDepositTransfer): string
     {
         if (!$this->vaultConfig->useByteStringForEncryptionInitializationVector()) {

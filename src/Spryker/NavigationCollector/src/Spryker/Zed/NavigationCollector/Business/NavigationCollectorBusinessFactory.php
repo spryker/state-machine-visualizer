@@ -85,9 +85,6 @@ class NavigationCollectorBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(NavigationCollectorDependencyProvider::FACADE_NAVIGATION);
     }
 
-    /**
-     * @return \Spryker\Zed\NavigationCollector\Business\Collector\NavigationCollectorRunnerInterface
-     */
     public function createStorageNavigationMenuCollectorRunner(): NavigationCollectorRunnerInterface
     {
         return new NavigationCollectorRunner(

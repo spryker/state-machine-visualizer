@@ -26,41 +26,26 @@ use Spryker\Zed\SalesReclamation\SalesReclamationDependencyProvider;
  */
 class SalesReclamationBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Business\Reclamation\ReclamationWriterInterface
-     */
     public function createReclamationWriter(): ReclamationWriterInterface
     {
         return new ReclamationWriter($this->getEntityManager(), $this->createReclamationMapper());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Business\Reclamation\ReclamationReaderInterface
-     */
     public function createReclamationReader(): ReclamationReaderInterface
     {
         return new ReclamationReader($this->getRepository(), $this->getSalesFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Dependency\Facade\SalesReclamationToSalesFacadeInterface
-     */
     public function getSalesFacade(): SalesReclamationToSalesFacadeInterface
     {
         return $this->getProvidedDependency(SalesReclamationDependencyProvider::FACADE_SALES);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Business\Reclamation\ReclamationMapperInterface
-     */
     public function createReclamationMapper(): ReclamationMapperInterface
     {
         return new ReclamationMapper();
     }
 
-    /**
-     * @return \Spryker\Zed\SalesReclamation\Business\Deleter\SalesReclamationItemDeleterInterface
-     */
     public function createSalesReclamationItemDeleter(): SalesReclamationItemDeleterInterface
     {
         return new SalesReclamationItemDeleter($this->getEntityManager());

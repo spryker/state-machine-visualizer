@@ -63,9 +63,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
      */
     protected const ERROR_MESSAGE_WAREHOUSE_USER_NOT_FOUND = 'User not found.';
 
-    /**
-     * @return void
-     */
     public function testGetCollectionActionReturnsCollectionOfAllWarehouseUserAssignmentsForAdminUser(): void
     {
         // Arrange
@@ -116,9 +113,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetCollectionActionReturnsCollectionOfUsersWarehouseUserAssignmentsForWarehouseUser(): void
     {
         // Arrange
@@ -154,9 +148,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetCollectionActionReturnsForbiddenWhenUserIsNotProvidedInRequest(): void
     {
         // Arrange
@@ -175,9 +166,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_OPERATION_FORBIDDEN, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testGetCollectionActionReturnsForbiddenWhenInvalidSurrogateUserIdentifierProvidedInRequest(): void
     {
         // Arrange
@@ -198,9 +186,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_OPERATION_FORBIDDEN, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testGetActionReturnsOwnWarehouseUserAssignmentsForAdminUser(): void
     {
         // Arrange
@@ -230,9 +215,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetActionReturnsAnotherUsersWarehouseUserAssignmentsForAdminUser(): void
     {
         // Arrange
@@ -263,9 +245,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetActionReturnsNotFoundForNonExistentWarehouseUserAssignmentsUuid(): void
     {
         // Arrange
@@ -296,9 +275,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_NOT_FOUND, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testGetActionReturnsOwnWarehouseUserAssignmentsForWarehouseUser(): void
     {
         // Arrange
@@ -328,9 +304,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testGetActionReturnsNotFoundWhenAnotherUsersWarehouseUserAssignmentsUuidProvidedForWarehouseUser(): void
     {
         // Arrange
@@ -362,9 +335,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_NOT_FOUND, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testGetActionReturnsNotFoundWhenUsersIsNotProvidedInRequest(): void
     {
         // Arrange
@@ -394,9 +364,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_NOT_FOUND, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testGetActionReturnsNotFoundWhenUsersInvalidSurrogateUserIdentifierProvidedInRequest(): void
     {
         // Arrange
@@ -428,9 +395,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_NOT_FOUND, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testPostActionReturnsPersistedWarehouseUserAssignmentsResource(): void
     {
         // Arrange
@@ -465,9 +429,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame($stockTransfer->getUuid(), $glueResourceTransfer->getAttributes()->getWarehouse()->getUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testPostActionReturnsNotFoundWhenWarehouseUserCreatesWarehouseUserAssignmentForAnotherUser(): void
     {
         // Arrange
@@ -501,9 +462,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_NOT_FOUND, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testPostActionReturnsPersistedWarehouseUserAssignmentWhenAdminUserCreatesWarehouseUserAssignmentForAnotherUser(): void
     {
         // Arrange
@@ -539,9 +497,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame($stockTransfer->getUuid(), $glueResourceTransfer->getAttributes()->getWarehouse()->getUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testPostActionReturnsUserNotFoundWhenAdminUserCreatesWarehouseUserAssignmentForNonWarehouseUser(): void
     {
         // Arrange
@@ -574,9 +529,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_NOT_FOUND, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testPatchActionReturnsPersistedWarehouseUserAssignmentsResource(): void
     {
         // Arrange
@@ -614,9 +566,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame($stockTransfer->getUuid(), $glueResourceTransfer->getAttributes()->getWarehouse()->getUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testPatchActionReturnsPersistedWarehouseUserAssignmentsResourceWhenAllPossibleDataProvided(): void
     {
         // Arrange
@@ -658,9 +607,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame($stockTransfer->getUuid(), $glueResourceTransfer->getAttributes()->getWarehouse()->getUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testPatchActionReturnsNotFoundWhenWarehouseUserUpdatesWarehouseUserAssignmentOfAnotherUser(): void
     {
         // Arrange
@@ -696,9 +642,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame(static::ERROR_MESSAGE_WAREHOUSE_USER_ASSIGNMENT_NOT_FOUND, $glueErrorTransfer->getMessage());
     }
 
-    /**
-     * @return void
-     */
     public function testPatchActionReturnsPersistedWarehouseUserAssignmentWhenAdminUserUpdatesWarehouseUserAssignmentOfAnotherUser(): void
     {
         // Arrange
@@ -737,9 +680,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->assertSame($stockTransfer->getUuid(), $glueResourceTransfer->getAttributes()->getWarehouse()->getUuid());
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteActionDeletesWarehouseUserAssignmentFromDatabase(): void
     {
         // Arrange
@@ -764,9 +704,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->tester->assertWarehouseUserAssignmentNotPersisted($warehouseUserAssignmentTransfer->getIdWarehouseUserAssignmentOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteActionDeletesWarehouseUserAssignmentFromDatabaseWhenAdminUserDeletesAnotherUsersWarehouseUserAssignment(): void
     {
         // Arrange
@@ -791,9 +728,6 @@ class WarehouseUserAssignmentResourceControllerTest extends Unit
         $this->tester->assertWarehouseUserAssignmentNotPersisted($warehouseUserAssignmentTransfer->getIdWarehouseUserAssignmentOrFail());
     }
 
-    /**
-     * @return void
-     */
     public function testDeleteActionDoesNotDeleteWarehouseUserAssignmentWhenWarehouseUserDeletesAnotherUsersWarehouseUserAssignment(): void
     {
         // Arrange

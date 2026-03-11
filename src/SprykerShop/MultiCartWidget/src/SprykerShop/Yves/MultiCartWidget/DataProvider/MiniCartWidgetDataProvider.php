@@ -27,17 +27,11 @@ class MiniCartWidgetDataProvider implements MiniCartWidgetDataProviderInterface
      */
     protected MultiCartWidgetToMultiCartClientInterface $multiCartClient;
 
-    /**
-     * @param \SprykerShop\Yves\MultiCartWidget\Dependency\Client\MultiCartWidgetToMultiCartClientInterface $multiCartClient
-     */
     public function __construct(MultiCartWidgetToMultiCartClientInterface $multiCartClient)
     {
         $this->multiCartClient = $multiCartClient;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function getActiveCart(): QuoteTransfer
     {
         return $this->multiCartClient->getDefaultCart();
@@ -60,9 +54,6 @@ class MiniCartWidgetDataProvider implements MiniCartWidgetDataProviderInterface
         return $inActiveQuoteTransferList;
     }
 
-    /**
-     * @return bool
-     */
     public function isMultiCartAllowed(): bool
     {
         return $this->multiCartClient->isMultiCartAllowed();

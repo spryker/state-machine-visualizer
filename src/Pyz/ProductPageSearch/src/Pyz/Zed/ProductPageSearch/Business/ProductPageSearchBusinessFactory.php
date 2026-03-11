@@ -34,9 +34,6 @@ use Spryker\Zed\ProductPageSearch\Business\Publisher\ProductConcretePageSearchPu
  */
 class ProductPageSearchBusinessFactory extends SprykerProductPageSearchBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductPageSearch\Business\Publisher\ProductAbstractPagePublisherInterface
-     */
     public function createProductAbstractPagePublisher(): ProductAbstractPagePublisherInterface
     {
         if (!$this->getConfig()->isCteEnabled()) {
@@ -60,9 +57,6 @@ class ProductPageSearchBusinessFactory extends SprykerProductPageSearchBusinessF
         );
     }
 
-    /**
-     * @return \Spryker\Zed\ProductPageSearch\Business\Publisher\ProductConcretePageSearchPublisherInterface
-     */
     public function createProductConcretePageSearchPublisher(): ProductConcretePageSearchPublisherInterface
     {
         if (!$this->getConfig()->isCteEnabled()) {
@@ -87,17 +81,11 @@ class ProductPageSearchBusinessFactory extends SprykerProductPageSearchBusinessF
         );
     }
 
-    /**
-     * @return \Pyz\Zed\ProductPageSearch\Business\Publisher\Sql\SqlResolverInterface
-     */
     public function createProductAbstractPageCteStrategyResolver(): SqlResolverInterface
     {
         return new ProductPageSearchCteStrategyResolver($this->getProductAbstractPageCteCollection(), $this->getPropelFacade());
     }
 
-    /**
-     * @return \Pyz\Zed\ProductPageSearch\Business\Publisher\Sql\SqlResolverInterface
-     */
     public function createProductConcretePageCteStrategyResolver(): SqlResolverInterface
     {
         return new ProductPageSearchCteStrategyResolver($this->getProductConcretePageCteCollection(), $this->getPropelFacade());
@@ -125,57 +113,36 @@ class ProductPageSearchBusinessFactory extends SprykerProductPageSearchBusinessF
         ];
     }
 
-    /**
-     * @return \Pyz\Zed\ProductPageSearch\Business\Publisher\Sql\ProductPagePublisherCteInterface
-     */
     public function createProductAbstractPageSearchPostgresPublisherCte(): ProductPagePublisherCteInterface
     {
         return new ProductAbstractPageSearchPostgresPagePublisherCte();
     }
 
-    /**
-     * @return \Pyz\Zed\ProductPageSearch\Business\Publisher\Sql\ProductPagePublisherCteInterface
-     */
     public function createProductAbstractPageSearchMariaDbPublisherCte(): ProductPagePublisherCteInterface
     {
         return new ProductAbstractPageSearchMariaDbPagePublisherCte();
     }
 
-    /**
-     * @return \Pyz\Zed\ProductPageSearch\Business\Publisher\Sql\ProductPagePublisherCteInterface
-     */
     public function createProductConcretePageSearchPostgresPublisherCte(): ProductPagePublisherCteInterface
     {
         return new ProductConcretePageSearchPostgresPagePublisherCte();
     }
 
-    /**
-     * @return \Pyz\Zed\ProductPageSearch\Business\Publisher\Sql\ProductPagePublisherCteInterface
-     */
     public function createProductConcretePageSearchMariaDbPublisherCte(): ProductPagePublisherCteInterface
     {
         return new ProductConcretePageSearchMariaDbPagePublisherCte();
     }
 
-    /**
-     * @return \Spryker\Service\Synchronization\SynchronizationServiceInterface
-     */
     public function getSynchronizationService(): SynchronizationServiceInterface
     {
         return $this->getProvidedDependency(ProductPageSearchDependencyProvider::SERVICE_SYNCHRONIZATION);
     }
 
-    /**
-     * @return \Spryker\Client\Queue\QueueClientInterface
-     */
     public function getQueueClient(): QueueClientInterface
     {
         return $this->getProvidedDependency(ProductPageSearchDependencyProvider::CLIENT_QUEUE);
     }
 
-    /**
-     * @return \Pyz\Zed\Propel\Business\PropelFacadeInterface
-     */
     public function getPropelFacade(): PropelFacadeInterface
     {
         return $this->getProvidedDependency(ProductPageSearchDependencyProvider::FACADE_PROPEL);

@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer;
 
 interface DataImportMerchantFileCreatorInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function createDataImportMerchantFileCollection(
         DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
     ): DataImportMerchantFileCollectionResponseTransfer;

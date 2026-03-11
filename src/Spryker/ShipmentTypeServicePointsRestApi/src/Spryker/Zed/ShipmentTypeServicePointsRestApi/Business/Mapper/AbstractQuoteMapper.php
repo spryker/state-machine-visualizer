@@ -34,11 +34,6 @@ abstract class AbstractQuoteMapper implements QuoteMapperInterface
      */
     protected ShipmentTypeServicePointsRestApiToShipmentFacadeInterface $shipmentFacade;
 
-    /**
-     * @param \Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Reader\ShipmentTypeReaderInterface $shipmentTypeReader
-     * @param \Spryker\Zed\ShipmentTypeServicePointsRestApi\Business\Reader\CustomerReaderInterface $customerReader
-     * @param \Spryker\Zed\ShipmentTypeServicePointsRestApi\Dependency\Facade\ShipmentTypeServicePointsRestApiToShipmentFacadeInterface $shipmentFacade
-     */
     public function __construct(
         ShipmentTypeReaderInterface $shipmentTypeReader,
         CustomerReaderInterface $customerReader,
@@ -49,11 +44,6 @@ abstract class AbstractQuoteMapper implements QuoteMapperInterface
         $this->shipmentFacade = $shipmentFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return bool
-     */
     abstract protected function isMappingRequired(QuoteTransfer $quoteTransfer): bool;
 
     /**
@@ -69,12 +59,6 @@ abstract class AbstractQuoteMapper implements QuoteMapperInterface
         array $shipmentTypeTransfersIndexedByIdShipmentMethod
     ): QuoteTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function mapCustomerAddressDataToShippingAddresses(
         RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer,
         QuoteTransfer $quoteTransfer
@@ -103,21 +87,11 @@ abstract class AbstractQuoteMapper implements QuoteMapperInterface
         return $this->shipmentFacade->expandQuoteWithShipmentGroups($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShipmentTransfer $shipmentTransfer
-     *
-     * @return bool
-     */
     protected function isShipmentMethodDataSet(ShipmentTransfer $shipmentTransfer): bool
     {
         return $shipmentTransfer->getMethod() && $shipmentTransfer->getMethodOrFail()->getIdShipmentMethod();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\AddressTransfer $addressTransfer
-     *
-     * @return bool
-     */
     protected function isAddressCustomerDataSet(AddressTransfer $addressTransfer): bool
     {
         return $addressTransfer->getFirstName()
@@ -138,11 +112,6 @@ abstract class AbstractQuoteMapper implements QuoteMapperInterface
         return isset($applicableShipmentTypeTransfersIndexedByIdShipmentMethod[$shipmentMethodTransfer->getIdShipmentMethodOrFail()]);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer
-     *
-     * @return bool
-     */
     protected function isCustomerDataProvided(RestCheckoutRequestAttributesTransfer $restCheckoutRequestAttributesTransfer): bool
     {
         return $restCheckoutRequestAttributesTransfer->getCustomer()

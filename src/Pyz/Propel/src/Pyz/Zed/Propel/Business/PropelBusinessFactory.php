@@ -18,9 +18,6 @@ use Spryker\Zed\Propel\Business\PropelBusinessFactory as SprykerPropelBusinessFa
  */
 class PropelBusinessFactory extends SprykerPropelBusinessFactory
 {
-    /**
-     * @return \Pyz\Zed\Propel\Business\Cte\CteSupportCheckerInterface
-     */
     public function createCteSupportChecker(): CteSupportCheckerInterface
     {
         return new CteSupportChecker($this->getConfig());

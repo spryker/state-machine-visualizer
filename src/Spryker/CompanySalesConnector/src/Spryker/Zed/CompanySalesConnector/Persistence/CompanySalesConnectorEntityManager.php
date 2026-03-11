@@ -15,12 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class CompanySalesConnectorEntityManager extends AbstractEntityManager implements CompanySalesConnectorEntityManagerInterface
 {
-    /**
-     * @param int $idSalesOrder
-     * @param string $companyUuid
-     *
-     * @return void
-     */
     public function updateOrderCompanyUuid(int $idSalesOrder, string $companyUuid): void
     {
         $this->getFactory()

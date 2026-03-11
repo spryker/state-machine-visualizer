@@ -31,10 +31,6 @@ class RestProductConfigurationPriceProductVolumeMapper implements RestProductCon
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Glue\ProductConfigurationsPriceProductVolumesRestApi\Dependency\Service\ProductConfigurationsPriceProductVolumesRestApiToProductConfigurationServiceInterface $productConfigurationService
-     * @param \Spryker\Glue\ProductConfigurationsPriceProductVolumesRestApi\Dependency\Service\ProductConfigurationsPriceProductVolumesRestApiToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(
         ProductConfigurationsPriceProductVolumesRestApiToProductConfigurationServiceInterface $productConfigurationService,
         ProductConfigurationsPriceProductVolumesRestApiToUtilEncodingServiceInterface $utilEncodingService
@@ -73,12 +69,6 @@ class RestProductConfigurationPriceProductVolumeMapper implements RestProductCon
         return $productConfigurationInstanceTransfer->setPrices($priceProductTransfers);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RestProductConfigurationPriceAttributesTransfer $restProductConfigurationPriceAttributesTransfer
-     * @param \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationInstanceTransfer
-     */
     protected function mapRestProductConfigurationPriceAttributesVolumePricesToProductConfigurationInstanceTransfer(
         RestProductConfigurationPriceAttributesTransfer $restProductConfigurationPriceAttributesTransfer,
         ProductConfigurationInstanceTransfer $productConfigurationInstanceTransfer
@@ -128,13 +118,6 @@ class RestProductConfigurationPriceProductVolumeMapper implements RestProductCon
         return $extractedPrices;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     * @param \Generated\Shared\Transfer\RestProductPriceVolumesAttributesTransfer $restProductPriceVolumesAttributesTransfer
-     * @param \Generated\Shared\Transfer\RestCurrencyTransfer $restCurrencyTransfer
-     *
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     protected function mapVolumePriceDataToPriceProductTransfer(
         PriceProductTransfer $priceProductTransfer,
         RestProductPriceVolumesAttributesTransfer $restProductPriceVolumesAttributesTransfer,

@@ -24,12 +24,6 @@ class ContentFileToContentStorageClientBridge implements ContentFileToContentSto
         $this->contentStorageClient = $contentStorageClient;
     }
 
-    /**
-     * @param string $contentKey
-     * @param string $locale
-     *
-     * @return \Generated\Shared\Transfer\ContentTypeContextTransfer|null
-     */
     public function findContentTypeContextByKey(string $contentKey, string $locale): ?ContentTypeContextTransfer
     {
         return $this->contentStorageClient->findContentTypeContextByKey($contentKey, $locale);

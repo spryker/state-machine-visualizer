@@ -25,21 +25,11 @@ class PaymentAppShipmentToShipmentFacadeBridge implements PaymentAppShipmentToSh
         $this->shipmentFacade = $shipmentFacade;
     }
 
-    /**
-     * @param string $shipmentMethodKey
-     *
-     * @return \Generated\Shared\Transfer\ShipmentMethodTransfer|null
-     */
     public function findShipmentMethodByKey(string $shipmentMethodKey): ?ShipmentMethodTransfer
     {
         return $this->shipmentFacade->findShipmentMethodByKey($shipmentMethodKey);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function expandQuoteWithShipmentGroups(QuoteTransfer $quoteTransfer): QuoteTransfer
     {
         return $this->shipmentFacade->expandQuoteWithShipmentGroups($quoteTransfer);

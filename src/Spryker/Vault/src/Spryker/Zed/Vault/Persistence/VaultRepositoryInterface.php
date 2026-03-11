@@ -11,11 +11,5 @@ use Generated\Shared\Transfer\VaultDepositTransfer;
 
 interface VaultRepositoryInterface
 {
-    /**
-     * @param string $dataType
-     * @param string $dataKey
-     *
-     * @return \Generated\Shared\Transfer\VaultDepositTransfer|null
-     */
     public function findVaultDepositByDataTypeAndKey(string $dataType, string $dataKey): ?VaultDepositTransfer;
 }

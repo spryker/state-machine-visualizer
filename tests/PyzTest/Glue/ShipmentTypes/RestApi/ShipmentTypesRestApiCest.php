@@ -31,11 +31,6 @@ class ShipmentTypesRestApiCest
      */
     protected ShipmentTypesRestApiFixtures $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\ShipmentTypes\ShipmentTypesApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(ShipmentTypesApiTester $I): void
     {
         /** @var \PyzTest\Glue\ShipmentTypes\RestApi\ShipmentTypesRestApiFixtures $fixtures */
@@ -168,11 +163,6 @@ class ShipmentTypesRestApiCest
         );
     }
 
-    /**
-     * @param \PyzTest\Glue\ShipmentTypes\ShipmentTypesApiTester $I
-     *
-     * @return void
-     */
     public function requestGetShipmentTypeByUndefinedUuid(ShipmentTypesApiTester $I): void
     {
         // Act

@@ -44,9 +44,6 @@ class CompanyUnitAddressLabelRelationDataImportPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testImportImportsCompanyUnitAddressLabelRelation(): void
     {
         $this->tester->ensureRelationTableIsEmpty();
@@ -73,9 +70,6 @@ class CompanyUnitAddressLabelRelationDataImportPluginTest extends Unit
         $this->tester->assertDatabaseTableContainsData();
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenCompanyUnitAddressNotFound(): void
     {
         $dataImportConfigurationTransfer = $this->getDataImporterReaderConfigurationTransfer('import/company_unit_address_label_relation_with_invalid_company_unit_address.csv');
@@ -89,9 +83,6 @@ class CompanyUnitAddressLabelRelationDataImportPluginTest extends Unit
         $companyUnitAddressDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testImportThrowsExceptionWhenCompanyUnitAddressLabelNotFound(): void
     {
         $dataImportConfigurationTransfer = $this->getDataImporterReaderConfigurationTransfer('import/company_unit_address_label_relation_with_invalid_company_unit_address_label.csv');
@@ -105,20 +96,12 @@ class CompanyUnitAddressLabelRelationDataImportPluginTest extends Unit
         $companyUnitAddressDataImportPlugin->import($dataImportConfigurationTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testGetImportTypeReturnsTypeOfImporter(): void
     {
         $companyUnitAddressLabelRelationDataImportPlugin = new CompanyUnitAddressLabelRelationDataImportPlugin();
         $this->assertSame(CompanyUnitAddressLabelDataImportConfig::IMPORT_TYPE_COMPANY_UNIT_ADDRESS_LABEL_RELATION, $companyUnitAddressLabelRelationDataImportPlugin->getImportType());
     }
 
-    /**
-     * @param string $filePath
-     *
-     * @return \Generated\Shared\Transfer\DataImporterConfigurationTransfer
-     */
     protected function getDataImporterReaderConfigurationTransfer(string $filePath): DataImporterConfigurationTransfer
     {
         $dataImporterReaderConfigurationTransfer = new DataImporterReaderConfigurationTransfer();

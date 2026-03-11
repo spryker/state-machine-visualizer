@@ -9,8 +9,5 @@ namespace Spryker\Zed\ProductDiscontinuedProductLabelConnector\Dependency\Facade
 
 interface ProductDiscontinuedProductLabelConnectorToStoreFacadeInterface
 {
-    /**
-     * @return bool
-     */
     public function isDynamicStoreEnabled(): bool;
 }

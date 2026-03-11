@@ -26,10 +26,6 @@ class ReclamationWriter implements ReclamationWriterInterface
      */
     protected $reclamationMapper;
 
-    /**
-     * @param \Spryker\Zed\SalesReclamation\Persistence\SalesReclamationEntityManagerInterface $salesReclamationEntityManager
-     * @param \Spryker\Zed\SalesReclamation\Business\Reclamation\ReclamationMapperInterface $reclamationMapper
-     */
     public function __construct(
         SalesReclamationEntityManagerInterface $salesReclamationEntityManager,
         ReclamationMapperInterface $reclamationMapper
@@ -38,11 +34,6 @@ class ReclamationWriter implements ReclamationWriterInterface
         $this->reclamationMapper = $reclamationMapper;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function createReclamation(
         ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
     ): ReclamationTransfer {
@@ -55,11 +46,6 @@ class ReclamationWriter implements ReclamationWriterInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function closeReclamation(ReclamationTransfer $reclamationTransfer): ReclamationTransfer
     {
         $reclamationTransfer->requireIdSalesReclamation();
@@ -69,11 +55,6 @@ class ReclamationWriter implements ReclamationWriterInterface
         return $this->salesReclamationEntityManager->saveReclamation($reclamationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
-     *
-     * @return void
-     */
     protected function assertReclamationCreateRequestRequiredAttributes(
         ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
     ): void {
@@ -90,11 +71,6 @@ class ReclamationWriter implements ReclamationWriterInterface
             ->requireSalutation();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     protected function executeCreateReclamationTransaction(
         ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
     ): ReclamationTransfer {

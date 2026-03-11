@@ -42,17 +42,11 @@ class FlysystemLocalFileSystemTest extends Unit
      */
     protected $testDataFlysystemRootDirectory;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         $this->testDataFlysystemRootDirectory = Configuration::dataDir() . static::ROOT_DIRECTORY;
     }
 
-    /**
-     * @return void
-     */
     public function testLocalFilesystemBuilderPlugin(): void
     {
         $localFilesystemBuilderPlugin = new LocalFilesystemBuilderPlugin();
@@ -71,9 +65,6 @@ class FlysystemLocalFileSystemTest extends Unit
         $this->assertInstanceOf(FilesystemOperator::class, $localFilesystem);
     }
 
-    /**
-     * @return void
-     */
     public function testLocalFilesystemBuilderPluginShouldAcceptType(): void
     {
         $localFilesystemBuilderPlugin = new LocalFilesystemBuilderPlugin();

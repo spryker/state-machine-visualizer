@@ -18,9 +18,6 @@ class ProductPackagingUnitPickingListItemsMapper implements ProductPackagingUnit
      */
     protected ProductMeasurementSalesUnitMapperInterface $productMeasurementSalesUnitMapper;
 
-    /**
-     * @param \Spryker\Glue\ProductPackagingUnitsBackendApi\Processor\Mapper\ProductMeasurementSalesUnitMapperInterface $productMeasurementSalesUnitMapper
-     */
     public function __construct(ProductMeasurementSalesUnitMapperInterface $productMeasurementSalesUnitMapper)
     {
         $this->productMeasurementSalesUnitMapper = $productMeasurementSalesUnitMapper;
@@ -69,12 +66,6 @@ class ProductPackagingUnitPickingListItemsMapper implements ProductPackagingUnit
         return $pickingListItemTransfersIndexedByOrderItemUuid;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     * @param \Generated\Shared\Transfer\OrderItemsBackendApiAttributesTransfer $orderItemsBackendApiAttributesTransfer
-     *
-     * @return \Generated\Shared\Transfer\OrderItemsBackendApiAttributesTransfer
-     */
     protected function mapItemTransferToOrderItemsBackendApiAttributesTransfer(
         ItemTransfer $itemTransfer,
         OrderItemsBackendApiAttributesTransfer $orderItemsBackendApiAttributesTransfer

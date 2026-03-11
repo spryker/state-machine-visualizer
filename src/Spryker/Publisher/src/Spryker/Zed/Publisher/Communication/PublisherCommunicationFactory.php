@@ -17,9 +17,6 @@ use Spryker\Zed\Publisher\PublisherDependencyProvider;
  */
 class PublisherCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\Publisher\Dependency\Facade\PublisherToEventBehaviorFacadeInterface
-     */
     public function getEventBehaviorFacade(): PublisherToEventBehaviorFacadeInterface
     {
         return $this->getProvidedDependency(PublisherDependencyProvider::FACADE_EVENT_BEHAVIOR);

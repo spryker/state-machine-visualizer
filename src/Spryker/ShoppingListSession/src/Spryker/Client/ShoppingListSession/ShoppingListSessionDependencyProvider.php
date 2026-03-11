@@ -34,11 +34,6 @@ class ShoppingListSessionDependencyProvider extends AbstractDependencyProvider
      */
     public const SHOPPING_LIST_SESSION_COLLECTION_OUTDATED_PLUGINS = 'SHOPPING_LIST_SESSION_COLLECTION_OUTDATED_PLUGINS';
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     public function provideServiceLayerDependencies(Container $container): Container
     {
         $container = parent::provideServiceLayerDependencies($container);
@@ -50,11 +45,6 @@ class ShoppingListSessionDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addSessionClient(Container $container): Container
     {
         $container->set(static::SHOPPING_LIST_SESSION_SESSION_CLIENT, function (Container $container) {
@@ -64,11 +54,6 @@ class ShoppingListSessionDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addShoppingListClient(Container $container): Container
     {
         $container->set(static::SHOPPING_LIST_SESSION_SHOPPING_LIST_CLIENT, function (Container $container) {
@@ -78,11 +63,6 @@ class ShoppingListSessionDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addShoppingListCollectionOutdatedPlugins(Container $container): Container
     {
         $container->set(static::SHOPPING_LIST_SESSION_COLLECTION_OUTDATED_PLUGINS, function () {

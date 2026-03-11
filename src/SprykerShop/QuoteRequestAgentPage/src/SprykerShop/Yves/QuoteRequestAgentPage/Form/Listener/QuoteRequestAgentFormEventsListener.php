@@ -11,11 +11,6 @@ use Symfony\Component\Form\FormEvent;
 
 class QuoteRequestAgentFormEventsListener implements QuoteRequestAgentFormEventsListenerInterface
 {
-    /**
-     * @param \Symfony\Component\Form\FormEvent $event
-     *
-     * @return \Symfony\Component\Form\FormEvent
-     */
     public function copySubmittedShipmentMethodPricesToItemShipmentMethods(FormEvent $event): FormEvent
     {
         /** @var \Generated\Shared\Transfer\ShipmentGroupTransfer $shipmentGroupTransfer */

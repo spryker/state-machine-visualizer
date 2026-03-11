@@ -41,9 +41,6 @@ class OriginalSalesOrderItemPriceItemExpanderPluginTest extends Unit
      */
     protected PriceProductSalesOrderAmendmentCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenAmendmentOrderReferenceIsNotSet(): void
     {
         // Arrange
@@ -89,9 +86,6 @@ class OriginalSalesOrderItemPriceItemExpanderPluginTest extends Unit
         (new OriginalSalesOrderItemPriceItemExpanderPlugin())->expandItems($cartChangeTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldDoNothingWhenOriginalSalesOrderItemPriceIsNotFound(): void
     {
         // Arrange
@@ -112,9 +106,6 @@ class OriginalSalesOrderItemPriceItemExpanderPluginTest extends Unit
         $this->assertSame(100, $expandedCartChangeTransfer->getItems()[0]->getPriceProduct()->getMoneyValue()->getNetAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReplaceDefaultPriceWhenOriginalSalesOrderItemPriceIsLowerThenDefaultPrice(): void
     {
         // Arrange
@@ -138,9 +129,6 @@ class OriginalSalesOrderItemPriceItemExpanderPluginTest extends Unit
         $this->assertSame(50, $expandedCartChangeTransfer->getItems()[0]->getPriceProduct()->getMoneyValue()->getNetAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotReplaceDefaultPriceWhenOriginalSalesOrderItemPriceIsHigherThenDefaultPrice(): void
     {
         // Arrange
@@ -205,9 +193,6 @@ class OriginalSalesOrderItemPriceItemExpanderPluginTest extends Unit
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function createQuoteTransferWithAmendedOrderReference(): QuoteTransfer
     {
         return (new QuoteTransfer())

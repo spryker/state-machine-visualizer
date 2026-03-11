@@ -17,9 +17,6 @@ class CompanyBusinessUnitReader implements CompanyBusinessUnitReaderInterface
      */
     protected MerchantRelationRequestPageToCompanyBusinessUnitClientInterface $companyBusinessUnitClient;
 
-    /**
-     * @param \SprykerShop\Yves\MerchantRelationRequestPage\Dependency\Client\MerchantRelationRequestPageToCompanyBusinessUnitClientInterface $companyBusinessUnitClient
-     */
     public function __construct(
         MerchantRelationRequestPageToCompanyBusinessUnitClientInterface $companyBusinessUnitClient
     ) {

@@ -26,22 +26,11 @@ class SalesReclamationGuiToSalesReclamationFacadeBridge implements SalesReclamat
         $this->salesReclamationFacade = $salesReclamationFacade;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function createReclamation(ReclamationCreateRequestTransfer $reclamationCreateRequestTransfer): ReclamationTransfer
     {
         return $this->salesReclamationFacade->createReclamation($reclamationCreateRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer $orderTransfer
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function mapOrderTransferToReclamationTransfer(
         OrderTransfer $orderTransfer,
         ReclamationTransfer $reclamationTransfer
@@ -49,21 +38,11 @@ class SalesReclamationGuiToSalesReclamationFacadeBridge implements SalesReclamat
         return $this->salesReclamationFacade->mapOrderTransferToReclamationTransfer($orderTransfer, $reclamationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function getReclamationById(ReclamationTransfer $reclamationTransfer): ReclamationTransfer
     {
         return $this->salesReclamationFacade->getReclamationById($reclamationTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ReclamationTransfer $reclamationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ReclamationTransfer
-     */
     public function closeReclamation(ReclamationTransfer $reclamationTransfer): ReclamationTransfer
     {
         return $this->salesReclamationFacade->closeReclamation($reclamationTransfer);

@@ -20,18 +20,12 @@ class ProductConcreteBulkPdoMariaDbDataSetWriter extends AbstractProductConcrete
 {
     use PropelMariaDbVersionConstraintTrait;
 
-    /**
-     * @return bool
-     */
     public function isApplicable(): bool
     {
         return $this->dataImportConfig->getCurrentDatabaseEngine() === PropelConfig::DB_ENGINE_MYSQL
             && $this->checkIsMariaDBSupportsBulkImport($this->propelExecutor);
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductEntities(): void
     {
         $rawSku = $this->dataFormatter->getCollectionDataByKey(static::$productConcreteCollection, ProductConcreteHydratorStep::KEY_SKU);
@@ -76,9 +70,6 @@ class ProductConcreteBulkPdoMariaDbDataSetWriter extends AbstractProductConcrete
         }
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductLocalizedAttributesEntities(): void
     {
         if (!static::$productLocalizedAttributesCollection) {
@@ -125,9 +116,6 @@ class ProductConcreteBulkPdoMariaDbDataSetWriter extends AbstractProductConcrete
         $this->propelExecutor->execute($sql, $parameters);
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductSearchEntities(): void
     {
         if (!static::$productSearchCollection) {
@@ -159,9 +147,6 @@ class ProductConcreteBulkPdoMariaDbDataSetWriter extends AbstractProductConcrete
         $this->propelExecutor->execute($sql, $parameters);
     }
 
-    /**
-     * @return void
-     */
     protected function persistConcreteProductBundleEntities(): void
     {
         if (!static::$productBundleCollection) {

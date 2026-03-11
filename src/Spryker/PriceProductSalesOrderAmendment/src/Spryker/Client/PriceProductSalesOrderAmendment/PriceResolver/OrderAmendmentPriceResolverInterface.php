@@ -12,12 +12,6 @@ use Generated\Shared\Transfer\PriceProductTransfer;
 
 interface OrderAmendmentPriceResolverInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     * @param \Generated\Shared\Transfer\PriceProductFilterTransfer $priceProductFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     public function resolve(
         PriceProductTransfer $priceProductTransfer,
         PriceProductFilterTransfer $priceProductFilterTransfer

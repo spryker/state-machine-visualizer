@@ -66,11 +66,6 @@ class CategoryImageDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addLocaleFacade(Container $container): Container
     {
         $container->set(static::FACADE_LOCALE, function (Container $container) {
@@ -80,11 +75,6 @@ class CategoryImageDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addCategoryImagePropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_CATEGORY_IMAGE, $container->factory(function () {
@@ -94,11 +84,6 @@ class CategoryImageDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addCategoryImageSetPropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_CATEGORY_IMAGE_SET, $container->factory(function () {
@@ -108,11 +93,6 @@ class CategoryImageDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addCategoryImageSetToCategoryImagePropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_CATEGORY_IMAGE_SET_TO_CATEGORY_IMAGE, $container->factory(function () {

@@ -11,12 +11,6 @@ namespace Pyz\Zed\DataImport\Business\Model\DataFormatter;
 
 interface DataImportDataFormatterInterface
 {
-    /**
-     * @param string $value
-     * @param string $replace
-     *
-     * @return string
-     */
     public function replaceDoubleQuotes(string $value, string $replace = ''): string;
 
     /**

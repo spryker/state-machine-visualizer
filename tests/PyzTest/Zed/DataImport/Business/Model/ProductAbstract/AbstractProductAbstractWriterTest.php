@@ -54,9 +54,6 @@ abstract class AbstractProductAbstractWriterTest extends AbstractWriterTest
      */
     protected const LOCALES_LIMIT = 2;
 
-    /**
-     * @return array
-     */
     protected function createDataSets(): array
     {
         $result = [];
@@ -110,11 +107,6 @@ abstract class AbstractProductAbstractWriterTest extends AbstractWriterTest
         return $result;
     }
 
-    /**
-     * @param array $skus
-     *
-     * @return array
-     */
     protected function queryDataFromDB(array $skus): array
     {
         $abstractProducts = SpyProductAbstractQuery::create()->filterBySku_In($skus)->find();
@@ -131,12 +123,6 @@ abstract class AbstractProductAbstractWriterTest extends AbstractWriterTest
         ];
     }
 
-    /**
-     * @param array $dataSets
-     * @param array $fetchedResult
-     *
-     * @return void
-     */
     protected function assertImportedData(array $dataSets, array $fetchedResult): void
     {
         $this->assertCount(count($dataSets), $fetchedResult['abstractProducts']);
@@ -185,18 +171,12 @@ abstract class AbstractProductAbstractWriterTest extends AbstractWriterTest
         }
     }
 
-    /**
-     * @return \Orm\Zed\Locale\Persistence\SpyLocale
-     */
     protected function getLocale(): SpyLocale
     {
         return SpyLocaleQuery::create()
             ->findOne();
     }
 
-    /**
-     * @return \Orm\Zed\Category\Persistence\SpyCategory
-     */
     protected function getCategory(): SpyCategory
     {
         return SpyCategoryQuery::create()->findOne();

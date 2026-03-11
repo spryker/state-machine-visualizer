@@ -28,9 +28,6 @@ use Spryker\Zed\MerchantCommissionDataImport\Business\Validator\DataSetValidator
  */
 class MerchantCommissionDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantCommissionGroupDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -44,9 +41,6 @@ class MerchantCommissionDataImportBusinessFactory extends DataImportBusinessFact
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantCommissionDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -61,9 +55,6 @@ class MerchantCommissionDataImportBusinessFactory extends DataImportBusinessFact
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantCommissionAmountDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -79,9 +70,6 @@ class MerchantCommissionDataImportBusinessFactory extends DataImportBusinessFact
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantCommissionStoreDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -97,9 +85,6 @@ class MerchantCommissionDataImportBusinessFactory extends DataImportBusinessFact
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantCommissionMerchantDataImporter(): DataImporterInterface
     {
         $dataImporter = $this->getCsvDataImporterFromConfig(
@@ -115,89 +100,56 @@ class MerchantCommissionDataImportBusinessFactory extends DataImportBusinessFact
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCommissionGroupWriteDataImportStep(): DataImportStepInterface
     {
         return new MerchantCommissionGroupWriteDataImportStep($this->createDataSetValidator());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCommissionWriteDataImportStep(): DataImportStepInterface
     {
         return new MerchantCommissionWriteDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCommissionAmountWriteDataImportStep(): DataImportStepInterface
     {
         return new MerchantCommissionAmountWriteDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCommissionStoreWriteDataImportStep(): DataImportStepInterface
     {
         return new MerchantCommissionStoreWriteDataImportStep($this->createDataSetValidator());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCommissionMerchantWriteDataImportStep(): DataImportStepInterface
     {
         return new MerchantCommissionMerchantWriteDataImportStep($this->createDataSetValidator());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCommissionGroupKeyToIdMerchantCommissionGroupDataImportStep(): DataImportStepInterface
     {
         return new MerchantCommissionGroupKeyToIdMerchantCommissionGroupDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCommissionKeyToIdMerchantCommissionDataImportStep(): DataImportStepInterface
     {
         return new MerchantCommissionKeyToIdMerchantCommissionDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createStoreNameToIdStoreDataImportStep(): DataImportStepInterface
     {
         return new StoreNameToIdStoreDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantReferenceToIdMerchantDataImportStep(): DataImportStepInterface
     {
         return new MerchantReferenceToIdMerchantDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCurrencyCodeToIdCurrencyDataImportStep(): DataImportStepInterface
     {
         return new CurrencyCodeToIdCurrencyDataImportStep();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommissionDataImport\Business\Validator\DataSetValidatorInterface
-     */
     public function createDataSetValidator(): DataSetValidatorInterface
     {
         return new DataSetValidator();

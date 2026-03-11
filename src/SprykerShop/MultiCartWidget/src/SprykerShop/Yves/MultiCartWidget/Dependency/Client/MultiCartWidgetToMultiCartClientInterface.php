@@ -12,18 +12,9 @@ use Generated\Shared\Transfer\QuoteTransfer;
 
 interface MultiCartWidgetToMultiCartClientInterface
 {
-    /**
-     * @return \Generated\Shared\Transfer\QuoteCollectionTransfer
-     */
     public function getQuoteCollection(): QuoteCollectionTransfer;
 
-    /**
-     * @return bool
-     */
     public function isMultiCartAllowed(): bool;
 
-    /**
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     public function getDefaultCart(): QuoteTransfer;
 }

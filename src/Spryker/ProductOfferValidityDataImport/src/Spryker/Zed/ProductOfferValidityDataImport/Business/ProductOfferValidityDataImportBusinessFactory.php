@@ -21,11 +21,6 @@ use Spryker\Zed\ProductOfferValidityDataImport\ProductOfferValidityDataImportDep
  */
 class ProductOfferValidityDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function createProductOfferValidityDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -45,17 +40,11 @@ class ProductOfferValidityDataImportBusinessFactory extends DataImportBusinessFa
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductOfferReferenceToIdProductOfferStep(): DataImportStepInterface
     {
         return new ProductOfferReferenceToIdProductOfferStep($this->getProductOfferFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\ProductOfferValidityDataImport\Dependency\Facade\ProductOfferValidityDataImportToProductOfferFacadeInterface
-     */
     public function getProductOfferFacade(): ProductOfferValidityDataImportToProductOfferFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferValidityDataImportDependencyProvider::FACADE_PRODUCT_OFFER);

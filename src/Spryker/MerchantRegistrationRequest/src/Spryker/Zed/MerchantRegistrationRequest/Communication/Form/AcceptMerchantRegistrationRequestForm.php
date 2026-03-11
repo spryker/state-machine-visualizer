@@ -31,9 +31,6 @@ class AcceptMerchantRegistrationRequestForm extends AbstractType
      */
     protected const LABEL_BUTTON_ACCEPT = 'Create merchant';
 
-    /**
-     * @return void
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

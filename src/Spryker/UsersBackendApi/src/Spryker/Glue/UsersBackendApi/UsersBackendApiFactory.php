@@ -22,9 +22,6 @@ use Spryker\Glue\UsersBackendApi\Processor\Reader\UserResourceRelationshipReader
 
 class UsersBackendApiFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Glue\UsersBackendApi\Processor\Expander\UserByWarehouseUserAssignmentResourceRelationshipExpanderInterface
-     */
     public function createUserByWarehouseUserAssignmentResourceRelationshipExpander(): UserByWarehouseUserAssignmentResourceRelationshipExpanderInterface
     {
         return new UserByWarehouseUserAssignmentResourceRelationshipExpander(
@@ -33,17 +30,11 @@ class UsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\UsersBackendApi\Processor\Filter\WarehouseUserAssignmentResourceFilterInterface
-     */
     public function createWarehouseUserAssignmentResourceFilter(): WarehouseUserAssignmentResourceFilterInterface
     {
         return new WarehouseUserAssignmentResourceFilter();
     }
 
-    /**
-     * @return \Spryker\Glue\UsersBackendApi\Processor\Reader\UserResourceRelationshipReaderInterface
-     */
     public function createUserResourceRelationshipReader(): UserResourceRelationshipReaderInterface
     {
         return new UserResourceRelationshipReader(
@@ -51,9 +42,6 @@ class UsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\UsersBackendApi\Processor\Reader\UserResourceReaderInterface
-     */
     public function createUserResourceReader(): UserResourceReaderInterface
     {
         return new UserResourceReader(
@@ -62,17 +50,11 @@ class UsersBackendApiFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Glue\UsersBackendApi\Processor\Mapper\UserResourceMapperInterface
-     */
     public function createUserResourceMapper(): UserResourceMapperInterface
     {
         return new UserResourceMapper();
     }
 
-    /**
-     * @return \Spryker\Glue\UsersBackendApi\Dependency\Facade\UsersBackendApiToUserFacadeInterface
-     */
     public function getUserFacade(): UsersBackendApiToUserFacadeInterface
     {
         return $this->getProvidedDependency(UsersBackendApiDependencyProvider::FACADE_USER);

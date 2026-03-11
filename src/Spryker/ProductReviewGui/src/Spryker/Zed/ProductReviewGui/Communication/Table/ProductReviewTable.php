@@ -40,12 +40,6 @@ class ProductReviewTable extends AbstractTable
      */
     protected $utilSanitizeService;
 
-    /**
-     * @param \Spryker\Zed\ProductReviewGui\Persistence\ProductReviewGuiQueryContainerInterface $productReviewGuiQueryContainer
-     * @param \Generated\Shared\Transfer\LocaleTransfer $localeTransfer
-     * @param \Spryker\Zed\ProductReviewGui\Dependency\Service\ProductReviewGuiToUtilDateTimeInterface $utilDateTimeService
-     * @param \Spryker\Zed\ProductReviewGui\Dependency\Service\ProductReviewGuiToUtilSanitizeInterface $utilSanitizeService
-     */
     public function __construct(
         ProductReviewGuiQueryContainerInterface $productReviewGuiQueryContainer,
         LocaleTransfer $localeTransfer,
@@ -204,11 +198,6 @@ class ProductReviewTable extends AbstractTable
         return implode(' ', $actions);
     }
 
-    /**
-     * @param \Orm\Zed\ProductReview\Persistence\SpyProductReview $productReviewEntity
-     *
-     * @return string
-     */
     protected function generateStatusChangeButton(SpyProductReview $productReviewEntity): string
     {
         $buttons = [];
@@ -232,11 +221,6 @@ class ProductReviewTable extends AbstractTable
         return implode(' ', $buttons);
     }
 
-    /**
-     * @param \Orm\Zed\ProductReview\Persistence\SpyProductReview $productReviewEntity
-     *
-     * @return string
-     */
     protected function generateApproveButton(SpyProductReview $productReviewEntity): string
     {
         return $this->generateFormButton(
@@ -251,11 +235,6 @@ class ProductReviewTable extends AbstractTable
         );
     }
 
-    /**
-     * @param \Orm\Zed\ProductReview\Persistence\SpyProductReview $productReviewEntity
-     *
-     * @return string
-     */
     protected function generateRejectButton(SpyProductReview $productReviewEntity): string
     {
         return $this->generateFormButton(

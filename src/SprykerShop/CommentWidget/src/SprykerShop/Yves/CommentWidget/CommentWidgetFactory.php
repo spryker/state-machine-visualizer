@@ -25,9 +25,6 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
  */
 class CommentWidgetFactory extends AbstractFactory
 {
-    /**
-     * @return \SprykerShop\Yves\CommentWidget\Operation\CommentOperationInterface
-     */
     public function createCommentOperation(): CommentOperationInterface
     {
         return new CommentOperation(
@@ -35,41 +32,26 @@ class CommentWidgetFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \SprykerShop\Yves\CommentWidget\Checker\CommentCheckerInterface
-     */
     public function createCommentChecker(): CommentCheckerInterface
     {
         return new CommentChecker();
     }
 
-    /**
-     * @return \SprykerShop\Yves\CommentWidget\Preparer\CommentThreadPreparerInterface
-     */
     public function createCommentThreadPreparer(): CommentThreadPreparerInterface
     {
         return new CommentThreadPreparer();
     }
 
-    /**
-     * @return \SprykerShop\Yves\CommentWidget\Expander\CommentThreadExpanderInterface
-     */
     public function createCommentThreadExpander(): CommentThreadExpanderInterface
     {
         return new CommentThreadExpander();
     }
 
-    /**
-     * @return \SprykerShop\Yves\CommentWidget\Dependency\Client\CommentWidgetToCommentClientInterface
-     */
     public function getCommentClient(): CommentWidgetToCommentClientInterface
     {
         return $this->getProvidedDependency(CommentWidgetDependencyProvider::CLIENT_COMMENT);
     }
 
-    /**
-     * @return \SprykerShop\Yves\CommentWidget\Dependency\Client\CommentWidgetToCustomerClientInterface
-     */
     public function getCustomerClient(): CommentWidgetToCustomerClientInterface
     {
         return $this->getProvidedDependency(CommentWidgetDependencyProvider::CLIENT_CUSTOMER);
@@ -83,9 +65,6 @@ class CommentWidgetFactory extends AbstractFactory
         return $this->getProvidedDependency(CommentWidgetDependencyProvider::PLUGINS_COMMENT_THREAD_AFTER_OPERATION_STRATEGY);
     }
 
-    /**
-     * @return \Symfony\Component\Security\Csrf\CsrfTokenManagerInterface
-     */
     public function getCsrfTokenManager(): CsrfTokenManagerInterface
     {
         return $this->getProvidedDependency(CommentWidgetDependencyProvider::SERVICE_FORM_CSRF_PROVIDER);

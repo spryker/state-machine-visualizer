@@ -245,12 +245,6 @@ class DefaultProductOfferServicePointAvailabilityCalculatorStrategy implements P
         return $productOfferServicePointAvailabilityResponseItemTransfersGroupedByServicePointUuid;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityRequestItemTransfer $productOfferServicePointAvailabilityRequestItemTransfer
-     * @param string $servicePointUuid
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferServicePointAvailabilityResponseItemTransfer
-     */
     protected function createUnavailableProductOfferServicePointAvailabilityResponseItem(
         ProductOfferServicePointAvailabilityRequestItemTransfer $productOfferServicePointAvailabilityRequestItemTransfer,
         string $servicePointUuid

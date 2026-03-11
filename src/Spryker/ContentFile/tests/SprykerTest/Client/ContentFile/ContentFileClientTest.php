@@ -47,9 +47,6 @@ class ContentFileClientTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExecuteFileListTypeByKeyNotFound(): void
     {
         // Arrange
@@ -63,9 +60,6 @@ class ContentFileClientTest extends Unit
         $this->assertNull($contentFileListTypeTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteFileListTypeByKeyInvalidFileListType(): void
     {
         // Arrange
@@ -89,9 +83,6 @@ class ContentFileClientTest extends Unit
             ->executeFileListTypeByKey('br-1', static::LOCALE_NAME);
     }
 
-    /**
-     * @return void
-     */
     public function testExecuteFileListTypeByKeySuccess(): void
     {
         // Arrange
@@ -111,11 +102,6 @@ class ContentFileClientTest extends Unit
         $this->assertInstanceOf(ContentFileListTypeTransfer::class, $contentFileListTypeTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentTypeContextTransfer $content
-     *
-     * @return void
-     */
     protected function setStorageMock(ContentTypeContextTransfer $content): void
     {
         $contentFileToContentStorageClientBridge = $this->getMockBuilder(ContentFileToContentStorageClientInterface::class)->getMock();

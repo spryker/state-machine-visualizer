@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ProductOfferShipmentTypeCriteriaTransfer;
 
 interface ProductOfferShipmentTypeAvailabilityToProductOfferShipmentTypeFacadeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductOfferShipmentTypeCriteriaTransfer $productOfferShipmentTypeCriteriaTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductOfferShipmentTypeCollectionTransfer
-     */
     public function getProductOfferShipmentTypeCollection(
         ProductOfferShipmentTypeCriteriaTransfer $productOfferShipmentTypeCriteriaTransfer
     ): ProductOfferShipmentTypeCollectionTransfer;

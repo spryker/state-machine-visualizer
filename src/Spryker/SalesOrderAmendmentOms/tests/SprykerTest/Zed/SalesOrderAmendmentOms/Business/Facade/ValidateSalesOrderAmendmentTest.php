@@ -37,9 +37,6 @@ class ValidateSalesOrderAmendmentTest extends Unit
      */
     protected SalesOrderAmendmentOmsBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -47,9 +44,6 @@ class ValidateSalesOrderAmendmentTest extends Unit
         $this->tester->configureOrderAmendmentTestStateMachine();
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnValidationErrorWhenOriginalOrderDoesNotExist(): void
     {
         // Arrange
@@ -69,9 +63,6 @@ class ValidateSalesOrderAmendmentTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnValidationErrorWhenAmendedOrderDoesNotExist(): void
     {
         // Arrange
@@ -91,9 +82,6 @@ class ValidateSalesOrderAmendmentTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenOriginalOrderReferenceIsNotProvided(): void
     {
         // Arrange
@@ -110,9 +98,6 @@ class ValidateSalesOrderAmendmentTest extends Unit
         $this->tester->getFacade()->validateSalesOrderAmendment($salesOrderAmendmentTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenAmendedOrderReferenceIsNotProvided(): void
     {
         // Arrange

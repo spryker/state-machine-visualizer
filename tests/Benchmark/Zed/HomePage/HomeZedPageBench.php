@@ -43,9 +43,6 @@ class HomeZedPageBench
      */
     protected $loginHeader;
 
-    /**
-     * @return void
-     */
     public function beforeZedHomePageOpens(): void
     {
         $this->requestBuilder = RequestBuilderFactory::createRequestBuilder();

@@ -23,9 +23,6 @@ class NavigationFactory extends AbstractFactory
         return new NavigationTwigExtension($this->getClient(), $this->getLocale());
     }
 
-    /**
-     * @return string
-     */
     public function getLocale(): string
     {
         return $this->getProvidedDependency(NavigationDependencyProvider::SERVICE_LOCALE);

@@ -22,9 +22,6 @@ class SalesOrderAmendmentWidgetToSalesOrderAmendmentClientBridge implements Sale
         $this->salesOrderAmendmentClient = $salesOrderAmendmentClient;
     }
 
-    /**
-     * @return void
-     */
     public function cancelOrderAmendment(): void
     {
         $this->salesOrderAmendmentClient->cancelOrderAmendment();

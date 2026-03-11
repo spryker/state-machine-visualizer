@@ -43,9 +43,6 @@ class MerchantRelationshipSalesOrderThresholdHelper extends Module
         );
     }
 
-    /**
-     * @return void
-     */
     public function cleanupMerchantRelationshipSalesOrderThresholds(): void
     {
         $this->debug(sprintf(
@@ -57,33 +54,21 @@ class MerchantRelationshipSalesOrderThresholdHelper extends Module
             ->deleteAll();
     }
 
-    /**
-     * @return void
-     */
     public function assertMerchantRelationshipSalesOrderThresholdTableIsEmtpy(): void
     {
         $this->assertFalse($this->getMerchantRelationshipSalesOrderThresholdQuery()->exists(), sprintf(static::ERROR_MESSAGE_FOUND, SpyMerchantRelationshipSalesOrderThresholdTableMap::TABLE_NAME));
     }
 
-    /**
-     * @return void
-     */
     public function assertMerchantRelationshipSalesOrderThresholdTableHasRecords(): void
     {
         $this->assertTrue($this->getMerchantRelationshipSalesOrderThresholdQuery()->exists(), sprintf(static::ERROR_MESSAGE_EXPECTED, SpyMerchantRelationshipSalesOrderThresholdTableMap::TABLE_NAME));
     }
 
-    /**
-     * @return \Orm\Zed\MerchantRelationshipSalesOrderThreshold\Persistence\SpyMerchantRelationshipSalesOrderThresholdQuery
-     */
     protected function getMerchantRelationshipSalesOrderThresholdQuery(): SpyMerchantRelationshipSalesOrderThresholdQuery
     {
         return SpyMerchantRelationshipSalesOrderThresholdQuery::create();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantRelationshipSalesOrderThreshold\Business\MerchantRelationshipSalesOrderThresholdFacadeInterface
-     */
     protected function getMerchantRelationshipSalesOrderThresholdFacade(): MerchantRelationshipSalesOrderThresholdFacadeInterface
     {
         return $this->getLocatorHelper()->getLocator()->merchantRelationshipSalesOrderThreshold()->facade();

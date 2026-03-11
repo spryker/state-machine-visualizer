@@ -41,12 +41,6 @@ class MerchantCommissionToRuleEngineFacadeBridge implements MerchantCommissionTo
         return $this->ruleEngineFacade->collect($collectableTransfer, $ruleEngineSpecificationRequestTransfer);
     }
 
-    /**
-     * @param \Spryker\Shared\Kernel\Transfer\TransferInterface $satisfyingTransfer
-     * @param \Generated\Shared\Transfer\RuleEngineSpecificationRequestTransfer $ruleEngineSpecificationRequestTransfer
-     *
-     * @return bool
-     */
     public function isSatisfiedBy(
         TransferInterface $satisfyingTransfer,
         RuleEngineSpecificationRequestTransfer $ruleEngineSpecificationRequestTransfer
@@ -54,22 +48,11 @@ class MerchantCommissionToRuleEngineFacadeBridge implements MerchantCommissionTo
         return $this->ruleEngineFacade->isSatisfiedBy($satisfyingTransfer, $ruleEngineSpecificationRequestTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RuleEngineClauseTransfer $ruleEngineClauseTransfer
-     * @param mixed $comparedValue
-     *
-     * @return bool
-     */
     public function compare(RuleEngineClauseTransfer $ruleEngineClauseTransfer, mixed $comparedValue): bool
     {
         return $this->ruleEngineFacade->compare($ruleEngineClauseTransfer, $comparedValue);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\RuleEngineQueryStringValidationRequestTransfer $ruleEngineQueryStringValidationRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\RuleEngineQueryStringValidationResponseTransfer
-     */
     public function validateQueryString(
         RuleEngineQueryStringValidationRequestTransfer $ruleEngineQueryStringValidationRequestTransfer
     ): RuleEngineQueryStringValidationResponseTransfer {

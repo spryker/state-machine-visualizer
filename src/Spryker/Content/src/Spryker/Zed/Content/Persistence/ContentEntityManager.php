@@ -17,11 +17,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractEntityManager;
  */
 class ContentEntityManager extends AbstractEntityManager implements ContentEntityManagerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ContentTransfer $contentTransfer
-     *
-     * @return \Generated\Shared\Transfer\ContentTransfer
-     */
     public function saveContent(ContentTransfer $contentTransfer): ContentTransfer
     {
         $spyContentEntity = $this->getFactory()
@@ -38,12 +33,6 @@ class ContentEntityManager extends AbstractEntityManager implements ContentEntit
         return $this->getFactory()->createContentMapper()->mapContentEntityToTransfer($spyContentEntity);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ContentTransfer $contentTransfer
-     * @param \Orm\Zed\Content\Persistence\SpyContent $spyContentEntity
-     *
-     * @return \Orm\Zed\Content\Persistence\SpyContent
-     */
     protected function extractLocalizedContents(ContentTransfer $contentTransfer, SpyContent $spyContentEntity): SpyContent
     {
         $isModified = false;

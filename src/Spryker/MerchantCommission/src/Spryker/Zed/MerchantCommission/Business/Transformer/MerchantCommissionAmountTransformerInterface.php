@@ -11,20 +11,10 @@ use Generated\Shared\Transfer\MerchantCommissionAmountTransformerRequestTransfer
 
 interface MerchantCommissionAmountTransformerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer
-     *
-     * @return int
-     */
     public function transformForPersistence(
         MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer
     ): int;
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer
-     *
-     * @return float
-     */
     public function transformFromPersistence(
         MerchantCommissionAmountTransformerRequestTransfer $merchantCommissionAmountTransformerRequestTransfer
     ): float;

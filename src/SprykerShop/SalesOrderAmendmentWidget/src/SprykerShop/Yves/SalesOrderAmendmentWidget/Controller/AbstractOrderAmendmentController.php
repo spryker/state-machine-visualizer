@@ -17,9 +17,6 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
  */
 abstract class AbstractOrderAmendmentController extends AbstractController
 {
-    /**
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function redirectToFailureUrl(): RedirectResponse
     {
         return $this->redirectResponseInternal(
@@ -27,9 +24,6 @@ abstract class AbstractOrderAmendmentController extends AbstractController
         );
     }
 
-    /**
-     * @return \Symfony\Component\HttpFoundation\RedirectResponse
-     */
     protected function redirectToSuccessfulUrl(): RedirectResponse
     {
         return $this->redirectResponseInternal(
@@ -37,11 +31,6 @@ abstract class AbstractOrderAmendmentController extends AbstractController
         );
     }
 
-    /**
-     * @param \Symfony\Component\Form\FormInterface $form
-     *
-     * @return void
-     */
     protected function addErrorMessagesFromForm(FormInterface $form): void
     {
         /** @var \Symfony\Component\Form\FormErrorIterator<\Symfony\Component\Form\FormError> $errors */

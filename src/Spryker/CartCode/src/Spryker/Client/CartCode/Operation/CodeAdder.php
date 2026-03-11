@@ -67,12 +67,6 @@ class CodeAdder implements CodeAdderInterface
         return $this->processRecalculationResults($quoteTransfer, $code);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param string $code
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function executePlugins(QuoteTransfer $quoteTransfer, string $code): QuoteTransfer
     {
         foreach ($this->cartCodePlugins as $cartCodePlugin) {
@@ -82,12 +76,6 @@ class CodeAdder implements CodeAdderInterface
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param string $code
-     *
-     * @return \Generated\Shared\Transfer\CartCodeOperationResultTransfer
-     */
     protected function processRecalculationResults(QuoteTransfer $quoteTransfer, string $code): CartCodeOperationResultTransfer
     {
         $cartCodeOperationResultTransfer = new CartCodeOperationResultTransfer();

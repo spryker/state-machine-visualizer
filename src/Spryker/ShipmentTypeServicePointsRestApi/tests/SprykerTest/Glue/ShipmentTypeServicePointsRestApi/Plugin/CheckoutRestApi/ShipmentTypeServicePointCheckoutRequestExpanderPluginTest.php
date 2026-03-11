@@ -65,9 +65,6 @@ class ShipmentTypeServicePointCheckoutRequestExpanderPluginTest extends Unit
      */
     protected ShipmentTypeServicePointsRestApiTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -75,9 +72,6 @@ class ShipmentTypeServicePointCheckoutRequestExpanderPluginTest extends Unit
         $this->tester->mockGetApplicableShipmentTypeKeysForShippingAddressConfigMethod();
     }
 
-    /**
-     * @return void
-     */
     public function testReplacesShippingAddressOfShipmentWithApplicableShipmentMethodForSplitShipment(): void
     {
         // Arrange
@@ -117,9 +111,6 @@ class ShipmentTypeServicePointCheckoutRequestExpanderPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenNoShipmentWithApplicableShipmentMethodProvidedForSplitShipment(): void
     {
         // Arrange
@@ -149,9 +140,6 @@ class ShipmentTypeServicePointCheckoutRequestExpanderPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testReplacesShippingAddressOfShipmentWithApplicableShipmentMethodForSingleShipment(): void
     {
         // Arrange
@@ -189,9 +177,6 @@ class ShipmentTypeServicePointCheckoutRequestExpanderPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testDoesNothingWhenNoShipmentWithApplicableShipmentMethodProvidedForSingleShipment(): void
     {
         // Arrange

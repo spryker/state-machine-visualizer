@@ -65,11 +65,6 @@ class ContentBannerTwigFunctionProvider extends TwigFunctionProvider
      */
     protected $contentBannerClient;
 
-    /**
-     * @param \Twig\Environment $twig
-     * @param string $localeName
-     * @param \SprykerShop\Yves\ContentBannerWidget\Dependency\Client\ContentBannerWidgetToContentBannerClientInterface $contentBannerClient
-     */
     public function __construct(
         Environment $twig,
         string $localeName,
@@ -80,17 +75,11 @@ class ContentBannerTwigFunctionProvider extends TwigFunctionProvider
         $this->contentBannerClient = $contentBannerClient;
     }
 
-    /**
-     * @return string
-     */
     public function getFunctionName(): string
     {
         return static::TWIG_FUNCTION_NAME_CONTENT_BANNER;
     }
 
-    /**
-     * @return callable
-     */
     public function getFunction(): callable
     {
         return function (string $contentKey, string $templateIdentifier): string {
@@ -114,9 +103,6 @@ class ContentBannerTwigFunctionProvider extends TwigFunctionProvider
         };
     }
 
-    /**
-     * @return array
-     */
     protected function getAvailableTemplates(): array
     {
         return [

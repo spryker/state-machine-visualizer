@@ -36,11 +36,6 @@ class UrlsRestApiCest
      */
     protected $fixtures;
 
-    /**
-     * @param \PyzTest\Glue\Urls\UrlsRestApiTester $I
-     *
-     * @return void
-     */
     public function loadFixtures(UrlsRestApiTester $I): void
     {
         /** @var \PyzTest\Glue\Urls\RestApi\UrlsRestApiFixtures $fixtures */

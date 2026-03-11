@@ -17,9 +17,6 @@ use Spryker\Shared\ContentFile\ContentFileConfig;
 
 class ContentFileFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\ContentFile\Mapper\ContentFileListTypeMapperInterface
-     */
     public function createContentFileListTypeMapper(): ContentFileListTypeMapperInterface
     {
         return new ContentFileListTypeMapper(
@@ -38,17 +35,11 @@ class ContentFileFactory extends AbstractFactory
         ];
     }
 
-    /**
-     * @return \Spryker\Client\ContentFile\Executor\ContentFileListTermExecutorInterface
-     */
     public function createFileListTermToFileListTypeExecutor(): ContentFileListTermExecutorInterface
     {
         return new ContentFileListTermToFileListListTypeExecutor();
     }
 
-    /**
-     * @return \Spryker\Client\ContentFile\Dependency\Client\ContentFileToContentStorageClientInterface
-     */
     public function getContentStorageClient(): ContentFileToContentStorageClientInterface
     {
         return $this->getProvidedDependency(ContentFileDependencyProvider::CLIENT_CONTENT_STORAGE);

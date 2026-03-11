@@ -14,12 +14,6 @@ use SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeColl
 
 trait AsyncApiMessageAttributeCollectionExpanderHelperTrait
 {
-    /**
-     * @param \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\AsyncApiMessageInterface $message
-     *
-     * @return \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer
-     */
     protected function expandWithRequiredPayloadAttributes(
         MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer,
         AsyncApiMessageInterface $message
@@ -37,13 +31,6 @@ trait AsyncApiMessageAttributeCollectionExpanderHelperTrait
         return $messagePropertiesValidationRequestTransfer;
     }
 
-    /**
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeCollectionInterface $attributeCollection
-     * @param \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
-     * @param string $currentKey
-     *
-     * @return void
-     */
     protected function expandWithRequiredAttributeCollection(
         AsyncApiMessageAttributeCollectionInterface $attributeCollection,
         MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer,
@@ -73,15 +60,6 @@ trait AsyncApiMessageAttributeCollectionExpanderHelperTrait
         );
     }
 
-    /**
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeCollectionInterface $requiredAttributeCollection
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeCollectionInterface $propertiesAttributeCollection
-     * @param \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
-     * @param string $currentKey
-     * @param bool $isArray
-     *
-     * @return void
-     */
     protected function collectRequiredProperties(
         AsyncApiMessageAttributeCollectionInterface $requiredAttributeCollection,
         AsyncApiMessageAttributeCollectionInterface $propertiesAttributeCollection,
@@ -113,14 +91,6 @@ trait AsyncApiMessageAttributeCollectionExpanderHelperTrait
         }
     }
 
-    /**
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeCollectionInterface $propertiesAttributeCollection
-     * @param \Generated\Shared\Transfer\MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer
-     * @param string $key
-     * @param string $attributeValue
-     *
-     * @return void
-     */
     protected function processRegularAttribute(
         AsyncApiMessageAttributeCollectionInterface $propertiesAttributeCollection,
         MessagePropertiesValidationRequestTransfer $messagePropertiesValidationRequestTransfer,
@@ -140,12 +110,6 @@ trait AsyncApiMessageAttributeCollectionExpanderHelperTrait
         );
     }
 
-    /**
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeCollectionInterface $attributeCollection
-     * @param string $lookupAttributeName
-     *
-     * @return bool
-     */
     protected function hasCollectionProperty(AsyncApiMessageAttributeCollectionInterface $attributeCollection, string $lookupAttributeName): bool
     {
         foreach ($attributeCollection->getAttributes() as $attributeName => $attribute) {
@@ -181,11 +145,6 @@ trait AsyncApiMessageAttributeCollectionExpanderHelperTrait
         throw new Exception(sprintf('You MUST call "hasCollectionProperty" before "getCollectionProperty". Property "%s" not found in collection.', $lookupPropertyName));
     }
 
-    /**
-     * @param \SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeCollectionInterface $attributeCollection
-     *
-     * @return bool
-     */
     protected function isArray(AsyncApiMessageAttributeCollectionInterface $attributeCollection): bool
     {
         /** @var \SprykerSdk\AsyncApi\AsyncApi\Message\Attributes\AsyncApiMessageAttributeInterface $attributeType */

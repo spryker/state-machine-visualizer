@@ -20,18 +20,10 @@ class MerchantExistsValidatorRule implements DataImportMerchantFileValidatorRule
      */
     protected const GLOSSARY_KEY_VALIDATION_MERCHANT_NOT_FOUND = 'data_import_merchant.validation.merchant_not_found';
 
-    /**
-     * @param \Spryker\Zed\DataImportMerchant\Dependency\Facade\DataImportMerchantToMerchantFacadeInterface $merchantFacade
-     */
     public function __construct(protected DataImportMerchantToMerchantFacadeInterface $merchantFacade)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function validate(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {

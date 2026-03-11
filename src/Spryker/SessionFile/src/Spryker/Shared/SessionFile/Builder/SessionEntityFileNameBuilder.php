@@ -21,19 +21,11 @@ class SessionEntityFileNameBuilder implements SessionEntityFileNameBuilderInterf
      */
     protected string $activeSessionFilePath;
 
-    /**
-     * @param string $activeSessionFilePath
-     */
     public function __construct(string $activeSessionFilePath)
     {
         $this->activeSessionFilePath = $activeSessionFilePath;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SessionEntityRequestTransfer $sessionEntityRequestTransfer
-     *
-     * @return string
-     */
     public function build(SessionEntityRequestTransfer $sessionEntityRequestTransfer): string
     {
         if (!is_dir($this->activeSessionFilePath)) {

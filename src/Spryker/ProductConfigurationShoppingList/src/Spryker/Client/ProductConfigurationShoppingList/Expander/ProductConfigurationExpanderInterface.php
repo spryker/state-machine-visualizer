@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\ShoppingListTransfer;
 
 interface ProductConfigurationExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListTransfer $shoppingListTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListTransfer
-     */
     public function expandShoppingListItemsWithProductConfiguration(ShoppingListTransfer $shoppingListTransfer): ShoppingListTransfer;
 }

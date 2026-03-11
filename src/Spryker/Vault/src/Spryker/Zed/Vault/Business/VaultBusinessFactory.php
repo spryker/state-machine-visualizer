@@ -24,9 +24,6 @@ use Spryker\Zed\Vault\VaultDependencyProvider;
  */
 class VaultBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\Vault\Business\Reader\VaultReaderInterface
-     */
     public function createVaultReader(): VaultReaderInterface
     {
         return new VaultReader(
@@ -37,9 +34,6 @@ class VaultBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Vault\Business\Writer\VaultWriterInterface
-     */
     public function createVaultWriter(): VaultWriterInterface
     {
         return new VaultWriter(
@@ -51,17 +45,11 @@ class VaultBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\Vault\Business\Converter\InitialVectorConverterInterface
-     */
     public function createInitialVectorConverter(): InitialVectorConverterInterface
     {
         return new InitialVectorConverter();
     }
 
-    /**
-     * @return \Spryker\Zed\Vault\Dependency\Service\VaultToUtilEncryptionServiceInterface
-     */
     public function getUtilEncryptionService(): VaultToUtilEncryptionServiceInterface
     {
         return $this->getProvidedDependency(VaultDependencyProvider::SERVICE_UTIL_ENCRYPTION);

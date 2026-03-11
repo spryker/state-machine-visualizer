@@ -70,9 +70,6 @@ class CompanyRolePermissionWriterStep extends AbstractCompanyRoleWriterStep impl
         return $this->idPermissionListCache[$permissionKey];
     }
 
-    /**
-     * @return \Orm\Zed\Permission\Persistence\SpyPermissionQuery
-     */
     protected function getPermissionQuery(): SpyPermissionQuery
     {
         return SpyPermissionQuery::create();

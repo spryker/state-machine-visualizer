@@ -21,25 +21,16 @@ use Spryker\Zed\ShoppingListStorage\ShoppingListStorageDependencyProvider;
  */
 class ShoppingListStorageCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\ShoppingListStorage\Dependency\Facade\ShoppingListStorageToEventBehaviorFacadeInterface
-     */
     public function getEventBehaviorFacade(): ShoppingListStorageToEventBehaviorFacadeInterface
     {
         return $this->getProvidedDependency(ShoppingListStorageDependencyProvider::FACADE_EVENT_BEHAVIOR);
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListStorage\Dependency\Facade\ShoppingListStorageToCompanyUserFacadeInterface
-     */
     public function getCompanyUserFacade(): ShoppingListStorageToCompanyUserFacadeInterface
     {
         return $this->getProvidedDependency(ShoppingListStorageDependencyProvider::FACADE_COMPANY_USER);
     }
 
-    /**
-     * @return \Spryker\Zed\ShoppingListStorage\Dependency\Facade\ShoppingListStorageToCompanyBusinessUnitFacadeInterface
-     */
     public function getCompanyBusinessUnitFacade(): ShoppingListStorageToCompanyBusinessUnitFacadeInterface
     {
         return $this->getProvidedDependency(ShoppingListStorageDependencyProvider::FACADE_COMPANY_BUSINESS_UNIT);

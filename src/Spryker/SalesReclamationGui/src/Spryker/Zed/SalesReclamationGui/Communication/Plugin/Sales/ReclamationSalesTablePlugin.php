@@ -49,12 +49,6 @@ class ReclamationSalesTablePlugin implements SalesTablePluginInterface
         return $item;
     }
 
-    /**
-     * @param callable $buttonGenerator
-     * @param int $idSalesOrder
-     *
-     * @return string
-     */
     protected function generateClaimButton(callable $buttonGenerator, int $idSalesOrder): string
     {
         return $buttonGenerator(

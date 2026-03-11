@@ -71,12 +71,6 @@ class MerchantSalesOrderDataExportBusinessTester extends Actor
      */
     protected const EXTENSION = 'csv';
 
-    /**
-     * @param string $merchantReference
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     public function createMerchantOrder(string $merchantReference, StoreTransfer $storeTransfer): void
     {
         $salesOrder = $this->haveOrder([StoreTransfer::NAME => $storeTransfer->getName()], BusinessHelper::DEFAULT_OMS_PROCESS_NAME);
@@ -86,12 +80,6 @@ class MerchantSalesOrderDataExportBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param string $merchantReference
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     public function createMerchantOrderItem(string $merchantReference, StoreTransfer $storeTransfer): void
     {
         $salesOrder = $this->haveOrder([StoreTransfer::NAME => $storeTransfer->getName()], BusinessHelper::DEFAULT_OMS_PROCESS_NAME);
@@ -106,12 +94,6 @@ class MerchantSalesOrderDataExportBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @param string $merchantReference
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return void
-     */
     public function createMerchantOrderExpense(string $merchantReference, StoreTransfer $storeTransfer): void
     {
         $salesOrder = $this->haveOrder([StoreTransfer::NAME => $storeTransfer->getName()], BusinessHelper::DEFAULT_OMS_PROCESS_NAME);
@@ -122,12 +104,6 @@ class MerchantSalesOrderDataExportBusinessTester extends Actor
         $this->haveOrderExpense($salesOrder->getIdSalesOrder(), $merchantReference);
     }
 
-    /**
-     * @param int $idSalesOrder
-     * @param string $merchantReference
-     *
-     * @return void
-     */
     protected function haveOrderExpense(int $idSalesOrder, string $merchantReference): void
     {
         $expenseTransfer = (new ExpenseBuilder([
@@ -150,13 +126,6 @@ class MerchantSalesOrderDataExportBusinessTester extends Actor
         $salesExpenseEntity->save();
     }
 
-    /**
-     * @param string $dataEntity
-     * @param int $timestamp
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationTransfer
-     */
     public function createDataExportConfigurationTransfer(string $dataEntity, int $timestamp, StoreTransfer $storeTransfer): DataExportConfigurationTransfer
     {
         $dataExportFormatConfigurationTransfer = (new DataExportFormatConfigurationTransfer())

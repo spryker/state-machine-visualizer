@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\MerchantCommissionCollectionTransfer;
 
 interface MerchantCommissionExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantCommissionCollectionTransfer
-     */
     public function expandMerchantCommissionCollectionWithMerchantCommissionAmounts(
         MerchantCommissionCollectionTransfer $merchantCommissionCollectionTransfer
     ): MerchantCommissionCollectionTransfer;

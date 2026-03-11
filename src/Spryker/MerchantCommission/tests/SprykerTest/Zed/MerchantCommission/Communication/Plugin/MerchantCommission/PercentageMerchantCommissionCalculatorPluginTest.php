@@ -45,9 +45,6 @@ class PercentageMerchantCommissionCalculatorPluginTest extends Unit
      */
     protected MerchantCommissionCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testGetCalculatorTypeReturnsCorrectCalculatorType(): void
     {
         // Act
@@ -152,9 +149,6 @@ class PercentageMerchantCommissionCalculatorPluginTest extends Unit
         ];
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantCommissionExtension\Communication\Dependency\Plugin\MerchantCommissionCalculatorPluginInterface
-     */
     protected function createPercentageMerchantCommissionCalculatorPlugin(): MerchantCommissionCalculatorPluginInterface
     {
         return new PercentageMerchantCommissionCalculatorPlugin();

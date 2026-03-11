@@ -74,10 +74,6 @@ class ProductApprovalProductTableDataExpander implements ProductApprovalProductT
      */
     protected $twig;
 
-    /**
-     * @param \Spryker\Zed\ProductApprovalGui\Communication\Expander\ArrayExpanderInterface $arrayExpander
-     * @param \Twig\Environment $twig
-     */
     public function __construct(ArrayExpanderInterface $arrayExpander, Environment $twig)
     {
         $this->arrayExpander = $arrayExpander;

@@ -21,11 +21,6 @@ class VaultDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const SERVICE_UTIL_ENCRYPTION = 'SERVICE_UTIL_ENCRYPTION';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = $this->addUtilEncryptionService($container);
@@ -33,11 +28,6 @@ class VaultDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addUtilEncryptionService(Container $container): Container
     {
         $container->set(static::SERVICE_UTIL_ENCRYPTION, function (Container $container) {

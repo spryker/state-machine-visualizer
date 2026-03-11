@@ -38,12 +38,6 @@ class ProductMapper
         return $productRelationTransfer;
     }
 
-    /**
-     * @param \Orm\Zed\ProductRelation\Persistence\SpyProductRelationProductAbstract $productRelationProductAbstractEntity
-     * @param \Generated\Shared\Transfer\ProductRelationRelatedProductTransfer $productRelationRelatedProductTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductRelationRelatedProductTransfer
-     */
     public function mapProductRelationProductAbstractEntityToProductRelationRelatedProductTransfer(
         SpyProductRelationProductAbstract $productRelationProductAbstractEntity,
         ProductRelationRelatedProductTransfer $productRelationRelatedProductTransfer
@@ -71,12 +65,6 @@ class ProductMapper
         return $productAbstractTransfers;
     }
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProductAbstract $productAbstractEntity
-     * @param \Generated\Shared\Transfer\ProductAbstractTransfer $productAbstractTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductAbstractTransfer
-     */
     public function mapProductAbstractEntityToProductAbstractTransfer(
         SpyProductAbstract $productAbstractEntity,
         ProductAbstractTransfer $productAbstractTransfer

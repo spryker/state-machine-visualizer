@@ -63,10 +63,6 @@ class SecurityServiceExtender implements SecurityServiceExtenderInterface
      */
     protected SessionUserValidatorPluginInterface $sessionUserValidatorPlugin;
 
-    /**
-     * @param \Spryker\Zed\SessionUserValidation\Dependency\Facade\SessionUserValidationToUserFacadeInterface $userFacade
-     * @param \Spryker\Zed\SessionUserValidationExtension\Dependency\Plugin\SessionUserValidatorPluginInterface $sessionUserValidatorPlugin
-     */
     public function __construct(
         SessionUserValidationToUserFacadeInterface $userFacade,
         SessionUserValidatorPluginInterface $sessionUserValidatorPlugin
@@ -75,12 +71,6 @@ class SecurityServiceExtender implements SecurityServiceExtenderInterface
         $this->sessionUserValidatorPlugin = $sessionUserValidatorPlugin;
     }
 
-    /**
-     * @param \Spryker\Shared\SecurityExtension\Configuration\SecurityBuilderInterface $securityBuilder
-     * @param \Spryker\Service\Container\ContainerInterface $container
-     *
-     * @return \Spryker\Shared\SecurityExtension\Configuration\SecurityBuilderInterface
-     */
     public function extend(SecurityBuilderInterface $securityBuilder, ContainerInterface $container): SecurityBuilderInterface
     {
         $this->extendUserFirewall($securityBuilder);
@@ -90,11 +80,6 @@ class SecurityServiceExtender implements SecurityServiceExtenderInterface
         return $securityBuilder;
     }
 
-    /**
-     * @param \Spryker\Shared\SecurityExtension\Configuration\SecurityBuilderInterface $securityBuilder
-     *
-     * @return \Spryker\Shared\SecurityExtension\Configuration\SecurityBuilderInterface
-     */
     protected function extendUserFirewall(SecurityBuilderInterface $securityBuilder): SecurityBuilderInterface
     {
         $userFirewallConfiguration = $this->findFirewall(static::SECURITY_USER_FIREWALL_NAME, $securityBuilder);
@@ -112,11 +97,6 @@ class SecurityServiceExtender implements SecurityServiceExtenderInterface
         return $securityBuilder;
     }
 
-    /**
-     * @param \Spryker\Service\Container\ContainerInterface $container
-     *
-     * @return \Spryker\Service\Container\ContainerInterface
-     */
     protected function addAuthenticationListenerFactory(ContainerInterface $container): ContainerInterface
     {
         $container->set(
@@ -144,11 +124,6 @@ class SecurityServiceExtender implements SecurityServiceExtenderInterface
         return $container;
     }
 
-    /**
-     * @param \Spryker\Service\Container\ContainerInterface $container
-     *
-     * @return \Spryker\Service\Container\ContainerInterface
-     */
     protected function addAuthenticationListenerPrototype(ContainerInterface $container): ContainerInterface
     {
         $container->set(static::SECURITY_AUTHENTICATION_LISTENER_USER_SESSION_VALIDATOR_PROTO, $container->protect(function (string $firewallName) use ($container): callable {

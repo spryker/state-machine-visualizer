@@ -36,9 +36,6 @@ class UrlStoragePostgresCte implements UrlStorageCteInterface
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSql(): string
     {
         return <<<SQL

@@ -43,9 +43,6 @@ class NavigationTouchTest extends Unit
      */
     protected $touchQueryContainer;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -54,9 +51,6 @@ class NavigationTouchTest extends Unit
         $this->touchQueryContainer = new TouchQueryContainer();
     }
 
-    /**
-     * @return void
-     */
     public function testTouchNavigationByUrlTouchesExpectedEntity(): void
     {
         $navigationEntity = $this->createNavigationEntity('Test navigation 1', 'test-navigation-1', true);
@@ -73,13 +67,6 @@ class NavigationTouchTest extends Unit
         $this->assertNotNull($this->findNavigationTouchEntries($navigationEntity->getIdNavigation()), 'Navigation entry should have been touched after execution.');
     }
 
-    /**
-     * @param string $key
-     * @param string $name
-     * @param bool $isActive
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigation
-     */
     protected function createNavigationEntity(string $key, string $name, bool $isActive): SpyNavigation
     {
         $navigationEntity = new SpyNavigation();
@@ -92,11 +79,6 @@ class NavigationTouchTest extends Unit
         return $navigationEntity;
     }
 
-    /**
-     * @param int $idNavigation
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigationNode
-     */
     protected function createNavigationNodeEntity(int $idNavigation): SpyNavigationNode
     {
         $navigationNodeEntity = new SpyNavigationNode();
@@ -108,13 +90,6 @@ class NavigationTouchTest extends Unit
         return $navigationNodeEntity;
     }
 
-    /**
-     * @param int $idLocale
-     * @param string $nodeTitle
-     * @param string $externalUrl
-     *
-     * @return \Generated\Shared\Transfer\NavigationNodeLocalizedAttributesTransfer
-     */
     protected function createNavigationNodeLocalizedAttributesTransfer(
         int $idLocale,
         string $nodeTitle,
@@ -129,11 +104,6 @@ class NavigationTouchTest extends Unit
         return $navigationNodeLocalizedAttributesTransfer;
     }
 
-    /**
-     * @param string $localeName
-     *
-     * @return int
-     */
     protected function createLocale(string $localeName): int
     {
         $localeEntity = new SpyLocale();
@@ -144,14 +114,6 @@ class NavigationTouchTest extends Unit
         return $localeEntity->getIdLocale();
     }
 
-    /**
-     * @param string $title
-     * @param int $idUrl
-     * @param int $idNavigationNode
-     * @param int $idLocale
-     *
-     * @return \Orm\Zed\Navigation\Persistence\SpyNavigationNodeLocalizedAttributes
-     */
     protected function createNavigationNodeLocalizedAttributes(
         string $title,
         int $idUrl,
@@ -169,12 +131,6 @@ class NavigationTouchTest extends Unit
         return $navigationNodeLocalizedAttributesEntity;
     }
 
-    /**
-     * @param string $url
-     * @param int $idLocale
-     *
-     * @return \Orm\Zed\Url\Persistence\SpyUrl
-     */
     protected function createUrlEntity(string $url, int $idLocale): SpyUrl
     {
         $urlEntity = new SpyUrl();
@@ -186,11 +142,6 @@ class NavigationTouchTest extends Unit
         return $urlEntity;
     }
 
-    /**
-     * @param int $idNavigation
-     *
-     * @return \Orm\Zed\Touch\Persistence\SpyTouch|null
-     */
     protected function findNavigationTouchEntries(int $idNavigation): ?SpyTouch
     {
         return $this->touchQueryContainer

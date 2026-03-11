@@ -65,11 +65,6 @@ class ProductOfferStorageClientTester extends Actor
      */
     public const MERCHANT_REFERENCE_1 = 'merchant-1';
 
-    /**
-     * @param \Spryker\Client\ProductOfferStorage\Dependency\Client\ProductOfferStorageToStorageClientInterface $storageClientMock
-     *
-     * @return void
-     */
     public function setStorageClientMock(ProductOfferStorageToStorageClientInterface $storageClientMock): void
     {
         $this->setDependency(ProductOfferStorageDependencyProvider::CLIENT_STORAGE, $storageClientMock);

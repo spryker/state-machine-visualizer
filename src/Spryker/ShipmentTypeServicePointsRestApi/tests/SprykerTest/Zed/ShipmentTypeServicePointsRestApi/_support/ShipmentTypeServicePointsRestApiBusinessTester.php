@@ -71,9 +71,6 @@ class ShipmentTypeServicePointsRestApiBusinessTester extends Actor
      */
     protected const PRICE_MODE_GROSS = 'GROSS_MODE';
 
-    /**
-     * @return void
-     */
     public function mockGetApplicableShipmentTypeKeysForShippingAddressConfigMethod(): void
     {
         $this->mockConfigMethod('getApplicableShipmentTypeKeysForShippingAddress', [
@@ -81,9 +78,6 @@ class ShipmentTypeServicePointsRestApiBusinessTester extends Actor
         ]);
     }
 
-    /**
-     * @return void
-     */
     public function setUpShipmentTypeShipmentMethodCollectionExpanderPluginDependency(): void
     {
         $this->setDependency(static::PLUGINS_SHIPMENT_METHOD_COLLECTION_EXPANDER, function () {
@@ -93,11 +87,6 @@ class ShipmentTypeServicePointsRestApiBusinessTester extends Actor
         });
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\StoreTransfer $storeTransfer
-     *
-     * @return \Generated\Shared\Transfer\ShipmentMethodTransfer
-     */
     public function haveShipmentMethodWithApplicableShipmentType(StoreTransfer $storeTransfer): ShipmentMethodTransfer
     {
         $shipmentTypeTransfer = $this->haveShipmentType([
@@ -152,12 +141,6 @@ class ShipmentTypeServicePointsRestApiBusinessTester extends Actor
             ->build();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param \Generated\Shared\Transfer\ShipmentMethodTransfer $shipmentMethodTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createRestCheckoutRequestAttributesTransferWithSingleShipment(
         CustomerTransfer $customerTransfer,
         ShipmentMethodTransfer $shipmentMethodTransfer
@@ -171,12 +154,6 @@ class ShipmentTypeServicePointsRestApiBusinessTester extends Actor
             ->build();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
-     * @param \Generated\Shared\Transfer\ShipmentMethodTransfer $shipmentMethodTransfer
-     *
-     * @return \Generated\Shared\Transfer\RestCheckoutRequestAttributesTransfer
-     */
     public function createRestCheckoutRequestAttributesTransferWithSplitShipment(
         CustomerTransfer $customerTransfer,
         ShipmentMethodTransfer $shipmentMethodTransfer

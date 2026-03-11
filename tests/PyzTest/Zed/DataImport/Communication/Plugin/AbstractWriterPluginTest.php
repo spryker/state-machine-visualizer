@@ -52,19 +52,10 @@ abstract class AbstractWriterPluginTest extends Unit
      */
     protected $testSkus = ['testSku-228971244', 'testSku-228971245'];
 
-    /**
-     * @return array
-     */
     abstract public function getDataImportWriterPlugins(): array;
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImportConfigurationActionTransfer
-     */
     abstract public function getDataImportConfigurationActionTransfer(): DataImportConfigurationActionTransfer;
 
-    /**
-     * @return \Pyz\Zed\DataImport\Business\DataImportBusinessFactory
-     */
     protected function getDataImportBusinessFactoryStub(): DataImportBusinessFactory
     {
         $this->tester->mockFactoryMethod('createProductAbstractDataImportWriters', $this->createDataImportWriters());
@@ -86,9 +77,6 @@ abstract class AbstractWriterPluginTest extends Unit
         return $factory;
     }
 
-    /**
-     * @return void
-     */
     protected function markTestSkippedOnDatabaseConstraintsMismatch(): void
     {
         $dataImportBusinessFactory = $this->getDataImportBusinessFactoryStub();
@@ -106,9 +94,6 @@ abstract class AbstractWriterPluginTest extends Unit
         }
     }
 
-    /**
-     * @return \Pyz\Zed\DataImport\DataImportConfig
-     */
     public function getDataImportConfigStub(): DataImportConfig
     {
         /** @var \Pyz\Zed\DataImport\DataImportConfig $dataImportConfig */
@@ -119,17 +104,11 @@ abstract class AbstractWriterPluginTest extends Unit
         return $dataImportConfig;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetWriterCollection
-     */
     public function createDataImportWriters(): DataSetWriterCollection
     {
         return new DataSetWriterCollection($this->getDataImportWriterPlugins());
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DataImporterConfigurationTransfer
-     */
     public function getDataImporterConfiguration(): DataImporterConfigurationTransfer
     {
         $dataImportConfigurationActionTransfer = $this->getDataImportConfigurationActionTransfer();
@@ -144,9 +123,6 @@ abstract class AbstractWriterPluginTest extends Unit
         return $dataImportConfigurationTransfer;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Dependency\Propel\DataImportToPropelConnectionBridge
-     */
     public function getPropelConnection(): DataImportToPropelConnectionBridge
     {
         return new DataImportToPropelConnectionBridge(Propel::getConnection());

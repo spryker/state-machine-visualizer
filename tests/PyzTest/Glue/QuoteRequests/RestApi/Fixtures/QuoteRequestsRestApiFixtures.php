@@ -49,43 +49,26 @@ class QuoteRequestsRestApiFixtures implements FixturesBuilderInterface, Fixtures
      */
     protected ProductConcreteTransfer $productConcreteTransfer2;
 
-    /**
-     * @return \Generated\Shared\Transfer\CustomerTransfer
-     */
     public function getCustomerTransfer(): CustomerTransfer
     {
         return $this->customerTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CompanyUserTransfer
-     */
     public function getCompanyUser(): CompanyUserTransfer
     {
         return $this->companyUser;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransfer1(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer1;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer
-     */
     public function getProductConcreteTransfer2(): ProductConcreteTransfer
     {
         return $this->productConcreteTransfer2;
     }
 
-    /**
-     * @param \PyzTest\Glue\QuoteRequests\QuoteRequestsApiTester $I
-     *
-     * @return \SprykerTest\Shared\Testify\Fixtures\FixturesContainerInterface
-     */
     public function buildFixtures(QuoteRequestsApiTester $I): FixturesContainerInterface
     {
         $this->storeTransfer = $I->getCurrentStore();

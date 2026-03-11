@@ -24,9 +24,6 @@ use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
  */
 class IndexGeneratorBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\IndexGenerator\Business\IndexGenerator\PostgresIndexGeneratorInterface
-     */
     public function createPostgresIndexGenerator(): PostgresIndexGeneratorInterface
     {
         return new PostgresIndexGenerator(
@@ -35,9 +32,6 @@ class IndexGeneratorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\IndexGenerator\Business\IndexRemover\PostgresIndexRemoverInterface
-     */
     public function createPostgresIndexRemover(): PostgresIndexRemoverInterface
     {
         return new PostgresIndexRemover(
@@ -45,9 +39,6 @@ class IndexGeneratorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\IndexGenerator\Business\ForeignKeysProvider\ForeignKeysProviderInterface
-     */
     protected function createForeignKeysProvider(): ForeignKeysProviderInterface
     {
         return new ForeignKeysProvider(
@@ -56,9 +47,6 @@ class IndexGeneratorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\IndexGenerator\Business\SchemaFinder\MergedSchemaFinderInterface
-     */
     protected function createFinder(): MergedSchemaFinderInterface
     {
         return new MergedSchemaFinder(
@@ -66,9 +54,6 @@ class IndexGeneratorBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\IndexGenerator\Dependency\Facade\IndexGeneratorToPropelFacadeInterface
-     */
     public function getPropelFacade(): IndexGeneratorToPropelFacadeInterface
     {
         return $this->getProvidedDependency(IndexGeneratorDependencyProvider::FACADE_PROPEL);

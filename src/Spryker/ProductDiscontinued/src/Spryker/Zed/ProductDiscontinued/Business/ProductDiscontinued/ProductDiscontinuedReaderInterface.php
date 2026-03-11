@@ -13,20 +13,10 @@ use Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer;
 
 interface ProductDiscontinuedReaderInterface
 {
-    /**
-     * @param int $idProduct
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedResponseTransfer
-     */
     public function findProductDiscontinuedByProductId(
         int $idProduct
     ): ProductDiscontinuedResponseTransfer;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductDiscontinuedCriteriaFilterTransfer $criteriaFilterTransfer
-     *
-     * @return \Generated\Shared\Transfer\ProductDiscontinuedCollectionTransfer
-     */
     public function findProductDiscontinuedCollection(
         ProductDiscontinuedCriteriaFilterTransfer $criteriaFilterTransfer
     ): ProductDiscontinuedCollectionTransfer;

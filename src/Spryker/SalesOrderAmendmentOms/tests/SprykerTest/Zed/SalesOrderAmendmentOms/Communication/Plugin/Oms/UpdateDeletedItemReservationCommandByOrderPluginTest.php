@@ -52,9 +52,6 @@ class UpdateDeletedItemReservationCommandByOrderPluginTest extends Unit
      */
     protected SalesOrderAmendmentOmsCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testRunShouldNotCallOmsReservationWhenSalesOrderAmendmentQuoteNotFound(): void
     {
         // Arrange
@@ -66,9 +63,6 @@ class UpdateDeletedItemReservationCommandByOrderPluginTest extends Unit
         $plugin->run([], $this->createOrderEntityMock(), new ReadOnlyArrayObject());
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldUpdateReservationWhenSalesOrderAmendmentQuoteWithDeletedItemFound(): void
     {
         // Arrange
@@ -83,9 +77,6 @@ class UpdateDeletedItemReservationCommandByOrderPluginTest extends Unit
         $plugin->run([], $orderEntityMock, new ReadOnlyArrayObject());
     }
 
-    /**
-     * @return void
-     */
     public function testRunShouldNotCallOmsReservationWhenSalesOrderAmendmentQuoteWithoutDeletedItemFound(): void
     {
         // Arrange
@@ -160,11 +151,6 @@ class UpdateDeletedItemReservationCommandByOrderPluginTest extends Unit
         return $updateDeletedItemReservationCommandByOrderPlugin;
     }
 
-    /**
-     * @param string $originalSalesOrderItemSku
-     *
-     * @return \Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer
-     */
     protected function createSalesOrderAmendmentQuoteTransfer(string $originalSalesOrderItemSku): SalesOrderAmendmentQuoteTransfer
     {
         $originalSalesOrderItemTransfer = (new OriginalSalesOrderItemTransfer())
@@ -189,11 +175,6 @@ class UpdateDeletedItemReservationCommandByOrderPluginTest extends Unit
         return $orderEntityMock;
     }
 
-    /**
-     * @param \Spryker\Zed\SalesOrderAmendmentOms\Dependency\Facade\SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacadeMock
-     *
-     * @return \Spryker\Zed\SalesOrderAmendmentOms\Communication\SalesOrderAmendmentOmsCommunicationFactory
-     */
     protected function createCommunicationFactoryMock(
         SalesOrderAmendmentOmsToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacadeMock
     ): SalesOrderAmendmentOmsCommunicationFactory {

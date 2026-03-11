@@ -25,10 +25,6 @@ class WarehouseUserAssignmentReader implements WarehouseUserAssignmentReaderInte
      */
     protected WarehouseUserAssignmentGrouperInterface $warehouseUserAssignmentGrouper;
 
-    /**
-     * @param \Spryker\Zed\PickingListPushNotification\Dependency\Facade\PickingListPushNotificationToWarehouseUserFacadeInterface $warehouseUserFacade
-     * @param \Spryker\Zed\PickingListPushNotification\Business\Grouper\WarehouseUserAssignmentGrouperInterface $warehouseUserAssignmentGrouper
-     */
     public function __construct(
         PickingListPushNotificationToWarehouseUserFacadeInterface $warehouseUserFacade,
         WarehouseUserAssignmentGrouperInterface $warehouseUserAssignmentGrouper

@@ -33,9 +33,6 @@ class BackendResourcesContextExpanderPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandEmptyResources(): void
     {
         $this->tester->setDependency(
@@ -53,9 +50,6 @@ class BackendResourcesContextExpanderPluginTest extends Unit
         $this->assertEmpty($apiApplicationSchemaContextTransfer->getCustomRoutesContexts());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandWithResources(): void
     {
         $this->tester->setDependency(
@@ -81,9 +75,6 @@ class BackendResourcesContextExpanderPluginTest extends Unit
         $this->assertEquals('BarResourceController', $barResourceContext->getController());
     }
 
-    /**
-     * @return array
-     */
     protected function createArrayOfResourcesBuilderPluginMock(): array
     {
         $declaredMethods = (new GlueResourceMethodCollectionTransfer())

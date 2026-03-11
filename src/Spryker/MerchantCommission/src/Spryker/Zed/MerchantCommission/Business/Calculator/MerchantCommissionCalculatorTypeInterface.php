@@ -13,13 +13,6 @@ use Generated\Shared\Transfer\MerchantCommissionTransfer;
 
 interface MerchantCommissionCalculatorTypeInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\MerchantCommissionTransfer $merchantCommissionTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer
-     * @param \Generated\Shared\Transfer\MerchantCommissionCalculationRequestTransfer $merchantCommissionCalculationRequestTransfer
-     *
-     * @return int
-     */
     public function calculateMerchantCommissionAmount(
         MerchantCommissionTransfer $merchantCommissionTransfer,
         MerchantCommissionCalculationRequestItemTransfer $merchantCommissionCalculationRequestItemTransfer,

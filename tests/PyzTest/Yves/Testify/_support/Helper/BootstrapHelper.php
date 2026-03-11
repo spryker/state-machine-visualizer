@@ -21,11 +21,6 @@ class BootstrapHelper extends Framework
 {
     use ConfigHelperTrait;
 
-    /**
-     * @param \Codeception\TestInterface $test
-     *
-     * @return void
-     */
     public function _before(TestInterface $test): void // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         $this->disableWhoopsErrorHandler();

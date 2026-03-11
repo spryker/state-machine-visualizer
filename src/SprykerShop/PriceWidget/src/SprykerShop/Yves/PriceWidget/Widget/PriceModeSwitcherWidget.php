@@ -20,17 +20,11 @@ class PriceModeSwitcherWidget extends AbstractWidget
             ->addParameter('currentPriceMode', $this->getFactory()->getPriceClient()->getCurrentPriceMode());
     }
 
-    /**
-     * @return string
-     */
     public static function getName(): string
     {
         return 'PriceModeSwitcherWidget';
     }
 
-    /**
-     * @return string
-     */
     public static function getTemplate(): string
     {
         return '@PriceWidget/views/price-switch/price-switch.twig';

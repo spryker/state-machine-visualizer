@@ -24,10 +24,6 @@ class ShoppingListCollectionOutdateChecker implements ShoppingListCollectionOutd
      */
     protected $shoppingListCustomerStorage;
 
-    /**
-     * @param \Spryker\Client\ShoppingListStorage\Dependency\Client\ShoppingListStorageToCustomerClientInterface $customerClient
-     * @param \Spryker\Client\ShoppingListStorage\Storage\ShoppingListCustomerStorageInterface $shoppingListCustomerStorage
-     */
     public function __construct(
         ShoppingListStorageToCustomerClientInterface $customerClient,
         ShoppingListCustomerStorageInterface $shoppingListCustomerStorage
@@ -36,11 +32,6 @@ class ShoppingListCollectionOutdateChecker implements ShoppingListCollectionOutd
         $this->shoppingListCustomerStorage = $shoppingListCustomerStorage;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ShoppingListSessionTransfer $shoppingListSession
-     *
-     * @return bool
-     */
     public function isShoppingListCollectionOutdated(ShoppingListSessionTransfer $shoppingListSession): bool
     {
         $customerTransfer = $this->customerClient->getCustomer();
@@ -57,11 +48,6 @@ class ShoppingListCollectionOutdateChecker implements ShoppingListCollectionOutd
         return $shoppingListSession->getUpdatedAt() < $shoppingListCustomerStorageTransfer->getUpdatedAt();
     }
 
-    /**
-     * @param string $customerReference
-     *
-     * @return \Generated\Shared\Transfer\ShoppingListCustomerStorageTransfer|null
-     */
     protected function getShoppingListCustomerStorageByCustomerReference(string $customerReference): ?ShoppingListCustomerStorageTransfer
     {
         return $this->shoppingListCustomerStorage->getShoppingListCustomerStorageByCustomerReference($customerReference);

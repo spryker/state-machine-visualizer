@@ -9,8 +9,5 @@ namespace Spryker\Zed\Touch\Business\Writer;
 
 interface TouchWriterInterface
 {
-    /**
-     * @return int
-     */
     public function cleanTouchEntitiesForDeletedItemEvent(): int;
 }

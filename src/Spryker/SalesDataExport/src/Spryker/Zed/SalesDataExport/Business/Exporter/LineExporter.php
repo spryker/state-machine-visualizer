@@ -36,11 +36,6 @@ class LineExporter implements ExporterInterface
      */
     protected $reader;
 
-    /**
-     * @param \Spryker\Zed\SalesDataExport\Dependency\Service\SalesDataExportToDataExportServiceInterface $dataExportService
-     * @param \Spryker\Zed\SalesDataExport\SalesDataExportConfig $salesDataExportConfig
-     * @param \Spryker\Zed\SalesDataExport\Business\Reader\ReaderInterface $reader
-     */
     public function __construct(
         SalesDataExportToDataExportServiceInterface $dataExportService,
         SalesDataExportConfig $salesDataExportConfig,
@@ -51,11 +46,6 @@ class LineExporter implements ExporterInterface
         $this->reader = $reader;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportReportTransfer
-     */
     public function export(DataExportConfigurationTransfer $dataExportConfigurationTransfer): DataExportReportTransfer
     {
         $dataExportConfigurationTransfer = $this->resolveDataExportActionConfigurationTransfer($dataExportConfigurationTransfer);
@@ -89,11 +79,6 @@ class LineExporter implements ExporterInterface
         return $this->createDataExportReportTransfer($dataExportResultTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportResultTransfer $dataExportResultTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportReportTransfer
-     */
     protected function createDataExportReportTransfer(DataExportResultTransfer $dataExportResultTransfer): DataExportReportTransfer
     {
         return (new DataExportReportTransfer())
@@ -101,11 +86,6 @@ class LineExporter implements ExporterInterface
             ->addDataExportResult($dataExportResultTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataExportConfigurationTransfer $dataExportConfigurationTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataExportConfigurationTransfer
-     */
     protected function resolveDataExportActionConfigurationTransfer(
         DataExportConfigurationTransfer $dataExportConfigurationTransfer
     ): DataExportConfigurationTransfer {

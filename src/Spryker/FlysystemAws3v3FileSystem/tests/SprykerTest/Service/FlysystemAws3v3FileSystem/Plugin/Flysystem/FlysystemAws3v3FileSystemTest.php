@@ -114,9 +114,6 @@ class FlysystemAws3v3FileSystemTest extends Unit
         $this->assertSame($expectedStreamReads, $adapterStreamReadsReflectionProperty->getValue($adapter));
     }
 
-    /**
-     * @return void
-     */
     public function testAws3v3FilesystemBuilderPluginReturnsFilesystemInstanceWithCorrectlySetEndpoint(): void
     {
         $this->validateIfPluginTestCanBeExecutedOrMarkTestSkipped();
@@ -182,9 +179,6 @@ class FlysystemAws3v3FileSystemTest extends Unit
         (new Aws3v3FilesystemBuilderPlugin())->build($configTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testAws3v3FilesystemBuilderPluginShouldAcceptType(): void
     {
         $Aws3v3FilesystemBuilderPlugin = new Aws3v3FilesystemBuilderPlugin();
@@ -285,9 +279,6 @@ class FlysystemAws3v3FileSystemTest extends Unit
         ];
     }
 
-    /**
-     * @return void
-     */
     protected function validateIfPluginTestCanBeExecutedOrMarkTestSkipped(): void
     {
         if (!class_exists(S3Client::class) || !class_exists(AwsS3V3Adapter::class)) {

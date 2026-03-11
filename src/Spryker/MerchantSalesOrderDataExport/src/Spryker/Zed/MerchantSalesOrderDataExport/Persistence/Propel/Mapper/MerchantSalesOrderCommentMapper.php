@@ -18,9 +18,6 @@ class MerchantSalesOrderCommentMapper
      */
     protected $utilEncodingService;
 
-    /**
-     * @param \Spryker\Zed\MerchantSalesOrderDataExport\Dependency\Service\MerchantSalesOrderDataExportToUtilEncodingServiceInterface $utilEncodingService
-     */
     public function __construct(MerchantSalesOrderDataExportToUtilEncodingServiceInterface $utilEncodingService)
     {
         $this->utilEncodingService = $utilEncodingService;

@@ -19,9 +19,6 @@ use Spryker\Zed\ProductOfferStorage\ProductOfferStorageDependencyProvider;
  */
 class ProductOfferStorageCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductOfferStorage\Dependency\Facade\ProductOfferStorageToProductOfferFacadeInterface
-     */
     public function getProductOfferFacade(): ProductOfferStorageToProductOfferFacadeInterface
     {
         return $this->getProvidedDependency(ProductOfferStorageDependencyProvider::FACADE_PRODUCT_OFFER);

@@ -44,11 +44,6 @@ class ResourceShareActivator implements ResourceShareActivatorInterface
         $this->afterZedResourceShareActivatorStrategyPlugins = $afterZedResourceShareActivatorStrategyPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareRequestTransfer $resourceShareRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     public function activateResourceShare(ResourceShareRequestTransfer $resourceShareRequestTransfer): ResourceShareResponseTransfer
     {
         $resourceShareResponseTransfer = $this->executeBeforeZedClientActivatros($resourceShareRequestTransfer);
@@ -70,11 +65,6 @@ class ResourceShareActivator implements ResourceShareActivatorInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareRequestTransfer $resourceShareRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     protected function executeBeforeZedClientActivatros(ResourceShareRequestTransfer $resourceShareRequestTransfer): ResourceShareResponseTransfer
     {
         $resourceShareResponseTransfer = $this->executeResourceShareActivatorStrategyPlugins(

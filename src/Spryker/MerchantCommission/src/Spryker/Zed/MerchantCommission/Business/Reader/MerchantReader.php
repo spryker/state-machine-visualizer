@@ -18,9 +18,6 @@ class MerchantReader implements MerchantReaderInterface
      */
     protected MerchantCommissionToMerchantFacadeInterface $merchantFacade;
 
-    /**
-     * @param \Spryker\Zed\MerchantCommission\Dependency\Facade\MerchantCommissionToMerchantFacadeInterface $merchantFacade
-     */
     public function __construct(MerchantCommissionToMerchantFacadeInterface $merchantFacade)
     {
         $this->merchantFacade = $merchantFacade;

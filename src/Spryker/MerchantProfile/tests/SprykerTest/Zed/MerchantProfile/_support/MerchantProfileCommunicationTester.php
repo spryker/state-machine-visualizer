@@ -81,11 +81,6 @@ class MerchantProfileCommunicationTester extends Actor
         return new ArrayObject($items);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\OrderTransfer | \Generated\Shared\Transfer\CalculableObjectTransfer $expandedTransfer
-     *
-     * @return void
-     */
     public function assertItemTransfersAreExpandedWithMerchantProfileAddress(OrderTransfer|CalculableObjectTransfer $expandedTransfer): void
     {
         $orderItemTransfer1 = $expandedTransfer->getItems()->offsetGet(0);

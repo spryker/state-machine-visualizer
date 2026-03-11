@@ -40,9 +40,6 @@ class IsOrderAmendmentDraftSuccessfullyAppliedConditionPluginTest extends Unit
      */
     protected SalesOrderAmendmentOmsCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -50,9 +47,6 @@ class IsOrderAmendmentDraftSuccessfullyAppliedConditionPluginTest extends Unit
         $this->tester->ensureSalesOrderAmendmentQuoteTableIsEmpty();
     }
 
-    /**
-     * @return void
-     */
     public function testCheckReturnsTrueWhenSalesOrderAmendmentQuoteIsNotFound(): void
     {
         // Act
@@ -62,9 +56,6 @@ class IsOrderAmendmentDraftSuccessfullyAppliedConditionPluginTest extends Unit
         $this->assertTrue($result);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckReturnsTrueWhenSalesOrderAmendmentQuoteHasNoErrors(): void
     {
         // Arrange
@@ -80,9 +71,6 @@ class IsOrderAmendmentDraftSuccessfullyAppliedConditionPluginTest extends Unit
         $this->assertTrue($result);
     }
 
-    /**
-     * @return void
-     */
     public function testCheckReturnsFalseWhenSalesOrderAmendmentQuoteHasErrors(): void
     {
         // Arrange

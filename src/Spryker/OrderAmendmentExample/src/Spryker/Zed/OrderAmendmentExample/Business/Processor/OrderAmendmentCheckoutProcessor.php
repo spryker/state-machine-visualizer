@@ -40,12 +40,6 @@ class OrderAmendmentCheckoutProcessor implements OrderAmendmentCheckoutProcessor
      */
     protected const ORDER_AMENDMENT_ASYNC_ORDER_ITEM_INITIAL_STATE = 'order amendment draft applied';
 
-    /**
-     * @param \Spryker\Zed\OrderAmendmentExample\Business\Reader\SalesOrderAmendmentQuoteReaderInterface $salesOrderAmendmentQuoteReader
-     * @param \Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacade
-     * @param \Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToSalesFacadeInterface $salesFacade
-     * @param \Spryker\Zed\OrderAmendmentExample\Dependency\Facade\OrderAmendmentExampleToCheckoutFacadeInterface $checkoutFacade
-     */
     public function __construct(
         protected SalesOrderAmendmentQuoteReaderInterface $salesOrderAmendmentQuoteReader,
         protected OrderAmendmentExampleToSalesOrderAmendmentFacadeInterface $salesOrderAmendmentFacade,
@@ -80,11 +74,6 @@ class OrderAmendmentCheckoutProcessor implements OrderAmendmentCheckoutProcessor
         return [static::RETURN_DATA_UPDATED_ORDER_ITEMS => $this->getFilteredItems($orderItems, $idSalesOrder)];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer $salesOrderAmendmentQuoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function prepareQuoteForCheckout(SalesOrderAmendmentQuoteTransfer $salesOrderAmendmentQuoteTransfer): QuoteTransfer
     {
         $quoteTransfer = $salesOrderAmendmentQuoteTransfer->getQuoteOrFail();
@@ -96,11 +85,6 @@ class OrderAmendmentCheckoutProcessor implements OrderAmendmentCheckoutProcessor
         return $quoteTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     *
-     * @return \Generated\Shared\Transfer\CheckoutResponseTransfer
-     */
     protected function placeOrder(QuoteTransfer $quoteTransfer): CheckoutResponseTransfer
     {
         try {
@@ -110,13 +94,6 @@ class OrderAmendmentCheckoutProcessor implements OrderAmendmentCheckoutProcessor
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\SalesOrderAmendmentQuoteTransfer $salesOrderAmendmentQuoteTransfer
-     * @param \Generated\Shared\Transfer\CheckoutResponseTransfer $checkoutResponseTransfer
-     *
-     * @return void
-     */
     protected function handleFailedCheckout(
         QuoteTransfer $quoteTransfer,
         SalesOrderAmendmentQuoteTransfer $salesOrderAmendmentQuoteTransfer,

@@ -21,10 +21,6 @@ class BulkTouch implements BulkTouchInterface
      */
     protected $touchConfig;
 
-    /**
-     * @param array $bulkTouchHandler
-     * @param \Spryker\Zed\Touch\TouchConfig $touchConfig
-     */
     public function __construct(array $bulkTouchHandler, TouchConfig $touchConfig)
     {
         $this->bulkTouchHandler = $bulkTouchHandler;

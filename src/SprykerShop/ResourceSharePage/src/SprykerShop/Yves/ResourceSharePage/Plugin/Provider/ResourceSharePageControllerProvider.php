@@ -20,11 +20,6 @@ class ResourceSharePageControllerProvider extends AbstractYvesControllerProvider
      */
     protected const ROUTE_RESOURCE_SHARE_LINK = 'resource-share/link';
 
-    /**
-     * @param \Silex\Application $app
-     *
-     * @return void
-     */
     protected function defineControllers(Application $app): void
     {
         $this->addLinkRoute();

@@ -34,11 +34,6 @@ class ResourceShareActivator implements ResourceShareActivatorInterface
         $this->resourceShareActivatorStrategyPlugins = $resourceShareActivatorStrategyPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareRequestTransfer $resourceShareRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     public function activateResourceShare(
         ResourceShareRequestTransfer $resourceShareRequestTransfer
     ): ResourceShareResponseTransfer {
@@ -47,11 +42,6 @@ class ResourceShareActivator implements ResourceShareActivatorInterface
         );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ResourceShareRequestTransfer $resourceShareRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\ResourceShareResponseTransfer
-     */
     protected function executeResourceShareActivatorStrategyPlugins(
         ResourceShareRequestTransfer $resourceShareRequestTransfer
     ): ResourceShareResponseTransfer {

@@ -15,17 +15,11 @@ use Spryker\Zed\TaxMerchantPortalGui\TaxMerchantPortalGuiDependencyProvider;
 
 class TaxMerchantPortalGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\TaxMerchantPortalGui\Communication\Form\DataProvider\TaxProductAbstractFormDataProviderInterface
-     */
     public function createTaxProductAbstractFormDataProvider(): TaxProductAbstractFormDataProviderInterface
     {
         return new TaxProductAbstractFormDataProvider($this->getTaxFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\TaxMerchantPortalGui\Dependency\Facade\TaxMerchantPortalGuiToTaxFacadeInterface
-     */
     public function getTaxFacade(): TaxMerchantPortalGuiToTaxFacadeInterface
     {
         return $this->getProvidedDependency(TaxMerchantPortalGuiDependencyProvider::FACADE_TAX);

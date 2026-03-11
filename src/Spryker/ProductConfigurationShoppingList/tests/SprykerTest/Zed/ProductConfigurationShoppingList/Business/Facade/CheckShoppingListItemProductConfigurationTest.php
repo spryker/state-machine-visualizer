@@ -30,9 +30,6 @@ class CheckShoppingListItemProductConfigurationTest extends Unit
      */
     protected ProductConfigurationShoppingListBusinessTester $tester;
 
-    /**
-     * @return void
-     */
     public function testCheckShoppingListItemProductConfigurationExists(): void
     {
         // Arrange
@@ -52,9 +49,6 @@ class CheckShoppingListItemProductConfigurationTest extends Unit
         $this->assertTrue($shoppingListPreAddItemCheckResponseTransfer->getIsSuccess());
     }
 
-    /**
-     * @return void
-     */
     public function testCheckShoppingListItemProductConfigurationNotExists(): void
     {
         // Arrange

@@ -42,11 +42,6 @@ class MerchantProfileExpanderPlugin extends AbstractPlugin implements MerchantEx
         return $merchantTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MerchantTransfer $merchantTransfer
-     *
-     * @return \Generated\Shared\Transfer\MerchantProfileCriteriaTransfer
-     */
     protected function createMerchantProfileCriteriaTransfer(MerchantTransfer $merchantTransfer): MerchantProfileCriteriaTransfer
     {
         /** @var int $merchantId */

@@ -42,11 +42,6 @@ class ExpressCheckoutPaymentRequestExecutor implements ExpressCheckoutPaymentReq
      */
     protected ShipmentAssignerInterface $shipmentAssigner;
 
-    /**
-     * @param \Spryker\Zed\PaymentAppShipment\PaymentAppShipmentConfig $paymentAppShipmentConfig
-     * @param \Spryker\Zed\PaymentAppShipment\Dependency\Facade\PaymentAppShipmentToShipmentFacadeInterface $paymentFacade
-     * @param \Spryker\Zed\PaymentAppShipment\Business\Assigner\ShipmentAssignerInterface $shipmentAssigner
-     */
     public function __construct(
         PaymentAppShipmentConfig $paymentAppShipmentConfig,
         PaymentAppShipmentToShipmentFacadeInterface $paymentFacade,
@@ -109,12 +104,6 @@ class ExpressCheckoutPaymentRequestExecutor implements ExpressCheckoutPaymentReq
         return $expressCheckoutPaymentResponseTransfer->setQuote($quoteTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuoteTransfer $quoteTransfer
-     * @param \Generated\Shared\Transfer\ShipmentMethodTransfer $shipmentMethodTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuoteTransfer
-     */
     protected function addShipmentMethodToQuote(
         QuoteTransfer $quoteTransfer,
         ShipmentMethodTransfer $shipmentMethodTransfer
@@ -134,11 +123,6 @@ class ExpressCheckoutPaymentRequestExecutor implements ExpressCheckoutPaymentReq
         return $this->shipmentAssigner->assignShipmentToQuoteItems($quoteTransfer, $shipmentTransfer);
     }
 
-    /**
-     * @param string $paymentSelection
-     *
-     * @return string
-     */
     protected function extractPaymentMethodKey(string $paymentSelection): string
     {
         if (preg_match(static::REGEX_PATTERN_PAYMENT_METHOD_KEY, $paymentSelection, $matches)) {
