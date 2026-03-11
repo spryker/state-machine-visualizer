@@ -10,6 +10,7 @@ declare(strict_types = 1);
 namespace Pyz\Yves\WebProfilerWidget;
 
 use Spryker\Yves\Http\Plugin\WebProfilerWidget\WebProfilerExternalHttpDataCollectorPlugin;
+use Spryker\Yves\Log\Plugin\WebProfiler\WebProfilerAuditLogDataCollectorPlugin;
 use Spryker\Yves\Profiler\Plugin\WebProfiler\WebProfilerProfilerDataCollectorPlugin;
 use Spryker\Yves\Redis\Plugin\WebProfiler\WebProfilerRedisDataCollectorPlugin;
 use Spryker\Yves\SearchElasticsearch\Plugin\WebProfiler\WebProfilerElasticsearchDataCollectorPlugin;
@@ -52,6 +53,7 @@ class WebProfilerWidgetDependencyProvider extends SprykerWebProfilerDependencyPr
             new WebProfilerElasticsearchDataCollectorPlugin(),
             new WebProfilerZedRequestDataCollectorPlugin(),
             new WebProfilerExternalHttpDataCollectorPlugin(),
+            new WebProfilerAuditLogDataCollectorPlugin(),
         ];
 
         if (class_exists(WebProfilerProfilerDataCollectorPlugin::class)) {

@@ -11,6 +11,7 @@ namespace Pyz\Zed\WebProfiler;
 
 use Spryker\Zed\Config\Communication\Plugin\WebProfiler\WebProfilerConfigDataCollectorPlugin;
 use Spryker\Zed\Event\Communication\Plugin\WebProfiler\WebProfilerApplicationEventsDataCollectorPlugin;
+use Spryker\Zed\Log\Communication\Plugin\WebProfiler\WebProfilerAuditLogDataCollectorPlugin;
 use Spryker\Zed\Profiler\Communication\Plugin\WebProfiler\WebProfilerProfilerDataCollectorPlugin;
 use Spryker\Zed\Propel\Communication\Plugin\WebProfiler\WebProfilerPropelDataCollectorPlugin;
 use Spryker\Zed\WebProfiler\Communication\Plugin\WebProfiler\WebProfilerAjaxDataCollectorPlugin;
@@ -48,6 +49,7 @@ class WebProfilerDependencyProvider extends SprykerWebProfilerDependencyProvider
             new WebProfilerTwigDataCollectorPlugin(),
             new WebProfilerPropelDataCollectorPlugin(),
             new WebProfilerApplicationEventsDataCollectorPlugin(),
+            new WebProfilerAuditLogDataCollectorPlugin(),
         ];
 
         if (class_exists(WebProfilerProfilerDataCollectorPlugin::class)) {
