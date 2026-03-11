@@ -13,6 +13,8 @@ use Spryker\Zed\SecurityGui\SecurityGuiConfig as SprykerSecurityGuiConfig;
 
 class SecurityGuiConfig extends SprykerSecurityGuiConfig
 {
+    protected const string HOME_PATH = '/dashboard';
+
     /**
      * @var string
      */
