@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2c545d7c1c475fa39a0d33678d449ed3",
+    "content-hash": "15483a32f44a75b68be5626bde7a290a",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10297,41 +10297,39 @@
         },
         {
             "name": "spryker-eco/new-relic",
-            "version": "dev-master",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-eco/new-relic.git",
-                "reference": "69b8763a6513ae0ea1e43d139b73942604241e02"
+                "reference": "e28fca7bb15c852c1e59730cd34b4a3e23578976"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-eco/new-relic/zipball/69b8763a6513ae0ea1e43d139b73942604241e02",
-                "reference": "69b8763a6513ae0ea1e43d139b73942604241e02",
+                "url": "https://api.github.com/repos/spryker-eco/new-relic/zipball/e28fca7bb15c852c1e59730cd34b4a3e23578976",
+                "reference": "e28fca7bb15c852c1e59730cd34b4a3e23578976",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.3",
-                "spryker/application-extension": "^1.1.0",
-                "spryker/guzzle": "^2.4.0",
-                "spryker/kernel": "^3.79.0",
-                "spryker/monitoring-extension": "^1.1.0",
-                "spryker/symfony": "^3.18.0"
+                "php": ">=7.3",
+                "psr/http-message": "^1.0.0",
+                "spryker/guzzle": "^2.0.0",
+                "spryker/kernel": "^3.30.0",
+                "spryker/monitoring-extension": "^1.0.0",
+                "spryker/symfony": "^3.1.0"
             },
             "conflict": {
                 "spryker/new-relic": "*",
                 "spryker/new-relic-api": "*"
             },
             "require-dev": {
-                "codeception/module-asserts": "^3.3",
                 "phpstan/phpstan": "^1.2.0",
                 "spryker/code-sniffer": "*",
                 "spryker/testify": "*"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "3.0.x-dev"
+                    "dev-master": "2.0.x-dev"
                 }
             },
             "autoload": {
@@ -10346,9 +10344,9 @@
             "description": "NewRelic module",
             "support": {
                 "issues": "https://github.com/spryker-eco/new-relic/issues",
-                "source": "https://github.com/spryker-eco/new-relic/tree/master"
+                "source": "https://github.com/spryker-eco/new-relic/tree/2.1.0"
             },
-            "time": "2026-03-10T10:52:03+00:00"
+            "time": "2024-10-07T04:46:02+00:00"
         },
         {
             "name": "spryker-sdk/evaluator",
@@ -24539,7 +24537,6 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "spryker-eco/loggly": 20,
-        "spryker-eco/new-relic": 20,
         "spryker-sdk/ai-dev": 20,
         "spryker-sdk/benchmark": 20,
         "spryker-sdk/codeception-phantoman": 20,
