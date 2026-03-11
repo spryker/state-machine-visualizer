@@ -101,12 +101,12 @@ $config[RedisConstants::REDIS_IS_DEV_MODE] = false;
 
 $config[QueueConstants::QUEUE_ADAPTER_CONFIGURATION] = [
     EventConstants::EVENT_QUEUE => [
-        QueueConfig::CONFIG_QUEUE_ADAPTER => getenv('CI_PREFER_LOWEST') ? RabbitMqAdapter::class : SymfonyMessengerQueueAdapter::class,
+        QueueConfig::CONFIG_QUEUE_ADAPTER => getenv('CI_PREFER_LOWEST') || getenv('SPRYKER_DYNAMIC_STORE_MODE') === false ? RabbitMqAdapter::class : SymfonyMessengerQueueAdapter::class,
         QueueConfig::CONFIG_MAX_WORKER_NUMBER => 5,
     ],
 ];
 
 $config[QueueConstants::QUEUE_ADAPTER_CONFIGURATION_DEFAULT] = [
-    QueueConfig::CONFIG_QUEUE_ADAPTER => getenv('CI_PREFER_LOWEST') ? RabbitMqAdapter::class : SymfonyMessengerQueueAdapter::class,
+    QueueConfig::CONFIG_QUEUE_ADAPTER => getenv('CI_PREFER_LOWEST') || getenv('SPRYKER_DYNAMIC_STORE_MODE') === false ? RabbitMqAdapter::class : SymfonyMessengerQueueAdapter::class,
     QueueConfig::CONFIG_MAX_WORKER_NUMBER => 1,
 ];
