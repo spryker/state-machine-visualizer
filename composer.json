@@ -11,7 +11,7 @@
         "spryker/silexphp": "dev-master",
         "spryker/checksum-generator": "dev-master",
         "spryker-eco/loggly": "dev-master",
-        "spryker-eco/new-relic": "dev-master",
+        "spryker-eco/new-relic": "2.1.0",
         "spryker-eco/algolia": "^1.0.0",
         "spryker/decimal-object": "^1.0.2",
         "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
