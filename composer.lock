@@ -1669,16 +1669,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.372.1",
+            "version": "3.372.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "a48ff951eaad7f038eca3e0e89f168048b99082b"
+                "reference": "d207d2ca972c9b10674e535dacd4a5d956a80bad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/a48ff951eaad7f038eca3e0e89f168048b99082b",
-                "reference": "a48ff951eaad7f038eca3e0e89f168048b99082b",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/d207d2ca972c9b10674e535dacd4a5d956a80bad",
+                "reference": "d207d2ca972c9b10674e535dacd4a5d956a80bad",
                 "shasum": ""
             },
             "require": {
@@ -1760,9 +1760,9 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.372.1"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.372.3"
             },
-            "time": "2026-03-06T21:27:21+00:00"
+            "time": "2026-03-10T18:07:21+00:00"
         },
         {
             "name": "beberlei/assert",
@@ -4580,16 +4580,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.8.0",
+            "version": "2.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "21dc724a0583619cd1652f673303492272778051"
+                "reference": "7d0ed42f28e42d61352a7a79de682e5e67fec884"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/21dc724a0583619cd1652f673303492272778051",
-                "reference": "21dc724a0583619cd1652f673303492272778051",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/7d0ed42f28e42d61352a7a79de682e5e67fec884",
+                "reference": "7d0ed42f28e42d61352a7a79de682e5e67fec884",
                 "shasum": ""
             },
             "require": {
@@ -4605,6 +4605,7 @@
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.2",
                 "http-interop/http-factory-tests": "0.9.0",
+                "jshttp/mime-db": "1.54.0.1",
                 "phpunit/phpunit": "^8.5.44 || ^9.6.25"
             },
             "suggest": {
@@ -4676,7 +4677,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.8.0"
+                "source": "https://github.com/guzzle/psr7/tree/2.9.0"
             },
             "funding": [
                 {
@@ -4692,7 +4693,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-08-23T21:21:41+00:00"
+            "time": "2026-03-10T16:41:02+00:00"
         },
         {
             "name": "hidehalo/nanoid-php",
@@ -10300,27 +10301,28 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-eco/new-relic.git",
-                "reference": "e28fca7bb15c852c1e59730cd34b4a3e23578976"
+                "reference": "69b8763a6513ae0ea1e43d139b73942604241e02"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-eco/new-relic/zipball/e28fca7bb15c852c1e59730cd34b4a3e23578976",
-                "reference": "e28fca7bb15c852c1e59730cd34b4a3e23578976",
+                "url": "https://api.github.com/repos/spryker-eco/new-relic/zipball/69b8763a6513ae0ea1e43d139b73942604241e02",
+                "reference": "69b8763a6513ae0ea1e43d139b73942604241e02",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.3",
-                "psr/http-message": "^1.0.0",
-                "spryker/guzzle": "^2.0.0",
-                "spryker/kernel": "^3.30.0",
-                "spryker/monitoring-extension": "^1.0.0",
-                "spryker/symfony": "^3.1.0"
+                "php": ">=8.3",
+                "spryker/application-extension": "^1.1.0",
+                "spryker/guzzle": "^2.4.0",
+                "spryker/kernel": "^3.79.0",
+                "spryker/monitoring-extension": "^1.1.0",
+                "spryker/symfony": "^3.18.0"
             },
             "conflict": {
                 "spryker/new-relic": "*",
                 "spryker/new-relic-api": "*"
             },
             "require-dev": {
+                "codeception/module-asserts": "^3.3",
                 "phpstan/phpstan": "^1.2.0",
                 "spryker/code-sniffer": "*",
                 "spryker/testify": "*"
@@ -10329,7 +10331,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "2.0.x-dev"
+                    "dev-master": "3.0.x-dev"
                 }
             },
             "autoload": {
@@ -10346,7 +10348,7 @@
                 "issues": "https://github.com/spryker-eco/new-relic/issues",
                 "source": "https://github.com/spryker-eco/new-relic/tree/master"
             },
-            "time": "2024-10-07T04:46:02+00:00"
+            "time": "2026-03-10T10:52:03+00:00"
         },
         {
             "name": "spryker-sdk/evaluator",
@@ -23885,7 +23887,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "129cf54a195728826690262201a6c9b4ecec0d1d"
+                "reference": "35454686b268b3d74acaf6b3184170152a7d9b47"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -23893,7 +23895,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-03-06T08:16:38+00:00"
+            "time": "2026-03-10T15:37:58+00:00"
         },
         {
             "name": "spryker/development-core",
