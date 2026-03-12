@@ -18,6 +18,9 @@ sections:
         generate-transfers:
             command: 'vendor/bin/console transfer:generate'
 
+        configuration-synchronisation:
+            command: 'vendor/bin/console configuration:sync'
+
         router-cache-warmup-yves:
             command: 'vendor/bin/yves router:cache:warm-up'
 

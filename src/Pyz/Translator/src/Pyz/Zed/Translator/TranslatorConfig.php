@@ -22,6 +22,7 @@ class TranslatorConfig extends SprykerTranslatorConfig
     {
         $coreTranslationFilePathPatterns = parent::getCoreTranslationFilePathPatterns();
         $coreTranslationFilePathPatterns[] = APPLICATION_ROOT_DIR . '/src/Spryker/*/data/translation/Zed/[a-z][a-z]_[A-Z][A-Z].csv';
+        $coreTranslationFilePathPatterns[] = APPLICATION_ROOT_DIR . '/src/SprykerShop/*/data/translation/Zed/[a-z][a-z]_[A-Z][A-Z].csv';
         $coreTranslationFilePathPatterns[] = APPLICATION_ROOT_DIR . '/src/SprykerFeature/*/data/translation/Zed/[a-z][a-z]_[A-Z][A-Z].csv';
 
         return $coreTranslationFilePathPatterns;
