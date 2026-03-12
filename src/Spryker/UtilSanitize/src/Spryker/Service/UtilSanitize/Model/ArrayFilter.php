@@ -26,25 +26,28 @@ class ArrayFilter implements ArrayFilterInterface
 
             if (is_array($value)) {
                 $result = $this->arrayFilterRecursive($value);
-                if (!$result) {
-                    continue;
+                if ($result) {
+                    $filteredArray[$key] = $result;
                 }
 
-                $filteredArray[$key] = $result;
-
                 continue;
             }
-            if (is_string($value) && strlen($value)) {
+
+            if (is_string($value) && $value !== '') {
                 $filteredArray[$key] = $value;
 
                 continue;
             }
-            if ($value instanceof Countable && count($value) !== 0) {
-                $filteredArray[$key] = $value;
+
+            if ($value instanceof Countable) {
+                if (count($value) !== 0) {
+                    $filteredArray[$key] = $value;
+                }
 
                 continue;
             }
-            if (!$value instanceof Countable && $value) {
+
+            if ($value) {
                 $filteredArray[$key] = $value;
             }
         }

@@ -10,6 +10,7 @@ namespace SprykerTest\Zed\CategoryDynamicEntityConnector\Business\Facade;
 use Codeception\Test\Unit;
 use Generated\Shared\DataBuilder\DynamicEntityPostEditRequestBuilder;
 use Generated\Shared\Transfer\DynamicEntityPostEditRequestTransfer;
+use Generated\Shared\Transfer\LocaleTransfer;
 use Generated\Shared\Transfer\RawDynamicEntityTransfer;
 use Spryker\Zed\CategoryDynamicEntityConnector\CategoryDynamicEntityConnectorDependencyProvider;
 use Spryker\Zed\CategoryDynamicEntityConnector\Dependency\Facade\CategoryDynamicEntityConnectorToCategoryFacadeBridge;
@@ -29,10 +30,7 @@ use SprykerTest\Zed\CategoryDynamicEntityConnector\CategoryDynamicEntityConnecto
  */
 class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
 {
-    /**
-     * @var string
-     */
-    protected const LOCALE_EN = 'en_EN';
+    protected const string LOCALE_EN = 'en_US';
 
     /**
      * @uses \Spryker\Zed\Category\CategoryConfig::TABLE_NAME_CATEGORY_NODE
@@ -74,7 +72,7 @@ class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
         $nodeTransfer = $this->tester->haveCategoryNodeForCategory($categoryTransfer->getIdCategoryOrFail());
         $this->tester->haveCategoryClosureTableForCategoryNode($nodeTransfer);
 
-        $localeTransfer = $this->tester->haveLocale();
+        $localeTransfer = $this->tester->haveLocale([LocaleTransfer::LOCALE_NAME => static::LOCALE_EN]);
         $this->tester->createCategoryLocalizedAttributesForLocale(
             $localeTransfer,
             $categoryTransfer->getIdCategoryOrFail(),
@@ -108,7 +106,7 @@ class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
 
         $categoryTransfer = $this->tester->haveCategoryWithoutCategoryNode();
 
-        $localeTransfer = $this->tester->haveLocale();
+        $localeTransfer = $this->tester->haveLocale([LocaleTransfer::LOCALE_NAME => static::LOCALE_EN]);
         $this->tester->createCategoryLocalizedAttributesForLocale(
             $localeTransfer,
             $categoryTransfer->getIdCategoryOrFail(),
@@ -136,7 +134,7 @@ class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
         // Arrange
         $categoryTransfer = $this->tester->haveCategoryWithoutCategoryNode();
         $categoryNodeTransfer = $this->tester->haveCategoryNodeForCategory($categoryTransfer->getIdCategoryOrFail());
-        $localeTransfer = $this->tester->haveLocale();
+        $localeTransfer = $this->tester->haveLocale([LocaleTransfer::LOCALE_NAME => static::LOCALE_EN]);
 
         $dynamicEntityPostEditRequestTransfer = (new DynamicEntityPostEditRequestBuilder([
             DynamicEntityPostEditRequestTransfer::TABLE_NAME => static::TABLE_NAME_CATEGORY_NODE,
@@ -162,7 +160,7 @@ class CreateCategoryUrlByDynamicEntityRequestTest extends Unit
         $categoryTransfer = $this->tester->haveCategoryWithoutCategoryNode();
         $categoryNodeTransfer = $this->tester->haveCategoryNodeForCategory($categoryTransfer->getIdCategoryOrFail());
 
-        $localeTransfer = $this->tester->haveLocale();
+        $localeTransfer = $this->tester->haveLocale([LocaleTransfer::LOCALE_NAME => static::LOCALE_EN]);
         $this->tester->createCategoryLocalizedAttributesForLocale(
             $localeTransfer,
             $categoryTransfer->getIdCategoryOrFail(),
