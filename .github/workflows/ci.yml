@@ -102,7 +102,6 @@ jobs:
 
             -   name: Run static checks
                 id: static_checks
-                continue-on-error: true
                 run: |
                     EXIT_CODE=0
                     FAILED_DIR=$(mktemp -d)
@@ -173,12 +172,15 @@ jobs:
                     exit ${EXIT_CODE}
 
             -   name: Setup Node.js
+                id: setup_node
                 uses: actions/setup-node@v5
                 with:
                     node-version: '24'
                     cache: 'npm'
+                if: always()
 
             -   name: Validate OpenAPI schemas
+                if: ${{ always() && steps.setup_node.outcome == 'success' }}
                 run: |
                     npm install -g speccy@0.11.0  # 8s
                     speccy lint src/Generated/Glue/Specification/spryker_rest_api.schema.yml --rules=default # 1.5s
@@ -191,42 +193,42 @@ jobs:
                     tests/spryker-ci.sh Transfer all
                     tests/spryker-ci.sh Architecture all
                     tests/spryker-ci.sh CodeSniffer all
-                continue-on-error: true
-
+                if: always()
+                
             -   name: Run PHPStan (spryker/spryker [1/5])
                 id: phpstan_spryker_1
                 run: tests/spryker-ci.sh PhpStan Spryker 0 275
-                continue-on-error: true
+                if: always()
 
             -   name: Run PHPStan (spryker/spryker [2/5])
                 id: phpstan_spryker_2
                 run: tests/spryker-ci.sh PhpStan Spryker 275 275
-                continue-on-error: true
+                if: always()
 
             -   name: Run PHPStan (spryker/spryker [3/5])
                 id: phpstan_spryker_3
                 run: tests/spryker-ci.sh PhpStan Spryker 550 150
-                continue-on-error: true
+                if: always()
 
             -   name: Run PHPStan (spryker/spryker [4/5])
                 id: phpstan_spryker_4
                 run: tests/spryker-ci.sh PhpStan Spryker 700 300
-                continue-on-error: true
+                if: always()
 
             -   name: Run PHPStan (spryker/spryker [5/5])
                 id: phpstan_spryker_5
                 run: tests/spryker-ci.sh PhpStan Spryker 1000
-                continue-on-error: true
-
+                if: always()
+                
             -   name: Run PHPStan (spryker/spryker feature)
                 id: phpstan_spryker_feature
                 run: tests/spryker-ci.sh PhpStan SprykerFeature
-                continue-on-error: true
+                if: always()
 
             -   name: Run PHPStan (spryker/spryker-shop)
                 id: phpstan_spryker_shop
                 run: tests/spryker-ci.sh PhpStan SprykerShop
-                continue-on-error: true
+                if: always()
 
             -   name: Output static & phpstan results
                 if: always()
