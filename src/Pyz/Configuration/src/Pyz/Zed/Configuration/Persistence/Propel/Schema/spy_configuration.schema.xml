@@ -7,8 +7,4 @@
         </behavior>
     </table>
 
-    <table name="spy_configuration_storage" identifierQuoting="true">
-        <column name="data" type="LONGVARCHAR" required="false"/>
-    </table>
-
 </database>
