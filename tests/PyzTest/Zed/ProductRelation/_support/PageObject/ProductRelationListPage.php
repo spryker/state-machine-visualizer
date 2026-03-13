@@ -13,7 +13,7 @@ class ProductRelationListPage
 {
     public const string URL = '/product-relation-gui/list/index';
 
-    public const string SELECTOR_SEARCH_INPUT = '#product-relation-table_filter input';
+    public const string SELECTOR_SEARCH_INPUT = '//input[@data-qa="table-search"]';
 
     public const string SELECTOR_PROCESSING = '#product-relation-table_processing';
 }

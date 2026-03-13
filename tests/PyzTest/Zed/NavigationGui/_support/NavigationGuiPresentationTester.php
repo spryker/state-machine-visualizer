@@ -100,12 +100,12 @@ class NavigationGuiPresentationTester extends Actor
     /**
      * @var string
      */
-    public const SWEET_ALERT_SELECTOR = '.sweet-alert';
+    public const SWEET_ALERT_SELECTOR = '.swal2-container';
 
     /**
      * @var string
      */
-    public const SWEET_ALERT_CONFIRM_SELECTOR = '.sweet-alert button.confirm';
+    public const SWEET_ALERT_CONFIRM_SELECTOR = '.swal2-confirm';
 
     /**
      * @var string

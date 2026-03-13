@@ -51,10 +51,10 @@ class ProductRelationCreateRelationCest
         $i->waitForElement('//*[@id="builder_rule_0"]/div[3]/select/option[@value="product_sku"]', 20);
         $i->selectProductRule('product_sku', 'equal', '123');
 
+        $i->switchToRelationTypeTab();
         $i->clickSaveButton();
 
         $i->waitForText(sprintf('%s %s', ProductRelationCreatePage::EDIT_PRODUCT_RELATION_TEXT, $key), 20);
-
         $i->canSee(sprintf('%s %s', ProductRelationCreatePage::EDIT_PRODUCT_RELATION_TEXT, $key));
 
         $i->cleanUpProductRelation($key);

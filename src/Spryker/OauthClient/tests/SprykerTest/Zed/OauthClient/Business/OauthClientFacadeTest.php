@@ -341,7 +341,7 @@ class OauthClientFacadeTest extends Unit
             ],
         );
 
-        $oauthAccessTokenProviderMock = $this->makeEmpty(OauthAccessTokenProviderInterface::class);
+        $oauthAccessTokenProviderMock = $this->createMock(OauthAccessTokenProviderInterface::class);
         $oauthAccessTokenProviderMock->expects($this->once())
             ->method('getAccessToken')
             ->with(static::callback(function (AccessTokenRequestTransfer $accessTokenRequestTransfer): bool {
@@ -399,7 +399,7 @@ class OauthClientFacadeTest extends Unit
             ],
         );
 
-        $oauthAccessTokenProviderMock = $this->makeEmpty(OauthAccessTokenProviderInterface::class);
+        $oauthAccessTokenProviderMock = $this->createMock(OauthAccessTokenProviderInterface::class);
         $oauthAccessTokenProviderMock->expects($this->once())
             ->method('getAccessToken')
             ->with(static::callback(function (AccessTokenRequestTransfer $accessTokenRequestTransfer): bool {

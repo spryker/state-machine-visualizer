@@ -57,7 +57,7 @@ class ProductRelationPresentationTester extends Actor
      */
     public function filterProductsByName(string $name)
     {
-        $this->fillField('//*[@id="product-table_filter"]/label/input', $name);
+        $this->fillField('//*[@class="dt-search"]//input', $name);
 
         return $this;
     }
@@ -85,6 +85,16 @@ class ProductRelationPresentationTester extends Actor
     public function switchToAssignProductsTab()
     {
         $this->click('//*[@id="form-product-relation"]/div/ul/li[2]/a');
+
+        return $this;
+    }
+
+    /**
+     * @return $this
+     */
+    public function switchToRelationTypeTab()
+    {
+        $this->click('//*[@data-qa="tab-relation-type"]');
 
         return $this;
     }
@@ -132,6 +142,7 @@ class ProductRelationPresentationTester extends Actor
     public function cleanUpProductRelation(string $key): void
     {
         $this->amOnPage(ProductRelationListPage::URL);
+        $this->waitForElement(ProductRelationListPage::SELECTOR_SEARCH_INPUT, 30);
         $this->fillField(ProductRelationListPage::SELECTOR_SEARCH_INPUT, $key);
 
         // Wait for DataTables to finish reloading after the filter is applied

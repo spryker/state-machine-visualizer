@@ -193,9 +193,15 @@ PhpStan() {
     mkdir -p ./data/.ci/phpstan
 
     for path in $module_paths; do
-        if [[ ! -d "$path/src" ]]; then
+        # Check if there are any PHP files in the src directory
+        if [[ -z "$(find "$path/src" -name '*.php' -type f 2>/dev/null | head -n 1)" ]]; then
+            echo "----------------------------------------------------------------------------------------------------"
+            echo "Module: $(basename "$path")"
+            echo "Skipping PHPStan: No PHP files found in $path/src"
+            echo "----------------------------------------------------------------------------------------------------"
             continue
         fi
+        
         local neonFiles=()
         local level=7
         local pathToMergedNeon="data/.ci/phpstan/phpstan-temp-$(basename "$path" | tr '[:upper:]' '[:lower:]').neon"
