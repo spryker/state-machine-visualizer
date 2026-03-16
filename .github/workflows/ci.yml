@@ -679,6 +679,7 @@ jobs:
                 run: |
                     docker/sdk testing codecept run --ext DotReporter -c codeception.functional.project.yml
                     docker/sdk testing codecept run --ext DotReporter -c vendor/spryker-eco/algolia
+                    docker/sdk testing codecept run --ext DotReporter -c vendor/spryker-eco/vertex
                     docker/sdk testing bash tests/spryker-ci.sh Codeception all null null --skip-group=Presentation --enableChange
 
             # 30 sec
@@ -702,6 +703,7 @@ jobs:
                         echo "codecept run -c codeception.functional2.yml" && codecept run --ext DotReporter -c codeception.functional2.yml || EXIT_CODE=1
                         echo "codecept run -c codeception.functional.stage2.yml" && codecept run --ext DotReporter -c codeception.functional.stage2.yml || EXIT_CODE=1
                         echo "codecept run -c vendor/spryker-eco/algolia" && codecept run --ext DotReporter -c vendor/spryker-eco/algolia || EXIT_CODE=1
+                        echo "codecept run -c vendor/spryker-eco/vertex" && codecept run --ext DotReporter -c vendor/spryker-eco/vertex || EXIT_CODE=1
                         exit $EXIT_CODE
                     '
 

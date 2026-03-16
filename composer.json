@@ -13,9 +13,9 @@
         "spryker-eco/loggly": "dev-master",
         "spryker-eco/new-relic": "2.1.0",
         "spryker-eco/algolia": "^1.0.0",
+        "spryker-eco/vertex": "^1.0.0",
         "spryker/decimal-object": "^1.0.2",
         "spryker/composer-merge-plugin": "dev-feature/monorepo-transformation",
-        "spryker/tax-app-vertex": "dev-master",
         "php": ">=8.3",
         "ext-amqp": "*",
         "ext-bcmath": "*",
@@ -292,7 +292,14 @@
         "spryker/util-text": "*",
         "spryker/util-uuid-generator": "*",
         "spryker/web-profiler-extension": "*",
-        "spryker-shop/traceable-event-widget": "*"
+        "spryker-shop/traceable-event-widget": "*",
+        "spryker/calculation-extension": "*",
+        "spryker/oms-extension": "*",
+        "spryker/ramsey-uuid": "*",
+        "spryker/zed-request": "*",
+        "spryker/glossary-storage": "*",
+        "spryker/glue-application-extension": "*",
+        "spryker/translator": "*"
     },
     "repositories": [
         {
