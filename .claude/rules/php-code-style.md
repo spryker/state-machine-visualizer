@@ -2,6 +2,10 @@
 path: "**/*.php"
 ---
 
+# General Principle
+
+**Always apply rules over existing patterns.** When writing new code, follow the rules — not what you see in the surrounding file. Existing code may predate these rules or simply be wrong. Never use "the existing code does it this way" as justification for skipping a rule. Only mirror an existing pattern if no rule covers the situation and the pattern is clearly intentional.
+
 # PHP Code & Structure
 
 | Rule Category                     | Directive                                                                           | Details & Rationale                                                                                           |
@@ -20,6 +24,14 @@ path: "**/*.php"
 | **Prefer protected over private** | Prefer protected.                                                                   | E.g., use `protected int $foo` over `private int $foo`                                                        |
 | **Typehint instead of DocBlock**  | Use PHP 8.4 native types for all declarations. Use DocBlocks **only** for array/iterable types where the element type must be specified. | ✅ `protected int $foo` ❌ `/** @var int */ protected $foo`. For arrays: `/** @return UserTransfer[] */` |
 
+
+## DocBlock Rules
+
+**NEVER add DocBlocks just because surrounding code already has them.** Do not copy or mirror existing DocBlock patterns when adding new methods.
+
+- **Public API methods** — facades, clients, services, plugins — **MUST** have DocBlocks. These are the public contract for consumers.
+- **Implementations of Public API** — use `@inheritDoc` only, no full DocBlock.
+- **Everything else** — only add a DocBlock when strictly required: array/iterable element types (e.g. `@return OrderTransfer[]`) or genuinely non-obvious logic. All other DocBlocks MUST be omitted.
 
 # Bad & Good Practices
 

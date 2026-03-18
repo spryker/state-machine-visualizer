@@ -120,6 +120,10 @@ src/Spryker/Shared/*/Transfer/*.transfer.xml            → Transfer objects (Pu
 */tsconfig.json      → TypeScript configuration
 ```
 
+## Dependency Wiring Rules
+
+- New Bridge classes MUST NOT be created — only changes to existing Bridge classes are allowed. When wiring a dependency from another module, use `$container->getLocator()` directly in the `DependencyProvider`.
+
 ## Important Notes
 
 - **Always ignore `src/Pyz/` changes** - These are project-level customizations, not module changes

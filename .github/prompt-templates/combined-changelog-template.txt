@@ -19,6 +19,8 @@ Generate changelogs and release table for the following PR diffs.
      - Strictly follow constraint rules when generating the release table: `instructions/release-table-generation.instructions.md`.
 
 **CRITICAL: Constraint Updates (Release Table)**
+     - Modules that were not touched MUST NOT be included in constraint updates section, even if they were added as a new dependency
+     - Modules can be added ONLY if their changes are MANDATORY for current module to work without failures
      - For EACH module, use BOTH approaches to determine constraint updates:
 
      **Approach 1: NEW Dependencies (Diff Analysis)**
@@ -68,6 +70,9 @@ Follow the changelog generation workflow in `changelog-generation-workflow.instr
 5. **Don't fabricate new benefits** - Only use benefits explicitly mentioned in the Business Context
 6. Generate both release table and individual module changelogs
 7. Ignore all `src/Pyz/` changes
+8. List every new/updated public API (Facade methods, Config methods and public constants, Constants, Client methods)
+9. List every updated transfer with new/removed properties
+10. List every new transfer without property details
 
 **Example of Good vs Bad Changelog Entries:**
 
@@ -82,17 +87,20 @@ Given Business Context: "Added Cart validation to help customers understand chec
 - Introduced `CartFacade::validateItems()`.
 - Added `CartValidationTransfer`.
 
-**Good (concise, groups related changes, includes business value):**
-- Added cart validation with error messages to help customers understand checkout issues and reduce support tickets.
+**Good (concise, groups related changes, includes business value, list details only about public API changes in relation to the business context):**
 - Extended checkout process to validate product availability and stock before order placement.
+- Introduced `CartFacade::validateItems()` to help customers understand checkout issues.
+- Introduced `CartConfig::getValidationStrategy()` to allow easy change and extension depending on project needs.
+- Introduced `CartClient::validateItems()` to help customers understand checkout issues.
+- Added `validationMessages` field to `QuoteTransfer` to help customers understand checkout issues.
+- Introduced new environment constant `CartConstants::IS_VALIDATION_ENABLED` to enable easy validation handling via config.
+- Introduced `CartItemValidatorPlugin` to check product availability during checkout.
+- Introduced `CartValidationTransfer` to help customers understand checkout issues.
 
 **Bad (too verbose, lists every implementation detail):**
-- Added `validationMessages` field to `QuoteTransfer` to help customers understand checkout issues.
-- Introduced `CartItemValidatorPlugin` to check product availability during checkout.
+- Introduced `CartStockValidator::checkOrder` class to validate stock levels.
+- Improved `CartStockValidator::checkOrder` class to validate stock levels.
 - Introduced `CartStockValidator` class to validate stock levels.
-- Extended `CheckoutFacade::placeOrder()` to return validation errors.
-- Modified `Cart` module to validate stock availability before checkout.
-- Added dependency provider support for validation plugins.
 
 **Output Format:**
 1. Release table with correct constraint updates (follow constraint rules carefully, modules that are not present in the diffs must not be included)
