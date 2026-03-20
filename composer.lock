@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ab5a5023f2153368def2722db7989421",
+    "content-hash": "0e6d8c6c84721a87adc591147ba151c7",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -10354,16 +10354,16 @@
         },
         {
             "name": "spryker-eco/vertex",
-            "version": "dev-feature/cc-36959-migration-from-acp-doc",
+            "version": "1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker-eco/vertex.git",
-                "reference": "ad5eea34407434323e929f0a1c4b4831184d9a47"
+                "reference": "5a6b47282ed809e01ce484c9d545b60dca43296b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker-eco/vertex/zipball/ad5eea34407434323e929f0a1c4b4831184d9a47",
-                "reference": "ad5eea34407434323e929f0a1c4b4831184d9a47",
+                "url": "https://api.github.com/repos/spryker-eco/vertex/zipball/5a6b47282ed809e01ce484c9d545b60dca43296b",
+                "reference": "5a6b47282ed809e01ce484c9d545b60dca43296b",
                 "shasum": ""
             },
             "require": {
@@ -10419,9 +10419,9 @@
             "description": "Vertex module",
             "support": {
                 "issues": "https://github.com/spryker-eco/vertex/issues",
-                "source": "https://github.com/spryker-eco/vertex/tree/feature/cc-36959-migration-from-acp-doc"
+                "source": "https://github.com/spryker-eco/vertex/tree/1.2.0"
             },
-            "time": "2026-03-20T12:23:04+00:00"
+            "time": "2026-03-20T13:58:01+00:00"
         },
         {
             "name": "spryker-sdk/evaluator",
@@ -24572,7 +24572,6 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "spryker-eco/loggly": 20,
-        "spryker-eco/vertex": 20,
         "spryker-sdk/ai-dev": 20,
         "spryker-sdk/benchmark": 20,
         "spryker-sdk/codeception-phantoman": 20,
