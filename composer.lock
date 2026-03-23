@@ -23704,7 +23704,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker-sdk/spryker-ci.git",
-                "reference": "72cc2d1bd093fcc70bc4aa238a621b66e06e26b4"
+                "reference": "b8443ee6a3d65bbb11afdedd670ea7cd56663ac3"
             },
             "require": {
                 "php": ">=8.1",
@@ -23774,7 +23774,7 @@
                 "MIT"
             ],
             "description": "Spryker CI tool for running code quality checks on changed modules",
-            "time": "2026-03-16T14:00:03+00:00"
+            "time": "2026-03-20T07:11:26+00:00"
         },
         {
             "name": "spryker/architecture-sniffer",
@@ -24618,5 +24618,5 @@
     "platform-overrides": {
         "php": "8.3.13"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }
