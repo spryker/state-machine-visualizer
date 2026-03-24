@@ -7,6 +7,9 @@
 
 namespace Spryker\Zed\AiFoundation\Persistence;
 
+use Generated\Shared\Transfer\AiInteractionLogAggregationTransfer;
+use Generated\Shared\Transfer\AiInteractionLogCollectionTransfer;
+use Generated\Shared\Transfer\AiInteractionLogCriteriaTransfer;
 use Generated\Shared\Transfer\AiWorkflowItemCollectionTransfer;
 use Generated\Shared\Transfer\AiWorkflowItemCriteriaTransfer;
 use Generated\Shared\Transfer\ConversationHistoryCollectionTransfer;
@@ -21,4 +24,18 @@ interface AiFoundationRepositoryInterface
     public function getAiWorkflowItemCollection(
         AiWorkflowItemCriteriaTransfer $aiWorkflowItemCriteriaTransfer
     ): AiWorkflowItemCollectionTransfer;
+
+    /**
+     * Retrieves AI interaction log collection filtered by criteria.
+     */
+    public function getAiInteractionLogCollection(
+        AiInteractionLogCriteriaTransfer $aiInteractionLogCriteriaTransfer,
+    ): AiInteractionLogCollectionTransfer;
+
+    /**
+     * Returns aggregated statistics for AI interaction logs filtered by criteria.
+     */
+    public function getAiInteractionLogAggregation(
+        AiInteractionLogCriteriaTransfer $aiInteractionLogCriteriaTransfer,
+    ): AiInteractionLogAggregationTransfer;
 }
