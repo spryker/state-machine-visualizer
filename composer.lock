@@ -10826,59 +10826,17 @@
             "time": "2026-02-20T13:03:34+00:00"
         },
         {
-            "name": "spryker/log-extension",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spryker/log-extension.git",
-                "reference": "c913c2fe050887fd3b833cfe1414c8de0b8b7c56"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spryker/log-extension/zipball/c913c2fe050887fd3b833cfe1414c8de0b8b7c56",
-                "reference": "c913c2fe050887fd3b833cfe1414c8de0b8b7c56",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.1",
-                "spryker/transfer": "^3.27.0"
-            },
-            "require-dev": {
-                "spryker/code-sniffer": "*"
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "1.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Spryker\\": "src/Spryker/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "proprietary"
-            ],
-            "description": "LogExtension module",
-            "support": {
-                "source": "https://github.com/spryker/log-extension/tree/1.0.0"
-            },
-            "time": "2024-07-09T11:33:28+00:00"
-        },
-        {
             "name": "spryker/opentelemetry",
-            "version": "1.20.0",
+            "version": "1.20.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spryker/opentelemetry.git",
-                "reference": "fbdb894315fd18e539273db85b84a817e624d4ed"
+                "reference": "bbf4c11471a45153fc801b5e90fb6daeb91a1dd2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spryker/opentelemetry/zipball/fbdb894315fd18e539273db85b84a817e624d4ed",
-                "reference": "fbdb894315fd18e539273db85b84a817e624d4ed",
+                "url": "https://api.github.com/repos/spryker/opentelemetry/zipball/bbf4c11471a45153fc801b5e90fb6daeb91a1dd2",
+                "reference": "bbf4c11471a45153fc801b5e90fb6daeb91a1dd2",
                 "shasum": ""
             },
             "require": {
@@ -10896,8 +10854,8 @@
                 "spryker/glue-application": "^1.0.0",
                 "spryker/guzzle": "^2.0.0",
                 "spryker/kernel": "^3.30.0",
-                "spryker/log-extension": "^1.0.0",
                 "spryker/monitoring-extension": "^1.1.0",
+                "spryker/monolog": "^2.0.0",
                 "spryker/propel-orm": "^1.0.0",
                 "spryker/rabbit-mq": "^2.0.0",
                 "spryker/redis": "^2.0.0",
@@ -10905,6 +10863,7 @@
             },
             "require-dev": {
                 "spryker/code-sniffer": "*",
+                "spryker/log": "^3.0.0",
                 "spryker/testify": "^3.47.0"
             },
             "type": "library",
@@ -10937,9 +10896,9 @@
             "description": "Opentelemetry module",
             "support": {
                 "issues": "https://github.com/spryker/opentelemetry/issues",
-                "source": "https://github.com/spryker/opentelemetry/tree/1.20.0"
+                "source": "https://github.com/spryker/opentelemetry/tree/1.20.1"
             },
-            "time": "2026-03-20T10:46:41+00:00"
+            "time": "2026-03-24T16:15:03+00:00"
         },
         {
             "name": "spryker/rabbit-mq",
@@ -23964,7 +23923,7 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:spryker/cypress-tests.git",
-                "reference": "4286e88608645817e90798f9a65e52395a6d9071"
+                "reference": "abfa4d9d36e998ef82853c6ccab89a3703043457"
             },
             "default-branch": true,
             "type": "spryker-test",
@@ -23972,7 +23931,7 @@
                 "MIT"
             ],
             "description": "This repository is dedicated to housing an extensive collection of UI end-to-end tests, meticulously crafted using Cypress for Spryker applications. These tests are designed to thoroughly evaluate the user interface, ensuring that all interactions and visual elements function as intended in real-world scenarios. By leveraging Cypress's advanced browser automation capabilities, this suite provides an efficient and effective means of validating the user experience, confirming the seamless operation and aesthetic integrity of Spryker's front-end components. Our commitment to rigorous UI testing helps maintain the high standard of quality and reliability that Spryker users expect.",
-            "time": "2026-03-23T09:18:49+00:00"
+            "time": "2026-03-24T13:19:43+00:00"
         },
         {
             "name": "spryker/development-core",

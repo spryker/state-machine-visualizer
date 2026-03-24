@@ -8,7 +8,11 @@
         "spryker/transfer": "^3.27.0"
     },
     "require-dev": {
-        "spryker/code-sniffer": "*"
+        "spryker/code-sniffer": "*",
+        "spryker/symfony": "*"
+    },
+    "suggest": {
+        "spryker/symfony": "Optional dependency"
     },
     "autoload": {
         "psr-4": {
