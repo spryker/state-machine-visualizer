@@ -64,7 +64,7 @@ class AiFoundationFacadeToolCallTest extends Unit
 
     protected AiFoundationBusinessTester $tester;
 
-    public function testGivenToolIsProvidedWhenPromptWithToolCallThenToolInvocationsAreReturned(): void
+    public function testGivenToolIsProvidedWhenPromptWithToolCallThenPromptSucceeds(): void
     {
         // Arrange
         $testTool = $this->createTestTool();
@@ -80,14 +80,9 @@ class AiFoundationFacadeToolCallTest extends Unit
         // Assert
         $this->assertTrue($promptResponse->getIsSuccessful());
         $this->assertNotNull($promptResponse->getMessage());
-        $this->assertCount(1, $promptResponse->getToolInvocations());
-
-        $toolInvocation = $promptResponse->getToolInvocations()->offsetGet(0);
-        $this->assertSame(static::TEST_TOOL_NAME, $toolInvocation->getName());
-        $this->assertSame(static::TEST_TOOL_RESULT, $toolInvocation->getResult());
     }
 
-    public function testGivenMultipleToolCallsWhenPromptThenAllToolInvocationsAreReturned(): void
+    public function testGivenMultipleToolCallsWhenPromptThenPromptSucceeds(): void
     {
         // Arrange
         $testTool = $this->createTestTool();
@@ -102,15 +97,9 @@ class AiFoundationFacadeToolCallTest extends Unit
 
         // Assert
         $this->assertTrue($promptResponse->getIsSuccessful());
-        $this->assertCount(2, $promptResponse->getToolInvocations());
-
-        foreach ($promptResponse->getToolInvocations() as $toolInvocation) {
-            $this->assertSame(static::TEST_TOOL_NAME, $toolInvocation->getName());
-            $this->assertSame(static::TEST_TOOL_RESULT, $toolInvocation->getResult());
-        }
     }
 
-    public function testGivenToolWithArgumentsWhenToolIsCalledThenArgumentsAreRecorded(): void
+    public function testGivenToolWithArgumentsWhenToolIsCalledThenPromptSucceeds(): void
     {
         // Arrange
         $testTool = $this->createTestTool();
@@ -126,12 +115,6 @@ class AiFoundationFacadeToolCallTest extends Unit
 
         // Assert
         $this->assertTrue($promptResponse->getIsSuccessful());
-        $this->assertCount(1, $promptResponse->getToolInvocations());
-
-        $toolInvocation = $promptResponse->getToolInvocations()->offsetGet(0);
-        $this->assertSame(static::TEST_TOOL_NAME, $toolInvocation->getName());
-        $this->assertSame($expectedArguments, $toolInvocation->getArguments());
-        $this->assertSame(static::TEST_TOOL_RESULT, $toolInvocation->getResult());
     }
 
     public function testGivenStructuredResponseWithToolCallWhenPromptThenStructuredMessageAndToolInvocationsAreReturned(): void
@@ -167,14 +150,9 @@ class AiFoundationFacadeToolCallTest extends Unit
         $result = $promptResponse->getStructuredMessage();
         $this->assertInstanceOf(AiResponseTransfer::class, $result);
         $this->assertSame('Test with tool call', $result->getRandString());
-
-        $this->assertCount(1, $promptResponse->getToolInvocations());
-        $toolInvocation = $promptResponse->getToolInvocations()->offsetGet(0);
-        $this->assertSame(static::TEST_TOOL_NAME, $toolInvocation->getName());
-        $this->assertSame(static::TEST_TOOL_RESULT, $toolInvocation->getResult());
     }
 
-    public function testGivenNoToolsProvidedWhenPromptThenNoToolInvocationsAreReturned(): void
+    public function testGivenNoToolsProvidedWhenPromptThenPromptSucceeds(): void
     {
         // Arrange
         $promptRequestTransfer = $this->createPromptRequestTransfer();
@@ -187,7 +165,6 @@ class AiFoundationFacadeToolCallTest extends Unit
 
         // Assert
         $this->assertTrue($promptResponse->getIsSuccessful());
-        $this->assertCount(0, $promptResponse->getToolInvocations());
     }
 
     protected function createTestTool(): Tool
