@@ -3,7 +3,7 @@ paths: "src/{Spryker,SprykerShop,SprykerFeature}/**/Persistence/*EntityManager.p
 ---
 
 **Architecture rule**
-EntityManager is write-only gateway to persistence and MUST only perform data modification without read operations or business logic.
+EntityManager is write-only gateway to persistence and MUST only perform data modification without business logic.
 
 Critical instructions:
 - All parameters and return types MUST be Transfer Objects — never Propel Entities

@@ -87,6 +87,7 @@ Read the PRD and identify all modules mentioned or implied:
 - Explicitly named modules (Customer, Cart, Checkout, etc.)
 - Implied modules from acceptance criteria (payment processing → Payment module)
 - Cross-cutting modules (Mail for emails, Persistence for schema changes)
+- Entities relation modules (ContentProduct, ShipmentTypeServicePoint)
 
 ### Step 2: Search for Module Documentation
 
