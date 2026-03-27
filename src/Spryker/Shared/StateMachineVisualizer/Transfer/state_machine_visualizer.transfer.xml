@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<transfers xmlns="spryker:transfer-01"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="spryker:transfer-01 http://static.spryker.com/transfer-01.xsd">
+
+    <transfer name="ProcessCriteria" strict="true">
+        <property name="processName" type="string"/>
+    </transfer>
+
+    <transfer name="ProcessData" strict="true">
+        <property name="processFilePath" type="string"/>
+        <property name="commands" type="string[]" singular="command"/>
+        <property name="conditions" type="string[]" singular="condition"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerRequest" strict="true">
+        <property name="processPath" type="string"/>
+        <property name="highlightedState" type="string"/>
+        <property name="alternativeUrls" type="string[]" associative="true"  singular="alternativeUrl" description="A collection of alternative views URLs format => url"/>
+        <property name="commands" type="string[]" associative="true" singular="command" description="A collection of commands command name => type"/>
+        <property name="conditions" type="string[]" associative="true" singular="condition" description="A collection of conditions condition name => type"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerStyle" strict="true">
+        <property name="initialStateStyle" type="StateMachineVisualizerElementStyle"/>
+        <property name="normalStateStyle" type="StateMachineVisualizerElementStyle"/>
+        <property name="finalStateStyle" type="StateMachineVisualizerElementStyle"/>
+        <property name="failedStateStyle" type="StateMachineVisualizerElementStyle"/>
+        <property name="obsoleteStateStyle" type="StateMachineVisualizerElementStyle"/>
+        <property name="unreachableStateStyle" type="StateMachineVisualizerElementStyle"/>
+        <property name="happyPathStyle" type="StateMachineVisualizerElementStyle"/>
+        <property name="subGraphStyle" type="StateMachineVisualizerElementStyle"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerElementStyle" strict="true">
+        <property name="backgroundColor" type="string"/>
+        <property name="borderColor" type="string"/>
+        <property name="fontColor" type="string"/>
+        <property name="borderWidth" type="string"/>
+        <property name="color" type="string"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerProcess" strict="true">
+        <property name="name" type="string"/>
+        <property name="states" type="StateMachineVisualizerState[]" singular="state"/>
+        <property name="transitions" type="StateMachineVisualizerTransition[]" singular="transition"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerState" strict="true">
+        <property name="name" type="string"/>
+        <property name="display" type="string"/>
+        <property name="isReserved" type="bool"/>
+        <property name="flags" type="string[]" singular="flag"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerTransition" strict="true">
+        <property name="source" type="string"/>
+        <property name="target" type="string"/>
+        <property name="event" type="StateMachineVisualizerEvent"/>
+        <property name="condition" type="string"/>
+        <property name="isHappy" type="bool"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerEvent" strict="true">
+        <property name="name" type="string"/>
+        <property name="timeout" type="string"/>
+        <property name="command" type="string"/>
+        <property name="onEnter" type="string"/>
+        <property name="manual" type="string"/>
+        <property name="timeoutProcessor" type="string"/>
+        <property name="isDefined" type="bool"/>
+    </transfer>
+
+</transfers>

@@ -1,9 +1,0 @@
-parameters:
-    ignoreErrors:
-        -
-            identifier: missingType.iterableValue
-    level: 8
-    reportUnmatchedIgnoredErrors: false
-    excludePaths:
-        - '%rootDir%/../../../src/Spryker/Catalog/src/Spryker/Client/Catalog/Plugin/Elasticsearch/Query/ProductCatalogSearchQueryPlugin.php'
-        - '%rootDir%/../../../src/Spryker/Catalog/src/Spryker/Client/Catalog/Plugin/Elasticsearch/Query/ProductConcreteCatalogSearchQueryPlugin.php'

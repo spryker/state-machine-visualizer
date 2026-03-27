@@ -1,4 +1,0 @@
-parameters:
-    level: 8
-    excludePaths:
-        - '%rootDir%/../../../src/Spryker/CustomerCatalog/src/Spryker/Client/CustomerCatalog/Plugin/Search/ProductListQueryExpanderPlugin.php'

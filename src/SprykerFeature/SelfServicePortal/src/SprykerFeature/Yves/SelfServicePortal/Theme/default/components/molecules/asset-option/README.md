@@ -1,1 +1,0 @@
-Renders the asset option.

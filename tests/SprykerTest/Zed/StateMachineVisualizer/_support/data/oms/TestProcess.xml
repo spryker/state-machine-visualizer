@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<statemachine
+    xmlns="spryker:oms-01"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="spryker:oms-01 http://static.spryker.com/oms-01.xsd"
+>
+
+    <!--
+        Comprehensive test process covering all XSD-defined attributes and elements:
+        - process: name, main, file, prefix
+        - state: name, display, reserved + all 4 flag values
+        - transition: happy, condition + eventless transition + self-loop + duplicate transitions
+        - event: name, timeout, onEnter, manual, command, timeoutProcessor
+    -->
+    <process name="TestProcess" main="true">
+        <subprocesses>
+            <process>TestRefund</process>
+            <process>TestReturn</process>
+        </subprocesses>
+
+        <states>
+            <!-- Plain start state -->
+            <state name="new" display="oms.state.new"/>
+
+            <!-- reserved + "ready for invoice" + "waiting for export" flags -->
+            <state name="payment authorized" reserved="true" display="oms.state.payment-authorized">
+                <flag>ready for invoice</flag>
+                <flag>waiting for export</flag>
+            </state>
+
+            <!-- failed state (visualizer applies failed styling to names ending with "failed") -->
+            <state name="payment failed" display="oms.state.payment-failed"/>
+
+            <!-- reserved + "waiting for export" flag -->
+            <state name="exported" reserved="true" display="oms.state.exported">
+                <flag>waiting for export</flag>
+            </state>
+
+            <!-- reserved + "exclude from customer" flag -->
+            <state name="shipped" reserved="true" display="oms.state.shipped">
+                <flag>exclude from customer</flag>
+            </state>
+
+            <!-- "exclude from invoice" flag -->
+            <state name="delivered" display="oms.state.delivered">
+                <flag>exclude from invoice</flag>
+            </state>
+
+            <!-- state exercising timeoutProcessor event -->
+            <state name="escalated" display="oms.state.escalated"/>
+
+            <!-- final states (no outgoing happy transitions) -->
+            <state name="closed" display="oms.state.closed"/>
+            <state name="cancelled" display="oms.state.cancelled"/>
+
+            <!-- unreachable state: no incoming transition from "new" via BFS -->
+            <state name="unreachable state" display="oms.state.unreachable"/>
+        </states>
+
+        <transitions>
+            <!-- happy + onEnter event -->
+            <transition happy="true">
+                <source>new</source>
+                <target>payment pending</target>
+                <event>initiate payment</event>
+            </transition>
+
+            <transition happy="true">
+                <source>new</source>
+                <target>payment pending</target>
+                <event>initiate payment</event>
+            </transition>
+
+            <!-- condition-based decision: happy path -->
+            <transition happy="true" condition="Payment/IsAuthorized">
+                <source>payment pending</source>
+                <target>payment authorized</target>
+                <event>check payment</event>
+            </transition>
+
+            <!-- condition-based decision: failure path -->
+            <transition condition="Payment/IsFailed">
+                <source>payment pending</source>
+                <target>payment failed</target>
+                <event>check payment</event>
+            </transition>
+
+            <!-- self-loop with timeout+manual event -->
+            <transition>
+                <source>payment pending</source>
+                <target>payment pending</target>
+                <event>retry payment</event>
+            </transition>
+
+            <!-- duplicate transitions (same source+event+target): visualizer marks with ⚠ ×2 -->
+            <transition>
+                <source>payment failed</source>
+                <target>new</target>
+                <event>retry</event>
+            </transition>
+
+            <transition>
+                <source>payment failed</source>
+                <target>new</target>
+                <event>retry</event>
+            </transition>
+
+            <!-- happy + onEnter + command event -->
+            <transition happy="true">
+                <source>payment authorized</source>
+                <target>exported</target>
+                <event>export order</event>
+            </transition>
+
+            <!-- happy + manual + command event -->
+            <transition happy="true">
+                <source>exported</source>
+                <target>shipped</target>
+                <event>ship</event>
+            </transition>
+
+            <!-- happy + manual event -->
+            <transition happy="true">
+                <source>shipped</source>
+                <target>delivered</target>
+                <event>deliver</event>
+            </transition>
+
+            <!-- timeoutProcessor event -->
+            <transition>
+                <source>shipped</source>
+                <target>escalated</target>
+                <event>escalate</event>
+            </transition>
+
+            <transition>
+                <source>escalated</source>
+                <target>delivered</target>
+                <event>deliver</event>
+            </transition>
+
+            <!-- happy + timeout event -->
+            <transition happy="true">
+                <source>delivered</source>
+                <target>closed</target>
+                <event>close</event>
+            </transition>
+
+            <!-- cancel transitions -->
+            <transition>
+                <source>payment pending</source>
+                <target>cancelled</target>
+            </transition>
+
+            <transition>
+                <source>exported</source>
+                <target>cancelled</target>
+                <event>cancel</event>
+            </transition>
+
+            <!-- eventless transition: no <event> child element -->
+            <transition>
+                <source>cancelled</source>
+                <target>closed</target>
+            </transition>
+        </transitions>
+
+        <events>
+            <!-- onEnter + command -->
+            <event name="initiate payment" onEnter="true" command="Payment/Initiate"/>
+            <!-- timeout -->
+            <event name="check payment" timeout="10 minutes"/>
+            <!-- manual + timeout -->
+            <event name="retry payment" manual="true" timeout="5 minutes"/>
+            <!-- manual -->
+            <event name="retry" manual="true"/>
+            <!-- onEnter + manual + command -->
+            <event name="export order" onEnter="true" manual="true" command="Oms/SendOrderExport"/>
+            <!-- manual + command -->
+            <event name="ship" manual="true" command="Oms/SendOrderShipped"/>
+            <!-- manual -->
+            <event name="deliver" manual="true"/>
+            <!-- timeoutProcessor + timeout -->
+            <event name="escalate" timeoutProcessor="Timeout/EscalateOrder" timeout="1 hour"/>
+            <!-- timeout -->
+            <event name="close" timeout="30 days"/>
+            <!-- manual -->
+            <event name="cancel" manual="true"/>
+        </events>
+    </process>
+
+    <!-- Subprocess with file reference and prefix attribute -->
+    <process name="TestRefund" file="DummySubprocess/DummyRefund01.xml" prefix="test-"/>
+    <process name="TestReturn" file="DummySubprocess/DummyReturn01.xml"/>
+    <process name="TestReturn" file="DummySubprocess/DummyReturnUnexiststates.xml"/>
+
+</statemachine>

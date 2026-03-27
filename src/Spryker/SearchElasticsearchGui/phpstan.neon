@@ -1,8 +1,0 @@
-parameters:
-    level: 7
-    ignoreErrors:
-        - { message: '#Negated boolean expression is always false.#', path: '%rootDir%/../../../src/Spryker/SearchElasticsearchGui/src/Spryker/Zed/SearchElasticsearchGui/Communication/Plugin/Query/DocumentListQuery.php' }
-        - '#Parameter \#1 \$searchQuery of method .+SearchElasticsearchGuiToSearchElasticsearchClientInterface::search\(\) expects .+SearchContextAwareQueryInterface given.#'
-        - '#Call to an undefined method .+SearchContextAwareQueryInterface::setSearchContext\(\).#'
-        -
-            identifier: missingType.iterableValue

@@ -1,4 +1,0 @@
-name,is_active,picking_list_strategy
-Warehouse1,1,multi-shipment
-Warehouse2,1,multi-shipment
-Warehouse3,0,multi-shipment

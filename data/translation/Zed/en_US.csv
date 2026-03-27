@@ -1,0 +1,19 @@
+"State Machine Process:","State Machine Process:"
+"Search states...","Search states..."
+"Reset page","Reset page"
+"Debug Output:","Debug Output:"
+Docs:,Docs:
+SubProcess,SubProcess
+"Happy Path","Happy Path"
+"Initial State","Initial State"
+"Normal State","Normal State"
+"Final State","Final State"
+"Failed State","Failed State"
+"Unreachable State","Unreachable State"
+"manually executable","manually executable"
+"onEnter event","onEnter event"
+Timeout,Timeout
+"Duplicate definition","Duplicate definition"
+Reserved,Reserved
+Event,Event
+Flag,Flag

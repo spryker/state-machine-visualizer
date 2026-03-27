@@ -1,0 +1,178 @@
+{% extends '@Gui/Layout/iframe-layout.twig' %}
+
+{% block head_css %}
+    {{ parent() }}
+
+    <style>
+        :root{
+            --state-machine-node-rect-background-color: {{ defaultStyles.normalStateStyle.backgroundColor }}
+        }
+        #state-machine-wrapper .edgeLabel .labelBkg {
+            background-color: transparent !important;
+            border: none !important;
+            padding: 0;
+        }
+        #state-machine-wrapper .node.conditionNode foreignObject > div.labelBkg,
+        #state-machine-wrapper .node.elsePath foreignObject > div.labelBkg {
+            background-color: transparent !important;
+            border: none !important;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ assetsPath('css/spryker-state-machine-visualizer.css') }}">
+{% endblock %}
+
+{% block content %}
+    <div class="state-machine-wrapper" id="state-machine-wrapper">
+        {% block header %}
+            <header class="state-machine-header row gap-2 align-items-center">
+                <h1 class="state-machine-header__title col">{{ "State Machine Process:" | trans }} <strong>{{ app.request.get('process') }}</strong></h1>
+                <div class="state-machine-header__controls col col-auto">
+                    <input type="text" class="form-control js-search" placeholder="{{ "Search states..." | trans }}" />
+                    {% if alternativeUrls is not empty %}
+                        {% set currentFormat = app.request.query.get('format', 'html') %}
+                        <select class="form-select form-select-sm js-alternative-url-select" title="{{ 'Open in' | trans }}">
+                            {% for format, urlTemplate in alternativeUrls %}
+                                <option value="{{ urlTemplate }}"
+                                    {% if format == currentFormat %}selected{% endif %}>
+                                    {{ format | trans }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    {% endif %}
+                    <div class="btn-group" role="group" aria-label="Zoom Controls">
+                        <button class="btn btn-outline-secondary btn-xs js-zoom-out-btn">−</button>
+                        <span class="form-control zoom-level js-zoom-level">100%</span>
+                        <button class="btn btn-outline-secondary btn-xs js-zoom-in-btn">+</button>
+                    </div>
+                    <button class="btn btn-primary btn-xs js-zoom-reset-btn">{{ "Reset page" | trans }}</button>
+                </div>
+            </header>
+        {% endblock %}
+
+        {% block legend %}
+            {% set legendData = [
+                {
+                    label: 'SubProcess',
+                    class: 'legend-color',
+                    style: 'background-color:' ~ defaultStyles.subgraphStyle.backgroundColor
+                },
+                {
+                    label: 'Initial State',
+                    class: 'legend-color',
+                    style: 'background-color:' ~ defaultStyles.initialStateStyle.backgroundColor
+                },
+                {
+                    label: 'Normal State',
+                    class: 'legend-color',
+                    style: 'background-color:' ~ defaultStyles.normalStateStyle.backgroundColor
+                },
+                {
+                    label: 'Final State',
+                    class: 'legend-color',
+                    style: 'background-color:' ~ defaultStyles.finalStateStyle.backgroundColor
+                },
+                {
+                    label: 'Failed State',
+                    class: 'legend-color',
+                    style: 'background-color:' ~ defaultStyles.failedStateStyle.backgroundColor
+                },
+                {
+                    label: 'Unreachable State',
+                    class: 'legend-color',
+                    style: 'background-color:' ~ defaultStyles.unreachableStateStyle.backgroundColor ~ ';border:2px solid ' ~ defaultStyles.unreachableStateStyle.borderColor
+                },
+                {
+                    label: 'Happy Path',
+                    class: 'line-color',
+                    style: 'background-color:' ~ defaultStyles.happyPathStyle.color
+                },
+                {
+                    label: 'Manually executable',
+                    class: 'legend-icon',
+                    icon: '✋'
+                },
+                {
+                    label: 'Executed in background',
+                    class: 'legend-icon',
+                    icon: '🔁'
+                },
+                {
+                    label: 'Condition',
+                    class: 'legend-icon',
+                    icon: '❓'
+                },
+                {
+                    label: 'onEnter event',
+                    class: 'legend-icon',
+                    icon: '⬇️'
+                },
+                {
+                    label: 'Timeout',
+                    class: 'legend-icon',
+                    icon: '⌛'
+                },
+                {
+                    label: 'Reserved',
+                    class: 'legend-icon',
+                    icon: '🔒'
+                },
+                {
+                    label: 'Event',
+                    class: 'legend-event',
+                    icon: '🔔'
+                },
+                {
+                    label: 'Flag',
+                    class: 'legend-flag',
+                    icon: '🚩'
+                },
+                {
+                    label: 'Duplicate definition',
+                    class: 'legend-icon',
+                    icon: '❗'
+                }
+            ] %}
+            <div class="state-machine__legend-box">
+                <div><strong>Legend</strong></div>
+                {% for item in legendData %}
+                    <div class="legend-item">
+                        <div class="{{ item.class }}"{% if item.style is defined %} style="{{ item.style }};"{% endif %}>{{ item.icon ?? '' }}</div>
+                        <div>{{ item.label | trans }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endblock %}
+
+        {% block visualizer %}
+            <div class="state-machine-visualizer-container"
+                data-state-machine-config="{{ config }}"
+                data-state-machine-highlight-state="{{ state }}">
+                <div class="mermaid">
+                    {% autoescape false %}
+                        {{ flowChart|raw }}
+                    {% endautoescape %}
+                </div>
+            </div>
+        {% endblock %}
+    </div>
+
+    {% block debug %}
+        {% if debug %}
+            <div class="state-machine-debug">
+                <h2 class="state-machine-debug__title">{{ "Debug Output:" | trans }}</h2>
+                <strong>{{ "Docs:" | trans }}</strong>
+                <a href="https://mermaid.js.org/syntax/flowchart.html">https://mermaid.js.org/syntax/flowchart.html</a>
+                <pre>
+                    {% autoescape false %}
+                        {{ StateMachineVisualizerFlowChart|raw }}
+                    {% endautoescape %}
+                </pre>
+            </div>
+        {% endif %}
+    {% endblock %}
+{% endblock %}
+
+{% block footer_js %}
+    {{ parent() }}
+    <script src="{{ assetsPath('js/spryker-state-machine-visualizer.js') }}"></script>
+{% endblock %}

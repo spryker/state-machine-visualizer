@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<transfers
+    xmlns="spryker:databuilder-01"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="spryker:databuilder-01 http://static.spryker.com/databuilder-01.xsd"
+>
+
+    <transfer name="StateMachineVisualizerStyle" strict="true">
+        <property name="initialStateStyle" dataBuilderRule="StateStyle"/>
+        <property name="finalStateStyle" dataBuilderRule="StateStyle"/>
+        <property name="failedStateStyle" dataBuilderRule="StateStyle"/>
+        <property name="normalStateStyle" dataBuilderRule="StateStyle"/>
+        <property name="obsoleteStateStyle" dataBuilderRule="StateStyle"/>
+        <property name="happyPathStyle" dataBuilderRule="TransitionStyle"/>
+        <property name="subGraphStyle" dataBuilderRule="StateStyle"/>
+    </transfer>
+
+    <transfer name="StateMachineVisualizerElementStyle" strict="true">
+        <property name="backgroundColor" dataBuilderRule="hexcolor()" />
+        <property name="borderColor" dataBuilderRule="hexcolor()" />
+        <property name="fontColor" dataBuilderRule="hexcolor()" />
+        <property name="borderWidth" dataBuilderRule="=1" />
+    </transfer>
+
+    <transfer name="StateMachineVisualizerElementStyle" strict="true">
+        <property name="color" dataBuilderRule="hexcolor()"/>
+    </transfer>
+
+</transfers>

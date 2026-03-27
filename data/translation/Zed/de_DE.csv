@@ -1,0 +1,19 @@
+"State Machine Process:",State-Machine-Prozess:
+"Search states...","Zustände durchsuchen..."
+"Reset page","Seite zurücksetzen"
+"Debug Output:",Debug-Ausgabe:
+Docs:,Dokumentation:
+SubProcess,Unterprozess
+"Happy Path","Glücklicher Pfad"
+"Initial State",Anfangszustand
+"Normal State","Normaler Zustand"
+"Final State",Endzustand
+"Failed State",Fehlerzustand
+"Unreachable State",Zustandsdiagrammen
+"manually executable","manuell ausführbar"
+"onEnter event",onEnter-Ereignis
+Timeout,Zeitüberschreitung
+"Duplicate definition","Doppelte Definition"
+Reserved,Reserviert
+Event,Ereignis
+Flag,Markierung

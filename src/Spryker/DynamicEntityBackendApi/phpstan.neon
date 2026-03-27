@@ -1,4 +1,0 @@
-parameters:
-    level: 8
-    ignoreErrors:
-        - '#PHPDoc tag @Glue has invalid value#'

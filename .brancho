@@ -1,3 +1,0 @@
-resolver: \Brancho\Resolver\JiraResolver
-filters:
-  - \Brancho\Filter\Slugify

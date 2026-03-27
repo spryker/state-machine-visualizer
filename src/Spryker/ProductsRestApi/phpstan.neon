@@ -1,9 +1,0 @@
-parameters:
-    level: 7
-    reportUnmatchedIgnoredErrors: false
-    ignoreErrors:
-        - '#Method .+ConcreteProductsReader::findProductConcreteBySku\(\) should return .+RestResourceInterface\|null but returns .+RestResourceInterface\|false#'
-        - '#Method .+ConcreteProductsReader::findProductConcreteById\(\) should return .+RestResourceInterface\|null but returns .+RestResourceInterface\|false#'
-        -
-            identifier: missingType.iterableValue
-        - '#PHPDoc tag @Glue has invalid value#'

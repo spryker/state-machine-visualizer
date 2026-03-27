@@ -1,5 +1,0 @@
-{
-    "include": {
-        "spryker/gui": "Needed for page layout."
-    }
-}

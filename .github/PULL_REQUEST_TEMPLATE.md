@@ -1,32 +1,13 @@
-#### Overview
+## PR Description
+Add a meaningful description here that will let us know what you want to fix with this PR or what functionality you want to add.
 
-- Ticket: 
+## Steps before you submit a PR
+- Please add tests for the code you add if it's possible.
+- Please check out our contribution guide: https://docs.spryker.com/docs/dg/dev/code-contribution-guide.html
+- Add a `contribution-license-agreement.txt` file with the following content:
+`I hereby agree to Spryker's Contribution License Agreement in https://github.com/spryker/order-custom-reference/blob/HASH_OF_COMMIT_YOU_ARE_BASING_YOUR_BRANCH_FROM_MASTER_BRANCH/CONTRIBUTING.md.`
 
-###### Change log
+This is a mandatory step to make sure you are aware of the license agreement and agree to it. `HASH_OF_COMMIT_YOU_ARE_BASING_YOUR_BRANCH_FROM_MASTER_BRANCH` is a hash of the commit you are basing your branch from the master branch. You can take it from commits list of master branch before you submit a PR.
 
-{Relevant changes for project level go here. Those will be copied to the release log for suite if necessary.}
-
-###### CI Notice
-The following test suites run **automatically** on every PR:
-- Scan for Credentials
-- Snyk Validation
-- Standard Validation (PHP 8.4 / MySQL)
-- Standard Validation / Prefer Lowest (PHP 8.3 / PostgreSQL)
-- NPM Validation
-- Codeception / Acceptance & API (PHP 8.4 / MariaDB)
-- Codeception / Functional Tests (PHP 8.4 / MariaDB)
-- Frontend & Assets in production mode (PHP 8.4)
-- Robot / API (PHP 8.4 / MariaDB)
-- Robot / UI (PHP 8.4 / MariaDB)
-- Cypress / UI (PHP 8.4 / MariaDB)
-
-**Additional test suites** can be triggered by adding labels:
-- `run-compatibility-ci` - Runs compatibility tests (PHP 8.3 / PostgreSQL / Debian / Prefer Lowest / Dynamic Store OFF):
-  - Codeception / Acceptance & API
-  - Codeception / Functional Tests
-  - Robot / API
-  - Robot / UI
-  - Cypress / UI
-  - PHPStan Core Validation
-
-- `without-context` - Runs the same tests as will be run on master without the feature context. Should be used when fixing master tests or when the PR is big and complex and/or affects a lot of things
+## Checklist
+- [x] I agree with the Code Contribution License Agreement in CONTRIBUTING.md

@@ -1,3 +1,0 @@
-key,name,description,valid_from,valid_to,is_active,amount,calculator_type_plugin,merchant_commission_group_key,priority,item_condition,order_condition
-mc1,2% for all,Apply global percentage marketplace commission for all merchants,2024-01-01,2029-06-01,1,200,percentage,primary,1,,
-mc2,50 cents for Video King,Apply fixed marketplace commission for Video King merchant,2024-01-01,2029-06-01,1,,fixed,secondary,2,,

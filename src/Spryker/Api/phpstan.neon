@@ -1,6 +1,0 @@
-parameters:
-    level: 8
-    ignoreErrors:
-        - '#Dead catch - JsonException is never thrown in the try block.#'
-        -
-            identifier: missingType.iterableValue

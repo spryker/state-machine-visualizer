@@ -1,0 +1,8 @@
+{% set params = {'state-machine-type': stateMachineType, process: processName} %}
+{% if stateMachine is defined and stateMachine %}
+    {% set params = params | merge({'state-machine': stateMachine}) %}
+{% endif %}
+{% if highlightState is defined and highlightState %}
+    {% set params = params | merge({'highlight-state': highlightState}) %}
+{% endif %}
+<a href="{{ url('/state-machine-visualizer/index/render', params) }}" target="_blank">{{ highlightState ?? processName }}</a>

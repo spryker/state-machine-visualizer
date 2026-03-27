@@ -1,8 +1,0 @@
-parameters:
-    ignoreErrors:
-        -
-            identifier: missingType.iterableValue
-    level: 7
-    reportUnmatchedIgnoredErrors: false
-    excludePaths:
-        - '%rootDir%/../../../src/Spryker/ProductCustomerPermission/src/Spryker/Client/ProductCustomerPermission/Plugin/ProductCustomerPermissionQueryExpanderPlugin.php'

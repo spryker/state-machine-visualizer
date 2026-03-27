@@ -1,1 +1,0 @@
-Renders asset selector component.

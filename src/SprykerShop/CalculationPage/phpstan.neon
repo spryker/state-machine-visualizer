@@ -1,9 +1,0 @@
-parameters:
-    ignoreErrors:
-        -
-            identifier: missingType.iterableValue
-    level: 8
-    dynamicConstantNames:
-        - APPLICATION
-        - APPLICATION_ENV
-        - APPLICATION_STORE

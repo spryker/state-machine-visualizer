@@ -1,0 +1,237 @@
+:root {
+    --oms-machine-legend-background: #fff;
+    --oms-machine-legend-border: 1px solid #ccc;
+    --oms-machine-box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    --state-machine-header-background: #fff;
+    --state-machine-header-border: 1px solid #ccc;
+    --state-machine-header-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    --label-bkg-background: #fff;
+    --label-bkg-border: 1px solid #ccc;
+    --ins-secondary-bg: #fff;
+    --ins-heading-color: #4c4c5c;
+}
+
+body {
+    --ins-body-color: #4c4c5c;
+}
+
+#state-machine-wrapper.state-machine-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    background: #f1f2f7;
+
+    .form-select,
+    select.dt-input,
+    .form-control,
+    [type='search'].dt-input {
+        --ins-body-color: #4c4c5c;
+    }
+
+    .mermaid:not([data-processed='true']) {
+        font-size: 0;
+    }
+
+    .state-machine__legend-box {
+        z-index: 999;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--oms-machine-legend-background);
+        border: var(--oms-machine-legend-border);
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-family: sans-serif;
+        font-size: 14px;
+        box-shadow: var(--oms-machine-box-shadow);
+
+        strong {
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .line-color,
+        .line-dashed,
+        .legend-icon,
+        .legend-flag,
+        .legend-event,
+        .legend-color {
+            width: 16px;
+            margin-right: 8px;
+        }
+
+        .line-color {
+            height: 3px;
+        }
+
+        .line-dashed {
+            height: 2px;
+            background: repeating-linear-gradient(to right, #555 0px, #555 8px, transparent 8px, transparent 12px);
+        }
+
+        .legend-icon,
+        .legend-color {
+            height: 16px;
+        }
+
+        .legend-color {
+            border-radius: 3px;
+            border: 1px solid #999;
+        }
+    }
+
+    .state-machine-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--state-machine-header-background);
+        border-bottom: var(--state-machine-header-border);
+        box-shadow: var(--state-machine-header-shadow);
+        padding: 10px 20px;
+
+        &__title {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        &__controls {
+            display: flex;
+            gap: 16px;
+
+            .btn {
+                min-width: 35px;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    .zoom-level {
+        border-radius: 0;
+        pointer-events: none;
+    }
+
+    .state-machine-visualizer-container {
+        flex-grow: 1;
+        overflow: hidden;
+    }
+
+    .edgeLabel {
+        font-size: 12px;
+        cursor: pointer;
+
+        p {
+            background-color: transparent;
+        }
+
+        .labelBkg {
+            border: none !important;
+            padding: 0;
+        }
+    }
+
+    .nodeLabel {
+        cursor: pointer;
+    }
+
+    foreignObject > div.labelBkg {
+        padding: 6px 12px;
+        background-color: var(--label-bkg-background);
+        border: var(--label-bkg-border);
+        border-radius: 4px;
+        width: auto;
+        max-width: none;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .node.conditionNode,
+    .node.elsePath,
+    .node.eventNode {
+        foreignObject > div.labelBkg {
+            background-color: transparent !important;
+            border: none !important;
+        }
+    }
+
+    @keyframes blink-glow {
+        0%,
+        100% {
+            filter: drop-shadow(0 0 0px var(--glow-color, red));
+        }
+        50% {
+            filter: drop-shadow(0 0 15px var(--glow-color, red));
+        }
+    }
+
+    .highlight-glow {
+        --glow-color: red;
+        animation: blink-glow 2s ease-in-out infinite;
+    }
+
+    .highlight-glow--red {
+        --glow-color: #ff0000;
+    }
+    .highlight-glow--orange {
+        --glow-color: #ff6f00;
+    }
+    .highlight-glow--blue {
+        --glow-color: #2196f3;
+    }
+    .highlight-glow--green {
+        --glow-color: #4caf50;
+    }
+
+    .node {
+        rect {
+            fill: var(--state-machine-node-rect-background-color);
+        }
+
+        &:hover rect {
+            opacity: 0.7;
+            cursor: pointer;
+        }
+    }
+
+    @media print {
+        height: auto;
+
+        .state-machine-header__controls {
+            display: none;
+        }
+
+        .state-machine__legend-box {
+            display: none;
+        }
+
+        .state-machine-visualizer-container {
+            overflow: visible;
+            height: auto;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .mermaid {
+            // Override inline zoom/pan transform — scaling is handled by the svg rules below
+            transform: none !important;
+            transform-origin: unset !important;
+            line-height: 0;
+        }
+
+        // Scale SVG to fit the page in both dimensions while preserving aspect ratio.
+        // In print context vw/vh map to the physical page width/height.
+        svg {
+            display: block !important;
+            max-width: 95vw !important;
+            max-height: 95vh !important;
+            width: auto !important;
+            height: auto !important;
+        }
+    }
+}

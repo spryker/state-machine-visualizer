@@ -1,6 +1,0 @@
-parameters:
-    level: 8
-    ignoreErrors:
-        # Glue framework annotation parsing
-        -
-            identifier: phpDoc.parseError

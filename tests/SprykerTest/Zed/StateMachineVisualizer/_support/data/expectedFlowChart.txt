@@ -1,0 +1,141 @@
+flowchart TB
+subgraph TestProcess
+style TestProcess fill:#F8F9FA,stroke:#DEE2E6,stroke-width:2px
+direction TB
+new["<span>new</span>"]
+class new stateNode
+style new fill:#D5F5E3,stroke:#27AE60,stroke-width:2px,color:#2C3E50
+payment_authorized["<span>payment authorized</span><br>🔒<br><small style="color:#333">🚩 ready for invoice</small><br><small style="color:#333">🚩 waiting for export</small>"]
+class payment_authorized stateNode
+payment_failed["<span>payment failed</span>"]
+class payment_failed stateNode
+exported["<span>exported</span><br>🔒<br><small style="color:#333">🚩 waiting for export</small>"]
+class exported stateNode
+shipped["<span>shipped</span><br>🔒<br><small style="color:#333">🚩 exclude from customer</small>"]
+class shipped stateNode
+delivered["<span>delivered</span><br><small style="color:#333">🚩 exclude from invoice</small>"]
+class delivered stateNode
+escalated["<span>escalated</span>"]
+class escalated stateNode
+closed["<span>closed</span>"]
+class closed stateNode
+cancelled["<span>cancelled</span>"]
+class cancelled stateNode
+unreachable_state["<span>unreachable state</span>"]
+class unreachable_state stateNode
+new ~~~ payment_authorized
+payment_authorized ~~~ payment_failed
+payment_failed ~~~ exported
+exported ~~~ shipped
+shipped ~~~ delivered
+delivered ~~~ escalated
+escalated ~~~ closed
+closed ~~~ cancelled
+cancelled ~~~ unreachable_state
+end
+classDef animatedPath stroke:#2ECC71,stroke-width:2px;
+classDef stateNode stroke-width:2px;
+classDef dashedPath stroke-dasharray:8,4,stroke-width:1.5px;
+classDef elsePath fill:transparent,stroke:#80858a,stroke-width:0.5px;
+classDef highlighted fill:#FFF59D,stroke:#FF6F00,color:#000000;
+subgraph DummyRefund
+style DummyRefund fill:#F8F9FA,stroke:#DEE2E6,stroke-width:2px
+direction TB
+refunded["<span>refunded</span>"]
+class refunded stateNode
+end
+classDef animatedPath stroke:#2ECC71,stroke-width:2px;
+classDef stateNode stroke-width:2px;
+classDef dashedPath stroke-dasharray:8,4,stroke-width:1.5px;
+classDef elsePath fill:transparent,stroke:#80858a,stroke-width:0.5px;
+classDef highlighted fill:#FFF59D,stroke:#FF6F00,color:#000000;
+subgraph DummyReturn
+style DummyReturn fill:#F8F9FA,stroke:#DEE2E6,stroke-width:2px
+direction TB
+waiting_for_return["<span>waiting for return</span>"]
+class waiting_for_return stateNode
+returned["<span>returned</span>"]
+class returned stateNode
+return_canceled["<span>return canceled</span>"]
+class return_canceled stateNode
+shipped_to_customer["<span>shipped to customer</span>"]
+class shipped_to_customer stateNode
+waiting_for_return ~~~ returned
+returned ~~~ return_canceled
+return_canceled ~~~ shipped_to_customer
+end
+classDef animatedPath stroke:#2ECC71,stroke-width:2px;
+classDef stateNode stroke-width:2px;
+classDef dashedPath stroke-dasharray:8,4,stroke-width:1.5px;
+classDef elsePath fill:transparent,stroke:#80858a,stroke-width:0.5px;
+classDef highlighted fill:#FFF59D,stroke:#FF6F00,color:#000000;
+subgraph DummyReturn
+style DummyReturn fill:#F8F9FA,stroke:#DEE2E6,stroke-width:2px
+direction TB
+waiting_for_return["<span>waiting for return</span>"]
+class waiting_for_return stateNode
+returned["<span>returned</span>"]
+class returned stateNode
+return_canceled["<span>return canceled</span>"]
+class return_canceled stateNode
+shipped_to_customer["<span>shipped to customer</span>"]
+class shipped_to_customer stateNode
+waiting_for_return ~~~ returned
+returned ~~~ return_canceled
+return_canceled ~~~ shipped_to_customer
+end
+classDef animatedPath stroke:#2ECC71,stroke-width:2px;
+classDef stateNode stroke-width:2px;
+classDef dashedPath stroke-dasharray:8,4,stroke-width:1.5px;
+classDef elsePath fill:transparent,stroke:#80858a,stroke-width:0.5px;
+classDef highlighted fill:#FFF59D,stroke:#FF6F00,color:#000000;
+new cfcd2084@-- <strong>🔔  initiate payment</strong> <br><span style="font-weight: normal">Payment/Initiate</span><br><small style="color:#FF0000">not implemented</small><br>⬇️<br><small style="color:#FF8C00">❗ × 2</small> --> payment_pending
+payment_pending -- <strong>🔔  retry payment</strong> <br>⌛ <span style="font-weight: normal">5 minutes</span><br> ✋ --> payment_pending
+payment_pending c4ca4238@-- <strong>🔔  check payment</strong> <br>⌛ <span style="font-weight: normal">10 minutes</span><br>❓<span style="font-weight:normal">Payment/IsAuthorized</span><br><small style="color:#FF0000">not implemented</small>  --> payment_authorized
+payment_pending -- ❓<span style="font-weight:normal">Payment/IsFailed</span><br><small style="color:#FF0000">not implemented</small>  --> payment_failed
+payment_pending c81e728d@-. 🔁 -.-> cancelled
+payment_failed -- <strong>🔔  retry</strong> <br> ✋<br><small style="color:#FF8C00">❗ × 2</small> --> new
+payment_authorized eccbc87e@-- <strong>🔔  export order</strong> <br><span style="font-weight: normal">Oms/SendOrderExport</span><br><small style="color:#FF0000">not implemented</small><br>⬇️ ✋ --> exported
+exported a87ff679@-- <strong>🔔  ship</strong> <br><span style="font-weight: normal">Oms/SendOrderShipped</span><br><small style="color:#FF0000">not implemented</small><br> ✋ --> shipped
+exported -- <strong>🔔  cancel</strong> <br> ✋ --> cancelled
+shipped e4da3b7f@-- <strong>🔔  deliver</strong> <br> ✋ --> delivered
+shipped -- <strong>🔔  escalate</strong> <br>⌛ <span style="font-weight: normal">1 hour</span><br>⏱ <span style="font-weight: normal">Timeout/EscalateOrder</span> --> escalated
+escalated -- <strong>🔔  deliver</strong> <br> ✋ --> delivered
+delivered 1679091c@-- <strong>🔔  close</strong> <br>⌛ <span style="font-weight: normal">30 days</span> --> closed
+cancelled 8f14e45f@-. 🔁 -.-> closed
+delivered -- <strong>🔔  refund</strong> <br><span style="font-weight: normal">DummyPayment/Refund</span><br><small style="color:#FF0000">not implemented</small><br> ✋ --> refunded
+returned -- <strong>🔔  refund</strong> <br><span style="font-weight: normal">DummyPayment/Refund</span><br><small style="color:#FF0000">not implemented</small><br> ✋ --> refunded
+shipped -- <strong>🔔  start-return</strong> <br><span style="font-weight: normal">Return/StartReturn</span><br><small style="color:#FF0000">not implemented</small> --> waiting_for_return
+delivered -- <strong>🔔  start-return</strong> <br><span style="font-weight: normal">Return/StartReturn</span><br><small style="color:#FF0000">not implemented</small> --> waiting_for_return
+waiting_for_return -- <strong>🔔  execute-return</strong> <br> ✋ --> returned
+waiting_for_return -- <strong>🔔  cancel-return</strong> <br> ✋ --> return_canceled
+return_canceled -- <strong>🔔  ship-return</strong> <br> ✋ --> shipped_to_customer
+shipped_to_customer -- <strong>🔔  delivery-return</strong> <br> ✋ --> delivered
+shipped_test -- <strong>🔔  start-return</strong> <br><span style="font-weight: normal">Return/StartReturn</span><br><small style="color:#FF0000">not implemented</small> --> waiting_for_return
+delivered -- <strong>🔔  start-return</strong> <br><span style="font-weight: normal">Return/StartReturn</span><br><small style="color:#FF0000">not implemented</small> --> waiting_for_return
+waiting_for_return -- <strong>🔔  execute-return</strong> <br> ✋ --> returned
+waiting_for_return -- <strong>🔔  cancel-return</strong> <br> ✋ --> return_canceled
+return_canceled -- <strong>🔔  ship-return</strong> <br> ✋ --> shipped_to_customer
+shipped_to_customer -- <strong>🔔  delivery-return</strong> <br> ✋ --> delivered
+new ~~~ unreachable_state
+new ~~~ refunded
+waiting_for_return ~~~ shipped_to_customer
+refunded ~~~ waiting_for_return
+waiting_for_return ~~~ shipped_to_customer
+waiting_for_return ~~~ waiting_for_return
+style closed fill:#D6EAF8,stroke:#2980B9,stroke-width:3\2px,color:#2C3E50
+style refunded fill:#D6EAF8,stroke:#2980B9,stroke-width:3\2px,color:#2C3E50
+style payment_failed fill:#FADBD8,stroke:#C0392B,stroke-width:2px,color:#2C3E50
+style unreachable_state fill:#FFFADD,stroke:#FF0000,stroke-width:2px,color:#FFFFFF
+class cfcd2084 animatedPath
+class c4ca4238 animatedPath
+class eccbc87e animatedPath
+class a87ff679 animatedPath
+class e4da3b7f animatedPath
+class 1679091c animatedPath
+class c81e728d dashedPath
+class 8f14e45f dashedPath
+payment_pending["payment pending<br><small style='color:#FF0000'>not defined</small>"]
+style payment_pending stroke:#FF0000,stroke-width:2px,color:#2C3E50
+shipped_test["shipped-test<br><small style='color:#FF0000'>not defined</small>"]
+style shipped_test stroke:#FF0000,stroke-width:2px,color:#2C3E50

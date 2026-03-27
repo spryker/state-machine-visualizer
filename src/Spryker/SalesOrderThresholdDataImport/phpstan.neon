@@ -1,5 +1,0 @@
-parameters:
-    level: 8
-    ignoreErrors:
-        -
-            identifier: varTag.nativeType
