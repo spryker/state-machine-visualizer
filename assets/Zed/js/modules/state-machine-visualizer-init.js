@@ -344,7 +344,12 @@ class StateMachineVisualizer {
 
         if (alternativeUrlSelect) {
             alternativeUrlSelect.addEventListener('change', (event) => {
-                window.open(event.target.value, '_blank');
+                const alternativeUrl = new URL(event.target.value, window.location.origin);
+
+                if (alternativeUrl.origin === window.location.origin) {
+                    window.open(alternativeUrl.href, '_blank', 'noopener');
+                }
+
                 event.target.selectedIndex = 0;
             });
         }
