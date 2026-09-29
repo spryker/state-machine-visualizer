@@ -1,10 +1,10 @@
 :root {
     --oms-machine-legend-background: #fff;
     --oms-machine-legend-border: 1px solid #ccc;
-    --oms-machine-box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    --oms-machine-box-shadow: 0 0 5px rgb(0 0 0 / 10%);
     --state-machine-header-background: #fff;
     --state-machine-header-border: 1px solid #ccc;
-    --state-machine-header-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    --state-machine-header-shadow: 0 2px 5px rgb(0 0 0 / 10%);
     --label-bkg-background: #fff;
     --label-bkg-border: 1px solid #ccc;
     --ins-secondary-bg: #fff;
@@ -72,7 +72,7 @@ body {
 
         .line-dashed {
             height: 2px;
-            background: repeating-linear-gradient(to right, #555 0px, #555 8px, transparent 8px, transparent 12px);
+            background: repeating-linear-gradient(to right, #555 0, #555 8px, transparent 8px, transparent 12px);
         }
 
         .legend-icon,
@@ -163,27 +163,31 @@ body {
     @keyframes blink-glow {
         0%,
         100% {
-            filter: drop-shadow(0 0 0px var(--glow-color, red));
+            filter: drop-shadow(0 0 0 var(--glow-color, #f00));
         }
+
         50% {
-            filter: drop-shadow(0 0 15px var(--glow-color, red));
+            filter: drop-shadow(0 0 15px var(--glow-color, #f00));
         }
     }
 
     .highlight-glow {
-        --glow-color: red;
+        --glow-color: #f00;
         animation: blink-glow 2s ease-in-out infinite;
     }
 
     .highlight-glow--red {
         --glow-color: #ff0000;
     }
+
     .highlight-glow--orange {
         --glow-color: #ff6f00;
     }
+
     .highlight-glow--blue {
         --glow-color: #2196f3;
     }
+
     .highlight-glow--green {
         --glow-color: #4caf50;
     }
@@ -213,7 +217,6 @@ body {
         .state-machine-visualizer-container {
             overflow: visible;
             height: auto;
-            page-break-inside: avoid;
             break-inside: avoid;
         }
 

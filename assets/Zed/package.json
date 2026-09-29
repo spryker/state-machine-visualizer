@@ -4,8 +4,8 @@
     "description": "Visual flowchart renderer for state machine using Mermaid",
     "license": "MIT",
     "dependencies": {
-        "@mermaid-js/layout-elk": "^0.1.9",
-        "mermaid": "^11.17.1",
-        "chevrotain": "^11.0.3"
+        "@mermaid-js/layout-elk": "~0.1.9",
+        "mermaid": "~11.17.2",
+        "chevrotain": "~11.2.0"
     }
 }

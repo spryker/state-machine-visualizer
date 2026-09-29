@@ -131,7 +131,7 @@ class StateMachineVisualizer {
             const stack = document.elementsFromPoint(x, y);
 
             for (const candidate of stack) {
-                if (candidate.tagName == 'svg') {
+                if (candidate.tagName === 'svg') {
                     continue;
                 }
 
