@@ -5,6 +5,7 @@
 
     <transfer name="ProcessCriteria" strict="true">
         <property name="processName" type="string"/>
+        <property name="stateMachineName" type="string"/>
     </transfer>
 
     <transfer name="ProcessData" strict="true">
